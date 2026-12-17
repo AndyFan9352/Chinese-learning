@@ -4,6 +4,15 @@ Personal Chinese (HSK 3.0) self-study PWA. Vietnamese UI. Runs fully in the brow
 
 Stack: React + Vite + TypeScript + Tailwind + Dexie, FSRS, Hanzi Writer, Web Speech API (zh-CN).
 
+## Install on iPhone
+
+1. Open https://andyfan9352.github.io/Chinese-learning/ in **Safari**.
+2. Tap **Share**, then **Add to Home Screen**.
+3. Open the app from its icon. It works offline after the first load, and data stays on the phone (IndexedDB).
+4. Back up weekly: Cài đặt › Sao lưu (xuất JSON), and save the file to iCloud Drive.
+
+For spoken audio, install a Chinese voice: Settings › Accessibility › Spoken Content › Voices › Chinese (China mainland).
+
 ## Develop
 
 ```

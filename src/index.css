@@ -94,3 +94,10 @@ h1 { font-weight: 300; }
 
 .pt-safe { padding-top: env(safe-area-inset-top); }
 .pb-safe { padding-bottom: env(safe-area-inset-bottom); }
+/* Room for the floating tab bar (76px) plus the iPhone home indicator. */
+.main-pad { padding-bottom: calc(6.5rem + env(safe-area-inset-bottom)); }
+.above-tabbar { bottom: calc(5.25rem + env(safe-area-inset-bottom)); }
+/* During a review session the tab bar steps aside so the answer buttons sit at the bottom. */
+.focus-mode .tabbar { display: none; }
+.focus-mode .main-pad { padding-bottom: calc(1rem + env(safe-area-inset-bottom)); }
+.focus-mode .above-tabbar { bottom: calc(0.75rem + env(safe-area-inset-bottom)); }

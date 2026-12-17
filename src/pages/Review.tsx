@@ -116,6 +116,12 @@ export default function Review() {
 
   useEffect(() => { next() }, [next, contentCount])
 
+  const inSession = started && !!card && !!item
+  useEffect(() => {
+    document.documentElement.classList.toggle('focus-mode', inSession)
+    return () => document.documentElement.classList.remove('focus-mode')
+  }, [inSession])
+
   async function rate(g: Grade) {
     if (!card || busy) return
     setBusy(true)
@@ -235,7 +241,7 @@ export default function Review() {
             <Link to={`/grammar/${g.id}`} className="mt-3 inline-block text-sm text-red-600 underline dark:text-red-400">Xem lại bài ngữ pháp</Link>
           )}
         </div>
-        <div className="mt-3">
+        <div className="above-tabbar sticky z-10 mt-3 rounded-[2rem] bg-white/55 p-1.5 shadow-[0_12px_30px_-12px_rgba(30,60,110,0.45)] ring-1 ring-white backdrop-blur-xl dark:bg-slate-900/70 dark:ring-white/10">
           {showLesson ? (
             <button className="w-full btn-dark py-4" onClick={() => setLessonDone(true)}>
               Làm bài tập
@@ -298,7 +304,7 @@ export default function Review() {
         )}
       </div>
 
-      <div className="mt-3">
+      <div className="above-tabbar sticky z-10 mt-3 rounded-[2rem] bg-white/55 p-1.5 shadow-[0_12px_30px_-12px_rgba(30,60,110,0.45)] ring-1 ring-white backdrop-blur-xl dark:bg-slate-900/70 dark:ring-white/10">
         {!revealed ? (
           <button className="w-full btn-dark py-4" onClick={() => setRevealed(true)}>
             Hiện đáp án

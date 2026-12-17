@@ -1,36 +1,28 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
+import { isStandalone } from './AppStatus'
 
 // iOS Safari can wipe site data after ~7 days without a visit unless the app
 // is added to the Home Screen, so nudge the user until it runs standalone.
-function isStandalone() {
-  return (
-    matchMedia('(display-mode: standalone)').matches ||
-    (navigator as Navigator & { standalone?: boolean }).standalone === true
-  )
-}
-
 export default function InstallBanner() {
   const [hidden, setHidden] = useState(
     () => isStandalone() || sessionStorage.getItem('hideInstall') === '1',
   )
   if (hidden) return null
+  const hide = () => {
+    sessionStorage.setItem('hideInstall', '1')
+    setHidden(true)
+  }
   return (
-    <div className="mt-3 rounded-3xl bg-amber-50/80 p-3 text-sm text-amber-900 ring-1 ring-amber-200 dark:bg-amber-950/40 dark:text-amber-200 dark:ring-amber-900">
-      <p className="font-medium">Hãy thêm ứng dụng vào Màn hình chính</p>
-      <p className="mt-1">
-        Trên iPhone: nhấn nút <b>Chia sẻ</b> (ô vuông có mũi tên) trong Safari, rồi chọn{' '}
-        <b>“Thêm vào MH chính”</b>. Nếu không, Safari có thể xoá dữ liệu học của bạn sau 7 ngày
-        không mở.
+    <div className="card card-blush mt-4 p-4 text-sm">
+      <p className="text-base font-normal">Thêm ứng dụng vào Màn hình chính</p>
+      <p className="mt-1 font-light">
+        Trong Safari, nhấn <b>Chia sẻ</b> rồi chọn <b>Thêm vào MH chính</b>. Nếu không, Safari có thể xoá dữ liệu học sau 7 ngày không mở.
       </p>
-      <button
-        className="mt-2 text-xs underline"
-        onClick={() => {
-          sessionStorage.setItem('hideInstall', '1')
-          setHidden(true)
-        }}
-      >
-        Để sau
-      </button>
+      <div className="mt-3 flex items-center gap-3">
+        <Link to="/settings" className="btn-dark px-4 py-2 text-sm" onClick={hide}>Xem hướng dẫn</Link>
+        <button className="text-sm text-stone-600 dark:text-slate-300" onClick={hide}>Để sau</button>
+      </div>
     </div>
   )
 }

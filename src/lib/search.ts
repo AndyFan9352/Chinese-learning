@@ -32,12 +32,16 @@ export function searchWords(words: Word[], query: string, limit = 100): Word[] {
       const vi = w.meaningVi.toLowerCase()
       const viF = fold(w.meaningVi)
       const viParts = vi.split(/[;,]\s*/)
+      const viFParts = viF.split(/[;,]\s*/).map((x) => x.replace(/\([^)]*\)/g, '').trim())
       const en = (w.meaningEn ?? '').toLowerCase()
       let score = -1
       if (py && wp === py) score = 0
       else if (viParts.includes(q.toLowerCase())) score = 1
+      else if (!hasMarks && viFParts.includes(f)) score = 1.5
       else if (py && py.length >= 2 && wp.startsWith(py)) score = 2
       else if (vi.includes(q.toLowerCase())) score = 3
+      else if (!hasMarks && viFParts.some((x) => x.startsWith(f + ' '))) score = 3.5
+      else if (!hasMarks && new RegExp(`(^|[^a-z])${f.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[^a-z])`).test(viF)) score = 3.8
       else if (!hasMarks && viF.includes(f)) score = 4
       else if (f.length >= 3 && en.includes(f)) score = 5
       else if (w.tags.some((t) => fold(t).includes(f))) score = 6

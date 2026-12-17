@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react'
 import { Navigate, Route, Routes } from 'react-router-dom'
 import TabBar from './components/TabBar'
 import InstallBanner from './components/InstallBanner'
@@ -8,15 +9,17 @@ import Search from './pages/Search'
 import Grammar from './pages/Grammar'
 import GrammarDetail from './pages/GrammarDetail'
 import Review from './pages/Review'
-import Settings from './pages/Settings'
-import WordForm from './pages/WordForm'
-import GrammarForm from './pages/GrammarForm'
+// Less used screens load on demand (still precached for offline use).
+const Settings = lazy(() => import('./pages/Settings'))
+const WordForm = lazy(() => import('./pages/WordForm'))
+const GrammarForm = lazy(() => import('./pages/GrammarForm'))
 
 export default function App() {
   return (
     <div className="mx-auto flex h-full max-w-lg flex-col">
-      <main className="pt-safe flex-1 overflow-y-auto px-4 pb-24">
+      <main className="pt-safe main-pad flex-1 overflow-y-auto px-4">
         <InstallBanner />
+        <Suspense fallback={null}>
         <Routes>
           <Route path="/" element={<Today />} />
           <Route path="/vocab" element={<Vocab />} />
@@ -32,6 +35,7 @@ export default function App() {
           <Route path="/settings" element={<Settings />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
+        </Suspense>
       </main>
       <TabBar />
     </div>

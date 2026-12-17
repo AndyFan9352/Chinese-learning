@@ -17,7 +17,7 @@ export default function TabBar() {
   const active = (to: string) =>
     (to === '/' ? pathname === '/' : pathname.startsWith(to)) || !!ALSO_ACTIVE[to]?.some((p) => pathname.startsWith(p))
   return (
-    <nav className="pb-safe pointer-events-none fixed inset-x-0 bottom-0 flex justify-center px-4 pb-3">
+    <nav className="tabbar pb-safe pointer-events-none fixed inset-x-0 bottom-0 flex justify-center px-4 pb-3">
       <ul
         className="pointer-events-auto mb-1 flex items-center gap-1 rounded-full bg-white/65 p-1.5 shadow-[0_12px_30px_-12px_rgba(30,60,110,0.45)] ring-1 ring-white backdrop-blur-xl dark:bg-slate-900/70 dark:ring-white/10"
       >

@@ -37,3 +37,12 @@ describe('memoryInfo', () => {
     expect(later.percent).toBeLessThan(95)
   })
 })
+
+describe('folded Vietnamese ranking', () => {
+  it('puts a whole-meaning match before words that only contain it', async () => {
+    const { searchWords } = await import('../lib/search')
+    const mk = (id: string, meaningVi: string, freq: number) => ({ id, hanzi: id, pinyin: 'x', meaningVi, freq, tags: [], examples: [], source: 'hsk' as const, createdAt: 0, updatedAt: 0 })
+    const r = searchWords([mk('别', 'rời khỏi; (văn học) phân biệt', 5), mk('学习', 'học; tìm hiểu', 4), mk('学生', 'học sinh', 4)], 'hoc')
+    expect(r.map((w) => w.id)).toEqual(['学习', '学生', '别'])
+  })
+})

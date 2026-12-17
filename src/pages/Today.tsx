@@ -60,7 +60,7 @@ export default function Today() {
         </div>
         <div className="mt-4 flex items-end">
           <Stat value={`${done}`} sub={`/${goal}`} label="Đã làm" />
-          <Stat value={q ? q.learning + q.review : '–'} label="Đến hạn ôn" />
+          <Stat value={q ? q.learning + q.review : '–'} label="Đến hạn" />
           <Stat value={q ? q.fresh : '–'} label="Mới" />
           <Link
             to="/review"

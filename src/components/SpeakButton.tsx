@@ -15,7 +15,7 @@ export function NoVoiceNote() {
   const has = useHasVoice()
   if (has !== false) return null
   return (
-    <p className="rounded-lg bg-amber-50 p-2 text-xs text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">
+    <p className="rounded-2xl bg-white/60 p-3 text-xs font-light text-stone-600 ring-1 ring-white/80 dark:bg-white/5 dark:text-slate-300 dark:ring-white/10">
       {ttsSupported()
         ? 'Máy chưa có giọng đọc tiếng Trung. Trên iPhone: Cài đặt › Trợ năng › Nội dung được đọc › Giọng nói › Tiếng Trung (Trung Quốc đại lục), tải một giọng rồi mở lại ứng dụng.'
         : 'Trình duyệt này không hỗ trợ đọc thành tiếng.'}

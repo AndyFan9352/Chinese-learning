@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
+import AppStatus from '../components/AppStatus'
 import PageHeader from '../components/PageHeader'
 import DataSection from '../components/DataSection'
 import StudySettings from '../components/StudySettings'
@@ -13,10 +14,6 @@ const options: { v: Theme; label: string }[] = [
 
 export default function Settings() {
   const [theme, setTheme] = useState<Theme>(getTheme)
-  const [persisted, setPersisted] = useState<boolean | null>(null)
-  useEffect(() => {
-    navigator.storage?.persisted?.().then(setPersisted).catch(() => setPersisted(null))
-  }, [])
   return (
     <>
       <PageHeader title="Cài đặt" />
@@ -37,11 +34,11 @@ export default function Settings() {
             ))}
           </div>
         </div>
+        <AppStatus />
         <Credits />
       </div>
       <p className="mt-6 text-center text-xs text-stone-400">
-        Phiên bản 0.8 · Giai đoạn 7
-        {persisted !== null && <> · Lưu trữ {persisted ? 'bền vững ✓' : 'tạm thời'}</>}
+        Học tiếng Trung · phiên bản 1.0 · miễn phí, chạy hoàn toàn trên máy bạn
       </p>
     </>
   )
