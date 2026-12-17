@@ -1,5 +1,6 @@
 import { lazy, Suspense } from 'react'
-import { Navigate, Route, Routes } from 'react-router-dom'
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
+import ErrorBoundary from './components/ErrorBoundary'
 import TabBar from './components/TabBar'
 import InstallBanner from './components/InstallBanner'
 import Today from './pages/Today'
@@ -15,10 +16,12 @@ const WordForm = lazy(() => import('./pages/WordForm'))
 const GrammarForm = lazy(() => import('./pages/GrammarForm'))
 
 export default function App() {
+  const { pathname } = useLocation()
   return (
     <div className="mx-auto flex h-full max-w-lg flex-col">
       <main className="pt-safe main-pad flex-1 overflow-y-auto px-4">
         <InstallBanner />
+        <ErrorBoundary resetKey={pathname}>
         <Suspense fallback={null}>
         <Routes>
           <Route path="/" element={<Today />} />
@@ -36,6 +39,7 @@ export default function App() {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
         </Suspense>
+        </ErrorBoundary>
       </main>
       <TabBar />
     </div>

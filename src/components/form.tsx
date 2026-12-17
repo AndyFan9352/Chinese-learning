@@ -1,7 +1,6 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import type { InputHTMLAttributes, ReactNode, TextareaHTMLAttributes } from 'react'
-import { db } from '../db/db'
-import { splitTags } from '../db/edit'
+import { allTags, splitTags } from '../db/edit'
 import type { Example } from '../db/types'
 
 export const inputCls =
@@ -36,7 +35,7 @@ export function FormCard({ title, children }: { title: string; children: ReactNo
 
 /** Tag text box with chips for existing tags the user can tap to add. */
 export function TagsInput({ value, onChange, table }: { value: string; onChange: (v: string) => void; table: 'words' | 'grammar' }) {
-  const all = useLiveQuery(async () => (await db[table].orderBy('tags').uniqueKeys()).map(String).sort(), [table])
+  const all = useLiveQuery(() => allTags(table), [table])
   const current = splitTags(value)
   const suggestions = (all ?? []).filter((t) => !current.includes(t)).slice(0, 12)
   return (

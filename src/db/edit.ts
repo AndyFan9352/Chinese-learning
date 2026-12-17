@@ -182,3 +182,13 @@ export async function resetToBuiltin(itemType: ItemType, itemId: string) {
   }
   return true
 }
+
+/**
+ * All tags used in a table, sorted. Reads the rows instead of the multi-entry
+ * index's unique keys, which Safari on iPhone can fail on.
+ */
+export async function allTags(table: 'words' | 'grammar'): Promise<string[]> {
+  const set = new Set<string>()
+  await db[table].each((row) => { for (const t of row.tags ?? []) set.add(t) })
+  return [...set].sort((a, b) => a.localeCompare(b, 'vi'))
+}

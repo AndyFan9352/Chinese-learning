@@ -5,6 +5,7 @@ import LevelTabs from '../components/LevelTabs'
 import PageHeader from '../components/PageHeader'
 import WordRow from '../components/WordRow'
 import { db } from '../db/db'
+import { allTags } from '../db/edit'
 
 const PAGE = 100
 type Sort = 'pinyin' | 'freq'
@@ -17,7 +18,7 @@ export default function Vocab() {
   const [shown, setShown] = useState(PAGE)
   const words = useLiveQuery(() => (tag ? db.words.where('tags').equals(tag).toArray() : level === 0 ? db.words.where('source').equals('user').toArray() : db.words.where('hsk').equals(level).toArray()), [level, tag])
   const cards = useLiveQuery(async () => new Map((await db.cards.where('itemType').equals('word').toArray()).map((c) => [c.itemId, c])), [])
-  const tags = useLiveQuery(async () => (await db.words.orderBy('tags').uniqueKeys()).map(String).sort(), [])
+  const tags = useLiveQuery(() => allTags('words'), [])
   const counts = useLiveQuery(async () => ({
     1: await db.words.where('hsk').equals(1).count(),
     2: await db.words.where('hsk').equals(2).count(),
