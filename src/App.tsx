@@ -9,6 +9,8 @@ import Grammar from './pages/Grammar'
 import GrammarDetail from './pages/GrammarDetail'
 import Review from './pages/Review'
 import Settings from './pages/Settings'
+import WordForm from './pages/WordForm'
+import GrammarForm from './pages/GrammarForm'
 
 export default function App() {
   return (
@@ -18,9 +20,13 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Today />} />
           <Route path="/vocab" element={<Vocab />} />
+          <Route path="/word/new" element={<WordForm />} />
+          <Route path="/word/:id/edit" element={<WordForm />} />
           <Route path="/word/:id" element={<WordDetail />} />
           <Route path="/search" element={<Search />} />
           <Route path="/grammar" element={<Grammar />} />
+          <Route path="/grammar/new" element={<GrammarForm />} />
+          <Route path="/grammar/:id/edit" element={<GrammarForm />} />
           <Route path="/grammar/:id" element={<GrammarDetail />} />
           <Route path="/review" element={<Review />} />
           <Route path="/settings" element={<Settings />} />

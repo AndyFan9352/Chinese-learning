@@ -6,7 +6,11 @@ const HAN = /\p{Script=Han}/u
 /** Local copy first (precached for offline use), then the public CDN for other characters. */
 async function loadChar(char: string) {
   const local = await fetch(new URL(`strokes/${encodeURIComponent(char)}.json`, document.baseURI)).catch(() => null)
-  if (local?.ok) return local.json()
+  // A missing file can come back as the app's index.html, so check that it really is JSON.
+  if (local?.ok && (local.headers.get('content-type') ?? '').includes('json')) {
+    const data = await local.json().catch(() => null)
+    if (data) return data
+  }
   const cdn = await fetch(`https://cdn.jsdelivr.net/npm/hanzi-writer-data@2.0.1/${encodeURIComponent(char)}.json`)
   if (!cdn.ok) throw new Error('no stroke data')
   return cdn.json()

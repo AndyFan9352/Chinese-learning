@@ -6,6 +6,8 @@ import ExerciseView from '../components/ExerciseView'
 import MemoryBadge from '../components/MemoryBadge'
 import { db } from '../db/db'
 import { addToStudy } from '../db/review'
+import { setSuspended } from '../db/edit'
+import SuspendToggle from '../components/SuspendToggle'
 import type { GrammarPoint } from '../db/types'
 
 /** Free practice of every exercise of one point. Does not change the review schedule. */
@@ -66,7 +68,10 @@ export default function GrammarDetail() {
   return (
     <>
       <div className="pb-3 pt-4">
-        <Link to="/grammar" className="text-sm text-red-600 dark:text-red-400">‹ Ngữ pháp</Link>
+        <div className="flex items-center justify-between">
+          <Link to="/grammar" className="text-sm text-red-600 dark:text-red-400">‹ Ngữ pháp</Link>
+          <Link to={`/grammar/${g.id}/edit`} className="btn-soft px-4 py-2 text-sm">✎ Sửa</Link>
+        </div>
         <h1 className="mt-1 text-[34px] font-light leading-tight tracking-tight">{g.title}</h1>
         <div className="mt-1 flex flex-wrap items-center gap-2">
           {g.hsk && <span className="rounded-full bg-red-100 px-2 py-0.5 text-xs font-medium text-red-700 dark:bg-red-950 dark:text-red-300">HSK {g.hsk}</span>}
@@ -93,6 +98,7 @@ export default function GrammarDetail() {
           <p className="text-xs font-medium uppercase tracking-wide text-stone-400">Bài tập</p>
           <Practice g={g} />
         </div>
+        {g.exercises.length > 0 && <SuspendToggle suspended={!!card?.suspended} onChange={(v) => setSuspended('grammar', g.id, v)} what="điểm này" />}
       </div>
     </>
   )

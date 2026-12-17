@@ -15,12 +15,13 @@ export default function Vocab() {
   const tag = params.get('tag')
   const [sort, setSort] = useState<Sort>('pinyin')
   const [shown, setShown] = useState(PAGE)
-  const words = useLiveQuery(() => (tag ? db.words.where('tags').equals(tag).toArray() : db.words.where('hsk').equals(level).toArray()), [level, tag])
+  const words = useLiveQuery(() => (tag ? db.words.where('tags').equals(tag).toArray() : level === 0 ? db.words.where('source').equals('user').toArray() : db.words.where('hsk').equals(level).toArray()), [level, tag])
   const cards = useLiveQuery(async () => new Map((await db.cards.where('itemType').equals('word').toArray()).map((c) => [c.itemId, c])), [])
   const tags = useLiveQuery(async () => (await db.words.orderBy('tags').uniqueKeys()).map(String).sort(), [])
   const counts = useLiveQuery(async () => ({
     1: await db.words.where('hsk').equals(1).count(),
     2: await db.words.where('hsk').equals(2).count(),
+    0: await db.words.where('source').equals('user').count(),
   }), [])
   const sorted = useMemo(
     () => words?.slice().sort((a, b) => (sort === 'freq' ? (b.freq ?? 0) - (a.freq ?? 0) : 0) || a.pinyin.localeCompare(b.pinyin, 'vi')),
@@ -35,7 +36,7 @@ export default function Vocab() {
 
   return (
     <>
-      <PageHeader title="Từ vựng" sub="HSK 3.0 · cấp 1–2" />
+      <PageHeader title="Từ vựng" sub="HSK 3.0 · cấp 1–2 và từ của bạn" action={<Link to="/word/new" className="icon-btn text-2xl font-light" aria-label="Thêm từ">+</Link>} />
       <Link to="/search" className="card mb-3 flex items-center gap-2 px-4 py-3 text-stone-400">
         🔍 <span>Tìm chữ Hán, pinyin hoặc nghĩa…</span>
       </Link>
@@ -45,13 +46,13 @@ export default function Vocab() {
           <button className="text-red-600 dark:text-red-400" onClick={() => set({ tag: null })}>Bỏ lọc ✕</button>
         </div>
       ) : (
-        <LevelTabs levels={[1, 2]} value={level} onChange={(l) => set({ level: String(l) })} counts={counts} />
+        <LevelTabs levels={[1, 2, 0]} value={level} onChange={(l) => set({ level: String(l) })} counts={counts} />
       )}
       <div className="mb-3 flex items-center gap-2 overflow-x-auto text-sm">
         <select
           value={sort}
           onChange={(e) => setSort(e.target.value as Sort)}
-          className="rounded-lg bg-stone-100 px-2 py-1.5 dark:bg-slate-800"
+          className="chip shrink-0 bg-white/60 dark:bg-white/5"
           aria-label="Sắp xếp"
         >
           <option value="pinyin">A–Z pinyin</option>
@@ -68,7 +69,15 @@ export default function Vocab() {
         ))}
       </div>
       {!sorted ? null : sorted.length === 0 ? (
-        <p className="card p-4 text-sm">{tag ? 'Chưa có từ nào với thẻ này.' : 'Đang tải dữ liệu HSK… (cần mạng ở lần mở đầu tiên)'}</p>
+        level === 0 && !tag ? (
+          <div className="card card-blush p-5 text-center">
+            <p className="text-lg font-light">Chưa có từ nào của bạn</p>
+            <p className="mt-1 text-sm font-light text-stone-600 dark:text-slate-300">Thêm từ từ sách, lớp học hoặc phim bạn xem. Từ của bạn được học trước từ HSK.</p>
+            <Link to="/word/new" className="btn-dark mt-4 block py-3.5">+ Thêm từ</Link>
+          </div>
+        ) : (
+          <p className="card p-4 text-sm">{tag ? 'Chưa có từ nào với thẻ này.' : 'Đang tải dữ liệu HSK… (cần mạng ở lần mở đầu tiên)'}</p>
+        )
       ) : (
         <>
           <ul className="card overflow-hidden">

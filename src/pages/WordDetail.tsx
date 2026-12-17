@@ -7,8 +7,11 @@ import Stars from '../components/Stars'
 import StrokeOrder from '../components/StrokeOrder'
 import { db } from '../db/db'
 import { addWordToStudy } from '../db/review'
+import { setSuspended } from '../db/edit'
+import SuspendToggle from '../components/SuspendToggle'
 
 const HAN = /\p{Script=Han}/u
+
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -38,9 +41,12 @@ export default function WordDetail() {
   return (
     <>
       <div className="pb-2 pt-4">
-        <button onClick={() => (history.length > 1 ? nav(-1) : nav('/vocab'))} className="text-sm text-red-600 dark:text-red-400">
-          ‹ Quay lại
-        </button>
+        <div className="flex items-center justify-between">
+          <button onClick={() => (history.length > 1 ? nav(-1) : nav('/vocab'))} className="text-sm text-red-600 dark:text-red-400">
+            ‹ Quay lại
+          </button>
+          <Link to={`/word/${w.id}/edit`} className="btn-soft px-4 py-2 text-sm">✎ Sửa</Link>
+        </div>
       </div>
       <div className="space-y-3">
         <div className="card p-5">
@@ -128,6 +134,7 @@ export default function WordDetail() {
         </Section>
 
         {w.notes && <Section title="Ghi chú"><p className="whitespace-pre-wrap text-sm">{w.notes}</p></Section>}
+        <SuspendToggle suspended={!!card?.suspended} onChange={(v) => setSuspended('word', w.id, v)} what="từ này" />
       </div>
     </>
   )

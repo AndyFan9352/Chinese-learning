@@ -8,15 +8,23 @@ import { db } from '../db/db'
 
 export default function Grammar() {
   const [level, setLevel] = useState(1)
-  const points = useLiveQuery(() => db.grammar.where('hsk').equals(level).toArray(), [level])
+  const points = useLiveQuery(() => (level === 0 ? db.grammar.where('source').equals('user').toArray() : db.grammar.where('hsk').equals(level).toArray()), [level])
   const cards = useLiveQuery(async () => new Map((await db.cards.where('itemType').equals('grammar').toArray()).map((c) => [c.itemId, c])), [])
   const sorted = points?.slice().sort((a, b) => (a.order ?? 999) - (b.order ?? 999) || a.title.localeCompare(b.title))
   return (
     <>
-      <PageHeader title="Ngữ pháp" sub="Điểm ngữ pháp cốt lõi theo cấp HSK" />
-      <LevelTabs levels={[1, 2]} value={level} onChange={setLevel} />
+      <PageHeader title="Ngữ pháp" sub="Điểm ngữ pháp cốt lõi và ghi chú của bạn" action={<Link to="/grammar/new" className="icon-btn text-2xl font-light" aria-label="Thêm ngữ pháp">+</Link>} />
+      <LevelTabs levels={[1, 2, 0]} value={level} onChange={setLevel} />
       {!sorted ? null : sorted.length === 0 ? (
-        <p className="card p-4 text-sm">Đang tải dữ liệu ngữ pháp…</p>
+        level === 0 ? (
+          <div className="card card-blush p-5 text-center">
+            <p className="text-lg font-light">Chưa có ngữ pháp nào của bạn</p>
+            <p className="mt-1 text-sm font-light text-stone-600 dark:text-slate-300">Ghi lại cấu trúc bạn gặp, kèm ví dụ và bài tập để ôn mỗi ngày.</p>
+            <Link to="/grammar/new" className="btn-dark mt-4 block py-3.5">+ Thêm ngữ pháp</Link>
+          </div>
+        ) : (
+          <p className="card p-4 text-sm">Đang tải dữ liệu ngữ pháp…</p>
+        )
       ) : (
         <ul className="card overflow-hidden">
           {sorted.map((g, i) => (
