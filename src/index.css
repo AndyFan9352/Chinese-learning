@@ -1,0 +1,13 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root { -webkit-tap-highlight-color: transparent; }
+html, body, #root { height: 100%; }
+body {
+  @apply bg-stone-50 text-stone-900 dark:bg-slate-950 dark:text-slate-100 antialiased;
+  font-family: system-ui, -apple-system, "PingFang SC", "Noto Sans SC", sans-serif;
+}
+.hanzi { font-family: "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", "WenQuanYi Zen Hei", serif; }
+.card { @apply rounded-2xl bg-white dark:bg-slate-900 shadow-sm ring-1 ring-stone-200 dark:ring-slate-800; }
+.pt-safe { padding-top: env(safe-area-inset-top); }
+.pb-safe { padding-bottom: env(safe-area-inset-bottom); }
