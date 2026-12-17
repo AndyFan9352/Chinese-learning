@@ -5,12 +5,12 @@ export default function LevelTabs({ levels, value, onChange, counts }: {
   counts?: Record<number, number>
 }) {
   return (
-    <div className="mb-3 flex rounded-xl bg-stone-100 p-1 dark:bg-slate-800">
+    <div className="mb-3 flex rounded-full bg-white/50 p-1 ring-1 ring-white/80 dark:bg-white/5 dark:ring-white/10">
       {levels.map((l) => (
         <button
           key={l}
           onClick={() => onChange(l)}
-          className={`flex-1 rounded-lg py-2 text-sm ${value === l ? 'bg-white font-semibold shadow dark:bg-slate-700' : 'text-stone-500 dark:text-slate-400'}`}
+          className={`flex-1 rounded-full py-2.5 text-sm ${value === l ? 'bg-stone-900 font-medium text-white dark:bg-slate-100 dark:text-slate-900' : 'text-stone-600 dark:text-slate-300'}`}
         >
           HSK {l}
           {counts?.[l] !== undefined && <span className="ml-1 text-xs text-stone-400">({counts[l]})</span>}

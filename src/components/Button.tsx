@@ -3,16 +3,16 @@ import type { ButtonHTMLAttributes } from 'react'
 type Variant = 'primary' | 'secondary' | 'danger'
 
 const styles: Record<Variant, string> = {
-  primary: 'bg-red-600 text-white active:bg-red-700',
-  secondary: 'bg-stone-100 text-stone-900 active:bg-stone-200 dark:bg-slate-800 dark:text-slate-100 dark:active:bg-slate-700',
-  danger: 'bg-white text-red-600 ring-1 ring-red-300 active:bg-red-50 dark:bg-slate-900 dark:ring-red-900',
+  primary: 'bg-stone-900 text-white active:bg-stone-700 dark:bg-slate-100 dark:text-slate-900',
+  secondary: 'bg-white/70 text-stone-900 ring-1 ring-white active:bg-white dark:bg-white/10 dark:text-slate-100 dark:ring-white/10',
+  danger: 'bg-white/70 text-rose-600 ring-1 ring-rose-200 active:bg-rose-50 dark:bg-white/5 dark:ring-rose-900',
 }
 
 export default function Button({ variant = 'secondary', className = '', ...rest }: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: Variant }) {
   return (
     <button
       {...rest}
-      className={`w-full rounded-xl px-4 py-3 text-center font-semibold disabled:opacity-50 ${styles[variant]} ${className}`}
+      className={`w-full rounded-full px-4 py-3.5 text-center font-medium disabled:opacity-50 ${styles[variant]} ${className}`}
     />
   )
 }

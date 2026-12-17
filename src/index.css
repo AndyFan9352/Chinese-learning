@@ -1,13 +1,81 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
+/*
+ * Soft blue background with frosted cards. The neutral palettes are tinted
+ * cool so every existing stone-* (light) and slate-* (dark) class matches.
+ */
+@theme {
+  --font-sans: "Be Vietnam Pro", system-ui, -apple-system, "PingFang SC", "Noto Sans SC", sans-serif;
+
+  --color-stone-50: #f5f7fb;
+  --color-stone-100: #ebeff6;
+  --color-stone-200: #dde3ee;
+  --color-stone-300: #c3ccdc;
+  --color-stone-400: #98a3b8;
+  --color-stone-500: #717c92;
+  --color-stone-600: #555f74;
+  --color-stone-700: #3d4556;
+  --color-stone-800: #272d3a;
+  --color-stone-900: #141820;
+  --color-stone-950: #0b0d12;
+
+  --color-slate-50: #f2f5f9;
+  --color-slate-100: #e6ebf2;
+  --color-slate-200: #ccd4e1;
+  --color-slate-300: #aeb9cb;
+  --color-slate-400: #8f9bb0;
+  --color-slate-500: #6c788e;
+  --color-slate-600: #4f596c;
+  --color-slate-700: #384152;
+  --color-slate-800: #272e3c;
+  --color-slate-900: #1b212c;
+  --color-slate-950: #12161e;
+
+  --color-lilac: #c9bfdd;
+  --color-blush: #e2b8c4;
+  --radius-card: 1.75rem;
+}
+
 :root { -webkit-tap-highlight-color: transparent; }
 html, body, #root { height: 100%; }
 body {
-  @apply bg-stone-50 text-stone-900 dark:bg-slate-950 dark:text-slate-100 antialiased;
-  font-family: system-ui, -apple-system, "PingFang SC", "Noto Sans SC", sans-serif;
+  @apply text-stone-900 dark:text-slate-100 antialiased;
+  font-family: var(--font-sans);
+  background: linear-gradient(180deg, #e7eef8 0%, #d3e1f3 55%, #bfd3ee 100%) fixed;
+}
+.dark body {
+  background: linear-gradient(180deg, #141b28 0%, #111723 60%, #0d121b 100%) fixed;
 }
 .hanzi { font-family: "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", "WenQuanYi Zen Hei", serif; }
-.card { @apply rounded-2xl bg-white dark:bg-slate-900 shadow-sm ring-1 ring-stone-200 dark:ring-slate-800; }
+
+/* Frosted card with a large radius and a hairline white edge. */
+.card {
+  border-radius: var(--radius-card);
+  background: rgb(255 255 255 / 0.58);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.8) inset, 0 10px 30px -18px rgb(40 70 120 / 0.30);
+  border: 1px solid rgb(255 255 255 / 0.75);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+.dark .card {
+  background: rgb(255 255 255 / 0.05);
+  border-color: rgb(255 255 255 / 0.08);
+  box-shadow: 0 10px 30px -18px rgb(0 0 0 / 0.6);
+}
+/* Tinted card variants, like the lilac and pink tiles. */
+.card-lilac { background: linear-gradient(160deg, #d8d0e8, #c6bbdc) !important; border-color: rgb(255 255 255 / 0.6) !important; }
+.card-blush { background: linear-gradient(160deg, #ecc9d3, #ddaebd) !important; border-color: rgb(255 255 255 / 0.6) !important; }
+.dark .card-lilac { background: linear-gradient(160deg, #3a3150, #2d2640) !important; border-color: rgb(255 255 255 / 0.08) !important; }
+.dark .card-blush { background: linear-gradient(160deg, #4a2f3d, #3a2632) !important; border-color: rgb(255 255 255 / 0.08) !important; }
+
+/* Pill buttons. */
+.btn-dark { @apply rounded-full bg-stone-900 font-medium text-white active:bg-stone-700 dark:bg-slate-100 dark:text-slate-900 dark:active:bg-slate-300; }
+.btn-soft { @apply rounded-full bg-white/70 font-medium text-stone-900 ring-1 ring-white active:bg-white dark:bg-white/10 dark:text-slate-100 dark:ring-white/10; }
+.chip { @apply rounded-full px-3.5 py-1.5 text-sm ring-1 ring-stone-300/80 dark:ring-slate-700; }
+.chip-on { @apply bg-stone-900 text-white ring-stone-900 dark:bg-slate-100 dark:text-slate-900 dark:ring-slate-100; }
+.icon-btn { @apply flex h-11 w-11 items-center justify-center rounded-full bg-white/80 text-lg ring-1 ring-white active:bg-white dark:bg-white/10 dark:ring-white/10; }
+.label { @apply text-xs font-normal text-stone-500 dark:text-slate-400; }
+
 .pt-safe { padding-top: env(safe-area-inset-top); }
 .pb-safe { padding-bottom: env(safe-area-inset-bottom); }

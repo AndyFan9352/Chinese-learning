@@ -9,7 +9,7 @@ export default function Modal({ title, children, onClose }: { title: string; chi
         className="pb-safe w-full max-w-lg rounded-t-3xl bg-white p-5 shadow-xl sm:rounded-3xl dark:bg-slate-900"
         onClick={(e) => e.stopPropagation()}
       >
-        <h2 className="mb-3 text-lg font-bold">{title}</h2>
+        <h2 className="mb-3 text-xl font-normal">{title}</h2>
         {children}
       </div>
     </div>

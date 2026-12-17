@@ -23,7 +23,7 @@ function Practice({ g }: { g: GrammarPoint }) {
           {g.exercises.filter((e) => e.type === 'fill').length} câu điền vào chỗ trống · {g.exercises.filter((e) => e.type === 'order').length} câu sắp xếp.
           Luyện tự do không ảnh hưởng lịch ôn.
         </p>
-        <button className="mt-3 w-full rounded-xl bg-red-600 py-3 font-semibold text-white active:bg-red-700" onClick={() => { setI(0); setScore(0); setChecked(false) }}>
+        <button className="mt-3 w-full btn-dark py-3.5" onClick={() => { setI(0); setScore(0); setChecked(false) }}>
           Luyện tập
         </button>
       </>
@@ -33,7 +33,7 @@ function Practice({ g }: { g: GrammarPoint }) {
     return (
       <div className="mt-2 text-center">
         <p className="text-lg font-semibold">Đúng {score}/{n} câu</p>
-        <button className="mt-3 w-full rounded-xl bg-stone-100 py-3 text-sm font-semibold dark:bg-slate-800" onClick={() => { setRound(round + 1); setI(0); setScore(0); setChecked(false) }}>
+        <button className="mt-3 w-full btn-soft py-3.5 text-sm" onClick={() => { setRound(round + 1); setI(0); setScore(0); setChecked(false) }}>
           Luyện lại
         </button>
       </div>
@@ -49,7 +49,7 @@ function Practice({ g }: { g: GrammarPoint }) {
         onChecked={(ok) => { setChecked(true); if (ok) setScore((s) => s + 1) }}
       />
       {checked && (
-        <button className="mt-3 w-full rounded-xl bg-stone-900 py-3 font-semibold text-white dark:bg-slate-100 dark:text-slate-900" onClick={() => { setI(i + 1); setChecked(false) }}>
+        <button className="mt-3 w-full btn-dark py-3.5" onClick={() => { setI(i + 1); setChecked(false) }}>
           {i + 1 < n ? 'Câu tiếp' : 'Xem kết quả'}
         </button>
       )}
@@ -67,12 +67,12 @@ export default function GrammarDetail() {
     <>
       <div className="pb-3 pt-4">
         <Link to="/grammar" className="text-sm text-red-600 dark:text-red-400">‹ Ngữ pháp</Link>
-        <h1 className="mt-1 text-2xl font-bold">{g.title}</h1>
+        <h1 className="mt-1 text-[34px] font-light leading-tight tracking-tight">{g.title}</h1>
         <div className="mt-1 flex flex-wrap items-center gap-2">
           {g.hsk && <span className="rounded-full bg-red-100 px-2 py-0.5 text-xs font-medium text-red-700 dark:bg-red-950 dark:text-red-300">HSK {g.hsk}</span>}
           <MemoryBadge card={card} />
           {card === undefined && g.exercises.length > 0 && (
-            <button onClick={() => addToStudy('grammar', g.id)} className="rounded-full bg-sky-600 px-2.5 py-0.5 text-xs font-semibold text-white">
+            <button onClick={() => addToStudy('grammar', g.id)} className="rounded-full bg-stone-900 px-3 py-1 text-xs font-medium text-white dark:bg-slate-100 dark:text-slate-900">
               + Học điểm này trước
             </button>
           )}

@@ -16,7 +16,7 @@ export default function Search() {
 
   return (
     <>
-      <div className="sticky top-0 z-10 -mx-4 flex items-center gap-2 bg-stone-50/95 px-4 pb-3 pt-4 backdrop-blur dark:bg-slate-950/95">
+      <div className="sticky top-0 z-10 -mx-4 flex items-center gap-2 px-4 pb-3 pt-4 backdrop-blur-xl">
         <input
           autoFocus
           type="search"

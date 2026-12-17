@@ -27,7 +27,7 @@ export default function BackupReminder() {
       <div className="mt-3 flex gap-2">
         <button
           disabled={busy}
-          className="flex-1 rounded-xl bg-sky-600 py-2.5 font-semibold text-white active:bg-sky-700 disabled:opacity-50"
+          className="flex-1 btn-dark py-3 disabled:opacity-50"
           onClick={async () => {
             setBusy(true)
             try { await exportBackup() } finally { setBusy(false) }
@@ -35,7 +35,7 @@ export default function BackupReminder() {
         >
           Sao lưu ngay
         </button>
-        <button className="rounded-xl px-4 py-2.5 text-sm text-stone-500 dark:text-slate-400" onClick={() => setSetting('backupReminderSnoozedAt', Date.now())}>
+        <button className="rounded-full px-4 py-2.5 text-sm text-stone-500 dark:text-slate-400" onClick={() => setSetting('backupReminderSnoozedAt', Date.now())}>
           Nhắc lại mai
         </button>
       </div>

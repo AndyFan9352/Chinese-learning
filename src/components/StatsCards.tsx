@@ -17,7 +17,7 @@ export function StreakCard({ s, goal, done }: { s: Streak; goal: number; done: n
     <div className="card p-4">
       <div className="flex items-center gap-4">
         <div className="text-center">
-          <div className={`text-4xl font-bold ${s.todayDone ? 'text-orange-500' : 'text-stone-400 dark:text-slate-500'}`}>🔥 {s.current}</div>
+          <div className={`text-5xl font-light ${s.todayDone ? 'text-orange-500' : 'text-stone-400 dark:text-slate-500'}`}>🔥 {s.current}</div>
           <div className="text-xs text-stone-500 dark:text-slate-400">ngày liên tiếp</div>
         </div>
         <div className="min-w-0 flex-1 space-y-1 text-sm">
@@ -99,7 +99,7 @@ export function Forecast({ data }: { data: { day: string; count: number }[] }) {
             <div key={d.day} className="flex h-full flex-1 flex-col items-center justify-end">
               <span className="text-[10px] text-stone-500 dark:text-slate-400">{d.count || ''}</span>
               <div
-                className={`w-full rounded-t ${i === 0 ? 'bg-red-500' : 'bg-green-500 dark:bg-green-600'}`}
+                className={`w-full rounded-full ${i === 0 ? 'bg-[#e2a3b6] dark:bg-[#b7768a]' : 'bg-stone-800 dark:bg-slate-300'}`}
                 style={{ height: `${(d.count / max) * 80}%`, minHeight: d.count ? 2 : 0 }}
               />
               <span className={`mt-1 text-[9px] ${i === 0 ? 'font-semibold text-red-600 dark:text-red-400' : 'text-stone-400'}`}>

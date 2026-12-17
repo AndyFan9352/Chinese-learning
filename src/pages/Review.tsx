@@ -18,10 +18,10 @@ import { speak } from '../lib/tts'
 type Q = Awaited<ReturnType<typeof loadQueue>>
 
 const GRADES: { g: Grade; label: string; cls: string }[] = [
-  { g: 1, label: 'Quên', cls: 'bg-rose-600 active:bg-rose-700' },
-  { g: 2, label: 'Khó', cls: 'bg-amber-500 active:bg-amber-600' },
-  { g: 3, label: 'Được', cls: 'bg-green-600 active:bg-green-700' },
-  { g: 4, label: 'Dễ', cls: 'bg-sky-600 active:bg-sky-700' },
+  { g: 1, label: 'Quên', cls: 'bg-[#e8bccb] text-[#5a2336] dark:bg-[#55303f] dark:text-[#f3d3de]' },
+  { g: 2, label: 'Khó', cls: 'bg-[#efd5b2] text-[#5b3d12] dark:bg-[#4f3d25] dark:text-[#f2ddbd]' },
+  { g: 3, label: 'Được', cls: 'bg-[#c2e0cb] text-[#1f4a2c] dark:bg-[#29453a] dark:text-[#cfeedd]' },
+  { g: 4, label: 'Dễ', cls: 'bg-[#c3d5f2] text-[#1d3762] dark:bg-[#283c5e] dark:text-[#d3e1f8]' },
 ]
 
 function Counts({ q }: { q: Q }) {
@@ -59,10 +59,10 @@ function GradeButtons({ card, busy, onRate, suggest }: { card: SrsCard; busy: bo
           key={g}
           disabled={busy}
           onClick={() => onRate(g)}
-          className={`rounded-xl py-3 text-white disabled:opacity-50 ${cls} ${suggest === g ? 'ring-4 ring-offset-2 ring-rose-300 dark:ring-rose-800 dark:ring-offset-slate-950' : ''}`}
+          className={`rounded-3xl py-3.5 ring-1 ring-white/70 active:opacity-80 disabled:opacity-50 dark:ring-white/10 ${cls} ${suggest === g ? 'ring-4 ring-offset-2 ring-rose-300 ring-offset-transparent dark:ring-rose-800' : ''}`}
         >
-          <span className="block font-semibold">{label}</span>
-          <span className="block text-xs opacity-90">{formatInterval(due[g] - now)}</span>
+          <span className="block font-medium">{label}</span>
+          <span className="block text-xs opacity-70">{formatInterval(due[g] - now)}</span>
         </button>
       ))}
     </div>
@@ -142,15 +142,15 @@ export default function Review() {
   if (!started || !card || !item) {
     return (
       <>
-        <PageHeader title="Ôn tập" sub="Lặp lại ngắt quãng (FSRS)" />
-        <div className="card p-5 text-center">
+        <PageHeader eyebrow="Lặp lại ngắt quãng" title="Ôn tập" />
+        <div className="card card-lilac p-6 text-center">
           {total > 0 && card ? (
             <>
-              <p className="text-4xl font-bold">{total}</p>
+              <p className="text-6xl font-light">{total}</p>
               <p className="text-sm text-stone-500 dark:text-slate-400">thẻ cần học bây giờ</p>
               <div className="mt-3"><Counts q={q} /></div>
               <button
-                className="mt-5 w-full rounded-xl bg-red-600 py-3 font-semibold text-white active:bg-red-700"
+                className="mt-5 w-full btn-dark py-3.5"
                 onClick={() => { setStarted(true); sayItem(item) }}
               >
                 {started ? 'Tiếp tục' : 'Bắt đầu'}
@@ -190,8 +190,8 @@ export default function Review() {
         <Counts q={q} />
         <button className="text-stone-500 disabled:opacity-30 dark:text-slate-400" disabled={!undo} onClick={doUndo} aria-label="Hoàn tác">↶</button>
       </div>
-      <div className="mb-3 h-1.5 overflow-hidden rounded-full bg-stone-200 dark:bg-slate-800">
-        <div className="h-full bg-red-600 transition-all" style={{ width: `${Math.min(100, (q.doneToday / Math.max(1, q.goal)) * 100)}%` }} />
+      <div className="mb-3 h-1.5 overflow-hidden rounded-full bg-white/60 dark:bg-white/10">
+        <div className="h-full rounded-full bg-stone-900 transition-all dark:bg-slate-100" style={{ width: `${Math.min(100, (q.doneToday / Math.max(1, q.goal)) * 100)}%` }} />
       </div>
     </>
   )
@@ -205,7 +205,7 @@ export default function Review() {
         {top}
         <div className="card flex flex-1 flex-col p-5">
           <div className="mb-3 flex items-center gap-2">
-            <span className="rounded-full bg-violet-100 px-2 py-0.5 text-xs font-semibold text-violet-700 dark:bg-violet-950 dark:text-violet-300">
+            <span className="rounded-full bg-[#d8d0e8] px-2.5 py-1 text-xs font-medium text-violet-700 dark:bg-violet-950 dark:text-violet-300">
               {isNew ? 'Ngữ pháp mới' : 'Ngữ pháp'}
             </span>
             <span className="truncate text-sm font-medium">{g.title}</span>
@@ -217,7 +217,7 @@ export default function Review() {
               <p className="mt-3 text-sm leading-relaxed">{g.explanation}</p>
               <div className="mt-4 space-y-2">
                 {g.examples.slice(0, 2).map((e) => (
-                  <div key={e.zh} className="rounded-xl bg-stone-50 p-3 dark:bg-slate-800/60">
+                  <div key={e.zh} className="rounded-2xl bg-white/60 p-3.5 dark:bg-white/5 dark:bg-slate-800/60">
                     <div className="flex items-start gap-2">
                       <p className="hanzi min-w-0 flex-1 text-lg">{e.zh}</p>
                       <SpeakButton text={e.zh} size="sm" />
@@ -237,7 +237,7 @@ export default function Review() {
         </div>
         <div className="mt-3">
           {showLesson ? (
-            <button className="w-full rounded-xl bg-stone-900 py-4 font-semibold text-white active:bg-stone-700 dark:bg-slate-100 dark:text-slate-900" onClick={() => setLessonDone(true)}>
+            <button className="w-full btn-dark py-4" onClick={() => setLessonDone(true)}>
               Làm bài tập
             </button>
           ) : checked !== null ? (
@@ -259,7 +259,7 @@ export default function Review() {
       {top}
 
       <div className="card flex flex-1 flex-col items-center p-6 text-center">
-        {isNew && <span className="mb-2 rounded-full bg-sky-100 px-2 py-0.5 text-xs font-semibold text-sky-700 dark:bg-sky-950 dark:text-sky-300">Từ mới</span>}
+        {isNew && <span className="mb-2 rounded-full bg-sky-100 px-2.5 py-1 text-xs font-medium text-sky-700 dark:bg-sky-950 dark:text-sky-300">Từ mới</span>}
         <ToneHanzi hanzi={word.hanzi} pinyin={word.pinyin} className="text-7xl leading-tight" />
         <TonePinyin pinyin={word.pinyin} className="mt-2 text-2xl" />
         <div className="mt-3"><SpeakButton text={word.hanzi} size="lg" /></div>
@@ -271,7 +271,7 @@ export default function Review() {
               value={typed}
               onChange={(e) => setTyped(e.target.value)}
               placeholder="Gõ nghĩa tiếng Việt (tuỳ chọn)…"
-              className="w-full rounded-xl bg-stone-100 px-4 py-3 text-center text-base outline-none dark:bg-slate-800"
+              className="w-full rounded-full bg-white/70 px-5 py-3.5 text-center text-base outline-none ring-1 ring-white dark:bg-white/10 dark:ring-white/10"
               autoComplete="off"
             />
           </form>
@@ -287,7 +287,7 @@ export default function Review() {
             <p className="text-xl">{word.meaningVi || word.meaningEn}</p>
             {word.meaningVi && word.meaningEn && <p className="mt-1 text-sm italic text-stone-500 dark:text-slate-400">{word.meaningEn}</p>}
             {word.examples[0] && (
-              <div className="mt-4 rounded-xl bg-stone-50 p-3 text-left dark:bg-slate-800/60">
+              <div className="mt-4 rounded-2xl bg-white/60 p-3.5 dark:bg-white/5 text-left dark:bg-slate-800/60">
                 <p className="hanzi text-lg">{word.examples[0].zh}</p>
                 <p className="text-sm text-stone-500 dark:text-slate-400">{word.examples[0].pinyin}</p>
                 <p className="text-sm">{word.examples[0].vi ?? word.examples[0].en}</p>
@@ -300,7 +300,7 @@ export default function Review() {
 
       <div className="mt-3">
         {!revealed ? (
-          <button className="w-full rounded-xl bg-stone-900 py-4 font-semibold text-white active:bg-stone-700 dark:bg-slate-100 dark:text-slate-900" onClick={() => setRevealed(true)}>
+          <button className="w-full btn-dark py-4" onClick={() => setRevealed(true)}>
             Hiện đáp án
           </button>
         ) : (

@@ -145,7 +145,7 @@ export default function DataSection() {
             </ul>
           )}
           {csv.words.length > 0 && (
-            <ul className="mt-2 max-h-40 overflow-y-auto rounded-lg bg-stone-50 p-2 text-sm dark:bg-slate-800">
+            <ul className="mt-2 max-h-40 overflow-y-auto rounded-2xl bg-white/60 p-2.5 text-sm dark:bg-white/5">
               {csv.words.slice(0, 50).map((w) => (
                 <li key={w.id}><span className="hanzi">{w.hanzi}</span> · {w.pinyin} · {w.meaningVi}</li>
               ))}
@@ -172,7 +172,7 @@ export default function DataSection() {
               {snapshots.map((sn) => {
                 const c = summarize(sn.data.tables)
                 return (
-                  <li key={sn.id} className="flex items-center justify-between gap-2 rounded-lg bg-stone-50 p-2 text-sm dark:bg-slate-800">
+                  <li key={sn.id} className="flex items-center justify-between gap-2 rounded-2xl bg-white/60 p-2.5 text-sm dark:bg-white/5">
                     <span>
                       <b>{fmt(sn.createdAt)}</b><br />
                       {sn.reason} · {c.words} từ, {c.cards} thẻ

@@ -40,7 +40,7 @@ export default function Vocab() {
         🔍 <span>Tìm chữ Hán, pinyin hoặc nghĩa…</span>
       </Link>
       {tag ? (
-        <div className="mb-3 flex items-center justify-between rounded-xl bg-stone-100 px-3 py-2 text-sm dark:bg-slate-800">
+        <div className="mb-3 flex items-center justify-between rounded-full bg-white/50 px-4 py-2 text-sm ring-1 ring-white/80 dark:bg-white/5 dark:ring-white/10">
           <span>Thẻ: <b>#{tag}</b> ({words?.length ?? 0} từ)</span>
           <button className="text-red-600 dark:text-red-400" onClick={() => set({ tag: null })}>Bỏ lọc ✕</button>
         </div>
@@ -61,7 +61,7 @@ export default function Vocab() {
           <button
             key={t}
             onClick={() => set({ tag: tag === t ? null : t })}
-            className={`shrink-0 rounded-full px-2.5 py-1 ${tag === t ? 'bg-red-600 text-white' : 'bg-stone-100 dark:bg-slate-800'}`}
+            className={`chip shrink-0 ${tag === t ? 'chip-on' : ''}`}
           >
             #{t}
           </button>
@@ -75,7 +75,7 @@ export default function Vocab() {
             {sorted.slice(0, shown).map((w) => <WordRow key={w.id} w={w} card={cards?.get(w.id)} />)}
           </ul>
           {shown < sorted.length && (
-            <button className="mt-3 w-full rounded-xl bg-stone-100 py-3 text-sm font-semibold dark:bg-slate-800" onClick={() => setShown(shown + PAGE)}>
+            <button className="mt-3 w-full btn-soft py-3.5 text-sm" onClick={() => setShown(shown + PAGE)}>
               Xem thêm ({sorted.length - shown} từ)
             </button>
           )}

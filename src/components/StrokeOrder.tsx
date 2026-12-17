@@ -39,7 +39,7 @@ function CharWriter({ char, size }: { char: string; size: number }) {
 
   return (
     <div className="flex flex-col items-center gap-1">
-      <div className="relative rounded-xl bg-stone-50 dark:bg-slate-800/60" style={{ width: size, height: size }}>
+      <div className="relative rounded-2xl bg-white/70 dark:bg-white/5" style={{ width: size, height: size }}>
         {/* 米字格 practice grid */}
         <svg className="pointer-events-none absolute inset-0" width={size} height={size} aria-hidden>
           <g stroke={dark ? '#334155' : '#e7e5e4'} strokeDasharray="4 4">

@@ -8,7 +8,7 @@ import Stars from './Stars'
 export default function WordRow({ w, card }: { w: Word; card?: SrsCard }) {
   return (
     <li className="border-b border-stone-100 last:border-0 dark:border-slate-800">
-      <Link to={`/word/${w.id}`} className="flex items-center gap-3 px-4 py-3 active:bg-stone-50 dark:active:bg-slate-800">
+      <Link to={`/word/${w.id}`} className="flex items-center gap-3 px-4 py-3 active:bg-white/60 dark:active:bg-white/5">
         <ToneHanzi hanzi={w.hanzi} pinyin={w.pinyin} className="min-w-14 text-2xl" />
         <span className="min-w-0 flex-1">
           <TonePinyin pinyin={w.pinyin} className="block text-sm" />

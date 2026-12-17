@@ -33,7 +33,7 @@ export default function ExerciseView({ exercise: ex, seed, onChecked }: Props) {
         <Order key={ex.id + seed} ex={ex} seed={seed} done={result !== null} onAnswer={finish} />
       )}
       {result !== null && (
-        <div className={`mt-4 rounded-xl p-3 ${result ? 'bg-green-50 dark:bg-green-950/40' : 'bg-rose-50 dark:bg-rose-950/40'}`}>
+        <div className={`mt-4 rounded-2xl p-3.5 ${result ? 'bg-green-50 dark:bg-green-950/40' : 'bg-rose-50 dark:bg-rose-950/40'}`}>
           <p className={`text-sm font-semibold ${result ? 'text-green-700 dark:text-green-400' : 'text-rose-700 dark:text-rose-400'}`}>
             {result ? '✓ Chính xác!' : '✗ Chưa đúng. Câu đúng là:'}
           </p>
@@ -77,7 +77,7 @@ function Fill({ ex, seed, done, onAnswer }: { ex: Exercise; seed: string; done: 
               key={c}
               disabled={done}
               onClick={() => { setPicked(c); onAnswer(c === answer) }}
-              className={`hanzi rounded-xl bg-stone-100 py-3 text-xl active:bg-stone-200 dark:bg-slate-800 dark:active:bg-slate-700 ${state}`}
+              className={`hanzi rounded-2xl bg-white/70 py-3.5 text-xl ring-1 ring-white active:bg-white dark:bg-white/10 dark:ring-white/10 ${state}`}
             >
               {c}
             </button>
@@ -97,7 +97,7 @@ function Order({ ex, seed, done, onAnswer }: { ex: Exercise; seed: string; done:
   const end = ex.prompt.match(/[。？！]$/)?.[0] ?? ''
   return (
     <>
-      <div className="mt-4 flex min-h-14 flex-wrap items-center gap-1.5 rounded-xl border-2 border-dashed border-stone-200 p-2 dark:border-slate-700">
+      <div className="mt-4 flex min-h-14 flex-wrap items-center gap-1.5 rounded-2xl border-2 border-dashed border-stone-300/70 p-2 dark:border-slate-700">
         {picked.length === 0 && <span className="px-1 text-sm text-stone-400">Chạm vào các từ bên dưới theo đúng thứ tự</span>}
         {picked.map((id) => (
           <button
@@ -126,14 +126,14 @@ function Order({ ex, seed, done, onAnswer }: { ex: Exercise; seed: string; done:
       {!done && (
         <div className="mt-4 flex gap-2">
           <button
-            className="flex-1 rounded-xl bg-stone-100 py-3 text-sm dark:bg-slate-800"
+            className="flex-1 btn-soft py-3.5 text-sm"
             disabled={!picked.length}
             onClick={() => setPicked([])}
           >
             Làm lại
           </button>
           <button
-            className="flex-[2] rounded-xl bg-stone-900 py-3 font-semibold text-white disabled:opacity-40 dark:bg-slate-100 dark:text-slate-900"
+            className="flex-[2] btn-dark py-3.5 disabled:opacity-40"
             disabled={picked.length !== bank.length}
             onClick={() => onAnswer(checkOrder(placed, answer))}
           >

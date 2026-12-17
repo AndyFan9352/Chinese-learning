@@ -11,29 +11,35 @@ const tabs = [
 // Detail pages belong to a tab too.
 const ALSO_ACTIVE: Record<string, string[]> = { '/vocab': ['/word/', '/search'] }
 
+/** Floating pill bar: round icons, the current tab grows into a black pill with its name. */
 export default function TabBar() {
   const { pathname } = useLocation()
+  const active = (to: string) =>
+    (to === '/' ? pathname === '/' : pathname.startsWith(to)) || !!ALSO_ACTIVE[to]?.some((p) => pathname.startsWith(p))
   return (
-    <nav className="pb-safe fixed inset-x-0 bottom-0 border-t border-stone-200 bg-white/90 backdrop-blur dark:border-slate-800 dark:bg-slate-900/90">
-      <ul className="mx-auto flex max-w-lg">
-        {tabs.map((t) => (
-          <li key={t.to} className="flex-1">
-            <NavLink
-              to={t.to}
-              end={t.to === '/'}
-              className={({ isActive }) =>
-                `flex flex-col items-center gap-0.5 py-2 text-xs ${
-                  isActive || ALSO_ACTIVE[t.to]?.some((p) => pathname.startsWith(p))
-                    ? 'text-red-600 dark:text-red-400'
-                    : 'text-stone-500 dark:text-slate-400'
-                }`
-              }
-            >
-              <span className="hanzi text-xl leading-none">{t.icon}</span>
-              {t.label}
-            </NavLink>
-          </li>
-        ))}
+    <nav className="pb-safe pointer-events-none fixed inset-x-0 bottom-0 flex justify-center px-4 pb-3">
+      <ul
+        className="pointer-events-auto mb-1 flex items-center gap-1 rounded-full bg-white/65 p-1.5 shadow-[0_12px_30px_-12px_rgba(30,60,110,0.45)] ring-1 ring-white backdrop-blur-xl dark:bg-slate-900/70 dark:ring-white/10"
+      >
+        {tabs.map((t) => {
+          const on = active(t.to)
+          return (
+            <li key={t.to}>
+              <NavLink
+                to={t.to}
+                aria-label={t.label}
+                className={`flex h-12 items-center justify-center gap-1.5 rounded-full transition-all ${
+                  on
+                    ? 'bg-stone-900 px-4 text-white dark:bg-slate-100 dark:text-slate-900'
+                    : 'w-12 bg-white/70 text-stone-600 ring-1 ring-white dark:bg-white/5 dark:text-slate-300 dark:ring-white/10'
+                }`}
+              >
+                <span className="hanzi text-lg leading-none">{t.icon}</span>
+                {on && <span className="text-sm font-medium">{t.label}</span>}
+              </NavLink>
+            </li>
+          )
+        })}
       </ul>
     </nav>
   )

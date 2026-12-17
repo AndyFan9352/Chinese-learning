@@ -55,7 +55,7 @@ export default function WordDetail() {
             {w.hsk && <span className="rounded-full bg-red-100 px-2 py-0.5 text-xs font-medium text-red-700 dark:bg-red-950 dark:text-red-300">HSK {w.hsk}</span>}
             <MemoryBadge card={card} />
             {card === undefined && (
-              <button onClick={() => addWordToStudy(w.id)} className="rounded-full bg-sky-600 px-2.5 py-0.5 text-xs font-semibold text-white">
+              <button onClick={() => addWordToStudy(w.id)} className="rounded-full bg-stone-900 px-3 py-1 text-xs font-medium text-white dark:bg-slate-100 dark:text-slate-900">
                 + Học từ này trước
               </button>
             )}
@@ -107,7 +107,7 @@ export default function WordDetail() {
           {w.examples.length ? (
             <ul className="space-y-2">
               {w.examples.map((e, i) => (
-                <li key={i} className="flex gap-2 rounded-xl bg-stone-50 p-3 dark:bg-slate-800/60">
+                <li key={i} className="flex gap-2 rounded-2xl bg-white/60 p-3.5 dark:bg-white/5 dark:bg-slate-800/60">
                   <div className="min-w-0 flex-1">
                     <p className="hanzi text-lg">{e.zh}</p>
                     {e.pinyin && <p className="text-sm text-stone-500 dark:text-slate-400">{e.pinyin}</p>}

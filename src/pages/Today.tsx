@@ -11,13 +11,21 @@ import { studyDay } from '../lib/studyDay'
 
 const HEAT_WEEKS = 18
 
-function Stat({ value, label, tone = '' }: { value: string | number; label: string; tone?: string }) {
+function Stat({ value, sub, label }: { value: string | number; sub?: string; label: string }) {
   return (
-    <div className="card flex-1 p-3 text-center">
-      <div className={`text-2xl font-bold ${tone}`}>{value}</div>
-      <div className="text-xs text-stone-500 dark:text-slate-400">{label}</div>
+    <div className="border-r border-white/70 pr-4 mr-4 last-of-type:border-0 dark:border-white/10">
+      <div className="label">{label}</div>
+      <div className="text-4xl font-light leading-tight tracking-tight">
+        {value}
+        {sub && <span className="text-lg text-stone-500 dark:text-slate-400">{sub}</span>}
+      </div>
     </div>
   )
+}
+
+function greeting() {
+  const h = new Date().getHours()
+  return h < 11 ? 'Chào buổi sáng 👋' : h < 14 ? 'Chào buổi trưa 👋' : h < 18 ? 'Chào buổi chiều 👋' : 'Chào buổi tối 👋'
 }
 
 export default function Today() {
@@ -31,37 +39,54 @@ export default function Today() {
   const done = q?.doneToday ?? 0
   const goal = settings.dailyGoal
   const waiting = q ? q.fresh + q.learning + q.review : 0
+  const wordCount = useLiveQuery(() => db.words.count(), [])
   return (
     <>
-      <PageHeader title="Hôm nay" sub={`Ngày học bắt đầu lúc ${settings.dayStartHour}:00 sáng`} />
+      <PageHeader eyebrow={greeting()} title="Hôm nay" sub={`Ngày học bắt đầu lúc ${settings.dayStartHour}:00`} />
       <BackupReminder />
 
-      <div className="flex gap-3">
-        <Stat value={`🔥 ${streak?.current ?? 0}`} label="Chuỗi ngày" tone={streak?.todayDone ? 'text-orange-500' : ''} />
-        <Stat value={q ? q.learning + q.review : '–'} label="Đến hạn ôn" tone="text-green-600 dark:text-green-400" />
-        <Stat value={q ? q.fresh : '–'} label="Từ mới" tone="text-sky-600 dark:text-sky-400" />
+      <div className="card card-lilac overflow-hidden p-5">
+        <div className="flex items-start justify-between gap-3">
+          <div>
+            <p className="text-2xl font-light">Mục tiêu hôm nay</p>
+            <p className="mt-1 text-sm font-light text-stone-600 dark:text-slate-300">
+              {done >= goal ? 'Đã đạt mục tiêu. Giỏi lắm! 🎉' : `Còn ${goal - done} thẻ để giữ chuỗi ngày.`}
+            </p>
+          </div>
+          <span className="icon-btn shrink-0 text-base">🔥{streak?.current ?? 0}</span>
+        </div>
+        <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-white/60 dark:bg-white/10">
+          <div className="h-full rounded-full bg-stone-900 dark:bg-slate-100" style={{ width: `${Math.min(100, (done / goal) * 100)}%` }} />
+        </div>
+        <div className="mt-4 flex items-end">
+          <Stat value={`${done}`} sub={`/${goal}`} label="Đã làm" />
+          <Stat value={q ? q.learning + q.review : '–'} label="Đến hạn ôn" />
+          <Stat value={q ? q.fresh : '–'} label="Mới" />
+          <Link
+            to="/review"
+            aria-label="Bắt đầu ôn tập"
+            className="ml-auto flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-stone-900 text-xl text-white active:bg-stone-700 dark:bg-slate-100 dark:text-slate-900"
+          >
+            ↗
+          </Link>
+        </div>
       </div>
 
-      <div className="card mt-3 p-4">
-        <div className="flex items-baseline justify-between">
-          <span className="font-semibold">Mục tiêu hôm nay</span>
-          <span className="text-sm text-stone-500 dark:text-slate-400">{done}/{goal} thẻ {done >= goal && '✓'}</span>
-        </div>
-        <div className="mt-2 h-2.5 overflow-hidden rounded-full bg-stone-200 dark:bg-slate-800">
-          <div className={`h-full rounded-full ${done >= goal ? 'bg-green-600' : 'bg-red-600'}`} style={{ width: `${Math.min(100, (done / goal) * 100)}%` }} />
-        </div>
-        <Link
-          to="/review"
-          className={`mt-4 block rounded-xl py-3 text-center font-semibold ${waiting ? 'bg-red-600 text-white active:bg-red-700' : 'bg-stone-100 text-stone-500 dark:bg-slate-800 dark:text-slate-400'}`}
-        >
-          {waiting ? `Bắt đầu ôn tập (${waiting} thẻ)` : 'Đã xong bài hôm nay 🎉'}
-        </Link>
-      </div>
+      <Link
+        to="/review"
+        className={`mt-3 block py-4 text-center ${waiting ? 'btn-dark' : 'btn-soft text-stone-500 dark:text-slate-400'}`}
+      >
+        {waiting ? `Bắt đầu ôn tập · ${waiting} thẻ` : 'Đã xong bài hôm nay 🎉'}
+      </Link>
 
-      <div className="card mt-3 flex items-center justify-between p-4 text-sm">
-        <span>Đã học <b>{learned ?? 0}</b> / {useLiveQuery(() => db.words.count(), []) ?? 0} từ</span>
-        <Link to="/vocab" className="text-red-600 underline dark:text-red-400">Xem từ vựng</Link>
-      </div>
+      <Link to="/vocab" className="card card-blush mt-3 flex items-center gap-3 p-3 pr-5">
+        <span className="hanzi flex h-12 w-12 items-center justify-center rounded-full bg-white/60 text-xl dark:bg-white/10">词</span>
+        <span className="min-w-0 flex-1">
+          <span className="block font-normal">Đã học {learned ?? 0} / {wordCount ?? 0} từ</span>
+          <span className="block text-sm font-light text-stone-600 dark:text-slate-300">Xem danh sách từ vựng</span>
+        </span>
+        <span className="text-stone-500">›</span>
+      </Link>
       {streak && stats && (
         <div className="mt-3 space-y-3">
           <StreakCard s={streak} goal={goal} done={done} />

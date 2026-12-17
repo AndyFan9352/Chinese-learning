@@ -25,7 +25,7 @@ export default function Settings() {
         <StudySettings />
         <div className="card p-4">
           <p className="mb-2 font-semibold">Giao diện</p>
-          <div className="flex rounded-xl bg-stone-100 p-1 dark:bg-slate-800">
+          <div className="flex rounded-full bg-white/50 p-1 ring-1 ring-white/80 dark:bg-white/5 dark:ring-white/10">
             {options.map((o) => (
               <button
                 key={o.v}
