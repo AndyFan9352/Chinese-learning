@@ -3,6 +3,8 @@ import TabBar from './components/TabBar'
 import InstallBanner from './components/InstallBanner'
 import Today from './pages/Today'
 import Vocab from './pages/Vocab'
+import WordDetail from './pages/WordDetail'
+import Search from './pages/Search'
 import Grammar from './pages/Grammar'
 import GrammarDetail from './pages/GrammarDetail'
 import Review from './pages/Review'
@@ -16,6 +18,8 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Today />} />
           <Route path="/vocab" element={<Vocab />} />
+          <Route path="/word/:id" element={<WordDetail />} />
+          <Route path="/search" element={<Search />} />
           <Route path="/grammar" element={<Grammar />} />
           <Route path="/grammar/:id" element={<GrammarDetail />} />
           <Route path="/review" element={<Review />} />

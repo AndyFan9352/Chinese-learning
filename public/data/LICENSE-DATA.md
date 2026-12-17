@@ -12,3 +12,7 @@
 
 Because the word data adapts CC BY-SA material, `hsk-words.json` is shared under CC BY-SA 4.0.
 Sentence pinyin is generated automatically with pypinyin and may contain errors.
+
+`public/strokes/*.json` (stroke order) come from [hanzi-writer-data](https://github.com/chanind/hanzi-writer-data),
+derived from [Make Me a Hanzi](https://github.com/skishore/makemeahanzi), under the Arphic Public License
+(see `public/strokes/ARPHICPL.TXT`). Regenerate with `node scripts/copy_strokes.mjs`.

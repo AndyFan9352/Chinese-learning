@@ -1,4 +1,5 @@
 import type { Example } from '../db/types'
+import SpeakButton from './SpeakButton'
 
 function SourceTag({ source }: { source?: string }) {
   if (!source?.startsWith('tatoeba:')) return null
@@ -20,13 +21,16 @@ export default function ExampleList({ examples }: { examples: Example[] }) {
   return (
     <ul className="space-y-2">
       {examples.map((e, i) => (
-        <li key={i} className="rounded-xl bg-stone-50 p-3 dark:bg-slate-800/60">
+        <li key={i} className="flex gap-2 rounded-xl bg-stone-50 p-3 dark:bg-slate-800/60">
+          <div className="min-w-0 flex-1">
           <p className="hanzi text-lg">{e.zh}</p>
           {e.pinyin && <p className="text-sm text-stone-500 dark:text-slate-400">{e.pinyin}</p>}
           <p className="text-sm">
             {e.vi ?? <span className="italic text-stone-600 dark:text-slate-300">{e.en}</span>}
             <SourceTag source={e.source} />
           </p>
+          </div>
+          <SpeakButton text={e.zh} size="sm" />
         </li>
       ))}
     </ul>

@@ -40,7 +40,7 @@ export default function Settings() {
         <Credits />
       </div>
       <p className="mt-6 text-center text-xs text-stone-400">
-        Phiên bản 0.3 · Giai đoạn 2
+        Phiên bản 0.4 · Giai đoạn 3
         {persisted !== null && <> · Lưu trữ {persisted ? 'bền vững ✓' : 'tạm thời'}</>}
       </p>
     </>

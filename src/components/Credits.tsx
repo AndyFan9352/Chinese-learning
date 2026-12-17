@@ -3,6 +3,7 @@ const sources = [
   { name: 'Nghĩa tiếng Việt', by: 'CVDICT (Phong Phan)', license: 'CC BY-SA 4.0', url: 'https://github.com/ph0ngp/CVDICT' },
   { name: 'Nghĩa tiếng Anh', by: 'CC-CEDICT (MDBG)', license: 'CC BY-SA 4.0', url: 'https://www.mdbg.net/chinese/dictionary?page=cc-cedict' },
   { name: 'Câu ví dụ', by: 'Tatoeba', license: 'CC BY 2.0 FR', url: 'https://tatoeba.org' },
+  { name: 'Thứ tự nét', by: 'Hanzi Writer / Make Me a Hanzi', license: 'MIT; dữ liệu nét: Arphic Public License', url: 'https://hanziwriter.org' },
 ]
 
 export default function Credits() {
