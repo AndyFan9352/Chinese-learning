@@ -1,13 +1,15 @@
+import { useLiveQuery } from 'dexie-react-hooks'
 import { Link } from 'react-router-dom'
-import PageHeader from '../components/PageHeader'
 import BackupReminder from '../components/BackupReminder'
-import { ToneHanzi, TonePinyin } from '../components/Pinyin'
+import PageHeader from '../components/PageHeader'
+import { db } from '../db/db'
+import { loadQueue } from '../db/review'
 import { useSettings } from '../db/settings'
 
-function Stat({ value, label }: { value: string; label: string }) {
+function Stat({ value, label, tone = '' }: { value: string | number; label: string; tone?: string }) {
   return (
     <div className="card flex-1 p-3 text-center">
-      <div className="text-2xl font-bold">{value}</div>
+      <div className={`text-2xl font-bold ${tone}`}>{value}</div>
       <div className="text-xs text-stone-500 dark:text-slate-400">{label}</div>
     </div>
   )
@@ -15,8 +17,11 @@ function Stat({ value, label }: { value: string; label: string }) {
 
 export default function Today() {
   const settings = useSettings()
-  const done = 0
+  const q = useLiveQuery(() => loadQueue(), [])
+  const learned = useLiveQuery(() => db.cards.where('state').above(0).count(), [])
+  const done = q?.doneToday ?? 0
   const goal = settings.dailyGoal
+  const waiting = q ? q.fresh + q.learning + q.review : 0
   return (
     <>
       <PageHeader title="Hôm nay" sub={`Ngày học bắt đầu lúc ${settings.dayStartHour}:00 sáng`} />
@@ -24,43 +29,31 @@ export default function Today() {
 
       <div className="flex gap-3">
         <Stat value="🔥 0" label="Chuỗi ngày" />
-        <Stat value="0" label="Đến hạn ôn" />
-        <Stat value={String(settings.newPerDay)} label="Từ mới" />
+        <Stat value={q ? q.learning + q.review : '–'} label="Đến hạn ôn" tone="text-green-600 dark:text-green-400" />
+        <Stat value={q ? q.fresh : '–'} label="Từ mới" tone="text-sky-600 dark:text-sky-400" />
       </div>
 
       <div className="card mt-3 p-4">
         <div className="flex items-baseline justify-between">
           <span className="font-semibold">Mục tiêu hôm nay</span>
-          <span className="text-sm text-stone-500 dark:text-slate-400">{done}/{goal} thẻ</span>
+          <span className="text-sm text-stone-500 dark:text-slate-400">{done}/{goal} thẻ {done >= goal && '✓'}</span>
         </div>
         <div className="mt-2 h-2.5 overflow-hidden rounded-full bg-stone-200 dark:bg-slate-800">
-          <div className="h-full rounded-full bg-red-600" style={{ width: `${(done / goal) * 100}%` }} />
+          <div className={`h-full rounded-full ${done >= goal ? 'bg-green-600' : 'bg-red-600'}`} style={{ width: `${Math.min(100, (done / goal) * 100)}%` }} />
         </div>
         <Link
           to="/review"
-          className="mt-4 block rounded-xl bg-red-600 py-3 text-center font-semibold text-white active:bg-red-700"
+          className={`mt-4 block rounded-xl py-3 text-center font-semibold ${waiting ? 'bg-red-600 text-white active:bg-red-700' : 'bg-stone-100 text-stone-500 dark:bg-slate-800 dark:text-slate-400'}`}
         >
-          Bắt đầu ôn tập
+          {waiting ? `Bắt đầu ôn tập (${waiting} thẻ)` : 'Đã xong bài hôm nay 🎉'}
         </Link>
       </div>
 
-      <h2 className="mt-6 mb-2 font-semibold">Xem trước kiểu hiển thị</h2>
-      <div className="card p-4">
-        <div className="flex items-start justify-between">
-          <ToneHanzi hanzi="汉语" pinyin="hàn yǔ" className="text-5xl" />
-          <span className="rounded-full bg-red-100 px-2 py-0.5 text-xs font-medium text-red-700 dark:bg-red-950 dark:text-red-300">HSK 1</span>
-        </div>
-        <TonePinyin pinyin="hàn yǔ" className="mt-2 block text-lg" />
-        <p className="mt-1">tiếng Hán, tiếng Trung</p>
-        <p className="mt-1 text-sm text-amber-500">★★★★☆ <span className="text-stone-500 dark:text-slate-400">phổ biến</span></p>
-        <p className="mt-3 text-xs text-stone-500 dark:text-slate-400">
-          Màu thanh điệu: <span className="text-red-600 dark:text-red-400">1</span> ·{' '}
-          <span className="text-orange-500 dark:text-orange-300">2</span> ·{' '}
-          <span className="text-green-600 dark:text-green-400">3</span> ·{' '}
-          <span className="text-blue-600 dark:text-blue-400">4</span> ·{' '}
-          <span className="text-stone-400">nhẹ</span>
-        </p>
+      <div className="card mt-3 flex items-center justify-between p-4 text-sm">
+        <span>Đã học <b>{learned ?? 0}</b> / {useLiveQuery(() => db.words.count(), []) ?? 0} từ</span>
+        <Link to="/vocab" className="text-red-600 underline dark:text-red-400">Xem từ vựng</Link>
       </div>
+      <p className="mt-6 text-center text-xs text-stone-400">Chuỗi ngày, lịch học và dự báo: giai đoạn 6</p>
     </>
   )
 }

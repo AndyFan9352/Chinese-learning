@@ -6,6 +6,7 @@ import SpeakButton, { NoVoiceNote } from '../components/SpeakButton'
 import Stars from '../components/Stars'
 import StrokeOrder from '../components/StrokeOrder'
 import { db } from '../db/db'
+import { addWordToStudy } from '../db/review'
 
 const HAN = /\p{Script=Han}/u
 
@@ -53,6 +54,12 @@ export default function WordDetail() {
           <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
             {w.hsk && <span className="rounded-full bg-red-100 px-2 py-0.5 text-xs font-medium text-red-700 dark:bg-red-950 dark:text-red-300">HSK {w.hsk}</span>}
             <MemoryBadge card={card} />
+            {card === undefined && (
+              <button onClick={() => addWordToStudy(w.id)} className="rounded-full bg-sky-600 px-2.5 py-0.5 text-xs font-semibold text-white">
+                + Học từ này trước
+              </button>
+            )}
+            {card?.state === 0 && <span className="text-xs text-sky-600 dark:text-sky-400">Sẽ học trong lượt từ mới tới</span>}
             <Stars n={w.freq} showLabel />
           </div>
           {!!w.classifiers?.length && (
