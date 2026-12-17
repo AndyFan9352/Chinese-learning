@@ -5,6 +5,11 @@ import PageHeader from '../components/PageHeader'
 import { db } from '../db/db'
 import { loadQueue } from '../db/review'
 import { useSettings } from '../db/settings'
+import { Forecast, Heatmap, StreakCard } from '../components/StatsCards'
+import { computeStreak, forecast, heatmap } from '../lib/stats'
+import { studyDay } from '../lib/studyDay'
+
+const HEAT_WEEKS = 18
 
 function Stat({ value, label, tone = '' }: { value: string | number; label: string; tone?: string }) {
   return (
@@ -18,7 +23,11 @@ function Stat({ value, label, tone = '' }: { value: string | number; label: stri
 export default function Today() {
   const settings = useSettings()
   const q = useLiveQuery(() => loadQueue(), [])
-  const learned = useLiveQuery(() => db.cards.where('state').above(0).count(), [])
+  const learned = useLiveQuery(() => db.cards.where('state').above(0).filter((c) => c.itemType === 'word').count(), [])
+  const stats = useLiveQuery(() => db.dailyStats.toArray(), [])
+  const cards = useLiveQuery(() => db.cards.toArray(), [])
+  const today = studyDay(Date.now(), settings.dayStartHour)
+  const streak = stats ? computeStreak(stats, today) : null
   const done = q?.doneToday ?? 0
   const goal = settings.dailyGoal
   const waiting = q ? q.fresh + q.learning + q.review : 0
@@ -28,7 +37,7 @@ export default function Today() {
       <BackupReminder />
 
       <div className="flex gap-3">
-        <Stat value="🔥 0" label="Chuỗi ngày" />
+        <Stat value={`🔥 ${streak?.current ?? 0}`} label="Chuỗi ngày" tone={streak?.todayDone ? 'text-orange-500' : ''} />
         <Stat value={q ? q.learning + q.review : '–'} label="Đến hạn ôn" tone="text-green-600 dark:text-green-400" />
         <Stat value={q ? q.fresh : '–'} label="Từ mới" tone="text-sky-600 dark:text-sky-400" />
       </div>
@@ -53,7 +62,18 @@ export default function Today() {
         <span>Đã học <b>{learned ?? 0}</b> / {useLiveQuery(() => db.words.count(), []) ?? 0} từ</span>
         <Link to="/vocab" className="text-red-600 underline dark:text-red-400">Xem từ vựng</Link>
       </div>
-      <p className="mt-6 text-center text-xs text-stone-400">Chuỗi ngày, lịch học và dự báo: giai đoạn 6</p>
+      {streak && stats && (
+        <div className="mt-3 space-y-3">
+          <StreakCard s={streak} goal={goal} done={done} />
+          <Heatmap
+            cols={heatmap(stats, today, HEAT_WEEKS, streak.frozenDays)}
+            goal={goal}
+            today={today}
+            studied={stats.filter((s) => s.goalMet).length}
+          />
+          {cards && <Forecast data={forecast(cards, Date.now(), settings.dayStartHour, 14)} />}
+        </div>
+      )}
     </>
   )
 }
