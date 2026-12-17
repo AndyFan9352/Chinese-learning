@@ -15,6 +15,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import grammar_hsk1  # noqa: E402
 import grammar_hsk2  # noqa: E402
+from grammar_options import OPTIONS  # noqa: E402
 
 OUT = os.path.join(os.path.dirname(HERE), 'public', 'data', 'hsk-grammar.json')
 PUNCT = {'。': '.', '，': ',', '？': '?', '！': '!', '：': ':', '“': '"', '”': '"', '、': ',', '；': ';'}
@@ -115,8 +116,11 @@ def build():
             for k, (prompt, answer, vi) in enumerate(p['fill'], 1):
                 assert '___' in prompt and answer, (gid, prompt)
                 full = prompt.replace('___', answer)
-                exercises.append({'id': f'{gid}-f{k}', 'type': 'fill', 'prompt': prompt, 'answer': answer,
-                                  'vi': vi, 'pinyin': sentence_pinyin(full)})
+                eid = f'{gid}-f{k}'
+                wrong = OPTIONS[eid]
+                assert len(set(wrong)) == 3 and answer not in wrong, (eid, wrong)
+                exercises.append({'id': eid, 'type': 'fill', 'prompt': prompt, 'answer': answer,
+                                  'options': wrong, 'vi': vi, 'pinyin': sentence_pinyin(full)})
             for k, (tokens, vi) in enumerate(p['order'], 1):
                 toks = tokens.split('|')
                 sent = ''.join(toks) + '。'

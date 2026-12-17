@@ -32,6 +32,11 @@
     "type": "fill",
     "prompt": "她___中国人。",
     "answer": "是",
+    "options": [
+     "在",
+     "很",
+     "吗"
+    ],
     "vi": "Cô ấy là người Trung Quốc.",
     "pinyin": "Tā shì Zhōng guó rén."
    },
@@ -40,6 +45,11 @@
     "type": "fill",
     "prompt": "我___医生，我是老师。",
     "answer": "不是",
+    "options": [
+     "是",
+     "不",
+     "没"
+    ],
     "vi": "Tôi không phải bác sĩ, tôi là giáo viên.",
     "pinyin": "Wǒ bú shì yī shēng, wǒ shì lǎo shī."
    },
@@ -91,6 +101,11 @@
     "type": "fill",
     "prompt": "你___没有中文书？",
     "answer": "有",
+    "options": [
+     "是",
+     "在",
+     "没"
+    ],
     "vi": "Bạn có sách tiếng Trung không?",
     "pinyin": "Nǐ yǒu méi yǒu zhōng wén shū?"
    },
@@ -99,6 +114,11 @@
     "type": "fill",
     "prompt": "我___有时间。",
     "answer": "没",
+    "options": [
+     "不",
+     "很",
+     "是"
+    ],
     "vi": "Tôi không có thời gian.",
     "pinyin": "Wǒ méi yǒu shí jiān."
    },
@@ -151,6 +171,11 @@
     "type": "fill",
     "prompt": "你喜欢喝茶___？",
     "answer": "吗",
+    "options": [
+     "呢",
+     "的",
+     "了"
+    ],
     "vi": "Bạn có thích uống trà không?",
     "pinyin": "Nǐ xǐ huan hē chá ma?"
    },
@@ -159,6 +184,11 @@
     "type": "fill",
     "prompt": "你是老师吗？——___，我是学生。",
     "answer": "不是",
+    "options": [
+     "是",
+     "没有",
+     "对"
+    ],
     "vi": "Bạn là giáo viên à? — Không, tôi là học sinh.",
     "pinyin": "Nǐ shì lǎo shī ma? bú shì, wǒ shì xué shēng."
    },
@@ -211,6 +241,11 @@
     "type": "fill",
     "prompt": "我喝茶，你___？",
     "answer": "呢",
+    "options": [
+     "吗",
+     "的",
+     "了"
+    ],
     "vi": "Tôi uống trà, còn bạn?",
     "pinyin": "Wǒ hē chá, nǐ ne?"
    },
@@ -219,6 +254,11 @@
     "type": "fill",
     "prompt": "我的手机___？",
     "answer": "呢",
+    "options": [
+     "吗",
+     "的",
+     "了"
+    ],
     "vi": "Điện thoại của tôi đâu rồi?",
     "pinyin": "Wǒ de shǒu jī ne?"
    },
@@ -271,6 +311,11 @@
     "type": "fill",
     "prompt": "你想吃___？",
     "answer": "什么",
+    "options": [
+     "哪儿",
+     "几",
+     "怎么"
+    ],
     "vi": "Bạn muốn ăn gì?",
     "pinyin": "Nǐ xiǎng chī shén me?"
    },
@@ -279,6 +324,11 @@
     "type": "fill",
     "prompt": "___是你的老师？",
     "answer": "谁",
+    "options": [
+     "哪儿",
+     "几",
+     "多少"
+    ],
     "vi": "Ai là giáo viên của bạn?",
     "pinyin": "Shéi shì nǐ de lǎo shī?"
    },
@@ -330,6 +380,11 @@
     "type": "fill",
     "prompt": "现在___点？",
     "answer": "几",
+    "options": [
+     "多少",
+     "什么",
+     "怎么"
+    ],
     "vi": "Bây giờ là mấy giờ?",
     "pinyin": "Xiàn zài jǐ diǎn?"
    },
@@ -338,6 +393,11 @@
     "type": "fill",
     "prompt": "苹果___钱一斤？",
     "answer": "多少",
+    "options": [
+     "几",
+     "什么",
+     "怎么"
+    ],
     "vi": "Táo bao nhiêu tiền một cân?",
     "pinyin": "Píng guǒ duō shǎo qián yì jīn?"
    },
@@ -391,6 +451,11 @@
     "type": "fill",
     "prompt": "今天天气___？",
     "answer": "怎么样",
+    "options": [
+     "怎么",
+     "什么",
+     "几"
+    ],
     "vi": "Hôm nay thời tiết thế nào?",
     "pinyin": "Jīn tiān tiān qì zěn me yàng?"
    },
@@ -399,6 +464,11 @@
     "type": "fill",
     "prompt": "你每天___去学校？",
     "answer": "怎么",
+    "options": [
+     "怎么样",
+     "什么",
+     "几"
+    ],
     "vi": "Mỗi ngày bạn đến trường bằng cách nào?",
     "pinyin": "Nǐ měi tiān zěn me qù xué xiào?"
    },
@@ -449,6 +519,11 @@
     "type": "fill",
     "prompt": "我昨天___看电视。",
     "answer": "没",
+    "options": [
+     "不",
+     "很",
+     "了"
+    ],
     "vi": "Hôm qua tôi không xem TV.",
     "pinyin": "Wǒ zuó tiān méi kàn diàn shì."
    },
@@ -457,6 +532,11 @@
     "type": "fill",
     "prompt": "我___喜欢吃苹果。",
     "answer": "不",
+    "options": [
+     "没",
+     "是",
+     "了"
+    ],
     "vi": "Tôi không thích ăn táo.",
     "pinyin": "Wǒ bù xǐ huan chī píng guǒ."
    },
@@ -508,6 +588,11 @@
     "type": "fill",
     "prompt": "她的汉语___好。",
     "answer": "很",
+    "options": [
+     "是",
+     "有",
+     "在"
+    ],
     "vi": "Tiếng Trung của cô ấy rất tốt.",
     "pinyin": "Tā de Hàn yǔ hěn hǎo."
    },
@@ -516,6 +601,11 @@
     "type": "fill",
     "prompt": "这本书___贵。",
     "answer": "不",
+    "options": [
+     "是",
+     "没",
+     "有"
+    ],
     "vi": "Quyển sách này không đắt.",
     "pinyin": "Zhè běn shū bú guì."
    },
@@ -567,6 +657,11 @@
     "type": "fill",
     "prompt": "他是越南人，我___是越南人。",
     "answer": "也",
+    "options": [
+     "都",
+     "很",
+     "有"
+    ],
     "vi": "Anh ấy là người Việt Nam, tôi cũng là người Việt Nam.",
     "pinyin": "Tā shì Yuè nán rén, wǒ yě shì Yuè nán rén."
    },
@@ -575,6 +670,11 @@
     "type": "fill",
     "prompt": "我们___是好朋友。",
     "answer": "都",
+    "options": [
+     "很",
+     "在",
+     "有"
+    ],
     "vi": "Chúng tôi đều là bạn tốt.",
     "pinyin": "Wǒ men dōu shì hǎo péng you."
    },
@@ -627,6 +727,11 @@
     "type": "fill",
     "prompt": "我们___饭馆吃饭。",
     "answer": "在",
+    "options": [
+     "是",
+     "很",
+     "的"
+    ],
     "vi": "Chúng tôi ăn cơm ở nhà hàng.",
     "pinyin": "Wǒ men zài fàn guǎn chī fàn."
    },
@@ -635,6 +740,11 @@
     "type": "fill",
     "prompt": "你妈妈___哪儿工作？",
     "answer": "在",
+    "options": [
+     "是",
+     "有",
+     "很"
+    ],
     "vi": "Mẹ bạn làm việc ở đâu?",
     "pinyin": "Nǐ mā ma zài nǎr gōng zuò?"
    },
@@ -686,6 +796,11 @@
     "type": "fill",
     "prompt": "那是老师___书。",
     "answer": "的",
+    "options": [
+     "得",
+     "是",
+     "了"
+    ],
     "vi": "Đó là sách của giáo viên.",
     "pinyin": "Nà shì lǎo shī de shū."
    },
@@ -694,6 +809,11 @@
     "type": "fill",
     "prompt": "这是谁___杯子？",
     "answer": "的",
+    "options": [
+     "得",
+     "是",
+     "了"
+    ],
     "vi": "Đây là cốc của ai?",
     "pinyin": "Zhè shì shéi de bēi zi?"
    },
@@ -747,6 +867,11 @@
     "type": "fill",
     "prompt": "我家有四___人。",
     "answer": "口",
+    "options": [
+     "本",
+     "杯",
+     "块"
+    ],
     "vi": "Nhà tôi có bốn người.",
     "pinyin": "Wǒ jiā yǒu sì kǒu rén."
    },
@@ -755,6 +880,11 @@
     "type": "fill",
     "prompt": "我要___杯咖啡。",
     "answer": "两",
+    "options": [
+     "二",
+     "两个",
+     "个"
+    ],
     "vi": "Tôi muốn hai cốc cà phê.",
     "pinyin": "Wǒ yào liǎng bēi kā fēi."
    },
@@ -808,6 +938,11 @@
     "type": "fill",
     "prompt": "我___上午在学校上课。",
     "answer": "今天",
+    "options": [
+     "在",
+     "是",
+     "和"
+    ],
     "vi": "Sáng nay tôi học ở trường.",
     "pinyin": "Wǒ jīn tiān shàng wǔ zài xué xiào shàng kè."
    },
@@ -816,6 +951,11 @@
     "type": "fill",
     "prompt": "他们晚上七点___饭馆吃饭。",
     "answer": "在",
+    "options": [
+     "是",
+     "有",
+     "的"
+    ],
     "vi": "Bảy giờ tối họ ăn cơm ở nhà hàng.",
     "pinyin": "Tā men wǎn shang qī diǎn zài fàn guǎn chī fàn."
    },
@@ -868,6 +1008,11 @@
     "type": "fill",
     "prompt": "昨天我看___一个电影。",
     "answer": "了",
+    "options": [
+     "的",
+     "吗",
+     "呢"
+    ],
     "vi": "Hôm qua tôi đã xem một bộ phim.",
     "pinyin": "Zuó tiān wǒ kàn le yí gè diàn yǐng."
    },
@@ -876,6 +1021,11 @@
     "type": "fill",
     "prompt": "你喝茶了___？",
     "answer": "吗",
+    "options": [
+     "的",
+     "是",
+     "很"
+    ],
     "vi": "Bạn uống trà chưa?",
     "pinyin": "Nǐ hē chá le ma?"
    },
@@ -928,6 +1078,11 @@
     "type": "fill",
     "prompt": "天冷___，多穿衣服。",
     "answer": "了",
+    "options": [
+     "的",
+     "吗",
+     "着"
+    ],
     "vi": "Trời lạnh rồi, mặc thêm áo vào.",
     "pinyin": "Tiān lěng le, duō chuān yī fu."
    },
@@ -936,6 +1091,11 @@
     "type": "fill",
     "prompt": "现在十点___。",
     "answer": "了",
+    "options": [
+     "的",
+     "吗",
+     "着"
+    ],
     "vi": "Bây giờ là mười giờ rồi.",
     "pinyin": "Xiàn zài shí diǎn le."
    },
@@ -987,6 +1147,11 @@
     "type": "fill",
     "prompt": "你___吃什么？",
     "answer": "想",
+    "options": [
+     "是",
+     "很",
+     "有"
+    ],
     "vi": "Bạn muốn ăn gì?",
     "pinyin": "Nǐ xiǎng chī shén me?"
    },
@@ -995,6 +1160,11 @@
     "type": "fill",
     "prompt": "我___买一个新手机。",
     "answer": "要",
+    "options": [
+     "是",
+     "很",
+     "的"
+    ],
     "vi": "Tôi muốn mua một cái điện thoại mới.",
     "pinyin": "Wǒ yào mǎi yí gè xīn shǒu jī."
    },
@@ -1046,6 +1216,11 @@
     "type": "fill",
     "prompt": "他___开车。",
     "answer": "会",
+    "options": [
+     "是",
+     "很",
+     "的"
+    ],
     "vi": "Anh ấy biết lái xe.",
     "pinyin": "Tā huì kāi chē."
    },
@@ -1054,6 +1229,11 @@
     "type": "fill",
     "prompt": "我今天很忙，不___去。",
     "answer": "能",
+    "options": [
+     "很",
+     "有",
+     "了"
+    ],
     "vi": "Hôm nay tôi rất bận, không đi được.",
     "pinyin": "Wǒ jīn tiān hěn máng, bù néng qù."
    },
@@ -1107,6 +1287,11 @@
     "type": "fill",
     "prompt": "这个菜太好吃___！",
     "answer": "了",
+    "options": [
+     "的",
+     "吗",
+     "着"
+    ],
     "vi": "Món này ngon quá!",
     "pinyin": "Zhè ge cài tài hǎo chī le!"
    },
@@ -1115,6 +1300,11 @@
     "type": "fill",
     "prompt": "我___累了。",
     "answer": "太",
+    "options": [
+     "是",
+     "有",
+     "的"
+    ],
     "vi": "Tôi mệt quá.",
     "pinyin": "Wǒ tài lèi le."
    },
@@ -1168,6 +1358,11 @@
     "type": "fill",
     "prompt": "我们去吃饭___。",
     "answer": "吧",
+    "options": [
+     "吗",
+     "的",
+     "着"
+    ],
     "vi": "Chúng ta đi ăn cơm thôi.",
     "pinyin": "Wǒ men qù chī fàn ba."
    },
@@ -1176,6 +1371,11 @@
     "type": "fill",
     "prompt": "他今天不来了___？",
     "answer": "吧",
+    "options": [
+     "的",
+     "是",
+     "着"
+    ],
     "vi": "Hôm nay chắc anh ấy không đến rồi nhỉ?",
     "pinyin": "Tā jīn tiān bù lái le ba?"
    },
@@ -1228,6 +1428,11 @@
     "type": "fill",
     "prompt": "你听___这个歌。",
     "answer": "一下",
+    "options": [
+     "一个",
+     "一些",
+     "很"
+    ],
     "vi": "Bạn nghe thử bài hát này đi.",
     "pinyin": "Nǐ tīng yí xià zhè ge gē."
    },
@@ -1236,6 +1441,11 @@
     "type": "fill",
     "prompt": "我想试一___。",
     "answer": "试",
+    "options": [
+     "看",
+     "样",
+     "们"
+    ],
     "vi": "Tôi muốn thử một chút.",
     "pinyin": "Wǒ xiǎng shì yi shì."
    },
@@ -1290,6 +1500,11 @@
     "type": "fill",
     "prompt": "爸爸___妈妈都是医生。",
     "answer": "和",
+    "options": [
+     "也",
+     "都",
+     "是"
+    ],
     "vi": "Bố và mẹ đều là bác sĩ.",
     "pinyin": "Bà ba hé mā ma dōu shì yī shēng."
    },
@@ -1298,6 +1513,11 @@
     "type": "fill",
     "prompt": "我想和你一___去。",
     "answer": "起",
+    "options": [
+     "下",
+     "点",
+     "个"
+    ],
     "vi": "Tôi muốn đi cùng bạn.",
     "pinyin": "Wǒ xiǎng hé nǐ yì qǐ qù."
    },
@@ -1350,6 +1570,11 @@
     "type": "fill",
     "prompt": "你想吃米饭___面条？",
     "answer": "还是",
+    "options": [
+     "也",
+     "都",
+     "很"
+    ],
     "vi": "Bạn muốn ăn cơm hay mì?",
     "pinyin": "Nǐ xiǎng chī mǐ fàn hái shi miàn tiáo?"
    },
@@ -1358,6 +1583,11 @@
     "type": "fill",
     "prompt": "你去___他去？",
     "answer": "还是",
+    "options": [
+     "和",
+     "也",
+     "都"
+    ],
     "vi": "Bạn đi hay anh ấy đi?",
     "pinyin": "Nǐ qù hái shi tā qù?"
    },
@@ -1411,6 +1641,11 @@
     "type": "fill",
     "prompt": "我___学习汉语。",
     "answer": "在",
+    "options": [
+     "是",
+     "的",
+     "了"
+    ],
     "vi": "Tôi đang học tiếng Trung.",
     "pinyin": "Wǒ zài xué xí Hàn yǔ."
    },
@@ -1419,6 +1654,11 @@
     "type": "fill",
     "prompt": "他们正在开会___。",
     "answer": "呢",
+    "options": [
+     "吗",
+     "的",
+     "着"
+    ],
     "vi": "Họ đang họp.",
     "pinyin": "Tā men zhèng zài kāi huì ne."
    },
@@ -1470,6 +1710,11 @@
     "type": "fill",
     "prompt": "你忙___忙？",
     "answer": "不",
+    "options": [
+     "没",
+     "也",
+     "很"
+    ],
     "vi": "Bạn có bận không?",
     "pinyin": "Nǐ máng bu máng?"
    },
@@ -1478,6 +1723,11 @@
     "type": "fill",
     "prompt": "你有___有时间？",
     "answer": "没",
+    "options": [
+     "不",
+     "也",
+     "很"
+    ],
     "vi": "Bạn có thời gian không?",
     "pinyin": "Nǐ yǒu méi yǒu shí jiān?"
    },
@@ -1531,6 +1781,11 @@
     "type": "fill",
     "prompt": "明天星期___？",
     "answer": "几",
+    "options": [
+     "什么",
+     "多少",
+     "哪"
+    ],
     "vi": "Ngày mai thứ mấy?",
     "pinyin": "Míng tiān xīng qī jǐ?"
    },
@@ -1539,6 +1794,11 @@
     "type": "fill",
     "prompt": "我七___起床。",
     "answer": "点",
+    "options": [
+     "个",
+     "本",
+     "们"
+    ],
     "vi": "Tôi dậy lúc bảy giờ.",
     "pinyin": "Wǒ qī diǎn qǐ chuáng."
    },
@@ -1592,6 +1852,11 @@
     "type": "fill",
     "prompt": "他学___汉语。",
     "answer": "过",
+    "options": [
+     "的",
+     "吗",
+     "得"
+    ],
     "vi": "Anh ấy đã từng học tiếng Trung.",
     "pinyin": "Tā xué guò Hàn yǔ."
    },
@@ -1600,6 +1865,11 @@
     "type": "fill",
     "prompt": "我___去过中国。",
     "answer": "没",
+    "options": [
+     "不",
+     "是",
+     "很"
+    ],
     "vi": "Tôi chưa từng đến Trung Quốc.",
     "pinyin": "Wǒ méi qù guò Zhōng guó."
    },
@@ -1654,6 +1924,11 @@
     "type": "fill",
     "prompt": "这本书___那本书贵。",
     "answer": "比",
+    "options": [
+     "和",
+     "跟",
+     "对"
+    ],
     "vi": "Quyển sách này đắt hơn quyển kia.",
     "pinyin": "Zhè běn shū bǐ nà běn shū guì."
    },
@@ -1662,6 +1937,11 @@
     "type": "fill",
     "prompt": "坐飞机比坐火车快___了。",
     "answer": "多",
+    "options": [
+     "很",
+     "太",
+     "最"
+    ],
     "vi": "Đi máy bay nhanh hơn đi tàu nhiều.",
     "pinyin": "Zuò fēi jī bǐ zuò huǒ chē kuài duō le."
    },
@@ -1716,6 +1996,11 @@
     "type": "fill",
     "prompt": "北京___有上海热。",
     "answer": "没",
+    "options": [
+     "不",
+     "是",
+     "也"
+    ],
     "vi": "Bắc Kinh không nóng bằng Thượng Hải.",
     "pinyin": "Běi jīng méi yǒu Shàng hǎi rè."
    },
@@ -1724,6 +2009,11 @@
     "type": "fill",
     "prompt": "他的汉语跟老师___好。",
     "answer": "一样",
+    "options": [
+     "比",
+     "很",
+     "更"
+    ],
     "vi": "Tiếng Trung của anh ấy giỏi như giáo viên.",
     "pinyin": "Tā de Hàn yǔ gēn lǎo shī yí yàng hǎo."
    },
@@ -1779,6 +2069,11 @@
     "type": "fill",
     "prompt": "你写___很漂亮。",
     "answer": "得",
+    "options": [
+     "的",
+     "地",
+     "了"
+    ],
     "vi": "Bạn viết rất đẹp.",
     "pinyin": "Nǐ xiě de hěn piào liang."
    },
@@ -1787,6 +2082,11 @@
     "type": "fill",
     "prompt": "他唱歌唱得___好。",
     "answer": "不",
+    "options": [
+     "没",
+     "是",
+     "有"
+    ],
     "vi": "Anh ấy hát không hay.",
     "pinyin": "Tā chàng gē chàng de bù hǎo."
    },
@@ -1841,6 +2141,11 @@
     "type": "fill",
     "prompt": "我看___他了。",
     "answer": "见",
+    "options": [
+     "完",
+     "着",
+     "得"
+    ],
     "vi": "Tôi nhìn thấy anh ấy rồi.",
     "pinyin": "Wǒ kàn jiàn tā le."
    },
@@ -1849,6 +2154,11 @@
     "type": "fill",
     "prompt": "饭做___了，快来吃吧。",
     "answer": "好",
+    "options": [
+     "见",
+     "着",
+     "得"
+    ],
     "vi": "Cơm nấu xong rồi, mau đến ăn đi.",
     "pinyin": "Fàn zuò hǎo le, kuài lái chī ba."
    },
@@ -1904,6 +2214,11 @@
     "type": "fill",
     "prompt": "外面很冷，你快进___吧。",
     "answer": "来",
+    "options": [
+     "好",
+     "着",
+     "见"
+    ],
     "vi": "Ngoài trời lạnh lắm, bạn mau vào đi.",
     "pinyin": "Wài miàn hěn lěng, nǐ kuài jìn lái ba."
    },
@@ -1912,6 +2227,11 @@
     "type": "fill",
     "prompt": "他出___买东西了。",
     "answer": "去",
+    "options": [
+     "好",
+     "着",
+     "见"
+    ],
     "vi": "Anh ấy ra ngoài mua đồ rồi.",
     "pinyin": "Tā chū qù mǎi dōng xi le."
    },
@@ -1965,6 +2285,11 @@
     "type": "fill",
     "prompt": "桌子上放___一本书。",
     "answer": "着",
+    "options": [
+     "的",
+     "得",
+     "吗"
+    ],
     "vi": "Trên bàn có đặt một quyển sách.",
     "pinyin": "Zhuō zi shàng fàng zhe yì běn shū."
    },
@@ -1973,6 +2298,11 @@
     "type": "fill",
     "prompt": "她笑___说：“好的。”",
     "answer": "着",
+    "options": [
+     "的",
+     "得",
+     "了"
+    ],
     "vi": "Cô ấy cười nói: \"Được.\"",
     "pinyin": "Tā xiào zhe shuō: \"hǎo de.\""
    },
@@ -2025,6 +2355,11 @@
     "type": "fill",
     "prompt": "电影快开始___。",
     "answer": "了",
+    "options": [
+     "的",
+     "着",
+     "过"
+    ],
     "vi": "Phim sắp bắt đầu rồi.",
     "pinyin": "Diàn yǐng kuài kāi shǐ le."
    },
@@ -2033,6 +2368,11 @@
     "type": "fill",
     "prompt": "我们下个月就___结婚了。",
     "answer": "要",
+    "options": [
+     "是",
+     "很",
+     "过"
+    ],
     "vi": "Tháng sau chúng tôi sắp cưới rồi.",
     "pinyin": "Wǒ men xià gè yuè jiù yào jié hūn le."
    },
@@ -2085,6 +2425,11 @@
     "type": "fill",
     "prompt": "我___学了一年汉语了。",
     "answer": "已经",
+    "options": [
+     "正在",
+     "是",
+     "很"
+    ],
     "vi": "Tôi đã học tiếng Trung một năm rồi.",
     "pinyin": "Wǒ yǐ jīng xué le yì nián Hàn yǔ le."
    },
@@ -2093,6 +2438,11 @@
     "type": "fill",
     "prompt": "天已经黑___。",
     "answer": "了",
+    "options": [
+     "的",
+     "着",
+     "过"
+    ],
     "vi": "Trời đã tối rồi.",
     "pinyin": "Tiān yǐ jīng hēi le."
    },
@@ -2145,6 +2495,11 @@
     "type": "fill",
     "prompt": "电影八点开始，他九点___来。",
     "answer": "才",
+    "options": [
+     "就",
+     "是",
+     "很"
+    ],
     "vi": "Phim bắt đầu lúc tám giờ, chín giờ anh ấy mới đến.",
     "pinyin": "Diàn yǐng bā diǎn kāi shǐ, tā jiǔ diǎn cái lái."
    },
@@ -2153,6 +2508,11 @@
     "type": "fill",
     "prompt": "他七点___到公司了。",
     "answer": "就",
+    "options": [
+     "才",
+     "是",
+     "很"
+    ],
     "vi": "Mới bảy giờ anh ấy đã đến công ty rồi.",
     "pinyin": "Tā qī diǎn jiù dào gōng sī le."
    },
@@ -2206,6 +2566,11 @@
     "type": "fill",
     "prompt": "___我很忙，所以不能去。",
     "answer": "因为",
+    "options": [
+     "所以",
+     "但是",
+     "虽然"
+    ],
     "vi": "Vì tôi rất bận nên không thể đi.",
     "pinyin": "Yīn wèi wǒ hěn máng, suǒ yǐ bù néng qù."
    },
@@ -2214,6 +2579,11 @@
     "type": "fill",
     "prompt": "因为太贵了，___我没买。",
     "answer": "所以",
+    "options": [
+     "因为",
+     "但是",
+     "如果"
+    ],
     "vi": "Vì đắt quá nên tôi không mua.",
     "pinyin": "Yīn wèi tài guì le, suǒ yǐ wǒ méi mǎi."
    },
@@ -2269,6 +2639,11 @@
     "type": "fill",
     "prompt": "___汉语很难，但是很有意思。",
     "answer": "虽然",
+    "options": [
+     "因为",
+     "如果",
+     "所以"
+    ],
     "vi": "Tuy tiếng Trung khó nhưng rất thú vị.",
     "pinyin": "Suī rán Hàn yǔ hěn nán, dàn shì hěn yǒu yì si."
    },
@@ -2277,6 +2652,11 @@
     "type": "fill",
     "prompt": "虽然他是中国人，___他不会写汉字。",
     "answer": "但是",
+    "options": [
+     "所以",
+     "因为",
+     "如果"
+    ],
     "vi": "Tuy anh ấy là người Trung Quốc nhưng không biết viết chữ Hán.",
     "pinyin": "Suī rán tā shì Zhōng guó rén, dàn shì tā bú huì xiě Hàn zì."
    },
@@ -2331,6 +2711,11 @@
     "type": "fill",
     "prompt": "___你累了，就休息一下吧。",
     "answer": "如果",
+    "options": [
+     "虽然",
+     "但是",
+     "所以"
+    ],
     "vi": "Nếu bạn mệt thì nghỉ một chút đi.",
     "pinyin": "Rú guǒ nǐ lèi le, jiù xiū xi yí xià ba."
    },
@@ -2339,6 +2724,11 @@
     "type": "fill",
     "prompt": "如果你不去，我___不去。",
     "answer": "也",
+    "options": [
+     "是",
+     "很",
+     "和"
+    ],
     "vi": "Nếu bạn không đi thì tôi cũng không đi.",
     "pinyin": "Rú guǒ nǐ bú qù, wǒ yě bú qù."
    },
@@ -2393,6 +2783,11 @@
     "type": "fill",
     "prompt": "妈妈一边做饭___唱歌。",
     "answer": "一边",
+    "options": [
+     "一起",
+     "一下",
+     "又"
+    ],
     "vi": "Mẹ vừa nấu cơm vừa hát.",
     "pinyin": "Mā ma yì biān zuò fàn yì biān chàng gē."
    },
@@ -2401,6 +2796,11 @@
     "type": "fill",
     "prompt": "不要一边开车一边___电话。",
     "answer": "打",
+    "options": [
+     "做",
+     "说",
+     "写"
+    ],
     "vi": "Đừng vừa lái xe vừa gọi điện thoại.",
     "pinyin": "Bú yào yì biān kāi chē yì biān dǎ diàn huà."
    },
@@ -2455,6 +2855,11 @@
     "type": "fill",
     "prompt": "这家饭馆的菜又便宜___好吃。",
     "answer": "又",
+    "options": [
+     "和",
+     "很",
+     "都"
+    ],
     "vi": "Đồ ăn ở nhà hàng này vừa rẻ vừa ngon.",
     "pinyin": "Zhè jiā fàn guǎn de cài yòu pián yi yòu hǎo chī."
    },
@@ -2463,6 +2868,11 @@
     "type": "fill",
     "prompt": "我___累又饿。",
     "answer": "又",
+    "options": [
+     "和",
+     "都",
+     "是"
+    ],
     "vi": "Tôi vừa mệt vừa đói.",
     "pinyin": "Wǒ yòu lèi yòu è."
    },
@@ -2517,6 +2927,11 @@
     "type": "fill",
     "prompt": "___做作业，再玩游戏。",
     "answer": "先",
+    "options": [
+     "再",
+     "然后",
+     "就"
+    ],
     "vi": "Làm bài tập trước, rồi mới chơi game.",
     "pinyin": "Xiān zuò zuò yè, zài wán yóu xì."
    },
@@ -2525,6 +2940,11 @@
     "type": "fill",
     "prompt": "我先去银行，___去超市。",
     "answer": "然后",
+    "options": [
+     "先",
+     "因为",
+     "虽然"
+    ],
     "vi": "Tôi đi ngân hàng trước, sau đó đi siêu thị.",
     "pinyin": "Wǒ xiān qù yín háng, rán hòu qù chāo shì."
    },
@@ -2578,6 +2998,11 @@
     "type": "fill",
     "prompt": "他___来越高了。",
     "answer": "越",
+    "options": [
+     "又",
+     "更",
+     "很"
+    ],
     "vi": "Cậu ấy càng ngày càng cao.",
     "pinyin": "Tā yuè lái yuè gāo le."
    },
@@ -2586,6 +3011,11 @@
     "type": "fill",
     "prompt": "学汉语的人越来___多。",
     "answer": "越",
+    "options": [
+     "又",
+     "更",
+     "很"
+    ],
     "vi": "Người học tiếng Trung càng ngày càng nhiều.",
     "pinyin": "Xué Hàn yǔ de rén yuè lái yuè duō."
    },
@@ -2639,6 +3069,11 @@
     "type": "fill",
     "prompt": "这件衣服___贵。",
     "answer": "有点儿",
+    "options": [
+     "一点儿",
+     "一下",
+     "一些"
+    ],
     "vi": "Cái áo này hơi đắt.",
     "pinyin": "Zhè jiàn yī fu yǒu diǎnr guì."
    },
@@ -2647,6 +3082,11 @@
     "type": "fill",
     "prompt": "请说慢___。",
     "answer": "一点儿",
+    "options": [
+     "有点儿",
+     "一下",
+     "很"
+    ],
     "vi": "Xin nói chậm hơn một chút.",
     "pinyin": "Qǐng shuō màn yì diǎnr."
    },
@@ -2698,6 +3138,11 @@
     "type": "fill",
     "prompt": "你是跟谁一起去___？",
     "answer": "的",
+    "options": [
+     "得",
+     "吗",
+     "着"
+    ],
     "vi": "Bạn đi cùng với ai?",
     "pinyin": "Nǐ shì gēn shéi yì qǐ qù de?"
    },
@@ -2706,6 +3151,11 @@
     "type": "fill",
     "prompt": "我___昨天到的。",
     "answer": "是",
+    "options": [
+     "在",
+     "有",
+     "就"
+    ],
     "vi": "Tôi đến hôm qua.",
     "pinyin": "Wǒ shì zuó tiān dào de."
    },
@@ -2760,6 +3210,11 @@
     "type": "fill",
     "prompt": "我见过他一___。",
     "answer": "次",
+    "options": [
+     "遍",
+     "个",
+     "本"
+    ],
     "vi": "Tôi đã gặp anh ấy một lần.",
     "pinyin": "Wǒ jiàn guò tā yí cì."
    },
@@ -2768,6 +3223,11 @@
     "type": "fill",
     "prompt": "这个词请写十___。",
     "answer": "遍",
+    "options": [
+     "个",
+     "本",
+     "口"
+    ],
     "vi": "Từ này hãy viết mười lần.",
     "pinyin": "Zhè ge cí qǐng xiě shí biàn."
    },
@@ -2823,6 +3283,11 @@
     "type": "fill",
     "prompt": "他在中国住了三___了。",
     "answer": "年",
+    "options": [
+     "点",
+     "本",
+     "口"
+    ],
     "vi": "Anh ấy đã sống ở Trung Quốc ba năm rồi.",
     "pinyin": "Tā zài Zhōng guó zhù le sān nián le."
    },
@@ -2831,6 +3296,11 @@
     "type": "fill",
     "prompt": "我们休息十___钟吧。",
     "answer": "分",
+    "options": [
+     "点",
+     "次",
+     "年"
+    ],
     "vi": "Chúng ta nghỉ mười phút nhé.",
     "pinyin": "Wǒ men xiū xi shí fēn zhōng ba."
    },
@@ -2885,6 +3355,11 @@
     "type": "fill",
     "prompt": "医院___这儿近吗？",
     "answer": "离",
+    "options": [
+     "在",
+     "从",
+     "到"
+    ],
     "vi": "Bệnh viện có gần đây không?",
     "pinyin": "Yī yuàn lí zhèr jìn ma?"
    },
@@ -2893,6 +3368,11 @@
     "type": "fill",
     "prompt": "学校离我家很___，走路五分钟。",
     "answer": "近",
+    "options": [
+     "远",
+     "多",
+     "好"
+    ],
     "vi": "Trường cách nhà tôi rất gần, đi bộ năm phút.",
     "pinyin": "Xué xiào lí wǒ jiā hěn jìn, zǒu lù wǔ fēn zhōng."
    },
@@ -2946,6 +3426,11 @@
     "type": "fill",
     "prompt": "我想___妈妈买一件礼物。",
     "answer": "给",
+    "options": [
+     "对",
+     "离",
+     "比"
+    ],
     "vi": "Tôi muốn mua cho mẹ một món quà.",
     "pinyin": "Wǒ xiǎng gěi mā ma mǎi yí jiàn lǐ wù."
    },
@@ -2954,6 +3439,11 @@
     "type": "fill",
     "prompt": "运动___身体很好。",
     "answer": "对",
+    "options": [
+     "给",
+     "离",
+     "比"
+    ],
     "vi": "Thể thao rất tốt cho sức khỏe.",
     "pinyin": "Yùn dòng duì shēn tǐ hěn hǎo."
    },
@@ -3008,6 +3498,11 @@
     "type": "fill",
     "prompt": "___担心，我没事。",
     "answer": "别",
+    "options": [
+     "没",
+     "是",
+     "都"
+    ],
     "vi": "Đừng lo, tôi không sao.",
     "pinyin": "Bié dān xīn, wǒ méi shì."
    },
@@ -3016,6 +3511,11 @@
     "type": "fill",
     "prompt": "上课的时候不___玩手机。",
     "answer": "要",
+    "options": [
+     "是",
+     "很",
+     "有"
+    ],
     "vi": "Trong giờ học đừng chơi điện thoại.",
     "pinyin": "Shàng kè de shí hou bú yào wán shǒu jī."
    },
@@ -3068,6 +3568,11 @@
     "type": "fill",
     "prompt": "我明天___来。",
     "answer": "再",
+    "options": [
+     "又",
+     "了",
+     "过"
+    ],
     "vi": "Ngày mai tôi lại đến.",
     "pinyin": "Wǒ míng tiān zài lái."
    },
@@ -3076,6 +3581,11 @@
     "type": "fill",
     "prompt": "昨天下雨，今天___下雨了。",
     "answer": "又",
+    "options": [
+     "再",
+     "过",
+     "的"
+    ],
     "vi": "Hôm qua mưa, hôm nay lại mưa.",
     "pinyin": "Zuó tiān xià yǔ, jīn tiān yòu xià yǔ le."
    },
@@ -3127,6 +3637,11 @@
     "type": "fill",
     "prompt": "你___喜欢什么颜色？",
     "answer": "最",
+    "options": [
+     "更",
+     "比",
+     "多"
+    ],
     "vi": "Bạn thích màu gì nhất?",
     "pinyin": "Nǐ zuì xǐ huan shén me yán sè?"
    },
@@ -3135,6 +3650,11 @@
     "type": "fill",
     "prompt": "这个比那个___便宜。",
     "answer": "更",
+    "options": [
+     "最",
+     "很",
+     "太"
+    ],
     "vi": "Cái này còn rẻ hơn cái kia.",
     "pinyin": "Zhè ge bǐ nà ge gèng pián yi."
    },
@@ -3189,6 +3709,11 @@
     "type": "fill",
     "prompt": "___了星期天，我每天都上班。",
     "answer": "除",
+    "options": [
+     "为",
+     "到",
+     "过"
+    ],
     "vi": "Ngoài chủ nhật ra, ngày nào tôi cũng đi làm.",
     "pinyin": "Chú le xīng qī tiān, wǒ měi tiān dōu shàng bān."
    },
@@ -3197,6 +3722,11 @@
     "type": "fill",
     "prompt": "除了唱歌以外，她___会跳舞。",
     "answer": "还",
+    "options": [
+     "都",
+     "很",
+     "是"
+    ],
     "vi": "Ngoài hát ra, cô ấy còn biết nhảy.",
     "pinyin": "Chú le chàng gē yǐ wài, tā hái huì tiào wǔ."
    },

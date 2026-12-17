@@ -1,35 +1,50 @@
 import { newId } from '../lib/id'
-import { buildQueue, countDay, newWordOrder, type Queue } from '../lib/queue'
+import { buildQueue, countDay, newGrammarOrder, newWordOrder, type Queue } from '../lib/queue'
 import { newCard, schedule, type Grade } from '../lib/srs'
 import { studyDay, studyDayStart } from '../lib/studyDay'
 import { db } from './db'
 import { getSettings } from './settings'
-import type { DailyStat, ReviewLog, SrsCard } from './types'
+import type { DailyStat, ItemType, ReviewLog, SrsCard } from './types'
 
 const DAY = 86_400_000
 
-export async function loadQueue(now = Date.now()): Promise<Queue & { newDone: number; reviewsDone: number; doneToday: number; goal: number }> {
+export type LoadedQueue = Queue & { newDone: number; newGrammarDone: number; reviewsDone: number; doneToday: number; goal: number }
+
+export async function loadQueue(now = Date.now()): Promise<LoadedQueue> {
   const s = await getSettings()
   const day = studyDay(now, s.dayStartHour)
   const dayEnd = studyDayStart(now, s.dayStartHour) + DAY
-  const [cards, words, logs, stat] = await Promise.all([
-    db.cards.where('itemType').equals('word').toArray(),
+  const [allCards, words, grammar, logs, stat] = await Promise.all([
+    db.cards.toArray(),
     db.words.toArray(),
+    db.grammar.toArray(),
     db.reviewLogs.where('day').equals(day).toArray(),
     db.dailyStats.get(day),
   ])
-  const carded = new Set(cards.map((c) => c.itemId))
-  const unseen = words.filter((w) => !carded.has(w.id)).sort(newWordOrder).map((w) => w.id)
-  const { newDone, reviewsDone } = countDay(logs)
+  // Skip cards whose word or grammar point was deleted, and grammar with nothing to practise.
+  const wordIds = new Set(words.map((w) => w.id))
+  const practicable = new Set(grammar.filter((g) => g.exercises.length > 0).map((g) => g.id))
+  const cards = allCards.filter((c) => (c.itemType === 'word' ? wordIds.has(c.itemId) : practicable.has(c.itemId)))
+  const carded = new Set(cards.map((c) => c.id))
+  const unseen = words.filter((w) => !carded.has(`word:${w.id}`)).sort(newWordOrder).map((w) => w.id)
+  const unseenGrammar = grammar
+    .filter((g) => practicable.has(g.id) && !carded.has(`grammar:${g.id}`))
+    .sort(newGrammarOrder)
+    .map((g) => g.id)
+  const { newDone, newGrammarDone, reviewsDone } = countDay(logs)
   const q = buildQueue({
     cards,
     unseenWordIds: unseen,
+    unseenGrammarIds: unseenGrammar,
     now,
     dayEnd,
     newLeft: s.newPerDay - newDone,
+    grammarNewLeft: s.grammarNewPerDay - newGrammarDone,
     reviewsLeft: s.reviewsPerDay - reviewsDone,
+    wordsDone: newDone,
+    grammarDone: newGrammarDone,
   })
-  return { ...q, newDone, reviewsDone, doneToday: stat?.reviews ?? 0, goal: s.dailyGoal }
+  return { ...q, newDone, newGrammarDone, reviewsDone, doneToday: stat?.reviews ?? 0, goal: s.dailyGoal }
 }
 
 export interface Undo {
@@ -74,16 +89,24 @@ export async function undoAnswer(u: Undo, cardId: string) {
   })
 }
 
-/** A brand-new card for a word that has none yet (not saved until answered). */
-export function cardForWord(wordId: string, now = Date.now()): SrsCard {
-  return newCard('word', wordId, now)
+/** A brand-new card for an item that has none yet (not saved until answered). */
+export function cardFor(itemType: ItemType, itemId: string, now = Date.now()): SrsCard {
+  return newCard(itemType, itemId, now)
 }
 
-/** Put a word at the front of the new-card queue (from the word page). */
-export async function addWordToStudy(wordId: string) {
-  const id = `word:${wordId}`
+export function cardForWord(wordId: string, now = Date.now()): SrsCard {
+  return cardFor('word', wordId, now)
+}
+
+/** Put an item at the front of its new-card queue (from the word or grammar page). */
+export async function addToStudy(itemType: ItemType, itemId: string) {
+  const id = `${itemType}:${itemId}`
   if (await db.cards.get(id)) return
-  const c = newCard('word', wordId)
+  const c = newCard(itemType, itemId)
   c.due = 0 // earliest among added cards → introduced first
   await db.cards.put(c)
+}
+
+export function addWordToStudy(wordId: string) {
+  return addToStudy('word', wordId)
 }

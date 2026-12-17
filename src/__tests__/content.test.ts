@@ -32,6 +32,8 @@ describe('built-in content', () => {
         if (e.type === 'fill') {
           expect(e.prompt, e.id).toContain('___')
           expect(e.answer, e.id).toBeTruthy()
+          expect(new Set(e.options).size, e.id).toBe(3)
+          expect(e.options, e.id).not.toContain(e.answer)
         } else {
           expect((e.answer as string[]).join('') + '。', e.id).toBe(e.prompt)
         }

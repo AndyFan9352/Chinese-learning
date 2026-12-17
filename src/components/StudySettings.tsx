@@ -1,10 +1,11 @@
 import { setSetting, useSettings } from '../db/settings'
 import type { Settings } from '../db/types'
 
-type NumKey = 'newPerDay' | 'reviewsPerDay' | 'dailyGoal' | 'dayStartHour' | 'backupReminderDays'
+type NumKey = 'newPerDay' | 'grammarNewPerDay' | 'reviewsPerDay' | 'dailyGoal' | 'dayStartHour' | 'backupReminderDays'
 
 const fields: { key: NumKey; label: string; min: number; max: number; suffix?: string }[] = [
   { key: 'newPerDay', label: 'Từ mới mỗi ngày', min: 0, max: 100 },
+  { key: 'grammarNewPerDay', label: 'Ngữ pháp mới mỗi ngày', min: 0, max: 10 },
   { key: 'reviewsPerDay', label: 'Lượt ôn tối đa mỗi ngày', min: 10, max: 1000 },
   { key: 'dailyGoal', label: 'Mục tiêu ngày (số thẻ)', min: 1, max: 500 },
   { key: 'dayStartHour', label: 'Ngày mới bắt đầu lúc', min: 0, max: 12, suffix: 'giờ' },

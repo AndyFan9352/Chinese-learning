@@ -5,10 +5,13 @@ import PageHeader from '../components/PageHeader'
 import { ToneHanzi, TonePinyin } from '../components/Pinyin'
 import SpeakButton, { NoVoiceNote } from '../components/SpeakButton'
 import { db } from '../db/db'
-import { answer, cardForWord, loadQueue, undoAnswer, type Undo } from '../db/review'
+import ExerciseView from '../components/ExerciseView'
+import { answer, cardFor, loadQueue, undoAnswer, type Undo } from '../db/review'
 import { useSettings } from '../db/settings'
-import type { SrsCard, Word } from '../db/types'
+import type { GrammarPoint, ItemType, SrsCard, Word } from '../db/types'
 import { checkMeaning } from '../lib/answerCheck'
+import { pickExercise } from '../lib/exercise'
+import { itemKey } from '../lib/queue'
 import { formatInterval, previewDue, type Grade } from '../lib/srs'
 import { speak } from '../lib/tts'
 
@@ -31,6 +34,41 @@ function Counts({ q }: { q: Q }) {
   )
 }
 
+type Item = { kind: 'word'; word: Word } | { kind: 'grammar'; g: GrammarPoint }
+
+async function loadItem(c: SrsCard): Promise<Item | null> {
+  if (c.itemType === 'grammar') {
+    const g = await db.grammar.get(c.itemId)
+    return g ? { kind: 'grammar', g } : null
+  }
+  const w = await db.words.get(c.itemId)
+  return w ? { kind: 'word', word: w } : null
+}
+
+function sayItem(item: Item | null) {
+  if (item?.kind === 'word') speak(item.word.hanzi)
+}
+
+function GradeButtons({ card, busy, onRate, suggest }: { card: SrsCard; busy: boolean; onRate: (g: Grade) => void; suggest?: Grade }) {
+  const due = previewDue(card)
+  const now = Date.now()
+  return (
+    <div className="grid grid-cols-4 gap-2">
+      {GRADES.map(({ g, label, cls }) => (
+        <button
+          key={g}
+          disabled={busy}
+          onClick={() => onRate(g)}
+          className={`rounded-xl py-3 text-white disabled:opacity-50 ${cls} ${suggest === g ? 'ring-4 ring-offset-2 ring-rose-300 dark:ring-rose-800 dark:ring-offset-slate-950' : ''}`}
+        >
+          <span className="block font-semibold">{label}</span>
+          <span className="block text-xs opacity-90">{formatInterval(due[g] - now)}</span>
+        </button>
+      ))}
+    </div>
+  )
+}
+
 function time(ts: number) {
   const d = new Date(ts)
   return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`
@@ -41,37 +79,42 @@ export default function Review() {
   const [q, setQ] = useState<Q | null>(null)
   const [started, setStarted] = useState(false)
   const [card, setCard] = useState<SrsCard | null>(null)
-  const [word, setWord] = useState<Word | null>(null)
+  const [item, setItem] = useState<Item | null>(null)
   const [revealed, setRevealed] = useState(false)
   const [typed, setTyped] = useState('')
+  /** Grammar: lesson shown (new point) → exercise → checked (true/false). */
+  const [lessonDone, setLessonDone] = useState(false)
+  const [checked, setChecked] = useState<boolean | null>(null)
   const [undo, setUndo] = useState<{ u: Undo; cardId: string } | null>(null)
   const [busy, setBusy] = useState(false)
-  const shownAt = useRef(Date.now())
+  const shownAt = useRef(0)
   const lastId = useRef<string | null>(null)
-  const wordCount = useLiveQuery(() => db.words.count(), [])
+  const contentCount = useLiveQuery(async () => (await db.words.count()) + (await db.grammar.count()), [])
+
+  const show = useCallback(async (c: SrsCard, say: boolean) => {
+    const it = await loadItem(c)
+    lastId.current = c.id
+    setCard(c)
+    setItem(it)
+    setRevealed(false)
+    setTyped('')
+    setLessonDone(false)
+    setChecked(null)
+    shownAt.current = Date.now()
+    if (say) sayItem(it)
+  }, [])
 
   const next = useCallback(async (say = false) => {
     const fresh = await loadQueue()
     setQ(fresh)
     // Avoid showing the same card twice in a row when something else is waiting.
-    let item = fresh.items[0]
-    if (item && fresh.items.length > 1) {
-      const id = item.kind === 'card' ? item.card.id : `word:${item.itemId}`
-      if (id === lastId.current) item = fresh.items[1]
-    }
-    if (!item) { setCard(null); setWord(null); return }
-    const c = item.kind === 'card' ? item.card : cardForWord(item.itemId)
-    const w = (await db.words.get(c.itemId)) ?? null
-    lastId.current = c.id
-    setCard(c)
-    setWord(w)
-    setRevealed(false)
-    setTyped('')
-    shownAt.current = Date.now()
-    if (say && w) speak(w.hanzi)
-  }, [])
+    let qi = fresh.items[0]
+    if (qi && fresh.items.length > 1 && itemKey(qi) === lastId.current) qi = fresh.items[1]
+    if (!qi) { setCard(null); setItem(null); return }
+    await show(qi.kind === 'card' ? qi.card : cardFor(qi.itemType, qi.itemId), say)
+  }, [show])
 
-  useEffect(() => { next() }, [next, wordCount])
+  useEffect(() => { next() }, [next, contentCount])
 
   async function rate(g: Grade) {
     if (!card || busy) return
@@ -87,24 +130,16 @@ export default function Review() {
     if (!undo) return
     await undoAnswer(undo.u, undo.cardId)
     setUndo(null)
-    lastId.current = null
-    const c = await db.cards.get(undo.cardId)
-    const fresh = await loadQueue()
-    setQ(fresh)
-    const restored = c ?? (fresh.items[0]?.kind === 'new' ? cardForWord(fresh.items[0].itemId) : null)
-    if (restored) {
-      setCard(restored)
-      setWord((await db.words.get(restored.itemId)) ?? null)
-      setRevealed(false)
-      setTyped('')
-      lastId.current = restored.id
-    }
+    const [type, ...rest] = undo.cardId.split(':')
+    const restored = (await db.cards.get(undo.cardId)) ?? cardFor(type as ItemType, rest.join(':'))
+    setQ(await loadQueue())
+    await show(restored, false)
   }
 
   if (!q) return null
   const total = q.fresh + q.learning + q.review
 
-  if (!started || !card || !word) {
+  if (!started || !card || !item) {
     return (
       <>
         <PageHeader title="Ôn tập" sub="Lặp lại ngắt quãng (FSRS)" />
@@ -116,7 +151,7 @@ export default function Review() {
               <div className="mt-3"><Counts q={q} /></div>
               <button
                 className="mt-5 w-full rounded-xl bg-red-600 py-3 font-semibold text-white active:bg-red-700"
-                onClick={() => { setStarted(true); if (word) speak(word.hanzi) }}
+                onClick={() => { setStarted(true); sayItem(item) }}
               >
                 {started ? 'Tiếp tục' : 'Bắt đầu'}
               </button>
@@ -126,7 +161,7 @@ export default function Review() {
               <p className="text-4xl">🎉</p>
               <p className="mt-2 font-semibold">Xong bài hôm nay!</p>
               <p className="mt-1 text-sm text-stone-500 dark:text-slate-400">
-                Hôm nay: {q.doneToday} lượt · {q.newDone} từ mới · {q.reviewsDone} lượt ôn
+                Hôm nay: {q.doneToday} lượt · {q.newDone} từ mới · {q.newGrammarDone} ngữ pháp mới · {q.reviewsDone} lượt ôn
               </p>
               {q.nextLearningAt && (
                 <p className="mt-2 text-sm">Còn thẻ đang học sẽ đến hạn lúc <b>{time(q.nextLearningAt)}</b>.</p>
@@ -141,19 +176,15 @@ export default function Review() {
           )}
         </div>
         <p className="mt-3 text-center text-xs text-stone-500 dark:text-slate-400">
-          Giới hạn: {settings.newPerDay} từ mới · {settings.reviewsPerDay} lượt ôn mỗi ngày (ngày mới bắt đầu lúc {settings.dayStartHour}:00)
+          Giới hạn mỗi ngày: {settings.newPerDay} từ mới · {settings.grammarNewPerDay} ngữ pháp mới · {settings.reviewsPerDay} lượt ôn (ngày mới bắt đầu lúc {settings.dayStartHour}:00)
         </p>
       </>
     )
   }
 
-  const due = previewDue(card)
-  const now = Date.now()
-  const typedOk = typed ? checkMeaning(typed, word.meaningVi || word.meaningEn || '') : null
   const isNew = card.state === 0
-
-  return (
-    <div className="flex min-h-full flex-col pb-4">
+  const top = (
+    <>
       <div className="flex items-center justify-between pb-2 pt-4 text-sm">
         <button className="text-stone-500 dark:text-slate-400" onClick={() => setStarted(false)}>✕ Dừng</button>
         <Counts q={q} />
@@ -162,6 +193,70 @@ export default function Review() {
       <div className="mb-3 h-1.5 overflow-hidden rounded-full bg-stone-200 dark:bg-slate-800">
         <div className="h-full bg-red-600 transition-all" style={{ width: `${Math.min(100, (q.doneToday / Math.max(1, q.goal)) * 100)}%` }} />
       </div>
+    </>
+  )
+
+  if (item.kind === 'grammar') {
+    const g = item.g
+    const ex = pickExercise(g, card.reps)
+    const showLesson = isNew && !lessonDone
+    return (
+      <div className="flex min-h-full flex-col pb-4">
+        {top}
+        <div className="card flex flex-1 flex-col p-5">
+          <div className="mb-3 flex items-center gap-2">
+            <span className="rounded-full bg-violet-100 px-2 py-0.5 text-xs font-semibold text-violet-700 dark:bg-violet-950 dark:text-violet-300">
+              {isNew ? 'Ngữ pháp mới' : 'Ngữ pháp'}
+            </span>
+            <span className="truncate text-sm font-medium">{g.title}</span>
+          </div>
+          {showLesson ? (
+            <>
+              <p className="text-xs font-semibold uppercase tracking-wide text-stone-400">Cấu trúc</p>
+              <p className="mt-1 text-lg font-semibold">{g.pattern}</p>
+              <p className="mt-3 text-sm leading-relaxed">{g.explanation}</p>
+              <div className="mt-4 space-y-2">
+                {g.examples.slice(0, 2).map((e) => (
+                  <div key={e.zh} className="rounded-xl bg-stone-50 p-3 dark:bg-slate-800/60">
+                    <div className="flex items-start gap-2">
+                      <p className="hanzi min-w-0 flex-1 text-lg">{e.zh}</p>
+                      <SpeakButton text={e.zh} size="sm" />
+                    </div>
+                    {e.pinyin && <p className="text-sm text-stone-500 dark:text-slate-400">{e.pinyin}</p>}
+                    <p className="text-sm">{e.vi ?? e.en}</p>
+                  </div>
+                ))}
+              </div>
+            </>
+          ) : ex ? (
+            <ExerciseView key={card.id + card.reps} exercise={ex} seed={card.id + card.reps} onChecked={setChecked} />
+          ) : null}
+          {checked !== null && (
+            <Link to={`/grammar/${g.id}`} className="mt-3 inline-block text-sm text-red-600 underline dark:text-red-400">Xem lại bài ngữ pháp</Link>
+          )}
+        </div>
+        <div className="mt-3">
+          {showLesson ? (
+            <button className="w-full rounded-xl bg-stone-900 py-4 font-semibold text-white active:bg-stone-700 dark:bg-slate-100 dark:text-slate-900" onClick={() => setLessonDone(true)}>
+              Làm bài tập
+            </button>
+          ) : checked !== null ? (
+            <>
+              {!checked && <p className="mb-2 text-center text-xs text-stone-500 dark:text-slate-400">Làm sai thì nên chọn “Quên” để ôn lại sớm.</p>}
+              <GradeButtons card={card} busy={busy} onRate={rate} suggest={checked ? undefined : 1} />
+            </>
+          ) : null}
+        </div>
+      </div>
+    )
+  }
+
+  const word = item.word
+  const typedOk = typed ? checkMeaning(typed, word.meaningVi || word.meaningEn || '') : null
+
+  return (
+    <div className="flex min-h-full flex-col pb-4">
+      {top}
 
       <div className="card flex flex-1 flex-col items-center p-6 text-center">
         {isNew && <span className="mb-2 rounded-full bg-sky-100 px-2 py-0.5 text-xs font-semibold text-sky-700 dark:bg-sky-950 dark:text-sky-300">Từ mới</span>}
@@ -209,14 +304,7 @@ export default function Review() {
             Hiện đáp án
           </button>
         ) : (
-          <div className="grid grid-cols-4 gap-2">
-            {GRADES.map(({ g, label, cls }) => (
-              <button key={g} disabled={busy} onClick={() => rate(g)} className={`rounded-xl py-3 text-white disabled:opacity-50 ${cls}`}>
-                <span className="block font-semibold">{label}</span>
-                <span className="block text-xs opacity-90">{formatInterval(due[g] - now)}</span>
-              </button>
-            ))}
-          </div>
+          <GradeButtons card={card} busy={busy} onRate={rate} />
         )}
       </div>
     </div>

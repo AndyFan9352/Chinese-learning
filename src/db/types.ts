@@ -44,6 +44,8 @@ export interface Exercise {
   prompt: string
   /** fill: the missing text. order: the tokens in correct order. */
   answer: string | string[]
+  /** fill: wrong choices shown with the answer (when missing, the app picks some). */
+  options?: string[]
   vi?: string
   pinyin?: string
   hint?: string
@@ -112,6 +114,8 @@ export interface DailyStat {
 
 export interface Settings {
   newPerDay: number
+  /** New grammar points introduced per day (they share the review limit with words). */
+  grammarNewPerDay: number
   reviewsPerDay: number
   dailyGoal: number
   dayStartHour: number
@@ -126,6 +130,7 @@ export interface Settings {
 
 export const DEFAULT_SETTINGS: Settings = {
   newPerDay: 10,
+  grammarNewPerDay: 2,
   reviewsPerDay: 100,
   dailyGoal: 20,
   dayStartHour: 6,
