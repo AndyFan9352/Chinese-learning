@@ -24,7 +24,13 @@ export interface Word {
   tags: string[]
   examples: Example[]
   notes?: string
+  /** Measure words, e.g. ["个", "位"]. */
+  classifiers?: string[]
+  /** Part-of-speech codes from the source list. */
+  pos?: string[]
   source: 'hsk' | 'user'
+  /** True once the user edits a built-in item; content updates then leave it alone. */
+  edited?: boolean
   createdAt: number
   updatedAt: number
 }
@@ -39,12 +45,15 @@ export interface Exercise {
   /** fill: the missing text. order: the tokens in correct order. */
   answer: string | string[]
   vi?: string
+  pinyin?: string
   hint?: string
 }
 
 export interface GrammarPoint {
   id: string
   hsk?: number
+  /** Position within its level (built-in content). */
+  order?: number
   title: string
   pattern: string
   explanation: string
@@ -52,6 +61,7 @@ export interface GrammarPoint {
   exercises: Exercise[]
   tags: string[]
   source: 'builtin' | 'user'
+  edited?: boolean
   createdAt: number
   updatedAt: number
 }
@@ -110,6 +120,8 @@ export interface Settings {
   /** Last time the reminder was dismissed. */
   backupReminderSnoozedAt?: number
   typingAnswer: boolean
+  /** Version of the built-in HSK content last loaded into the database. */
+  contentVersion?: number
 }
 
 export const DEFAULT_SETTINGS: Settings = {

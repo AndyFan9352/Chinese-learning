@@ -1,0 +1,34 @@
+import type { Example } from '../db/types'
+
+function SourceTag({ source }: { source?: string }) {
+  if (!source?.startsWith('tatoeba:')) return null
+  const id = source.slice(8)
+  return (
+    <a
+      href={`https://tatoeba.org/vi/sentences/show/${id}`}
+      target="_blank"
+      rel="noreferrer"
+      className="ml-1 text-[10px] text-stone-400 underline dark:text-slate-500"
+    >
+      Tatoeba
+    </a>
+  )
+}
+
+export default function ExampleList({ examples }: { examples: Example[] }) {
+  if (!examples.length) return <p className="text-sm text-stone-500 dark:text-slate-400">Chưa có câu ví dụ.</p>
+  return (
+    <ul className="space-y-2">
+      {examples.map((e, i) => (
+        <li key={i} className="rounded-xl bg-stone-50 p-3 dark:bg-slate-800/60">
+          <p className="hanzi text-lg">{e.zh}</p>
+          {e.pinyin && <p className="text-sm text-stone-500 dark:text-slate-400">{e.pinyin}</p>}
+          <p className="text-sm">
+            {e.vi ?? <span className="italic text-stone-600 dark:text-slate-300">{e.en}</span>}
+            <SourceTag source={e.source} />
+          </p>
+        </li>
+      ))}
+    </ul>
+  )
+}

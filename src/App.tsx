@@ -4,6 +4,7 @@ import InstallBanner from './components/InstallBanner'
 import Today from './pages/Today'
 import Vocab from './pages/Vocab'
 import Grammar from './pages/Grammar'
+import GrammarDetail from './pages/GrammarDetail'
 import Review from './pages/Review'
 import Settings from './pages/Settings'
 
@@ -16,6 +17,7 @@ export default function App() {
           <Route path="/" element={<Today />} />
           <Route path="/vocab" element={<Vocab />} />
           <Route path="/grammar" element={<Grammar />} />
+          <Route path="/grammar/:id" element={<GrammarDetail />} />
           <Route path="/review" element={<Review />} />
           <Route path="/settings" element={<Settings />} />
           <Route path="*" element={<Navigate to="/" replace />} />

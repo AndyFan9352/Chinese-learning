@@ -1,11 +1,36 @@
+import { useLiveQuery } from 'dexie-react-hooks'
+import { useState } from 'react'
+import { Link } from 'react-router-dom'
+import LevelTabs from '../components/LevelTabs'
 import PageHeader from '../components/PageHeader'
-import ComingSoon from '../components/ComingSoon'
+import { db } from '../db/db'
 
 export default function Grammar() {
+  const [level, setLevel] = useState(1)
+  const points = useLiveQuery(() => db.grammar.where('hsk').equals(level).toArray(), [level])
+  const sorted = points?.slice().sort((a, b) => (a.order ?? 999) - (b.order ?? 999) || a.title.localeCompare(b.title))
   return (
     <>
-      <PageHeader title="Ngữ pháp" sub="Điểm ngữ pháp theo cấp HSK" />
-      <ComingSoon phase={5} items={['Cấu trúc, giải thích và ví dụ', 'Bài tập điền vào chỗ trống', 'Bài tập sắp xếp câu']} />
+      <PageHeader title="Ngữ pháp" sub="Điểm ngữ pháp cốt lõi theo cấp HSK" />
+      <LevelTabs levels={[1, 2]} value={level} onChange={setLevel} />
+      {!sorted ? null : sorted.length === 0 ? (
+        <p className="card p-4 text-sm">Đang tải dữ liệu ngữ pháp…</p>
+      ) : (
+        <ul className="card overflow-hidden">
+          {sorted.map((g, i) => (
+            <li key={g.id} className="border-b border-stone-100 last:border-0 dark:border-slate-800">
+              <Link to={`/grammar/${g.id}`} className="flex items-start gap-3 px-4 py-3 active:bg-stone-50 dark:active:bg-slate-800">
+                <span className="mt-0.5 w-6 shrink-0 text-right text-sm text-stone-400">{i + 1}</span>
+                <span className="min-w-0 flex-1">
+                  <span className="block font-medium">{g.title}</span>
+                  <span className="block truncate text-sm text-stone-500 dark:text-slate-400">{g.pattern}</span>
+                </span>
+                <span className="text-stone-300 dark:text-slate-600">›</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
     </>
   )
 }

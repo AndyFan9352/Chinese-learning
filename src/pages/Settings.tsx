@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import PageHeader from '../components/PageHeader'
 import DataSection from '../components/DataSection'
 import StudySettings from '../components/StudySettings'
+import Credits from '../components/Credits'
 import { applyTheme, getTheme, type Theme } from '../theme'
 
 const options: { v: Theme; label: string }[] = [
@@ -36,9 +37,10 @@ export default function Settings() {
             ))}
           </div>
         </div>
+        <Credits />
       </div>
       <p className="mt-6 text-center text-xs text-stone-400">
-        Phiên bản 0.2 · Giai đoạn 1
+        Phiên bản 0.3 · Giai đoạn 2
         {persisted !== null && <> · Lưu trữ {persisted ? 'bền vững ✓' : 'tạm thời'}</>}
       </p>
     </>
