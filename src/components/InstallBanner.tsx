@@ -16,7 +16,7 @@ export default function InstallBanner() {
   if (hidden) return null
   return (
     <div className="mt-3 rounded-3xl bg-amber-50/80 p-3 text-sm text-amber-900 ring-1 ring-amber-200 dark:bg-amber-950/40 dark:text-amber-200 dark:ring-amber-900">
-      <p className="font-semibold">Hãy thêm ứng dụng vào Màn hình chính</p>
+      <p className="font-medium">Hãy thêm ứng dụng vào Màn hình chính</p>
       <p className="mt-1">
         Trên iPhone: nhấn nút <b>Chia sẻ</b> (ô vuông có mũi tên) trong Safari, rồi chọn{' '}
         <b>“Thêm vào MH chính”</b>. Nếu không, Safari có thể xoá dữ liệu học của bạn sau 7 ngày

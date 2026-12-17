@@ -49,7 +49,7 @@ export function Heatmap({ cols, goal, today, studied }: { cols: HeatCell[][]; go
   return (
     <div className="card p-4">
       <div className="flex items-baseline justify-between">
-        <span className="font-semibold">Lịch học</span>
+        <span className="font-medium">Lịch học</span>
         <span className="text-xs text-stone-500 dark:text-slate-400">{studied} ngày đạt mục tiêu</span>
       </div>
       <div className="mt-3 flex gap-1.5">
@@ -88,7 +88,7 @@ export function Forecast({ data }: { data: { day: string; count: number }[] }) {
   return (
     <div className="card p-4">
       <div className="flex items-baseline justify-between">
-        <span className="font-semibold">Dự báo ôn tập</span>
+        <span className="font-medium">Dự báo ôn tập</span>
         <span className="text-xs text-stone-500 dark:text-slate-400">{total} thẻ trong {data.length} ngày tới</span>
       </div>
       {total === 0 ? (
@@ -102,7 +102,7 @@ export function Forecast({ data }: { data: { day: string; count: number }[] }) {
                 className={`w-full rounded-full ${i === 0 ? 'bg-[#e2a3b6] dark:bg-[#b7768a]' : 'bg-stone-800 dark:bg-slate-300'}`}
                 style={{ height: `${(d.count / max) * 80}%`, minHeight: d.count ? 2 : 0 }}
               />
-              <span className={`mt-1 text-[9px] ${i === 0 ? 'font-semibold text-red-600 dark:text-red-400' : 'text-stone-400'}`}>
+              <span className={`mt-1 text-[9px] ${i === 0 ? 'font-medium text-red-600 dark:text-red-400' : 'text-stone-400'}`}>
                 {i === 0 ? 'Nay' : weekday(d.day)}
               </span>
             </div>

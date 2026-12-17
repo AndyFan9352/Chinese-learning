@@ -20,7 +20,7 @@ export default function StudySettings() {
   const s: Settings = useSettings()
   return (
     <div className="card divide-y divide-stone-100 dark:divide-slate-800">
-      <p className="p-4 pb-2 font-semibold">Học tập</p>
+      <p className="p-4 pb-2 font-medium">Học tập</p>
       {fields.map((f) => (
         <label key={f.key} className="flex items-center justify-between gap-3 px-4 py-3">
           <span className="text-sm">{f.label}</span>

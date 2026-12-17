@@ -32,7 +32,7 @@ function Practice({ g }: { g: GrammarPoint }) {
   if (i >= n) {
     return (
       <div className="mt-2 text-center">
-        <p className="text-lg font-semibold">Đúng {score}/{n} câu</p>
+        <p className="text-lg font-medium">Đúng {score}/{n} câu</p>
         <button className="mt-3 w-full btn-soft py-3.5 text-sm" onClick={() => { setRound(round + 1); setI(0); setScore(0); setChecked(false) }}>
           Luyện lại
         </button>
@@ -81,16 +81,16 @@ export default function GrammarDetail() {
       </div>
       <div className="space-y-3">
         <div className="card p-4">
-          <p className="text-xs font-semibold uppercase tracking-wide text-stone-400">Cấu trúc</p>
-          <p className="mt-1 text-lg font-semibold">{g.pattern}</p>
+          <p className="text-xs font-medium uppercase tracking-wide text-stone-400">Cấu trúc</p>
+          <p className="mt-1 text-lg font-medium">{g.pattern}</p>
           <p className="mt-3 text-sm leading-relaxed">{g.explanation}</p>
         </div>
         <div className="card p-4">
-          <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-stone-400">Ví dụ</p>
+          <p className="mb-2 text-xs font-medium uppercase tracking-wide text-stone-400">Ví dụ</p>
           <ExampleList examples={g.examples} />
         </div>
         <div className="card p-4">
-          <p className="text-xs font-semibold uppercase tracking-wide text-stone-400">Bài tập</p>
+          <p className="text-xs font-medium uppercase tracking-wide text-stone-400">Bài tập</p>
           <Practice g={g} />
         </div>
       </div>

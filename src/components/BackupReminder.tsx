@@ -19,7 +19,7 @@ export default function BackupReminder() {
   if (!hasData || since < s.backupReminderDays || snoozed) return null
   return (
     <div className="card mb-3 border-l-4 border-l-sky-500 p-4">
-      <p className="font-semibold">💾 Đã đến lúc sao lưu</p>
+      <p className="font-medium">💾 Đã đến lúc sao lưu</p>
       <p className="mt-1 text-sm text-stone-600 dark:text-slate-300">
         {since === Infinity ? 'Bạn chưa sao lưu lần nào.' : `Lần sao lưu gần nhất: ${since} ngày trước.`} Lưu một tệp vào
         ứng dụng Tệp hoặc iCloud Drive để không mất tiến độ.

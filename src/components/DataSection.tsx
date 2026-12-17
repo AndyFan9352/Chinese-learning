@@ -76,7 +76,7 @@ export default function DataSection() {
 
   return (
     <div className="card p-4">
-      <p className="font-semibold">Dữ liệu &amp; sao lưu</p>
+      <p className="font-medium">Dữ liệu &amp; sao lưu</p>
       <p className="mt-1 text-sm text-stone-500 dark:text-slate-400">
         {counts ? `${counts.words} từ · ${counts.grammar} ngữ pháp · ${counts.cards} thẻ ôn · ${counts.reviews} lượt ôn` : '…'}
       </p>
@@ -178,7 +178,7 @@ export default function DataSection() {
                       {sn.reason} · {c.words} từ, {c.cards} thẻ
                     </span>
                     <button
-                      className="shrink-0 rounded-lg bg-white px-3 py-1.5 font-semibold ring-1 ring-stone-300 dark:bg-slate-900 dark:ring-slate-700"
+                      className="shrink-0 rounded-full bg-white/80 px-3.5 py-1.5 font-medium ring-1 ring-white dark:bg-slate-900 dark:ring-slate-700"
                       disabled={busy}
                       onClick={() => run(async () => {
                         await restoreSnapshot(sn.id!)

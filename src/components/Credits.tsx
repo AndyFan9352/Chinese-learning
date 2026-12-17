@@ -9,7 +9,7 @@ const sources = [
 export default function Credits() {
   return (
     <div className="card p-4 text-sm">
-      <p className="mb-2 font-semibold">Nguồn dữ liệu</p>
+      <p className="mb-2 font-medium">Nguồn dữ liệu</p>
       <ul className="space-y-1.5">
         {sources.map((s) => (
           <li key={s.name}>

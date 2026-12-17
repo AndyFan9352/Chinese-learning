@@ -30,7 +30,7 @@ export default function Search() {
       </div>
       {!q ? (
         <div className="card p-4 text-sm text-stone-600 dark:text-slate-300">
-          <p className="font-semibold">Bạn có thể tìm bằng:</p>
+          <p className="font-medium">Bạn có thể tìm bằng:</p>
           <ul className="mt-1 list-disc space-y-0.5 pl-5">
             <li>Chữ Hán: 学习</li>
             <li>Pinyin có hoặc không dấu: xuéxí, xuexi, xue2 xi2</li>

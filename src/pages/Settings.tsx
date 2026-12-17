@@ -24,13 +24,13 @@ export default function Settings() {
         <DataSection />
         <StudySettings />
         <div className="card p-4">
-          <p className="mb-2 font-semibold">Giao diện</p>
+          <p className="mb-2 font-medium">Giao diện</p>
           <div className="flex rounded-full bg-white/50 p-1 ring-1 ring-white/80 dark:bg-white/5 dark:ring-white/10">
             {options.map((o) => (
               <button
                 key={o.v}
                 onClick={() => { applyTheme(o.v); setTheme(o.v) }}
-                className={`flex-1 rounded-lg py-2 text-sm ${theme === o.v ? 'bg-white font-semibold shadow dark:bg-slate-700' : 'text-stone-500 dark:text-slate-400'}`}
+                className={`flex-1 rounded-full py-2.5 text-sm ${theme === o.v ? 'bg-stone-900 font-medium text-white dark:bg-slate-100 dark:text-slate-900' : 'text-stone-500 dark:text-slate-400'}`}
               >
                 {o.label}
               </button>

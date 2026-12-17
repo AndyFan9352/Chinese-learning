@@ -21,7 +21,7 @@ export default function ExampleList({ examples }: { examples: Example[] }) {
   return (
     <ul className="space-y-2">
       {examples.map((e, i) => (
-        <li key={i} className="flex gap-2 rounded-2xl bg-white/60 p-3.5 dark:bg-white/5 dark:bg-slate-800/60">
+        <li key={i} className="flex gap-2 rounded-2xl bg-white/60 p-3.5 dark:bg-white/5">
           <div className="min-w-0 flex-1">
           <p className="hanzi text-lg">{e.zh}</p>
           {e.pinyin && <p className="text-sm text-stone-500 dark:text-slate-400">{e.pinyin}</p>}

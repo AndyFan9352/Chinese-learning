@@ -23,7 +23,7 @@ export default function ExerciseView({ exercise: ex, seed, onChecked }: Props) {
 
   return (
     <div className="w-full text-left">
-      <p className="text-xs font-semibold uppercase tracking-wide text-stone-400">
+      <p className="text-xs font-medium uppercase tracking-wide text-stone-400">
         {ex.type === 'fill' ? 'Chọn từ điền vào chỗ trống' : 'Sắp xếp thành câu đúng'}
       </p>
       {ex.vi && <p className="mt-1 text-sm text-stone-600 dark:text-slate-300">“{ex.vi}”</p>}
@@ -34,7 +34,7 @@ export default function ExerciseView({ exercise: ex, seed, onChecked }: Props) {
       )}
       {result !== null && (
         <div className={`mt-4 rounded-2xl p-3.5 ${result ? 'bg-green-50 dark:bg-green-950/40' : 'bg-rose-50 dark:bg-rose-950/40'}`}>
-          <p className={`text-sm font-semibold ${result ? 'text-green-700 dark:text-green-400' : 'text-rose-700 dark:text-rose-400'}`}>
+          <p className={`text-sm font-medium ${result ? 'text-green-700 dark:text-green-400' : 'text-rose-700 dark:text-rose-400'}`}>
             {result ? '✓ Chính xác!' : '✗ Chưa đúng. Câu đúng là:'}
           </p>
           <div className="mt-1 flex items-start gap-2">

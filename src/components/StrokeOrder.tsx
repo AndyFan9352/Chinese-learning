@@ -27,9 +27,9 @@ function CharWriter({ char, size }: { char: string; size: number }) {
       height: size,
       padding: 6,
       showOutline: true,
-      strokeColor: dark ? '#f1f5f9' : '#1c1917',
-      outlineColor: dark ? '#334155' : '#e7e5e4',
-      radicalColor: '#dc2626',
+      strokeColor: dark ? '#f2f5f9' : '#141820',
+      outlineColor: dark ? '#384152' : '#dde3ee',
+      radicalColor: '#a8455d',
       strokeAnimationSpeed: 1.2,
       delayBetweenStrokes: 250,
       charDataLoader: (c, onLoad, onError) => { loadChar(c).then(onLoad).catch((e) => { setFailed(true); onError(e) }) },
@@ -42,7 +42,7 @@ function CharWriter({ char, size }: { char: string; size: number }) {
       <div className="relative rounded-2xl bg-white/70 dark:bg-white/5" style={{ width: size, height: size }}>
         {/* 米字格 practice grid */}
         <svg className="pointer-events-none absolute inset-0" width={size} height={size} aria-hidden>
-          <g stroke={dark ? '#334155' : '#e7e5e4'} strokeDasharray="4 4">
+          <g stroke={dark ? '#384152' : '#dde3ee'} strokeDasharray="4 4">
             <line x1="0" y1="0" x2={size} y2={size} />
             <line x1={size} y1="0" x2="0" y2={size} />
             <line x1={size / 2} y1="0" x2={size / 2} y2={size} />

@@ -26,7 +26,7 @@ const GRADES: { g: Grade; label: string; cls: string }[] = [
 
 function Counts({ q }: { q: Q }) {
   return (
-    <div className="flex justify-center gap-4 text-sm font-semibold">
+    <div className="flex justify-center gap-4 text-sm font-medium">
       <span className="text-sky-600 dark:text-sky-400" title="Từ mới">{q.fresh} mới</span>
       <span className="text-rose-600 dark:text-rose-400" title="Đang học">{q.learning} đang học</span>
       <span className="text-green-600 dark:text-green-400" title="Ôn tập">{q.review} ôn</span>
@@ -159,7 +159,7 @@ export default function Review() {
           ) : (
             <>
               <p className="text-4xl">🎉</p>
-              <p className="mt-2 font-semibold">Xong bài hôm nay!</p>
+              <p className="mt-2 font-medium">Xong bài hôm nay!</p>
               <p className="mt-1 text-sm text-stone-500 dark:text-slate-400">
                 Hôm nay: {q.doneToday} lượt · {q.newDone} từ mới · {q.newGrammarDone} ngữ pháp mới · {q.reviewsDone} lượt ôn
               </p>
@@ -212,12 +212,12 @@ export default function Review() {
           </div>
           {showLesson ? (
             <>
-              <p className="text-xs font-semibold uppercase tracking-wide text-stone-400">Cấu trúc</p>
-              <p className="mt-1 text-lg font-semibold">{g.pattern}</p>
+              <p className="text-xs font-medium uppercase tracking-wide text-stone-400">Cấu trúc</p>
+              <p className="mt-1 text-lg font-medium">{g.pattern}</p>
               <p className="mt-3 text-sm leading-relaxed">{g.explanation}</p>
               <div className="mt-4 space-y-2">
                 {g.examples.slice(0, 2).map((e) => (
-                  <div key={e.zh} className="rounded-2xl bg-white/60 p-3.5 dark:bg-white/5 dark:bg-slate-800/60">
+                  <div key={e.zh} className="rounded-2xl bg-white/60 p-3.5 dark:bg-white/5">
                     <div className="flex items-start gap-2">
                       <p className="hanzi min-w-0 flex-1 text-lg">{e.zh}</p>
                       <SpeakButton text={e.zh} size="sm" />
@@ -280,7 +280,7 @@ export default function Review() {
         {revealed && (
           <div className="mt-5 w-full border-t border-stone-100 pt-4 dark:border-slate-800">
             {typedOk !== null && (
-              <p className={`mb-2 text-sm font-semibold ${typedOk ? 'text-green-600' : 'text-rose-600'}`}>
+              <p className={`mb-2 text-sm font-medium ${typedOk ? 'text-green-600' : 'text-rose-600'}`}>
                 {typedOk ? '✓ Đúng' : `✗ Bạn gõ: “${typed}”`}
               </p>
             )}

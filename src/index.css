@@ -32,6 +32,19 @@
   --color-slate-900: #1b212c;
   --color-slate-950: #12161e;
 
+
+  /* Muted accents so every colored class matches the soft theme. */
+  --color-red-50: #fbf1f3; --color-red-100: #f6e0e5; --color-red-200: #edc3cc; --color-red-300: #e09fad; --color-red-400: #cf7a8d; --color-red-500: #bd5a71; --color-red-600: #a8455d; --color-red-700: #8c364b; --color-red-800: #6e2b3c; --color-red-900: #52212e; --color-red-950: #33141c;
+  --color-rose-50: #fcf1f4; --color-rose-100: #f7e1e8; --color-rose-200: #efc4d1; --color-rose-300: #e3a1b4; --color-rose-400: #d47e97; --color-rose-500: #c2617d; --color-rose-600: #aa4c67; --color-rose-700: #8d3d54; --color-rose-800: #6e3042; --color-rose-900: #522432; --color-rose-950: #33161f;
+  --color-orange-50: #fcf4ee; --color-orange-100: #f8e6d6; --color-orange-200: #f0cdad; --color-orange-300: #e6ae80; --color-orange-400: #d99059; --color-orange-500: #c9773e; --color-orange-600: #b06231; --color-orange-700: #8f4e29; --color-orange-800: #6e3d22; --color-orange-900: #522e1b; --color-orange-950: #331c10;
+  --color-amber-50: #fbf6ec; --color-amber-100: #f5ead2; --color-amber-200: #ebd5a6; --color-amber-300: #dfbc77; --color-amber-400: #d1a352; --color-amber-500: #bd8b38; --color-amber-600: #a1722d; --color-amber-700: #805a26; --color-amber-800: #624520; --color-amber-900: #48331a; --color-amber-950: #2c1f0f;
+  --color-yellow-50: #fbf6ec; --color-yellow-100: #f5ead2; --color-yellow-200: #ebd5a6; --color-yellow-300: #dfbc77; --color-yellow-400: #d1a352; --color-yellow-500: #bd8b38; --color-yellow-600: #a1722d; --color-yellow-700: #805a26; --color-yellow-800: #624520; --color-yellow-900: #48331a; --color-yellow-950: #2c1f0f;
+  --color-green-50: #f0f6f2; --color-green-100: #ddece2; --color-green-200: #bcd9c6; --color-green-300: #95c1a4; --color-green-400: #6fa783; --color-green-500: #518d68; --color-green-600: #3f7655; --color-green-700: #335f45; --color-green-800: #294b38; --color-green-900: #1f392b; --color-green-950: #12231a;
+  --color-emerald-50: #f0f6f2; --color-emerald-100: #ddece2; --color-emerald-200: #bcd9c6; --color-emerald-300: #95c1a4; --color-emerald-400: #6fa783; --color-emerald-500: #518d68; --color-emerald-600: #3f7655; --color-emerald-700: #335f45; --color-emerald-800: #294b38; --color-emerald-900: #1f392b; --color-emerald-950: #12231a;
+  --color-sky-50: #eff4fb; --color-sky-100: #dce7f6; --color-sky-200: #bcd1ee; --color-sky-300: #95b5e2; --color-sky-400: #6f97d3; --color-sky-500: #547ec2; --color-sky-600: #4268a9; --color-sky-700: #37558a; --color-sky-800: #2d456d; --color-sky-900: #233653; --color-sky-950: #152133;
+  --color-blue-50: #eff4fb; --color-blue-100: #dce7f6; --color-blue-200: #bcd1ee; --color-blue-300: #95b5e2; --color-blue-400: #6f97d3; --color-blue-500: #547ec2; --color-blue-600: #4268a9; --color-blue-700: #37558a; --color-blue-800: #2d456d; --color-blue-900: #233653; --color-blue-950: #152133;
+  --color-violet-50: #f4f1f9; --color-violet-100: #e8e1f2; --color-violet-200: #d3c6e6; --color-violet-300: #b8a5d5; --color-violet-400: #9c84c2; --color-violet-500: #8268ac; --color-violet-600: #6c5592; --color-violet-700: #584577; --color-violet-800: #45375d; --color-violet-900: #342a46; --color-violet-950: #201a2c;
+
   --color-lilac: #c9bfdd;
   --color-blush: #e2b8c4;
   --radius-card: 1.75rem;
@@ -47,6 +60,8 @@ body {
 .dark body {
   background: linear-gradient(180deg, #141b28 0%, #111723 60%, #0d121b 100%) fixed;
 }
+b, strong, h1, h2, h3 { font-weight: 500; }
+h1 { font-weight: 300; }
 .hanzi { font-family: "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", "WenQuanYi Zen Hei", serif; }
 
 /* Frosted card with a large radius and a hairline white edge. */
