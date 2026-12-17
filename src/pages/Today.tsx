@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom'
 import PageHeader from '../components/PageHeader'
+import BackupReminder from '../components/BackupReminder'
 import { ToneHanzi, TonePinyin } from '../components/Pinyin'
+import { useSettings } from '../db/settings'
 
 function Stat({ value, label }: { value: string; label: string }) {
   return (
@@ -12,16 +14,18 @@ function Stat({ value, label }: { value: string; label: string }) {
 }
 
 export default function Today() {
+  const settings = useSettings()
   const done = 0
-  const goal = 20
+  const goal = settings.dailyGoal
   return (
     <>
-      <PageHeader title="Hôm nay" sub="Ngày học bắt đầu lúc 6:00 sáng" />
+      <PageHeader title="Hôm nay" sub={`Ngày học bắt đầu lúc ${settings.dayStartHour}:00 sáng`} />
+      <BackupReminder />
 
       <div className="flex gap-3">
         <Stat value="🔥 0" label="Chuỗi ngày" />
         <Stat value="0" label="Đến hạn ôn" />
-        <Stat value="10" label="Từ mới" />
+        <Stat value={String(settings.newPerDay)} label="Từ mới" />
       </div>
 
       <div className="card mt-3 p-4">

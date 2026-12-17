@@ -1,6 +1,7 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import PageHeader from '../components/PageHeader'
-import ComingSoon from '../components/ComingSoon'
+import DataSection from '../components/DataSection'
+import StudySettings from '../components/StudySettings'
 import { applyTheme, getTheme, type Theme } from '../theme'
 
 const options: { v: Theme; label: string }[] = [
@@ -11,27 +12,35 @@ const options: { v: Theme; label: string }[] = [
 
 export default function Settings() {
   const [theme, setTheme] = useState<Theme>(getTheme)
+  const [persisted, setPersisted] = useState<boolean | null>(null)
+  useEffect(() => {
+    navigator.storage?.persisted?.().then(setPersisted).catch(() => setPersisted(null))
+  }, [])
   return (
     <>
       <PageHeader title="Cài đặt" />
-      <div className="card p-4">
-        <p className="mb-2 font-semibold">Giao diện</p>
-        <div className="flex rounded-xl bg-stone-100 p-1 dark:bg-slate-800">
-          {options.map((o) => (
-            <button
-              key={o.v}
-              onClick={() => { applyTheme(o.v); setTheme(o.v) }}
-              className={`flex-1 rounded-lg py-2 text-sm ${theme === o.v ? 'bg-white font-semibold shadow dark:bg-slate-700' : 'text-stone-500 dark:text-slate-400'}`}
-            >
-              {o.label}
-            </button>
-          ))}
+      <div className="space-y-3">
+        <DataSection />
+        <StudySettings />
+        <div className="card p-4">
+          <p className="mb-2 font-semibold">Giao diện</p>
+          <div className="flex rounded-xl bg-stone-100 p-1 dark:bg-slate-800">
+            {options.map((o) => (
+              <button
+                key={o.v}
+                onClick={() => { applyTheme(o.v); setTheme(o.v) }}
+                className={`flex-1 rounded-lg py-2 text-sm ${theme === o.v ? 'bg-white font-semibold shadow dark:bg-slate-700' : 'text-stone-500 dark:text-slate-400'}`}
+              >
+                {o.label}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
-      <div className="mt-3">
-        <ComingSoon phase={1} items={['Sao lưu / khôi phục JSON (gộp hoặc thay thế, tự sao lưu trước)', 'Nhập CSV', 'Nhắc sao lưu hằng tuần', 'Số từ mới / lượt ôn mỗi ngày, mục tiêu ngày']} />
-      </div>
-      <p className="mt-6 text-center text-xs text-stone-400">Phiên bản 0.1 · Giai đoạn 0</p>
+      <p className="mt-6 text-center text-xs text-stone-400">
+        Phiên bản 0.2 · Giai đoạn 1
+        {persisted !== null && <> · Lưu trữ {persisted ? 'bền vững ✓' : 'tạm thời'}</>}
+      </p>
     </>
   )
 }

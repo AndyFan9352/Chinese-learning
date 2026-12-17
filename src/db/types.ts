@@ -1,0 +1,154 @@
+// Data model. All timestamps are epoch milliseconds so records survive JSON
+// export/import unchanged.
+
+export interface Example {
+  zh: string
+  pinyin?: string
+  vi?: string
+  en?: string
+  /** e.g. "tatoeba:12345" or "user" — kept for attribution. */
+  source?: string
+}
+
+export interface Word {
+  id: string
+  hanzi: string
+  /** Tone-marked pinyin, syllables separated by spaces: "hàn yǔ". */
+  pinyin: string
+  meaningVi: string
+  meaningEn?: string
+  /** HSK 3.0 level (1–9); undefined for words outside the list. */
+  hsk?: number
+  /** Popularity 1–5 stars. */
+  freq?: number
+  tags: string[]
+  examples: Example[]
+  notes?: string
+  source: 'hsk' | 'user'
+  createdAt: number
+  updatedAt: number
+}
+
+export type ExerciseType = 'fill' | 'order'
+
+export interface Exercise {
+  id: string
+  type: ExerciseType
+  /** fill: sentence with "___" for the blank. order: the correct sentence. */
+  prompt: string
+  /** fill: the missing text. order: the tokens in correct order. */
+  answer: string | string[]
+  vi?: string
+  hint?: string
+}
+
+export interface GrammarPoint {
+  id: string
+  hsk?: number
+  title: string
+  pattern: string
+  explanation: string
+  examples: Example[]
+  exercises: Exercise[]
+  tags: string[]
+  source: 'builtin' | 'user'
+  createdAt: number
+  updatedAt: number
+}
+
+export type ItemType = 'word' | 'grammar'
+
+/** FSRS state (mirrors ts-fsrs Card, dates as epoch ms). */
+export interface SrsCard {
+  /** `${itemType}:${itemId}` (one card per item for V1). */
+  id: string
+  itemType: ItemType
+  itemId: string
+  due: number
+  stability: number
+  difficulty: number
+  elapsed_days: number
+  scheduled_days: number
+  learning_steps: number
+  reps: number
+  lapses: number
+  /** 0 New, 1 Learning, 2 Review, 3 Relearning. */
+  state: number
+  last_review?: number
+  /** Suspended cards are never shown. */
+  suspended?: boolean
+}
+
+export interface ReviewLog {
+  id: string
+  cardId: string
+  /** 1 Again, 2 Hard, 3 Good, 4 Easy. */
+  rating: number
+  reviewedAt: number
+  /** Study day "YYYY-MM-DD" (day starts at settings.dayStartHour). */
+  day: string
+  stateBefore: number
+  durationMs?: number
+}
+
+export interface DailyStat {
+  day: string
+  reviews: number
+  newCards: number
+  /** True when the daily goal was met or a freeze covered the day. */
+  goalMet: boolean
+  frozen?: boolean
+}
+
+export interface Settings {
+  newPerDay: number
+  reviewsPerDay: number
+  dailyGoal: number
+  dayStartHour: number
+  backupReminderDays: number
+  lastBackupAt?: number
+  /** Last time the reminder was dismissed. */
+  backupReminderSnoozedAt?: number
+  typingAnswer: boolean
+}
+
+export const DEFAULT_SETTINGS: Settings = {
+  newPerDay: 10,
+  reviewsPerDay: 100,
+  dailyGoal: 20,
+  dayStartHour: 6,
+  backupReminderDays: 7,
+  typingAnswer: false,
+}
+
+export interface SettingRow {
+  key: keyof Settings
+  value: unknown
+}
+
+/** Automatic snapshot taken before an import overwrites anything. */
+export interface Snapshot {
+  id?: number
+  createdAt: number
+  reason: string
+  data: BackupFile
+}
+
+export const BACKUP_APP = 'hoc-tieng-trung'
+export const BACKUP_VERSION = 1
+
+export interface BackupTables {
+  words: Word[]
+  grammar: GrammarPoint[]
+  cards: SrsCard[]
+  reviewLogs: ReviewLog[]
+  dailyStats: DailyStat[]
+  settings: SettingRow[]
+}
+
+export interface BackupFile {
+  app: typeof BACKUP_APP
+  version: number
+  exportedAt: number
+  tables: BackupTables
+}
