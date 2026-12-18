@@ -2,6 +2,7 @@ import { useState } from 'react'
 import AppStatus from '../components/AppStatus'
 import PageHeader from '../components/PageHeader'
 import DataSection from '../components/DataSection'
+import SyncSection from '../components/SyncSection'
 import StudySettings from '../components/StudySettings'
 import Credits from '../components/Credits'
 import { applyTheme, getTheme, type Theme } from '../theme'
@@ -18,6 +19,7 @@ export default function Settings() {
     <>
       <PageHeader title="Cài đặt" />
       <div className="space-y-3">
+        <SyncSection />
         <DataSection />
         <StudySettings />
         <div className="card p-4">
@@ -38,7 +40,7 @@ export default function Settings() {
         <Credits />
       </div>
       <p className="mt-6 text-center text-xs text-stone-400">
-        Học tiếng Trung · phiên bản 1.0 · miễn phí, chạy hoàn toàn trên máy bạn
+        Học tiếng Trung · phiên bản 2.0 · miễn phí, dữ liệu nằm trên máy bạn
       </p>
     </>
   )

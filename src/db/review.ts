@@ -1,3 +1,4 @@
+import { requestSync } from './sync'
 import { newId } from '../lib/id'
 import { buildQueue, countDay, newGrammarOrder, newWordOrder, type Queue } from '../lib/queue'
 import { newCard, schedule, type Grade } from '../lib/srs'
@@ -56,6 +57,7 @@ export interface Undo {
 
 /** Record one answer: reschedule the card, log it, and update today's stats. */
 export async function answer(card: SrsCard, grade: Grade, durationMs?: number, now = Date.now()): Promise<Undo> {
+  requestSync()
   const s = await getSettings()
   const day = studyDay(now, s.dayStartHour)
   const next = schedule(card, grade, now)
@@ -80,6 +82,7 @@ export async function answer(card: SrsCard, grade: Grade, durationMs?: number, n
 }
 
 export async function undoAnswer(u: Undo, cardId: string) {
+  requestSync()
   await db.transaction('rw', db.cards, db.reviewLogs, db.dailyStats, async () => {
     if (u.before) await db.cards.put(u.before)
     else await db.cards.delete(cardId)

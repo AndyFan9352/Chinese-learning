@@ -2,6 +2,7 @@ import { newId } from '../lib/id'
 import { newCard } from '../lib/srs'
 import { numberedToMarked, pinyinKey } from '../lib/pinyin'
 import { db } from './db'
+import { recordDeletion, requestSync } from './sync'
 import type { Example, Exercise, GrammarPoint, ItemType, Word } from './types'
 
 /** "a, b; c" → ["a", "b", "c"] without duplicates or empty parts. */
@@ -87,6 +88,7 @@ export async function saveWord(input: WordInput, existing?: Word, now = Date.now
     ? { ...existing, ...fields, edited: existing.source === 'hsk' ? true : existing.edited, updatedAt: now }
     : { id: `user-${newId()}`, ...fields, source: 'user', createdAt: now, updatedAt: now }
   await db.words.put(word)
+  requestSync()
   return word
 }
 
@@ -99,6 +101,8 @@ async function removeItem(itemType: ItemType, itemId: string) {
     await db.cards.delete(cardId)
     await db.reviewLogs.where('cardId').equals(cardId).delete()
   })
+  recordDeletion(itemType, itemId)
+  requestSync()
 }
 
 export function deleteWord(id: string) {
@@ -114,6 +118,7 @@ export async function setSuspended(itemType: ItemType, itemId: string, suspended
   const id = `${itemType}:${itemId}`
   const card = (await db.cards.get(id)) ?? newCard(itemType, itemId)
   await db.cards.put({ ...card, suspended: suspended || undefined })
+  requestSync()
 }
 
 export interface GrammarInput {
@@ -177,6 +182,7 @@ export async function saveGrammar(input: GrammarInput, existing?: GrammarPoint, 
     ? { ...existing, ...fields, edited: existing.source === 'builtin' ? true : existing.edited, updatedAt: now }
     : { id: `user-${newId()}`, ...fields, source: 'user', createdAt: now, updatedAt: now }
   await db.grammar.put(point)
+  requestSync()
   return point
 }
 
@@ -196,6 +202,7 @@ export async function resetToBuiltin(itemType: ItemType, itemId: string) {
     if (!orig || !cur) return false
     await db.grammar.put({ ...orig, tags: cur.tags, source: 'builtin', edited: undefined, createdAt: cur.createdAt, updatedAt: Date.now() })
   }
+  requestSync()
   return true
 }
 

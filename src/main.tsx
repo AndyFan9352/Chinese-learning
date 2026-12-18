@@ -8,13 +8,17 @@ import '@fontsource/be-vietnam-pro/600.css'
 import './index.css'
 import App from './App'
 import { ensureSeed } from './db/seed'
+import { startAutoSync } from './db/sync'
 
 // Ask the browser not to evict our IndexedDB data (granted automatically for
 // installed home-screen apps on iOS; best-effort elsewhere).
 navigator.storage?.persist?.().catch(() => {})
 
 // Load built-in HSK content on first run and after content updates.
-ensureSeed().catch((e) => console.error('Could not load HSK content', e))
+// Then sync with other devices, if the user connected GitHub sync.
+ensureSeed()
+  .catch((e) => console.error('Could not load HSK content', e))
+  .finally(startAutoSync)
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
