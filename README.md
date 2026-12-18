@@ -24,7 +24,7 @@ Pushing to `main` builds and deploys to GitHub Pages via `.github/workflows/depl
 
 ## Content
 
-Built-in HSK 1–2 words and grammar live in `public/data/` (see `public/data/LICENSE-DATA.md`).
+Built-in HSK 1–5 words and HSK 1–2 grammar live in `public/data/` (see `public/data/LICENSE-DATA.md`).
 To rebuild them (needs Python 3 and `pip install pypinyin`):
 
 ```

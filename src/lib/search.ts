@@ -1,3 +1,4 @@
+import { wordMeanings } from './pos'
 import type { Word } from '../db/types'
 import { pinyinKey } from './pinyin'
 
@@ -29,8 +30,9 @@ export function searchWords(words: Word[], query: string, limit = 100): Word[] {
     const hasMarks = q !== fold(q) && /[àáảãạăằắẳẵặâầấẩẫậèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵđ]/i.test(q)
     for (const w of words) {
       const wp = pinyinKey(w.pinyin)
-      const vi = w.meaningVi.toLowerCase()
-      const viF = fold(w.meaningVi)
+      const allVi = wordMeanings(w).join('; ')
+      const vi = allVi.toLowerCase()
+      const viF = fold(allVi)
       const viParts = vi.split(/[;,]\s*/)
       const viFParts = viF.split(/[;,]\s*/).map((x) => x.replace(/\([^)]*\)/g, '').trim())
       const en = (w.meaningEn ?? '').toLowerCase()

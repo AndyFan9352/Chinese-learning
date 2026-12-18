@@ -10,12 +10,19 @@ export interface Example {
   source?: string
 }
 
+export interface Meaning {
+  vi: string
+}
+
 export interface Word {
   id: string
   hanzi: string
   /** Tone-marked pinyin, syllables separated by spaces: "hàn yǔ". */
   pinyin: string
+  /** Short summary (first meanings joined with "; "); kept for search and lists. */
   meaningVi: string
+  /** Separate meanings, in order. Missing on older data: derive from meaningVi. */
+  meanings?: Meaning[]
   meaningEn?: string
   /** HSK 3.0 level (1–9); undefined for words outside the list. */
   hsk?: number

@@ -24,13 +24,25 @@ function cleanExamples(list: Example[]): Example[] {
 export interface WordInput {
   hanzi: string
   pinyin: string
-  meaningVi: string
+  /** Separate meanings; when given, meaningVi is built from them. */
+  meanings?: string[]
+  meaningVi?: string
   meaningEn?: string
   hsk?: number
+  /** Popularity 1–5 stars. */
+  freq?: number
+  /** Word-type codes or abbreviations. */
+  pos?: string[]
   tags: string[]
   examples: Example[]
   notes?: string
   classifiers?: string[]
+}
+
+/** Meanings from the input, trimmed and deduplicated. */
+export function inputMeanings(w: Pick<WordInput, 'meanings' | 'meaningVi'>): string[] {
+  const list = w.meanings ?? (w.meaningVi ?? '').split(';')
+  return [...new Set(list.map((m) => m.trim()).filter(Boolean))]
 }
 
 /** Problems that block saving, in Vietnamese. */
@@ -39,7 +51,7 @@ export function validateWord(w: WordInput): string[] {
   if (!w.hanzi.trim()) errors.push('Cần nhập chữ Hán.')
   else if (!/\p{Script=Han}/u.test(w.hanzi)) errors.push('Chữ Hán phải có ít nhất một chữ Hán.')
   if (!w.pinyin.trim()) errors.push('Cần nhập pinyin.')
-  if (!w.meaningVi.trim()) errors.push('Cần nhập nghĩa tiếng Việt.')
+  if (!inputMeanings(w).length) errors.push('Cần nhập ít nhất một nghĩa tiếng Việt.')
   return errors
 }
 
@@ -56,12 +68,16 @@ export async function findDuplicateWord(hanzi: string, pinyin: string, exceptId?
  * updates no longer overwrite it.
  */
 export async function saveWord(input: WordInput, existing?: Word, now = Date.now()): Promise<Word> {
+  const meanings = inputMeanings(input)
   const fields = {
     hanzi: input.hanzi.trim(),
     pinyin: numberedToMarked(input.pinyin),
-    meaningVi: input.meaningVi.trim(),
+    meaningVi: meanings.join('; '),
+    meanings: meanings.map((vi) => ({ vi })),
     meaningEn: input.meaningEn?.trim() || undefined,
     hsk: input.hsk && input.hsk >= 1 && input.hsk <= 9 ? input.hsk : undefined,
+    freq: input.freq && input.freq >= 1 && input.freq <= 5 ? Math.round(input.freq) : undefined,
+    pos: input.pos?.length ? input.pos : undefined,
     tags: input.tags,
     examples: cleanExamples(input.examples),
     notes: input.notes?.trim() || undefined,

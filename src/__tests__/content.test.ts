@@ -9,7 +9,7 @@ const words: Word[] = JSON.parse(readFileSync('public/data/hsk-words.json', 'utf
 const grammar: GrammarPoint[] = JSON.parse(readFileSync('public/data/hsk-grammar.json', 'utf8'))
 
 describe('built-in content', () => {
-  it('has HSK 1 and 2 words with meanings', () => {
+  it('has HSK 1–5 words with meanings', () => {
     expect(words.filter((w) => w.hsk === 1).length).toBeGreaterThan(450)
     expect(words.filter((w) => w.hsk === 2).length).toBeGreaterThan(700)
     expect(new Set(words.map((w) => w.id)).size).toBe(words.length)

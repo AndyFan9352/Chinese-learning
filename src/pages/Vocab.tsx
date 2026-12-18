@@ -8,6 +8,7 @@ import { db } from '../db/db'
 import { allTags } from '../db/edit'
 
 const PAGE = 100
+const LEVELS = [1, 2, 3, 4, 5]
 type Sort = 'pinyin' | 'freq'
 
 export default function Vocab() {
@@ -19,11 +20,11 @@ export default function Vocab() {
   const words = useLiveQuery(() => (tag ? db.words.where('tags').equals(tag).toArray() : level === 0 ? db.words.where('source').equals('user').toArray() : db.words.where('hsk').equals(level).toArray()), [level, tag])
   const cards = useLiveQuery(async () => new Map((await db.cards.where('itemType').equals('word').toArray()).map((c) => [c.itemId, c])), [])
   const tags = useLiveQuery(() => allTags('words'), [])
-  const counts = useLiveQuery(async () => ({
-    1: await db.words.where('hsk').equals(1).count(),
-    2: await db.words.where('hsk').equals(2).count(),
-    0: await db.words.where('source').equals('user').count(),
-  }), [])
+  const counts = useLiveQuery(async () => {
+    const c: Record<number, number> = { 0: await db.words.where('source').equals('user').count() }
+    for (const l of LEVELS) c[l] = await db.words.where('hsk').equals(l).count()
+    return c
+  }, [])
   const sorted = useMemo(
     () => words?.slice().sort((a, b) => (sort === 'freq' ? (b.freq ?? 0) - (a.freq ?? 0) : 0) || a.pinyin.localeCompare(b.pinyin, 'vi')),
     [words, sort],
@@ -37,7 +38,7 @@ export default function Vocab() {
 
   return (
     <>
-      <PageHeader title="Từ vựng" sub="HSK 3.0 · cấp 1–2 và từ của bạn" action={<Link to="/word/new" className="icon-btn text-2xl font-light" aria-label="Thêm từ">+</Link>} />
+      <PageHeader title="Từ vựng" sub={tag ? "HSK 3.0 · cấp 1–5 và từ của bạn" : `${level === 0 ? "Từ của bạn" : `HSK ${level}`} · ${counts?.[level] ?? "…"} từ`} action={<Link to="/word/new" className="icon-btn text-2xl font-light" aria-label="Thêm từ">+</Link>} />
       <Link to="/search" className="card mb-3 flex items-center gap-2 px-4 py-3 text-stone-400">
         🔍 <span>Tìm chữ Hán, pinyin hoặc nghĩa…</span>
       </Link>
@@ -47,7 +48,7 @@ export default function Vocab() {
           <button className="text-red-600 dark:text-red-400" onClick={() => set({ tag: null })}>Bỏ lọc ✕</button>
         </div>
       ) : (
-        <LevelTabs levels={[1, 2, 0]} value={level} onChange={(l) => set({ level: String(l) })} counts={counts} />
+        <LevelTabs levels={[...LEVELS, 0]} value={level} onChange={(l) => set({ level: String(l) })} counts={counts} />
       )}
       <div className="mb-3 flex items-center gap-2 overflow-x-auto text-sm">
         <select

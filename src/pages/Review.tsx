@@ -14,6 +14,8 @@ import { pickExercise } from '../lib/exercise'
 import { itemKey } from '../lib/queue'
 import { formatInterval, previewDue, type Grade } from '../lib/srs'
 import { speak } from '../lib/tts'
+import PosBadges from '../components/PosBadges'
+import { wordMeanings } from '../lib/pos'
 
 type Q = Awaited<ReturnType<typeof loadQueue>>
 
@@ -258,7 +260,8 @@ export default function Review() {
   }
 
   const word = item.word
-  const typedOk = typed ? checkMeaning(typed, word.meaningVi || word.meaningEn || '') : null
+  const meanings = wordMeanings(word)
+  const typedOk = typed ? checkMeaning(typed, meanings.join('; ') || word.meaningEn || '') : null
 
   return (
     <div className="flex min-h-full flex-col pb-4">
@@ -290,7 +293,13 @@ export default function Review() {
                 {typedOk ? '✓ Đúng' : `✗ Bạn gõ: “${typed}”`}
               </p>
             )}
-            <p className="text-xl">{word.meaningVi || word.meaningEn}</p>
+            <PosBadges pos={word.pos} className="mb-1.5" />
+            <p className="text-xl">{meanings[0] || word.meaningEn}</p>
+            {meanings.length > 1 && (
+              <p className="mt-1 text-sm font-light text-stone-600 dark:text-slate-300">
+                {meanings.slice(1, 5).map((m, i) => <span key={i}>{i > 0 && ' · '}<span className="text-stone-400">{i + 2}.</span> {m}</span>)}
+              </p>
+            )}
             {word.meaningVi && word.meaningEn && <p className="mt-1 text-sm italic text-stone-500 dark:text-slate-400">{word.meaningEn}</p>}
             {word.examples[0] && (
               <div className="mt-4 rounded-2xl bg-white/60 p-3.5 dark:bg-white/5 text-left dark:bg-slate-800/60">

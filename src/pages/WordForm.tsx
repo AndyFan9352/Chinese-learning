@@ -1,7 +1,7 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import { Errors, ExamplesEditor, Field, FormCard, Input, TagsInput, TextArea, inputCls } from '../components/form'
+import { Errors, ExamplesEditor, Field, FormCard, Input, MeaningsEditor, PosPicker, StarsPicker, TagsInput, TextArea, inputCls } from '../components/form'
 import Modal from '../components/Modal'
 import Button from '../components/Button'
 import { TonePinyin } from '../components/Pinyin'
@@ -11,6 +11,7 @@ import { db } from '../db/db'
 import { deleteWord, findDuplicateWord, resetToBuiltin, saveWord, splitTags, validateWord } from '../db/edit'
 import type { Example, Word } from '../db/types'
 import { numberedToMarked } from '../lib/pinyin'
+import { posAbbrs, wordMeanings } from '../lib/pos'
 
 export default function WordForm() {
   const { id } = useParams()
@@ -24,7 +25,9 @@ function Form({ existing }: { existing?: Word }) {
   const nav = useNavigate()
   const [hanzi, setHanzi] = useState(existing?.hanzi ?? '')
   const [pinyin, setPinyin] = useState(existing?.pinyin ?? '')
-  const [meaningVi, setMeaningVi] = useState(existing?.meaningVi ?? '')
+  const [meanings, setMeanings] = useState<string[]>(existing ? wordMeanings(existing) : [''])
+  const [freq, setFreq] = useState<number | undefined>(existing?.freq)
+  const [pos, setPos] = useState<string[]>(posAbbrs(existing?.pos))
   const [meaningEn, setMeaningEn] = useState(existing?.meaningEn ?? '')
   const [hsk, setHsk] = useState(existing?.hsk ? String(existing.hsk) : '')
   const [classifiers, setClassifiers] = useState(existing?.classifiers?.join(', ') ?? '')
@@ -38,7 +41,7 @@ function Form({ existing }: { existing?: Word }) {
 
   async function save() {
     const input = {
-      hanzi, pinyin, meaningVi, meaningEn, hsk: Number(hsk) || undefined,
+      hanzi, pinyin, meanings, meaningEn, hsk: Number(hsk) || undefined, freq, pos,
       tags: splitTags(tags), examples, notes, classifiers: splitTags(classifiers),
     }
     const errs = validateWord(input)
@@ -76,9 +79,6 @@ function Form({ existing }: { existing?: Word }) {
             <Input value={pinyin} onChange={(e) => setPinyin(e.target.value)} placeholder="xue2 xi2" autoCapitalize="none" />
           </Field>
           {marked && <p className="px-1 text-lg"><TonePinyin pinyin={marked} /></p>}
-          <Field label="Nghĩa tiếng Việt">
-            <Input value={meaningVi} onChange={(e) => setMeaningVi(e.target.value)} placeholder="học; học tập" />
-          </Field>
           <Field label="Nghĩa tiếng Anh (tuỳ chọn)">
             <Input value={meaningEn} onChange={(e) => setMeaningEn(e.target.value)} placeholder="to study" />
           </Field>
@@ -93,6 +93,11 @@ function Form({ existing }: { existing?: Word }) {
               <Input className="hanzi" value={classifiers} onChange={(e) => setClassifiers(e.target.value)} placeholder="个, 本" />
             </Field>
           </div>
+          <StarsPicker value={freq} onChange={setFreq} />
+        </FormCard>
+        <FormCard title="Nghĩa">
+          <MeaningsEditor value={meanings} onChange={setMeanings} />
+          <PosPicker value={pos} onChange={setPos} />
         </FormCard>
         <FormCard title="Thẻ và ghi chú">
           <TagsInput value={tags} onChange={setTags} table="words" />

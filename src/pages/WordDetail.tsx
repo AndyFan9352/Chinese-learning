@@ -9,6 +9,8 @@ import { db } from '../db/db'
 import { addWordToStudy } from '../db/review'
 import { setSuspended } from '../db/edit'
 import SuspendToggle from '../components/SuspendToggle'
+import PosBadges, { PosLegend } from '../components/PosBadges'
+import { wordMeanings } from '../lib/pos'
 
 const HAN = /\p{Script=Han}/u
 
@@ -37,6 +39,7 @@ export default function WordDetail() {
 
   if (w === undefined) return null
   if (!w) return <p className="p-4">Không tìm thấy từ này.</p>
+  const meanings = wordMeanings(w)
 
   return (
     <>
@@ -55,7 +58,19 @@ export default function WordDetail() {
             <SpeakButton text={w.hanzi} size="lg" />
           </div>
           <TonePinyin pinyin={w.pinyin} className="mt-1 block text-2xl" />
-          <p className="mt-3 text-lg">{w.meaningVi || <span className="italic">{w.meaningEn}</span>}</p>
+          <PosBadges pos={w.pos} className="mt-3" />
+          {meanings.length > 1 ? (
+            <ol className="mt-2 space-y-1">
+              {meanings.map((m, i) => (
+                <li key={i} className="flex gap-2.5 text-lg">
+                  <span className="mt-1 w-4 shrink-0 text-sm text-stone-400">{i + 1}.</span>
+                  <span className={i === 0 ? '' : 'font-light'}>{m}</span>
+                </li>
+              ))}
+            </ol>
+          ) : (
+            <p className="mt-2 text-lg">{meanings[0] || <span className="italic">{w.meaningEn}</span>}</p>
+          )}
           {w.meaningVi && w.meaningEn && <p className="mt-1 text-sm italic text-stone-500 dark:text-slate-400">EN: {w.meaningEn}</p>}
           <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
             {w.hsk && <span className="rounded-full bg-red-100 px-2 py-0.5 text-xs font-medium text-red-700 dark:bg-red-950 dark:text-red-300">HSK {w.hsk}</span>}
@@ -78,6 +93,7 @@ export default function WordDetail() {
               ))}
             </div>
           )}
+          {!!w.pos?.length && <div className="mt-3"><PosLegend /></div>}
           <div className="mt-3"><NoVoiceNote /></div>
         </div>
 
@@ -100,7 +116,7 @@ export default function WordDetail() {
                   ) : (
                     <Link to={`/search?q=${encodeURIComponent(c)}`} className="flex items-center gap-3">
                       <span className="hanzi text-3xl">{c}</span>
-                      <span className="text-sm text-stone-500 dark:text-slate-400">(không phải từ HSK 1–2 riêng lẻ)</span>
+                      <span className="text-sm text-stone-500 dark:text-slate-400">(không phải từ HSK riêng lẻ)</span>
                     </Link>
                   )}
                 </li>
