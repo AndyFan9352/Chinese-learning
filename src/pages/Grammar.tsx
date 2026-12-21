@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom'
 import LevelTabs from '../components/LevelTabs'
 import MemoryBadge from '../components/MemoryBadge'
 import PageHeader from '../components/PageHeader'
+import StudySwitch from '../components/StudySwitch'
 import { db } from '../db/db'
 
 export default function Grammar() {
@@ -13,6 +14,7 @@ export default function Grammar() {
   const sorted = points?.slice().sort((a, b) => (a.order ?? 999) - (b.order ?? 999) || a.title.localeCompare(b.title))
   return (
     <>
+      <StudySwitch />
       <PageHeader title="Ngữ pháp" sub="Điểm ngữ pháp cốt lõi và ghi chú của bạn" action={<Link to="/grammar/new" className="icon-btn text-2xl font-light" aria-label="Thêm ngữ pháp">+</Link>} />
       <LevelTabs levels={[1, 2, 0]} value={level} onChange={setLevel} />
       {!sorted ? null : sorted.length === 0 ? (

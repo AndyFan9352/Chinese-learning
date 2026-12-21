@@ -6,15 +6,17 @@ import { BACKUP_APP, BACKUP_VERSION, type BackupFile, type BackupTables } from '
 const MAX_SNAPSHOTS = 5
 
 export async function readAllTables(): Promise<BackupTables> {
-  const [words, grammar, cards, reviewLogs, dailyStats, settings] = await Promise.all([
+  const [words, grammar, cards, reviewLogs, dailyStats, settings, readings, readingResults] = await Promise.all([
     db.words.toArray(),
     db.grammar.toArray(),
     db.cards.toArray(),
     db.reviewLogs.toArray(),
     db.dailyStats.toArray(),
     db.settings.toArray(),
+    db.readings.toArray(),
+    db.readingResults.toArray(),
   ])
-  return { words, grammar, cards, reviewLogs, dailyStats, settings }
+  return { words, grammar, cards, reviewLogs, dailyStats, settings, readings, readingResults }
 }
 
 export async function buildBackup(): Promise<BackupFile> {
@@ -58,6 +60,8 @@ export function parseBackup(text: string): BackupFile {
       reviewLogs: t.reviewLogs ?? [],
       dailyStats: t.dailyStats ?? [],
       settings: t.settings ?? [],
+      readings: t.readings ?? [],
+      readingResults: t.readingResults ?? [],
     },
   }
 }
@@ -75,7 +79,7 @@ export async function takeSnapshot(reason: string) {
 }
 
 async function writeTables(t: BackupTables) {
-  await db.transaction('rw', [db.words, db.grammar, db.cards, db.reviewLogs, db.dailyStats, db.settings], async () => {
+  await db.transaction('rw', [db.words, db.grammar, db.cards, db.reviewLogs, db.dailyStats, db.settings, db.readings, db.readingResults], async () => {
     await Promise.all(DATA_TABLES.map((n) => db[n].clear()))
     await db.words.bulkPut(t.words)
     await db.grammar.bulkPut(t.grammar)
@@ -83,6 +87,8 @@ async function writeTables(t: BackupTables) {
     await db.reviewLogs.bulkPut(t.reviewLogs)
     await db.dailyStats.bulkPut(t.dailyStats)
     await db.settings.bulkPut(t.settings)
+    await db.readings.bulkPut(t.readings ?? [])
+    await db.readingResults.bulkPut(t.readingResults ?? [])
   })
 }
 

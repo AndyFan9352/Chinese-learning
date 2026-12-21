@@ -1,12 +1,13 @@
 import { db } from './db'
 import { getSettings, setSetting } from './settings'
-import type { GrammarPoint, Word } from './types'
+import type { GrammarPoint, Reading, Word } from './types'
 
 /** Bump when public/data changes so installed apps pick up the new content. */
 export const CONTENT_VERSION = 4
 
 type SeedWord = Omit<Word, 'tags' | 'source' | 'createdAt' | 'updatedAt' | 'examples'> & { examples?: Word['examples'] }
 type SeedGrammar = Omit<GrammarPoint, 'tags' | 'source' | 'createdAt' | 'updatedAt'>
+export type SeedReading = Omit<Reading, 'tags' | 'source' | 'createdAt' | 'updatedAt'>
 
 async function fetchJson<T>(path: string): Promise<T> {
   const res = await fetch(new URL(path, document.baseURI))
@@ -18,8 +19,8 @@ async function fetchJson<T>(path: string): Promise<T> {
  * Load built-in HSK words and grammar. New items are added; built-in items the
  * user has not edited are refreshed; user edits, tags and SRS progress are kept.
  */
-export async function applySeed(words: SeedWord[], grammar: SeedGrammar[], now = Date.now()) {
-  await db.transaction('rw', db.words, db.grammar, async () => {
+export async function applySeed(words: SeedWord[], grammar: SeedGrammar[], now = Date.now(), readings: SeedReading[] = []) {
+  await db.transaction('rw', db.words, db.grammar, db.readings, async () => {
     const existingW = new Map((await db.words.bulkGet(words.map((w) => w.id))).filter(Boolean).map((w) => [w!.id, w!]))
     await db.words.bulkPut(
       words
@@ -46,6 +47,15 @@ export async function applySeed(words: SeedWord[], grammar: SeedGrammar[], now =
           return { ...g, tags: old?.tags ?? [], source: 'builtin', createdAt: old?.createdAt ?? now, updatedAt: old?.updatedAt ?? now }
         }),
     )
+    const existingR = new Map((await db.readings.bulkGet(readings.map((r) => r.id))).filter(Boolean).map((r) => [r!.id, r!]))
+    await db.readings.bulkPut(
+      readings
+        .filter((r) => !existingR.get(r.id)?.edited)
+        .map((r): Reading => {
+          const old = existingR.get(r.id)
+          return { ...r, tags: old?.tags ?? [], source: 'builtin', createdAt: old?.createdAt ?? now, updatedAt: old?.updatedAt ?? now }
+        }),
+    )
   })
 }
 
@@ -56,11 +66,12 @@ export function ensureSeed(): Promise<boolean> {
   running ??= (async () => {
     const s = await getSettings()
     if ((s.contentVersion ?? 0) >= CONTENT_VERSION && (await db.words.count()) > 0) return false
-    const [words, grammar] = await Promise.all([
+    const [words, grammar, readings] = await Promise.all([
       fetchJson<SeedWord[]>('data/hsk-words.json'),
       fetchJson<SeedGrammar[]>('data/hsk-grammar.json'),
+      fetchJson<SeedReading[]>('data/hsk-readings.json'),
     ])
-    await applySeed(words, grammar)
+    await applySeed(words, grammar, Date.now(), readings)
     await setSetting('contentVersion', CONTENT_VERSION)
     return true
   })().finally(() => { running = null })

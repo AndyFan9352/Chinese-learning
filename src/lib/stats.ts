@@ -3,6 +3,14 @@ import { studyDay } from './studyDay'
 
 const DAY = 86_400_000
 
+/** A finished reading counts as this many cards toward the daily goal. */
+export const READING_POINTS = 5
+
+/** Progress toward the daily goal: cards answered plus finished readings. */
+export function dayPoints(s: Pick<DailyStat, 'reviews' | 'readings'>): number {
+  return s.reviews + READING_POINTS * (s.readings ?? 0)
+}
+
 /** "YYYY-MM-DD" ± n days (calendar arithmetic, no time zone involved). */
 export function addDays(day: string, n: number): string {
   const [y, m, d] = day.split('-').map(Number)

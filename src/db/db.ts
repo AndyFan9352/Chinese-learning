@@ -1,5 +1,5 @@
 import Dexie, { type EntityTable } from 'dexie'
-import type { DailyStat, GrammarPoint, ReviewLog, SettingRow, Snapshot, SrsCard, Word } from './types'
+import type { DailyStat, GrammarPoint, Reading, ReadingResult, ReviewLog, SettingRow, Snapshot, SrsCard, Word } from './types'
 
 export class AppDB extends Dexie {
   words!: EntityTable<Word, 'id'>
@@ -9,6 +9,8 @@ export class AppDB extends Dexie {
   dailyStats!: EntityTable<DailyStat, 'day'>
   settings!: EntityTable<SettingRow, 'key'>
   snapshots!: EntityTable<Snapshot, 'id'>
+  readings!: EntityTable<Reading, 'id'>
+  readingResults!: EntityTable<ReadingResult, 'id'>
 
   constructor(name = 'hoc-tieng-trung') {
     super(name)
@@ -21,10 +23,14 @@ export class AppDB extends Dexie {
       settings: 'key',
       snapshots: '++id, createdAt',
     })
+    this.version(2).stores({
+      readings: 'id, hsk, source, updatedAt',
+      readingResults: 'id, readingId, day',
+    })
   }
 }
 
 export const db = new AppDB()
 
 /** Tables that are part of the user's data (everything except snapshots). */
-export const DATA_TABLES = ['words', 'grammar', 'cards', 'reviewLogs', 'dailyStats', 'settings'] as const
+export const DATA_TABLES = ['words', 'grammar', 'cards', 'reviewLogs', 'dailyStats', 'settings', 'readings', 'readingResults'] as const

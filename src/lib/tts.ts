@@ -40,3 +40,20 @@ export async function speak(text: string, rate = 0.85): Promise<boolean> {
   speechSynthesis.speak(u)
   return !!voice
 }
+
+/** Read several lines one after another. Returns a function that stops reading. */
+export async function speakAll(texts: string[], onDone?: () => void, rate = 0.85): Promise<() => void> {
+  if (!ttsSupported() || !texts.length) { onDone?.(); return () => {} }
+  const voice = await getChineseVoice()
+  speechSynthesis.cancel()
+  let stopped = false
+  texts.forEach((t, i) => {
+    const u = new SpeechSynthesisUtterance(t)
+    u.lang = 'zh-CN'
+    if (voice) u.voice = voice
+    u.rate = rate
+    if (i === texts.length - 1) u.onend = () => { if (!stopped) onDone?.() }
+    speechSynthesis.speak(u)
+  })
+  return () => { stopped = true; speechSynthesis.cancel(); onDone?.() }
+}

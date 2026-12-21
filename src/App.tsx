@@ -10,10 +10,13 @@ import Search from './pages/Search'
 import Grammar from './pages/Grammar'
 import GrammarDetail from './pages/GrammarDetail'
 import Review from './pages/Review'
+import Readings from './pages/Readings'
+import ReadingDetail from './pages/ReadingDetail'
 // Less used screens load on demand (still precached for offline use).
 const Settings = lazy(() => import('./pages/Settings'))
 const WordForm = lazy(() => import('./pages/WordForm'))
 const GrammarForm = lazy(() => import('./pages/GrammarForm'))
+const ReadingForm = lazy(() => import('./pages/ReadingForm'))
 
 export default function App() {
   const { pathname } = useLocation()
@@ -34,6 +37,10 @@ export default function App() {
           <Route path="/grammar/new" element={<GrammarForm />} />
           <Route path="/grammar/:id/edit" element={<GrammarForm />} />
           <Route path="/grammar/:id" element={<GrammarDetail />} />
+          <Route path="/reading" element={<Readings />} />
+          <Route path="/reading/new" element={<ReadingForm />} />
+          <Route path="/reading/:id/edit" element={<ReadingForm />} />
+          <Route path="/reading/:id" element={<ReadingDetail />} />
           <Route path="/review" element={<Review />} />
           <Route path="/settings" element={<Settings />} />
           <Route path="*" element={<Navigate to="/" replace />} />

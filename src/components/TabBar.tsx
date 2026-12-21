@@ -4,12 +4,12 @@ const tabs = [
   { to: '/', label: 'Hôm nay', icon: '今' },
   { to: '/vocab', label: 'Từ vựng', icon: '词' },
   { to: '/review', label: 'Ôn tập', icon: '复' },
-  { to: '/grammar', label: 'Ngữ pháp', icon: '语' },
+  { to: '/grammar', label: 'Ngữ pháp & Đọc', icon: '语' },
   { to: '/settings', label: 'Cài đặt', icon: '设' },
 ]
 
 // Detail pages belong to a tab too.
-const ALSO_ACTIVE: Record<string, string[]> = { '/vocab': ['/word/', '/search'] }
+const ALSO_ACTIVE: Record<string, string[]> = { '/vocab': ['/word/', '/search'], '/grammar': ['/reading'] }
 
 /** Floating pill bar: round icons, the current tab grows into a black pill with its name. */
 export default function TabBar() {

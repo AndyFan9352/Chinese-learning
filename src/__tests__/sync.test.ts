@@ -27,7 +27,7 @@ describe('sync merge', () => {
   it('a deletion on another device removes the word, its card and history', () => {
     const local = tables({ words: [word('u', { source: 'user', updatedAt: 3 })], cards: [card('u', 1)], reviewLogs: [log('l1', 'word:u')] })
     const r = mergeRemote(local, payload({ deleted: [{ type: 'word', id: 'u', at: 4 }] }), [])
-    expect(r.remove).toEqual({ words: ['u'], grammar: [], cards: ['word:u'], reviewLogs: ['l1'] })
+    expect(r.remove).toEqual({ words: ['u'], grammar: [], cards: ['word:u'], reviewLogs: ['l1'], readings: [], readingResults: [] })
     // an edit made after the deletion keeps the word
     const r2 = mergeRemote(tables({ words: [word('u', { source: 'user', updatedAt: 9 })] }), payload({ deleted: [{ type: 'word', id: 'u', at: 4 }] }), [])
     expect(r2.remove.words).toEqual([])

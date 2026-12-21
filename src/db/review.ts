@@ -4,6 +4,7 @@ import { buildQueue, countDay, newGrammarOrder, newWordOrder, type Queue } from 
 import { newCard, schedule, type Grade } from '../lib/srs'
 import { studyDay, studyDayStart } from '../lib/studyDay'
 import { db } from './db'
+import { dayPoints } from '../lib/stats'
 import { getSettings } from './settings'
 import type { DailyStat, ItemType, ReviewLog, SrsCard } from './types'
 
@@ -45,7 +46,7 @@ export async function loadQueue(now = Date.now()): Promise<LoadedQueue> {
     wordsDone: newDone,
     grammarDone: newGrammarDone,
   })
-  return { ...q, newDone, newGrammarDone, reviewsDone, doneToday: stat?.reviews ?? 0, goal: s.dailyGoal }
+  return { ...q, newDone, newGrammarDone, reviewsDone, doneToday: stat ? dayPoints(stat) : 0, goal: s.dailyGoal }
 }
 
 export interface Undo {
@@ -73,8 +74,9 @@ export async function answer(card: SrsCard, grade: Grade, durationMs?: number, n
       day,
       reviews,
       newCards: (stat?.newCards ?? 0) + (card.state === 0 ? 1 : 0),
-      goalMet: (stat?.goalMet ?? false) || reviews >= s.dailyGoal,
+      goalMet: (stat?.goalMet ?? false) || dayPoints({ reviews, readings: stat?.readings }) >= s.dailyGoal,
       frozen: stat?.frozen,
+      readings: stat?.readings,
     })
     undo = { before, logId: log.id, day, stat }
   })

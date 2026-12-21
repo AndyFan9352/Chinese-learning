@@ -116,9 +116,63 @@ export interface DailyStat {
   day: string
   reviews: number
   newCards: number
+  /** Different readings finished that day; each counts READING_POINTS toward the goal. */
+  readings?: number
   /** True when the daily goal was met or a freeze covered the day. */
   goalMet: boolean
   frozen?: boolean
+}
+
+export interface ReadingLine {
+  zh: string
+  pinyin?: string
+  vi?: string
+  /** Dialogue lines: who is speaking. */
+  speaker?: string
+  speakerPinyin?: string
+}
+
+export interface ReadingQuestion {
+  type: 'mc' | 'tf'
+  zh: string
+  vi?: string
+  /** mc only. */
+  options?: string[]
+  /** mc: index of the right option. tf: whether the statement is true. */
+  answer: number | boolean
+}
+
+export interface Reading {
+  id: string
+  hsk?: number
+  /** Position within its level (built-in content). */
+  order?: number
+  /** Chinese title. */
+  title: string
+  /** Vietnamese topic name. */
+  topic: string
+  lines: ReadingLine[]
+  questions: ReadingQuestion[]
+  /** Words worth knowing, by hanzi. */
+  keyWords: string[]
+  /** Grammar point ids used in the text. */
+  grammar: string[]
+  tags: string[]
+  source: 'builtin' | 'user'
+  edited?: boolean
+  createdAt: number
+  updatedAt: number
+}
+
+/** One finished attempt at a reading's questions. */
+export interface ReadingResult {
+  id: string
+  readingId: string
+  /** Study day "YYYY-MM-DD". */
+  day: string
+  doneAt: number
+  correct: number
+  total: number
 }
 
 export interface Settings {
@@ -170,6 +224,8 @@ export interface BackupTables {
   reviewLogs: ReviewLog[]
   dailyStats: DailyStat[]
   settings: SettingRow[]
+  readings: Reading[]
+  readingResults: ReadingResult[]
 }
 
 export interface BackupFile {

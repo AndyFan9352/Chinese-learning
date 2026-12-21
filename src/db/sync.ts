@@ -1,7 +1,7 @@
 // Sync between devices through a secret GitHub gist that belongs to the user.
 //
 // Only the user's own data travels: words/grammar they added, edited or reset,
-// review cards, review history and daily stats. Built-in HSK content is already
+// readings they added, review cards, review history, reading scores and daily stats. Built-in HSK content is already
 // in every copy of the app. Settings stay per device.
 //
 // The token and gist id live in localStorage, never in the database, so they
@@ -9,7 +9,7 @@
 import { db } from './db'
 import { mergeTables } from './merge'
 import { readAllTables, takeSnapshot } from './backup'
-import type { BackupTables, DailyStat, GrammarPoint, ItemType, ReviewLog, SrsCard, Word } from './types'
+import type { BackupTables, DailyStat, GrammarPoint, ItemType, Reading, ReadingResult, ReviewLog, SrsCard, Word } from './types'
 
 export const SYNC_FILE = 'hoc-tieng-trung-sync.json'
 const CONFIG_KEY = 'gistSync'
@@ -25,7 +25,7 @@ export interface SyncConfig {
 }
 
 /** One removed item: its id and when it was removed. */
-export interface Tombstone { type: ItemType; id: string; at: number }
+export interface Tombstone { type: ItemType | 'reading'; id: string; at: number }
 
 export interface SyncPayload {
   app: 'hoc-tieng-trung-sync'
@@ -36,6 +36,9 @@ export interface SyncPayload {
   cards: SrsCard[]
   reviewLogs: ReviewLog[]
   dailyStats: DailyStat[]
+  /** Added in app 3.0; older payloads have none. */
+  readings: Reading[]
+  readingResults: ReadingResult[]
   deleted: Tombstone[]
 }
 
@@ -59,7 +62,7 @@ function localTombstones(): Tombstone[] {
 }
 
 /** Called when the user deletes a word or grammar point, so other devices delete it too. */
-export function recordDeletion(type: ItemType, id: string, at = Date.now()) {
+export function recordDeletion(type: Tombstone['type'], id: string, at = Date.now()) {
   if (typeof localStorage === 'undefined') return
   const list = localTombstones().filter((t) => !(t.type === type && t.id === id))
   list.push({ type, id, at })
@@ -82,6 +85,8 @@ export function buildPayload(t: BackupTables, deleted: Tombstone[], now = Date.n
     cards: t.cards,
     reviewLogs: t.reviewLogs,
     dailyStats: t.dailyStats,
+    readings: (t.readings ?? []).filter(touched),
+    readingResults: t.readingResults ?? [],
     deleted,
   }
 }
@@ -94,6 +99,7 @@ export function parsePayload(text: string): SyncPayload {
     app: 'hoc-tieng-trung-sync', version: 1, updatedAt: p.updatedAt ?? 0,
     words: p.words ?? [], grammar: p.grammar ?? [], cards: p.cards ?? [],
     reviewLogs: p.reviewLogs ?? [], dailyStats: p.dailyStats ?? [], deleted: p.deleted ?? [],
+    readings: p.readings ?? [], readingResults: p.readingResults ?? [],
   }
 }
 
@@ -110,9 +116,9 @@ export function mergeTombstones(a: Tombstone[], b: Tombstone[]): Tombstone[] {
 
 export interface MergeResult {
   /** Rows to write locally (remote versions that won). */
-  put: Pick<BackupTables, 'words' | 'grammar' | 'cards' | 'reviewLogs' | 'dailyStats'>
+  put: Pick<BackupTables, 'words' | 'grammar' | 'cards' | 'reviewLogs' | 'dailyStats' | 'readings' | 'readingResults'>
   /** Local rows to remove because another device deleted them. */
-  remove: { words: string[]; grammar: string[]; cards: string[]; reviewLogs: string[] }
+  remove: { words: string[]; grammar: string[]; cards: string[]; reviewLogs: string[]; readings: string[]; readingResults: string[] }
   deleted: Tombstone[]
   changed: number
 }
@@ -123,29 +129,35 @@ export function mergeRemote(local: BackupTables, remote: SyncPayload, localDelet
   const merged = mergeTables(local, {
     words: remote.words, grammar: remote.grammar, cards: remote.cards,
     reviewLogs: remote.reviewLogs, dailyStats: remote.dailyStats, settings: [],
+    readings: remote.readings ?? [], readingResults: remote.readingResults ?? [],
   })
   // A deletion wins over any edit made before it.
   const gone = new Set<string>()
   for (const t of deleted) {
-    const rows: { id: string; updatedAt: number }[] = t.type === 'word' ? merged.words : merged.grammar
+    const rows: { id: string; updatedAt: number }[] = t.type === 'word' ? merged.words : t.type === 'reading' ? merged.readings : merged.grammar
     const row = rows.find((r) => r.id === t.id)
     if (!row || row.updatedAt <= t.at) gone.add(`${t.type}:${t.id}`)
   }
   const localSet = <T,>(rows: T[]) => new Set(rows)
   const lw = localSet(local.words), lg = localSet(local.grammar), lc = localSet(local.cards)
   const ll = localSet(local.reviewLogs), ld = localSet(local.dailyStats)
+  const lr = localSet(local.readings ?? []), lrr = localSet(local.readingResults ?? [])
   const put = {
     words: merged.words.filter((r) => !lw.has(r) && !gone.has(`word:${r.id}`)),
     grammar: merged.grammar.filter((r) => !lg.has(r) && !gone.has(`grammar:${r.id}`)),
     cards: merged.cards.filter((r) => !lc.has(r) && !gone.has(r.id)),
     reviewLogs: merged.reviewLogs.filter((r) => !ll.has(r) && !gone.has(r.cardId)),
     dailyStats: merged.dailyStats.filter((r) => !ld.has(r) && !sameDay(r, local.dailyStats)),
+    readings: merged.readings.filter((r) => !lr.has(r) && !gone.has(`reading:${r.id}`)),
+    readingResults: merged.readingResults.filter((r) => !lrr.has(r) && !gone.has(`reading:${r.readingId}`)),
   }
   const remove = {
     words: local.words.filter((r) => gone.has(`word:${r.id}`)).map((r) => r.id),
     grammar: local.grammar.filter((r) => gone.has(`grammar:${r.id}`)).map((r) => r.id),
     cards: local.cards.filter((r) => gone.has(r.id)).map((r) => r.id),
     reviewLogs: local.reviewLogs.filter((r) => gone.has(r.cardId)).map((r) => r.id),
+    readings: (local.readings ?? []).filter((r) => gone.has(`reading:${r.id}`)).map((r) => r.id),
+    readingResults: (local.readingResults ?? []).filter((r) => gone.has(`reading:${r.readingId}`)).map((r) => r.id),
   }
   const changed = Object.values(put).reduce((n, a) => n + a.length, 0) + Object.values(remove).reduce((n, a) => n + a.length, 0)
   return { put, remove, deleted, changed }
@@ -153,7 +165,7 @@ export function mergeRemote(local: BackupTables, remote: SyncPayload, localDelet
 
 function sameDay(r: DailyStat, local: DailyStat[]) {
   const l = local.find((x) => x.day === r.day)
-  return !!l && l.reviews === r.reviews && l.newCards === r.newCards && l.goalMet === r.goalMet && !!l.frozen === !!r.frozen
+  return !!l && l.reviews === r.reviews && l.newCards === r.newCards && l.goalMet === r.goalMet && !!l.frozen === !!r.frozen && (l.readings ?? 0) === (r.readings ?? 0)
 }
 
 // ---------- GitHub ----------
@@ -248,7 +260,7 @@ export function syncNow(): Promise<number> {
         deleted = r.deleted
         changed = r.changed
         if (r.changed) {
-          await db.transaction('rw', [db.words, db.grammar, db.cards, db.reviewLogs, db.dailyStats], async () => {
+          await db.transaction('rw', [db.words, db.grammar, db.cards, db.reviewLogs, db.dailyStats, db.readings, db.readingResults], async () => {
             await db.words.bulkPut(r.put.words)
             await db.grammar.bulkPut(r.put.grammar)
             await db.cards.bulkPut(r.put.cards)
@@ -258,6 +270,10 @@ export function syncNow(): Promise<number> {
             await db.grammar.bulkDelete(r.remove.grammar)
             await db.cards.bulkDelete(r.remove.cards)
             await db.reviewLogs.bulkDelete(r.remove.reviewLogs)
+            await db.readings.bulkPut(r.put.readings)
+            await db.readingResults.bulkPut(r.put.readingResults)
+            await db.readings.bulkDelete(r.remove.readings)
+            await db.readingResults.bulkDelete(r.remove.readingResults)
           })
         }
         localStorage.setItem(TOMBSTONE_KEY, JSON.stringify(deleted))

@@ -28,6 +28,7 @@ function combineDay(a: DailyStat, b: DailyStat): DailyStat {
     day: a.day,
     reviews: Math.max(a.reviews, b.reviews),
     newCards: Math.max(a.newCards, b.newCards),
+    readings: Math.max(a.readings ?? 0, b.readings ?? 0) || undefined,
     goalMet: a.goalMet || b.goalMet,
     frozen: a.frozen || b.frozen || undefined,
   }
@@ -53,5 +54,7 @@ export function mergeTables(local: BackupTables, incoming: BackupTables): Backup
     reviewLogs: mergeBy(local.reviewLogs, incoming.reviewLogs, (r) => r.id, (a) => a),
     dailyStats: mergeBy(local.dailyStats, incoming.dailyStats, (r) => r.day, combineDay),
     settings,
+    readings: mergeBy(local.readings ?? [], incoming.readings ?? [], (r) => r.id, newerEdit),
+    readingResults: mergeBy(local.readingResults ?? [], incoming.readingResults ?? [], (r) => r.id, (a) => a),
   }
 }
