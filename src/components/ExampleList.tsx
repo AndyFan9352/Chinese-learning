@@ -16,6 +16,21 @@ function SourceTag({ source }: { source?: string }) {
   )
 }
 
+/** Translations under a sentence: English first, then Vietnamese (Andy's order). */
+export function ExampleTranslations({ e, showSource = true }: { e: Example; showSource?: boolean }) {
+  return (
+    <>
+      {e.en && <p className="text-sm italic text-stone-500 dark:text-slate-400">{e.en}</p>}
+      {(e.vi || (showSource && e.source?.startsWith('tatoeba:'))) && (
+        <p className="text-sm">
+          {e.vi}
+          {showSource && <SourceTag source={e.source} />}
+        </p>
+      )}
+    </>
+  )
+}
+
 export default function ExampleList({ examples }: { examples: Example[] }) {
   if (!examples.length) return <p className="text-sm text-stone-500 dark:text-slate-400">Chưa có câu ví dụ.</p>
   return (
@@ -25,10 +40,7 @@ export default function ExampleList({ examples }: { examples: Example[] }) {
           <div className="min-w-0 flex-1">
           <p className="hanzi text-lg">{e.zh}</p>
           {e.pinyin && <p className="text-sm text-stone-500 dark:text-slate-400">{e.pinyin}</p>}
-          <p className="text-sm">
-            {e.vi ?? <span className="italic text-stone-600 dark:text-slate-300">{e.en}</span>}
-            <SourceTag source={e.source} />
-          </p>
+          <ExampleTranslations e={e} />
           </div>
           <SpeakButton text={e.zh} size="sm" />
         </li>

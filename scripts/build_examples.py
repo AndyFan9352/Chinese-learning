@@ -150,6 +150,9 @@ def main():
         w['examples'] = ex
         total += bool(ex)
         with_vi += any('vi' in e for e in ex)
+    from apply_vi_examples import apply
+    filled, dropped = apply(words)
+    print(f'Vietnamese filled for {filled} examples, {dropped} dropped', file=sys.stderr)
     with open(WORDS, 'w', encoding='utf-8') as f:
         json.dump(words, f, ensure_ascii=False, separators=(',', ':'))
     print(f'{total}/{len(words)} words have examples; {with_vi} include Vietnamese', file=sys.stderr)

@@ -2,6 +2,7 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import MemoryBadge from '../components/MemoryBadge'
 import { ToneHanzi, TonePinyin } from '../components/Pinyin'
+import ExampleList from '../components/ExampleList'
 import SpeakButton, { NoVoiceNote } from '../components/SpeakButton'
 import Stars from '../components/Stars'
 import StrokeOrder from '../components/StrokeOrder'
@@ -126,27 +127,7 @@ export default function WordDetail() {
         )}
 
         <Section title="Câu ví dụ">
-          {w.examples.length ? (
-            <ul className="space-y-2">
-              {w.examples.map((e, i) => (
-                <li key={i} className="flex gap-2 rounded-2xl bg-white/60 p-3.5 dark:bg-white/5">
-                  <div className="min-w-0 flex-1">
-                    <p className="hanzi text-lg">{e.zh}</p>
-                    {e.pinyin && <p className="text-sm text-stone-500 dark:text-slate-400">{e.pinyin}</p>}
-                    <p className="text-sm">
-                      {e.vi ?? <span className="italic">{e.en}</span>}
-                      {e.source?.startsWith('tatoeba:') && (
-                        <a href={`https://tatoeba.org/vi/sentences/show/${e.source.slice(8)}`} target="_blank" rel="noreferrer" className="ml-1 text-[10px] text-stone-400 underline">
-                          Tatoeba
-                        </a>
-                      )}
-                    </p>
-                  </div>
-                  <SpeakButton text={e.zh} size="sm" />
-                </li>
-              ))}
-            </ul>
-          ) : <p className="text-sm text-stone-500">Chưa có câu ví dụ.</p>}
+          <ExampleList examples={w.examples} />
         </Section>
 
         {w.notes && <Section title="Ghi chú"><p className="whitespace-pre-wrap text-sm">{w.notes}</p></Section>}

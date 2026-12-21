@@ -6,6 +6,8 @@ export interface Example {
   pinyin?: string
   vi?: string
   en?: string
+  /** "claude" when the Vietnamese was machine-written rather than from Tatoeba. */
+  viBy?: 'claude'
   /** e.g. "tatoeba:12345" or "user" — kept for attribution. */
   source?: string
 }

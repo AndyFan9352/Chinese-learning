@@ -3,7 +3,7 @@ import { getSettings, setSetting } from './settings'
 import type { GrammarPoint, Word } from './types'
 
 /** Bump when public/data changes so installed apps pick up the new content. */
-export const CONTENT_VERSION = 3
+export const CONTENT_VERSION = 4
 
 type SeedWord = Omit<Word, 'tags' | 'source' | 'createdAt' | 'updatedAt' | 'examples'> & { examples?: Word['examples'] }
 type SeedGrammar = Omit<GrammarPoint, 'tags' | 'source' | 'createdAt' | 'updatedAt'>

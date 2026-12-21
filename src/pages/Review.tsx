@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import PageHeader from '../components/PageHeader'
 import { ToneHanzi, TonePinyin } from '../components/Pinyin'
+import { ExampleTranslations } from '../components/ExampleList'
 import SpeakButton, { NoVoiceNote } from '../components/SpeakButton'
 import { db } from '../db/db'
 import ExerciseView from '../components/ExerciseView'
@@ -231,7 +232,7 @@ export default function Review() {
                       <SpeakButton text={e.zh} size="sm" />
                     </div>
                     {e.pinyin && <p className="text-sm text-stone-500 dark:text-slate-400">{e.pinyin}</p>}
-                    <p className="text-sm">{e.vi ?? e.en}</p>
+                    <ExampleTranslations e={e} showSource={false} />
                   </div>
                 ))}
               </div>
@@ -305,7 +306,7 @@ export default function Review() {
               <div className="mt-4 rounded-2xl bg-white/60 p-3.5 dark:bg-white/5 text-left dark:bg-slate-800/60">
                 <p className="hanzi text-lg">{word.examples[0].zh}</p>
                 <p className="text-sm text-stone-500 dark:text-slate-400">{word.examples[0].pinyin}</p>
-                <p className="text-sm">{word.examples[0].vi ?? word.examples[0].en}</p>
+                <ExampleTranslations e={word.examples[0]} showSource={false} />
               </div>
             )}
             <Link to={`/word/${word.id}`} className="mt-3 inline-block text-sm text-red-600 underline dark:text-red-400">Xem chi tiết từ</Link>
