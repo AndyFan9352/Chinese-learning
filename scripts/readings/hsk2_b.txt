@@ -1,0 +1,321 @@
+# Original HSK 2 readings (topics 30–58), written for this app.
+% 李明 王月 大卫 安娜 小明 小红 小东 小美 小林 小王 玛丽 阿兰 刘 王 张 李 林 小李 文文
+
+@ hsk2-30 | 我不喜欢冬天 | Tôi không thích mùa đông | hsk2-yinwei hsk2-youdianr
+我不喜欢冬天，因为冬天太冷了。 = Tôi không thích mùa đông, vì mùa đông lạnh quá.
+早上起床的时候，我总是不想离开被子。 = Sáng ngủ dậy, tôi lúc nào cũng không muốn rời chăn.
+出门要穿很多衣服，走路很不方便。 = Ra ngoài phải mặc rất nhiều quần áo, đi lại rất bất tiện.
+冬天天黑得很早，下午五点多天就黑了。 = Mùa đông trời tối rất sớm, hơn năm giờ chiều trời đã tối.
+而且我冬天很容易感冒。 = Hơn nữa mùa đông tôi rất dễ bị cảm.
+我希望冬天快点儿过去，春天快点儿来。 = Tôi mong mùa đông mau qua, mùa xuân mau đến.
+? "我"为什么不喜欢冬天？ = Vì sao "tôi" không thích mùa đông? | *太冷了 / 太热了 / 下雨
+? 冬天天黑得很晚。 = Mùa đông trời tối rất muộn. | F
+? "我"希望什么季节快点儿来？ = "Tôi" mong mùa nào mau đến? | *春天 / 夏天 / 秋天
+
+@ hsk2-31 | 我的新朋友 | Người bạn mới của tôi | hsk2-shi-de hsk2-guo
+我的新朋友叫玛丽，她是从法国来的。 = Bạn mới của tôi tên là Mary, cô ấy đến từ Pháp.
+我们是在汉语课上认识的。 = Chúng tôi quen nhau trong lớp học tiếng Trung.
+玛丽以前学过两年汉语，她说得比我好。 = Mary trước đây đã học tiếng Trung hai năm, cô ấy nói giỏi hơn tôi.
+她很喜欢越南，去过河内和会安。 = Cô ấy rất thích Việt Nam, đã từng đến Hà Nội và Hội An.
+上个周末，我请她来我家吃越南菜。 = Cuối tuần trước, tôi mời cô ấy đến nhà ăn món Việt.
+她说越南菜又新鲜又好吃，下次还想来。 = Cô ấy nói món Việt vừa tươi vừa ngon, lần sau còn muốn đến.
+? 玛丽是哪国人？ = Mary là người nước nào? | *法国人 / 美国人 / 英国人
+? 她们是在哪儿认识的？ = Họ quen nhau ở đâu? | *汉语课上 / 飞机上 / 公园里
+? 玛丽没去过越南。 = Mary chưa từng đến Việt Nam. | F
+
+@ hsk2-32 | 我的同屋 | Bạn cùng phòng của tôi | hsk2-de-complement hsk2-bi
+我的同屋叫大卫，他是英国人，比我大两岁。 = Bạn cùng phòng của tôi tên là Đại Vệ, anh ấy là người Anh, lớn hơn tôi hai tuổi.
+他个子很高，篮球打得非常好。 = Anh ấy rất cao, chơi bóng rổ cực giỏi.
+大卫每天起得很早，做饭也做得很好。 = Đại Vệ ngày nào cũng dậy rất sớm, nấu ăn cũng rất ngon.
+但是他有一个问题：房间不太干净。 = Nhưng anh ấy có một vấn đề: phòng không sạch lắm.
+他的衣服和书常常放在床上、桌子上。 = Quần áo và sách của anh ấy thường để trên giường, trên bàn.
+我们说好了，每个星期六一起打扫房间。 = Chúng tôi đã thống nhất, thứ Bảy hằng tuần cùng dọn phòng.
+? 大卫比"我"大几岁？ = Đại Vệ lớn hơn "tôi" mấy tuổi? | *两岁 / 一岁 / 三岁
+? 大卫有什么问题？ = Đại Vệ có vấn đề gì? | *房间不太干净 / 起得很晚 / 不会做饭
+? 他们每个星期天一起打扫房间。 = Chủ nhật hằng tuần họ cùng dọn phòng. | F
+
+@ hsk2-33 | 什么是幸福 | Thế nào là hạnh phúc | hsk2-suiran hsk2-gei-dui-gen
+每个人对幸福的看法都不一样。 = Mỗi người có cách nhìn khác nhau về hạnh phúc.
+有的人觉得有很多钱就是幸福。 = Có người cho rằng có nhiều tiền là hạnh phúc.
+有的人觉得身体健康最幸福。 = Có người thấy sức khỏe là hạnh phúc nhất.
+对我来说，幸福很简单：下班回家，和家人一起吃晚饭，聊聊天。 = Đối với tôi, hạnh phúc rất đơn giản: tan làm về nhà, cùng gia đình ăn tối, trò chuyện.
+虽然我们家不是很有钱，但是大家都很快乐。 = Tuy nhà tôi không giàu lắm, nhưng mọi người đều rất vui vẻ.
+你觉得什么是幸福？ = Bạn thấy hạnh phúc là gì?
+? 对"我"来说，幸福是什么？ = Với "tôi", hạnh phúc là gì? | *和家人一起吃饭聊天 / 有很多钱 / 去旅游
+? "我"家很有钱。 = Nhà "tôi" rất giàu. | F
+? 每个人对幸福的看法都一样。 = Mọi người đều có cách nhìn giống nhau về hạnh phúc. | F
+
+@ hsk2-34 | 我的姐姐 | Chị gái của tôi | hsk2-bi hsk2-de-complement
+我姐姐比我大五岁，她是一名护士。 = Chị gái tôi lớn hơn tôi năm tuổi, chị là y tá.
+她工作非常忙，有时候晚上也要去医院上班。 = Công việc của chị rất bận, có lúc buổi tối cũng phải đến bệnh viện làm việc.
+姐姐对病人很好，病人们都很喜欢她。 = Chị đối xử với bệnh nhân rất tốt, bệnh nhân đều rất quý chị.
+她唱歌唱得很好听，还会弹钢琴。 = Chị hát rất hay, còn biết chơi đàn piano.
+我小时候，姐姐常常帮我做作业。 = Hồi nhỏ, chị thường giúp tôi làm bài tập.
+姐姐下个月就要结婚了，我真为她高兴！ = Tháng sau chị sẽ kết hôn rồi, tôi thật mừng cho chị!
+? 姐姐做什么工作？ = Chị gái làm nghề gì? | *护士 / 医生 / 老师
+? 姐姐比"我"大几岁？ = Chị gái lớn hơn "tôi" mấy tuổi? | *五岁 / 三岁 / 两岁
+? 姐姐已经结婚了。 = Chị gái đã kết hôn rồi. | F
+
+@ hsk2-35 | 我的同学 | Bạn cùng lớp của tôi | hsk2-zui-geng hsk2-yibian
+我们班有一个同学叫小李，他是班里最聪明的学生。 = Lớp tôi có một bạn tên Tiểu Lý, cậu ấy là học sinh thông minh nhất lớp.
+他的数学特别好，每次考试都是第一名。 = Môn toán của cậu ấy đặc biệt giỏi, lần thi nào cũng đứng nhất.
+可是小李不太喜欢运动。 = Nhưng Tiểu Lý không thích vận động lắm.
+下课的时候，他总是一边听音乐一边看书。 = Giờ ra chơi, cậu ấy lúc nào cũng vừa nghe nhạc vừa đọc sách.
+我数学不好，小李常常帮我。 = Tôi kém toán, Tiểu Lý thường giúp tôi.
+我教他踢足球，现在他也越来越喜欢运动了。 = Tôi dạy cậu ấy đá bóng, giờ cậu ấy cũng ngày càng thích vận động.
+? 小李哪门课特别好？ = Tiểu Lý giỏi đặc biệt môn nào? | *数学 / 英语 / 体育
+? 下课的时候小李常常做什么？ = Giờ ra chơi Tiểu Lý thường làm gì? | *听音乐看书 / 踢足球 / 睡觉
+? 小李现在还是不喜欢运动。 = Tiểu Lý bây giờ vẫn không thích vận động. | F
+
+@ hsk2-36 | 圣诞节 | Lễ Giáng Sinh | hsk2-yao-le hsk2-gei-dui-gen
+十二月二十五号是圣诞节。 = Ngày 25 tháng 12 là lễ Giáng Sinh.
+圣诞节快要到了，商店里到处都是圣诞树和彩灯。 = Giáng Sinh sắp đến rồi, trong cửa hàng đâu đâu cũng là cây thông Noel và đèn màu.
+在越南，很多年轻人圣诞节晚上去教堂附近看热闹。 = Ở Việt Nam, nhiều bạn trẻ tối Giáng Sinh đến gần nhà thờ xem không khí náo nhiệt.
+孩子们最高兴，因为可以收到礼物。 = Trẻ em vui nhất, vì được nhận quà.
+今年我给妹妹买了一个大玩具熊，她一定会很喜欢。 = Năm nay tôi mua cho em gái một con gấu bông to, chắc chắn em sẽ rất thích.
+? 圣诞节是几月几号？ = Giáng Sinh là ngày nào? | *十二月二十五号 / 十二月二十四号 / 一月一号
+? 为什么孩子们最高兴？ = Vì sao trẻ em vui nhất? | *可以收到礼物 / 不用上学 / 可以吃蛋糕
+? "我"给妹妹买了一本书。 = "Tôi" mua cho em gái một cuốn sách. | F
+
+@ hsk2-37 | 好心情和坏心情 | Tâm trạng tốt và tâm trạng xấu | hsk2-ruguo hsk2-yinwei
+每个人都有心情好和心情不好的时候。 = Ai cũng có lúc tâm trạng tốt và lúc tâm trạng không tốt.
+心情好的时候，我觉得天特别蓝，饭也特别好吃。 = Khi tâm trạng tốt, tôi thấy trời đặc biệt xanh, cơm cũng đặc biệt ngon.
+心情不好的时候，做什么都没意思。 = Khi tâm trạng không tốt, làm gì cũng chán.
+如果我心情不好，我就去跑步或者听音乐。 = Nếu tâm trạng không tốt, tôi sẽ đi chạy bộ hoặc nghe nhạc.
+有时候我也给好朋友打电话，跟她说说。 = Có lúc tôi cũng gọi điện cho bạn thân, nói chuyện với cô ấy.
+说完以后，心情就好多了。 = Nói xong, tâm trạng sẽ tốt hơn nhiều.
+? 心情好的时候，"我"觉得饭怎么样？ = Khi tâm trạng tốt, "tôi" thấy cơm thế nào? | *特别好吃 / 没意思 / 不好吃
+? 心情不好的时候"我"做什么？ = Khi tâm trạng không tốt "tôi" làm gì? | *跑步或者听音乐 / 睡觉 / 吃东西
+? 跟朋友说完以后，心情更不好了。 = Nói chuyện với bạn xong, tâm trạng càng tệ hơn. | F
+
+@ hsk2-38 | 什么最重要 | Điều gì là quan trọng nhất | hsk2-zui-geng hsk2-chule
+老师问我们："你们觉得什么最重要？" = Cô giáo hỏi chúng tôi: "Các em thấy điều gì quan trọng nhất?"
+小东说："钱最重要，有钱可以买很多东西。" = Tiểu Đông nói: "Tiền quan trọng nhất, có tiền có thể mua nhiều thứ."
+小红说："我觉得朋友最重要。" = Tiểu Hồng nói: "Em thấy bạn bè quan trọng nhất."
+我说："除了家人以外，身体健康最重要。" = Tôi nói: "Ngoài gia đình ra, sức khỏe là quan trọng nhất."
+老师笑着说："大家说得都对。但是没有健康，别的都没有用。" = Cô giáo cười nói: "Các em nói đều đúng. Nhưng không có sức khỏe thì những thứ khác đều vô ích."
+? 小东觉得什么最重要？ = Tiểu Đông thấy điều gì quan trọng nhất? | *钱 / 朋友 / 健康
+? 小红觉得朋友最重要。 = Tiểu Hồng thấy bạn bè quan trọng nhất. | T
+? 老师觉得没有什么，别的都没有用？ = Cô giáo cho rằng không có gì thì những thứ khác vô ích? | *健康 / 钱 / 朋友
+
+@ hsk2-39 | 我为什么学汉语 | Tại sao tôi học tiếng Trung | hsk2-yinwei hsk2-chule
+我学汉语已经两年了。 = Tôi học tiếng Trung đã được hai năm rồi.
+我学汉语，是因为我在一家中国公司工作。 = Tôi học tiếng Trung là vì tôi làm việc ở một công ty Trung Quốc.
+除了工作以外，我还很喜欢中国文化。 = Ngoài công việc ra, tôi còn rất thích văn hóa Trung Quốc.
+我喜欢看中国电视剧，也喜欢读中国的诗。 = Tôi thích xem phim truyền hình Trung Quốc, cũng thích đọc thơ Trung Quốc.
+越南语和汉语有很多词的发音很像，所以学起来不太难。 = Tiếng Việt và tiếng Trung có nhiều từ phát âm rất giống nhau, nên học không khó lắm.
+我希望以后能当翻译。 = Tôi mong sau này có thể làm phiên dịch.
+? "我"学汉语多长时间了？ = "Tôi" học tiếng Trung bao lâu rồi? | *两年 / 一年 / 三年
+? 为什么"我"觉得汉语不太难？ = Vì sao "tôi" thấy tiếng Trung không khó lắm? | *很多词的发音很像 / 老师很好 / 每天都学
+? "我"以后想当老师。 = Sau này "tôi" muốn làm giáo viên. | F
+
+@ hsk2-40 | 看电影 | Đi xem phim | hsk2-yijing hsk2-jiu-cai
+王月: 电影几点开始？ = Phim mấy giờ bắt đầu?
+李明: 七点半。现在已经七点十分了，我们快走吧！ = Bảy rưỡi. Bây giờ đã bảy giờ mười rồi, chúng mình đi nhanh thôi!
+王月: 你买票了吗？ = Bạn mua vé chưa?
+李明: 昨天就在网上买好了，第五排的。 = Hôm qua mua trên mạng rồi, hàng thứ năm.
+王月: 太好了！我们要不要买点儿喝的？ = Tuyệt quá! Chúng mình có mua chút đồ uống không?
+李明: 买两杯可乐吧。 = Mua hai cốc Coca nhé.
+王月: 电影真好看！我还想再看一次。 = Phim hay thật! Mình còn muốn xem lại lần nữa.
+? 电影几点开始？ = Phim mấy giờ bắt đầu? | *七点半 / 七点十分 / 八点
+? 李明什么时候买的票？ = Lý Minh mua vé khi nào? | *昨天 / 今天 / 上个星期
+? 王月觉得电影不好看。 = Vương Nguyệt thấy phim không hay. | F
+
+@ hsk2-41 | 自我介绍 | Giới thiệu bản thân | hsk2-shi-de hsk2-duration
+大家好！我叫文文，今年二十三岁。 = Chào mọi người! Tôi tên là Văn Văn, năm nay hai mươi ba tuổi.
+我是去年大学毕业的，学的是经济。 = Tôi tốt nghiệp đại học năm ngoái, học ngành kinh tế.
+现在我在一家银行工作，已经工作一年了。 = Hiện tôi làm việc ở một ngân hàng, đã làm được một năm rồi.
+我性格比较开朗，喜欢交朋友。 = Tính tôi khá cởi mở, thích kết bạn.
+我的爱好是旅游和拍照，去过很多地方。 = Sở thích của tôi là du lịch và chụp ảnh, đã đi nhiều nơi.
+很高兴认识大家，希望以后我们能成为好朋友！ = Rất vui được làm quen với mọi người, mong sau này chúng ta có thể trở thành bạn tốt!
+? 文文学的是什么？ = Văn Văn học ngành gì? | *经济 / 汉语 / 数学
+? 文文在哪儿工作？ = Văn Văn làm việc ở đâu? | *银行 / 学校 / 医院
+? 文文是今年大学毕业的。 = Văn Văn tốt nghiệp đại học năm nay. | F
+
+@ hsk2-42 | 我的家 | Giới thiệu về ngôi nhà của mình | hsk2-zhe hsk2-li
+我家在一个小区里，离地铁站很近。 = Nhà tôi ở trong một khu chung cư, rất gần ga tàu điện ngầm.
+我们住在十二楼，有三个房间和一个大阳台。 = Chúng tôi ở tầng mười hai, có ba phòng và một ban công lớn.
+阳台上放着很多花，都是妈妈种的。 = Trên ban công đặt rất nhiều hoa, đều do mẹ trồng.
+客厅的墙上挂着一张全家人的照片。 = Trên tường phòng khách treo một bức ảnh cả gia đình.
+从窗户可以看到外面的公园和小河。 = Từ cửa sổ có thể nhìn thấy công viên và con sông nhỏ bên ngoài.
+虽然房子不大，但是我觉得很温暖。 = Tuy nhà không rộng, nhưng tôi thấy rất ấm áp.
+? "我"家住在几楼？ = Nhà "tôi" ở tầng mấy? | *十二楼 / 二楼 / 十楼
+? 阳台上的花是谁种的？ = Hoa trên ban công do ai trồng? | *妈妈 / 爸爸 / "我"
+? 客厅的墙上挂着什么？ = Trên tường phòng khách treo gì? | *全家人的照片 / 一张地图 / 一个电视
+
+@ hsk2-43 | 我的周末 | Ngày cuối tuần của tôi | hsk2-xian-zai hsk2-de-complement
+这个周末我过得很充实。 = Cuối tuần này tôi sống rất trọn vẹn.
+星期六早上，我先去游泳，然后去超市买菜。 = Sáng thứ Bảy, tôi đi bơi trước, sau đó đi siêu thị mua thức ăn.
+下午我在家做了一个蛋糕，做得还不错。 = Buổi chiều tôi ở nhà làm một chiếc bánh, làm cũng khá ngon.
+星期天我和朋友去书店买了两本书。 = Chủ nhật tôi cùng bạn đi hiệu sách mua hai cuốn sách.
+晚上我们去吃了越南米粉。 = Buổi tối chúng tôi đi ăn phở Việt Nam.
+周末很快就过去了，明天又要上班了。 = Cuối tuần trôi qua rất nhanh, ngày mai lại phải đi làm rồi.
+? 星期六早上"我"先做什么？ = Sáng thứ Bảy "tôi" làm gì trước? | *游泳 / 买菜 / 做蛋糕
+? 星期天"我"买了几本书？ = Chủ nhật "tôi" mua mấy cuốn sách? | *两本 / 一本 / 三本
+? "我"做的蛋糕很不好吃。 = Bánh "tôi" làm rất dở. | F
+
+@ hsk2-44 | 我爱读书 | Tôi thích đọc sách | hsk2-duration hsk2-yuelaiyue
+我从小就喜欢读书。 = Tôi thích đọc sách từ nhỏ.
+我每天晚上睡觉以前都要读半个小时书。 = Tối nào trước khi ngủ tôi cũng đọc sách nửa tiếng.
+我最喜欢读小说和历史书。 = Tôi thích đọc tiểu thuyết và sách lịch sử nhất.
+读书可以让我知道很多新东西，也让我更安静。 = Đọc sách giúp tôi biết nhiều điều mới, cũng giúp tôi điềm tĩnh hơn.
+现在我也开始读中文书了，虽然很慢，但是越来越有意思。 = Bây giờ tôi cũng bắt đầu đọc sách tiếng Trung, tuy rất chậm nhưng ngày càng thú vị.
+今年我想读完二十本书。 = Năm nay tôi muốn đọc xong hai mươi cuốn sách.
+? "我"每天晚上读多长时间书？ = Mỗi tối "tôi" đọc sách bao lâu? | *半个小时 / 一个小时 / 二十分钟
+? "我"最喜欢读什么书？ = "Tôi" thích đọc sách gì nhất? | *小说和历史书 / 中文书 / 数学书
+? "我"读中文书读得很快。 = "Tôi" đọc sách tiếng Trung rất nhanh. | F
+
+@ hsk2-45 | 我的新家 | Nhà mới của tôi | hsk2-yijing hsk2-bi
+上个月我们搬家了。 = Tháng trước chúng tôi chuyển nhà.
+新家比以前的家大多了，有四个房间。 = Nhà mới rộng hơn nhà cũ nhiều, có bốn phòng.
+我终于有了自己的房间！ = Cuối cùng tôi cũng có phòng riêng!
+新家离我的学校有点儿远，坐车要半个小时。 = Nhà mới hơi xa trường tôi, đi xe mất nửa tiếng.
+可是附近有一个很大的公园，我每天晚上都去散步。 = Nhưng gần đó có một công viên rất lớn, tối nào tôi cũng đi dạo.
+我已经认识了很多新邻居，他们都很友好。 = Tôi đã quen nhiều hàng xóm mới, họ đều rất thân thiện.
+? 新家有几个房间？ = Nhà mới có mấy phòng? | *四个 / 三个 / 两个
+? 新家离学校很近。 = Nhà mới rất gần trường. | F
+? 新家附近有什么？ = Gần nhà mới có gì? | *公园 / 超市 / 医院
+
+@ hsk2-46 | 我的爱好 | Sở thích của tôi | hsk2-duration hsk2-de-complement
+我的爱好是画画儿。 = Sở thích của tôi là vẽ tranh.
+我画了八年了，最喜欢画花和小动物。 = Tôi vẽ được tám năm rồi, thích vẽ hoa và con vật nhỏ nhất.
+周末的时候，我常常去公园画画儿，一画就是一个下午。 = Cuối tuần, tôi thường ra công viên vẽ, vẽ một mạch hết cả buổi chiều.
+去年我的一张画儿在学校比赛中得了第二名。 = Năm ngoái một bức tranh của tôi đạt giải nhì trong cuộc thi của trường.
+我觉得画画儿的时候，我最快乐，也最放松。 = Tôi thấy lúc vẽ tranh là lúc tôi vui nhất, cũng thư giãn nhất.
+? "我"画画儿多少年了？ = "Tôi" vẽ tranh bao nhiêu năm rồi? | *八年 / 两年 / 十年
+? "我"最喜欢画什么？ = "Tôi" thích vẽ gì nhất? | *花和小动物 / 人 / 房子
+? "我"的画儿在比赛中得了第一名。 = Tranh của "tôi" đạt giải nhất trong cuộc thi. | F
+
+@ hsk2-47 | 我的家乡 | Quê hương tôi | hsk2-li hsk2-you-you
+我的家乡在越南中部的一个小城市，离海很近。 = Quê tôi ở một thành phố nhỏ miền Trung Việt Nam, rất gần biển.
+那里的人又热情又友好。 = Người ở đó vừa nhiệt tình vừa thân thiện.
+家乡的海水很蓝，沙子很白，夏天有很多人去游泳。 = Nước biển ở quê rất xanh, cát rất trắng, mùa hè có nhiều người đi tắm biển.
+那里的海鲜又新鲜又便宜。 = Hải sản ở đó vừa tươi vừa rẻ.
+我现在在河内工作，离家乡很远，一年只能回去一两次。 = Bây giờ tôi làm việc ở Hà Nội, rất xa quê, mỗi năm chỉ về được một hai lần.
+我常常想念我的家乡。 = Tôi thường nhớ quê hương.
+? "我"的家乡在哪儿？ = Quê "tôi" ở đâu? | *越南中部 / 越南北部 / 河内
+? 家乡的海鲜怎么样？ = Hải sản ở quê thế nào? | *又新鲜又便宜 / 很贵 / 不新鲜
+? "我"每个月都回家乡。 = Tháng nào "tôi" cũng về quê. | F
+
+@ hsk2-48 | 我喜欢冬天 | Tôi thích mùa đông | hsk2-suiran hsk2-yibian
+很多人不喜欢冬天，可是我很喜欢。 = Nhiều người không thích mùa đông, nhưng tôi rất thích.
+虽然冬天很冷，但是可以穿漂亮的大衣。 = Tuy mùa đông rất lạnh nhưng có thể mặc áo khoác đẹp.
+冬天的晚上，我喜欢一边喝热茶一边看书。 = Buổi tối mùa đông, tôi thích vừa uống trà nóng vừa đọc sách.
+下雪的时候，外面白白的，非常漂亮。 = Lúc có tuyết, bên ngoài trắng xóa, cực kỳ đẹp.
+我和弟弟在雪地里堆雪人、玩儿雪。 = Tôi và em trai đắp người tuyết, chơi tuyết trên nền tuyết.
+冬天还有新年和春节，大家都很开心。 = Mùa đông còn có năm mới và Tết, mọi người đều rất vui.
+? 冬天的晚上"我"喜欢做什么？ = Buổi tối mùa đông "tôi" thích làm gì? | *喝热茶看书 / 看电视 / 出去玩儿
+? 下雪的时候"我"和谁堆雪人？ = Lúc có tuyết "tôi" đắp người tuyết với ai? | *弟弟 / 妹妹 / 朋友
+? "我"不喜欢冬天。 = "Tôi" không thích mùa đông. | F
+
+@ hsk2-49 | 做客 | Làm khách | hsk2-bie hsk2-gei-dui-gen
+小林: 欢迎欢迎！快请进！ = Hoan nghênh! Mời vào nhanh!
+大卫: 谢谢！这是我给你们买的水果。 = Cảm ơn! Đây là hoa quả tôi mua cho mọi người.
+小林: 你太客气了！请坐，喝茶还是喝咖啡？ = Anh khách sáo quá! Mời ngồi, uống trà hay cà phê?
+大卫: 喝茶吧。你家真漂亮！ = Trà nhé. Nhà cậu đẹp thật!
+小林: 哪里哪里。饭做好了，我们吃饭吧。 = Đâu có đâu. Cơm nấu xong rồi, chúng ta ăn cơm thôi.
+大卫: 这些菜都是你做的吗？太好吃了！ = Những món này đều do cậu nấu à? Ngon quá!
+小林: 喜欢就多吃点儿，别客气！ = Thích thì ăn nhiều vào, đừng khách sáo!
+? 大卫给小林带了什么？ = Đại Vệ mang gì cho Tiểu Lâm? | *水果 / 花 / 蛋糕
+? 大卫想喝咖啡。 = Đại Vệ muốn uống cà phê. | F
+? 菜是谁做的？ = Món ăn do ai nấu? | *小林 / 大卫 / 饭馆
+
+@ hsk2-50 | 宿舍 | Ký túc xá | hsk2-zhe hsk2-chule
+我住在学校的宿舍，我们的宿舍在六楼。 = Tôi ở ký túc xá của trường, phòng chúng tôi ở tầng sáu.
+一个房间住四个人，每个人有一张床和一张桌子。 = Một phòng ở bốn người, mỗi người có một giường và một bàn.
+除了我以外，还有两个越南同学和一个泰国同学。 = Ngoài tôi ra, còn có hai bạn Việt Nam và một bạn Thái Lan.
+门上贴着我们四个人的名字。 = Trên cửa dán tên của bốn người chúng tôi.
+宿舍楼下有洗衣房和小超市，很方便。 = Dưới ký túc xá có phòng giặt và siêu thị nhỏ, rất tiện.
+晚上十一点以后宿舍要关门，不能太晚回来。 = Sau mười một giờ tối ký túc xá đóng cửa, không được về quá muộn.
+? 一个房间住几个人？ = Một phòng ở mấy người? | *四个 / 两个 / 六个
+? 宿舍楼下有什么？ = Dưới ký túc xá có gì? | *洗衣房和小超市 / 饭馆 / 图书馆
+? 宿舍晚上十二点关门。 = Ký túc xá đóng cửa lúc mười hai giờ đêm. | F
+
+@ hsk2-51 | 上班迟到了 | Đi làm muộn | hsk2-jiu-cai hsk2-yinwei
+今天我上班迟到了半个小时。 = Hôm nay tôi đi làm muộn nửa tiếng.
+因为昨天晚上加班，所以我十二点才睡觉。 = Vì tối qua tăng ca nên mười hai giờ tôi mới đi ngủ.
+早上我七点半才起床，比平时晚了一个小时。 = Sáng nay bảy rưỡi tôi mới dậy, muộn hơn mọi ngày một tiếng.
+路上又下雨又堵车，我九点半才到公司。 = Trên đường vừa mưa vừa tắc, chín rưỡi tôi mới đến công ty.
+经理没有生气，他说："昨天你辛苦了。" = Giám đốc không giận, ông nói: "Hôm qua cậu vất vả rồi."
+但是我决定以后要早点儿出门。 = Nhưng tôi quyết định sau này phải ra khỏi nhà sớm hơn.
+? "我"迟到了多长时间？ = "Tôi" đến muộn bao lâu? | *半个小时 / 一个小时 / 十分钟
+? "我"昨天晚上为什么睡得晚？ = Vì sao tối qua "tôi" ngủ muộn? | *加班 / 看电视 / 玩儿手机
+? 经理很生气。 = Giám đốc rất giận. | F
+
+@ hsk2-52 | 坏习惯 | Nói về thói quen xấu | hsk2-yuelaiyue hsk2-bie
+我有一个坏习惯：睡觉以前总是玩儿手机。 = Tôi có một thói quen xấu: trước khi ngủ lúc nào cũng chơi điện thoại.
+我常常想"再看五分钟"，结果一看就是一个小时。 = Tôi thường nghĩ "xem thêm năm phút nữa", kết quả là xem một mạch một tiếng.
+睡得越来越晚，第二天上班总是很累。 = Ngủ ngày càng muộn, hôm sau đi làm lúc nào cũng mệt.
+我的眼睛也越来越不舒服。 = Mắt tôi cũng ngày càng khó chịu.
+现在我晚上十点就把手机放在客厅里，别带进房间。 = Bây giờ mười giờ tối tôi để điện thoại ở phòng khách, không mang vào phòng.
+一个星期以后，我睡得比以前好多了。 = Một tuần sau, tôi ngủ ngon hơn trước nhiều.
+? "我"有什么坏习惯？ = "Tôi" có thói quen xấu gì? | *睡觉以前玩儿手机 / 不吃早饭 / 不运动
+? 现在"我"晚上十点把手机放在哪儿？ = Bây giờ mười giờ tối "tôi" để điện thoại ở đâu? | *客厅 / 房间 / 公司
+? 一个星期以后，"我"睡得更不好了。 = Một tuần sau, "tôi" ngủ càng tệ hơn. | F
+
+@ hsk2-53 | 爬山 | Leo núi | hsk2-result-comp hsk2-direction-comp
+上个星期六，我和同事们一起去爬山。 = Thứ Bảy tuần trước, tôi cùng đồng nghiệp đi leo núi.
+我们早上七点出发，八点到了山下。 = Chúng tôi xuất phát lúc bảy giờ sáng, tám giờ đến chân núi.
+山很高，我们爬了三个小时才爬上去。 = Núi rất cao, chúng tôi leo ba tiếng mới lên được.
+山上的空气很新鲜，可以看到远处的城市。 = Không khí trên núi rất trong lành, có thể nhìn thấy thành phố ở xa.
+我们在山上吃了午饭，拍了很多照片。 = Chúng tôi ăn trưa trên núi, chụp rất nhiều ảnh.
+下山的时候我累极了，但是心情特别好。 = Lúc xuống núi tôi mệt rã rời, nhưng tâm trạng đặc biệt tốt.
+? 他们几点到山下？ = Họ đến chân núi lúc mấy giờ? | *八点 / 七点 / 九点
+? 他们爬了多长时间才爬上去？ = Họ leo bao lâu mới lên được? | *三个小时 / 一个小时 / 两个小时
+? 山上的空气不好。 = Không khí trên núi không tốt. | F
+
+@ hsk2-54 | 吃蛋糕 | Ăn bánh ngọt | hsk2-bie hsk2-youdianr
+妹妹: 妈妈，我可以吃一块蛋糕吗？ = Mẹ ơi, con ăn một miếng bánh được không?
+妈妈: 快吃饭了，别吃蛋糕了。 = Sắp ăn cơm rồi, đừng ăn bánh nữa.
+妹妹: 就吃一小块，好吗？我有点儿饿。 = Chỉ ăn một miếng nhỏ thôi được không ạ? Con hơi đói.
+妈妈: 吃饭以后再吃吧，蛋糕太甜，吃多了对牙不好。 = Ăn cơm xong rồi hãy ăn, bánh ngọt quá, ăn nhiều không tốt cho răng.
+妹妹: 好吧。那我先帮你准备碗和筷子。 = Thôi được ạ. Vậy con giúp mẹ chuẩn bị bát đũa trước.
+妈妈: 真乖！吃完饭给你吃两块。 = Ngoan quá! Ăn cơm xong cho con ăn hai miếng.
+? 妈妈为什么不让妹妹吃蛋糕？ = Vì sao mẹ không cho em gái ăn bánh? | *快吃饭了 / 蛋糕不好吃 / 妹妹不饿
+? 吃完饭妹妹可以吃几块蛋糕？ = Ăn cơm xong em gái được ăn mấy miếng bánh? | *两块 / 一块 / 三块
+? 妹妹帮妈妈准备碗和筷子。 = Em gái giúp mẹ chuẩn bị bát đũa. | T
+
+@ hsk2-55 | 颜色 | Các loại màu sắc | hsk2-zui-geng hsk2-gei-dui-gen
+世界上有很多颜色：红色、黄色、蓝色、绿色、白色、黑色…… = Thế giới có rất nhiều màu sắc: đỏ, vàng, xanh lam, xanh lá, trắng, đen...
+不同的颜色给人不同的感觉。 = Những màu khác nhau mang lại cảm giác khác nhau.
+在中国，红色是最受欢迎的颜色，意思是快乐和好运。 = Ở Trung Quốc, màu đỏ là màu được yêu thích nhất, mang ý nghĩa vui vẻ và may mắn.
+过年和结婚的时候，人们都喜欢用红色。 = Ngày Tết và đám cưới, người ta đều thích dùng màu đỏ.
+绿色让人觉得舒服，蓝色让人觉得安静。 = Màu xanh lá khiến người ta thấy dễ chịu, màu xanh lam khiến người ta thấy yên bình.
+我最喜欢蓝色，因为它像天空和大海。 = Tôi thích màu xanh lam nhất, vì nó giống bầu trời và biển cả.
+? 在中国，最受欢迎的颜色是什么？ = Ở Trung Quốc, màu được yêu thích nhất là gì? | *红色 / 黄色 / 蓝色
+? 什么颜色让人觉得安静？ = Màu nào khiến người ta thấy yên bình? | *蓝色 / 红色 / 绿色
+? "我"最喜欢绿色。 = "Tôi" thích màu xanh lá nhất. | F
+
+@ hsk2-56 | 该起床了 | Đến giờ dậy rồi | hsk2-yijing hsk2-yao-le
+妈妈: 小明，该起床了！已经七点了！ = Tiểu Minh, đến giờ dậy rồi! Đã bảy giờ rồi!
+小明: 妈妈，我再睡五分钟。 = Mẹ ơi, con ngủ thêm năm phút nữa.
+妈妈: 你昨天也这么说，结果迟到了。 = Hôm qua con cũng nói thế, kết quả là đến muộn.
+小明: 今天是星期六，不用上学！ = Hôm nay là thứ Bảy, không phải đi học!
+妈妈: 可是你八点要上钢琴课，快要来不及了。 = Nhưng tám giờ con có lớp piano, sắp không kịp rồi.
+小明: 啊，我忘了！我马上起来！ = Á, con quên mất! Con dậy ngay!
+? 现在几点？ = Bây giờ là mấy giờ? | *七点 / 八点 / 七点五分
+? 小明今天要上什么课？ = Hôm nay Tiểu Minh phải học lớp gì? | *钢琴课 / 汉语课 / 数学课
+? 今天小明要去学校。 = Hôm nay Tiểu Minh phải đến trường. | F
+
+@ hsk2-57 | 周末去哪儿 | Ngày cuối tuần của tôi | hsk2-ruguo hsk1-haishi
+小红: 这个周末你有什么打算？ = Cuối tuần này cậu có dự định gì?
+小东: 如果天气好，我就去海边游泳。 = Nếu trời đẹp, tớ sẽ ra biển bơi.
+小红: 天气预报说周六会下雨。 = Dự báo thời tiết nói thứ Bảy sẽ mưa.
+小东: 那我就在家看电影。你呢？ = Vậy tớ sẽ ở nhà xem phim. Còn cậu?
+小红: 我要去图书馆借书，然后去看奶奶。 = Tớ đi thư viện mượn sách, sau đó đi thăm bà.
+小东: 周日天气好的话，我们一起去公园骑自行车，怎么样？ = Nếu Chủ nhật trời đẹp, chúng mình cùng đi công viên đạp xe nhé?
+小红: 好主意！ = Ý hay đấy!
+? 如果天气好，小东想做什么？ = Nếu trời đẹp, Tiểu Đông muốn làm gì? | *去海边游泳 / 看电影 / 去图书馆
+? 周六天气怎么样？ = Thời tiết thứ Bảy thế nào? | *会下雨 / 很好 / 很冷
+? 小红要去看爷爷。 = Tiểu Hồng đi thăm ông. | F
+
+@ hsk2-58 | 参加婚礼 | Tham dự hôn lễ | hsk2-guo hsk2-de-complement
+上个星期天，我参加了同事的婚礼。 = Chủ nhật tuần trước, tôi dự đám cưới của đồng nghiệp.
+这是我第一次参加中国人的婚礼。 = Đây là lần đầu tôi dự đám cưới người Trung Quốc.
+新娘穿着红色的衣服，非常漂亮。 = Cô dâu mặc áo đỏ, vô cùng xinh đẹp.
+客人们给新人送红包，红包里放着钱。 = Khách mời tặng phong bao lì xì cho cô dâu chú rể, trong phong bao có tiền.
+婚礼上有很多好吃的菜，大家吃得很开心。 = Trong tiệc cưới có nhiều món ngon, mọi người ăn uống rất vui vẻ.
+我跟新郎新娘说："祝你们幸福！" = Tôi nói với cô dâu chú rể: "Chúc hai bạn hạnh phúc!"
+? 婚礼是什么时候？ = Đám cưới diễn ra khi nào? | *上个星期天 / 上个星期六 / 昨天
+? 新娘穿着什么颜色的衣服？ = Cô dâu mặc áo màu gì? | *红色 / 白色 / 黄色
+? "我"以前参加过很多次中国人的婚礼。 = Trước đây "tôi" đã dự đám cưới người Trung Quốc nhiều lần. | F

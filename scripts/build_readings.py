@@ -26,11 +26,36 @@ HAN = re.compile(r'[\u4e00-\u9fff]')
 KEY_WORDS = 8
 
 
+# Place names: every syllable is capitalised like a person's name.
+PLACES = '河内 胡志明市 越南 中国 北京 上海 南京 杭州 西安 西湖 龙井 黄浦江 四川 长城 天安门 会安 美国 法国 英国 日本 韩国 泰国 名古屋 东京'.split()
 STOP = set('我你他她它是的了好不很也都在有吗呢吧和这那一个们')
 
 
+def fix_quotes(py):
+    """Opening quotes hug the next word, closing quotes the previous one."""
+    out, open_ = [], False
+    for tok in py.split(' '):
+        if tok.startswith('"') and tok != '"' and not open_:
+            open_ = True
+        if tok == '"' or (tok.startswith('"') and len(tok) > 1 and tok[1] in ',.?!:;'):
+            if open_:  # a closing quote that pypinyin left on its own
+                out[-1] += tok
+                open_ = False
+            else:
+                out.append(tok)
+                open_ = True
+            continue
+        if out and out[-1] == '"':
+            out[-1] += tok
+        else:
+            out.append(tok)
+        if tok.count('"') % 2 == 1 and not tok.startswith('"'):
+            open_ = False
+    return ' '.join(out)
+
+
 def parse(path):
-    lessons, cur, names = [], None, []
+    lessons, cur, names = [], None, list(PLACES)
     for n, raw in enumerate(open(path, encoding='utf-8'), 1):
         line = raw.strip()
         if not line or line.startswith('#'):
@@ -66,7 +91,7 @@ def parse(path):
                 speaker, zh = m.group(1), m.group(2)
             used = [nm for nm in sorted(names, key=len, reverse=True) if nm in zh or nm == speaker]
             cur['names'] = sorted(set(cur['names']) | set(used))
-            ln = {'zh': zh, 'pinyin': sentence_pinyin(zh, used), 'vi': vi}
+            ln = {'zh': zh, 'pinyin': fix_quotes(sentence_pinyin(zh, used)), 'vi': vi}
             if speaker:
                 ln['speaker'] = speaker
                 ln['speakerPinyin'] = sentence_pinyin(speaker, [n for n in names if n in speaker])
@@ -86,7 +111,7 @@ def main():
         for i, les in enumerate(parse(path)):
             les['hsk'] = hsk
             text = ''.join(l['zh'] for l in les['lines'])
-            for nm in sorted(les['names'], key=len, reverse=True):
+            for nm in sorted(set(les['names']) - set(PLACES), key=len, reverse=True):
                 text = text.replace(nm, '·')
             # Greedy longest match over the HSK list finds the words in the text.
             found, j = {}, 0

@@ -1,5 +1,5 @@
 # Original HSK 1 readings (topics 19–45), written for this app.
-% 李明 王月 大卫 安娜 小明 小红 小东 小美 山本 田中 王 张 李 刘 小王
+% 李明 王月 大卫 安娜 小明 小红 小东 小美 山本 田中 王 张 李 刘 小王 四川
 
 @ hsk1-19 | 我的同屋 | Giới thiệu về bạn cùng phòng | hsk1-shi hsk1-hui-neng
 我的同屋叫安娜，她是美国人。 = Bạn cùng phòng của tôi tên là Anna, cô ấy là người Mỹ.

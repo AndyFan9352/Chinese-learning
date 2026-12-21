@@ -28,6 +28,8 @@ WORDS = {
     '休息': 'xiū xi', '漂亮': 'piào liang', '聪明': 'cōng ming', '东西': 'dōng xi', '知道': 'zhī dao',
     '名字': 'míng zi', '便宜': 'pián yi', '意思': 'yì si', '这个': 'zhè ge', '那个': 'nà ge',
     '晚上': 'wǎn shang', '觉得': 'jué de', '看看': 'kàn kan', '谢谢': 'xiè xie', '先生': 'xiān sheng',
+    '很长': 'hěn cháng', '太长': 'tài cháng', '多长': 'duō cháng', '长时间': 'cháng shí jiān',
+    '看中国': 'kàn zhōng guó', '还给': 'hái gěi', '还要': 'hái yào', '妹妹': 'mèi mei', '好好': 'hǎo hǎo',
     '谁': 'shéi', '都': 'dōu', '得到': 'dé dào', '还是': 'hái shi', '告诉': 'gào su', '眼睛': 'yǎn jing',
 }
 PROPER = ['中国', '北京', '上海', '越南', '汉语', '英语', '汉字']
@@ -71,7 +73,7 @@ def sentence_pinyin(zh: str, names=None) -> str:
             nxt_syl = syl[i + 1] if i + 1 < len(chars) and syl[i + 1] else ''
             if prev and prev == nxt:
                 syl[i] = 'yi'
-            elif prev in '十第' or nxt in '月号日' or not nxt_syl:
+            elif (prev and prev in '十第') or nxt in '月号日' or not nxt_syl:
                 syl[i] = 'yī'
             else:
                 syl[i] = 'yí' if tone(nxt_syl) == 4 else 'yì'
