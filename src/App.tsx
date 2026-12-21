@@ -4,6 +4,7 @@ import ErrorBoundary from './components/ErrorBoundary'
 import TabBar from './components/TabBar'
 import InstallBanner from './components/InstallBanner'
 import Today from './pages/Today'
+import Progress from './pages/Progress'
 import Vocab from './pages/Vocab'
 import WordDetail from './pages/WordDetail'
 import Search from './pages/Search'
@@ -41,6 +42,7 @@ export default function App() {
           <Route path="/reading/new" element={<ReadingForm />} />
           <Route path="/reading/:id/edit" element={<ReadingForm />} />
           <Route path="/reading/:id" element={<ReadingDetail />} />
+          <Route path="/progress" element={<Progress />} />
           <Route path="/review" element={<Review />} />
           <Route path="/settings" element={<Settings />} />
           <Route path="*" element={<Navigate to="/" replace />} />

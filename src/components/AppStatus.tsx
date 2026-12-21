@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import Fold from './Fold'
 
 export function isStandalone() {
   return (
@@ -36,9 +37,12 @@ export default function AppStatus() {
     navigator.serviceWorker.ready.then(() => setOffline(true)).catch(() => setOffline(false))
   }, [])
   return (
-    <div className="card p-4">
-      <p className="font-medium">Ứng dụng trên iPhone</p>
-      <ul className="mt-1 divide-y divide-white/70 dark:divide-white/10">
+    <Fold
+      icon="📱"
+      title="Ứng dụng trên iPhone"
+      summary={[standalone ? 'Đã cài' : 'Chưa cài lên Màn hình chính', offline ? 'dùng offline được' : null].filter(Boolean).join(' · ')}
+    >
+      <ul className=" divide-y divide-white/70 dark:divide-white/10">
         <Row ok={standalone} label={standalone ? 'Đã cài lên Màn hình chính' : 'Chưa cài lên Màn hình chính'} note="Mở từ biểu tượng trên Màn hình chính để Safari không xoá dữ liệu sau 7 ngày." />
         <Row ok={offline} label={offline ? 'Dùng được khi không có mạng' : 'Đang chuẩn bị dùng offline…'} note="Toàn bộ từ vựng, ngữ pháp và thứ tự nét được lưu sẵn trong máy." />
         <Row ok={persisted} label={persisted ? 'Dữ liệu được giữ lâu dài' : 'Dữ liệu có thể bị xoá khi máy đầy bộ nhớ'} note="Vẫn nên sao lưu mỗi tuần (Sao lưu ở trên) và lưu tệp vào iCloud Drive." />
@@ -51,6 +55,6 @@ export default function AppStatus() {
           <li><span className="label mr-1">4</span> Từ nay mở ứng dụng bằng biểu tượng <b>Học tiếng Trung</b>.</li>
         </ol>
       )}
-    </div>
+    </Fold>
   )
 }

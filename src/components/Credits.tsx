@@ -6,10 +6,12 @@ const sources = [
   { name: 'Thứ tự nét', by: 'Hanzi Writer / Make Me a Hanzi', license: 'MIT; dữ liệu nét: Arphic Public License', url: 'https://hanziwriter.org' },
 ]
 
+import Fold from './Fold'
+
 export default function Credits() {
   return (
-    <div className="card p-4 text-sm">
-      <p className="mb-2 font-medium">Nguồn dữ liệu</p>
+    <Fold icon="©" title="Nguồn dữ liệu" summary="HSK 3.0, CVDICT, CC-CEDICT, Tatoeba, Hanzi Writer">
+      <div className="text-sm">
       <ul className="space-y-1.5">
         {sources.map((s) => (
           <li key={s.name}>
@@ -20,9 +22,10 @@ export default function Credits() {
         ))}
       </ul>
       <p className="mt-2 text-xs text-stone-500 dark:text-slate-400">
-        Nghĩa tiếng Việt được dịch tự động từ CC-CEDICT nên có thể chưa chuẩn; bạn có thể sửa từng từ (giai đoạn 7).
-        Ngữ pháp và một số nghĩa được viết riêng cho ứng dụng này. Pinyin câu ví dụ được tạo tự động.
+        Nghĩa tiếng Việt được dịch tự động từ CC-CEDICT nên có thể chưa chuẩn; bạn có thể sửa từng từ.
+        Ngữ pháp, bài đọc, bản dịch tiếng Việt của câu ví dụ và một số nghĩa được viết riêng cho ứng dụng này. Pinyin câu ví dụ được tạo tự động.
       </p>
-    </div>
+      </div>
+    </Fold>
   )
 }

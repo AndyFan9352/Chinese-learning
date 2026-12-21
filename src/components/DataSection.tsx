@@ -8,6 +8,7 @@ import { db } from '../db/db'
 import { useSettings } from '../db/settings'
 import type { BackupFile } from '../db/types'
 import Button from './Button'
+import Fold from './Fold'
 import Modal from './Modal'
 
 function fmt(ts?: number) {
@@ -75,9 +76,8 @@ export default function DataSection() {
   const s = pending ? summarize(pending.tables) : null
 
   return (
-    <div className="card p-4">
-      <p className="font-medium">Dữ liệu &amp; sao lưu</p>
-      <p className="mt-1 text-sm text-stone-500 dark:text-slate-400">
+    <Fold icon="💾" title="Dữ liệu &amp; sao lưu" summary={`Sao lưu gần nhất: ${fmt(settings.lastBackupAt)}`}>
+      <p className="text-sm text-stone-500 dark:text-slate-400">
         {counts ? `${counts.words} từ · ${counts.grammar} ngữ pháp · ${counts.cards} thẻ ôn · ${counts.reviews} lượt ôn` : '…'}
       </p>
       <p className="text-sm text-stone-500 dark:text-slate-400">Sao lưu gần nhất: {fmt(settings.lastBackupAt)}</p>
@@ -196,6 +196,6 @@ export default function DataSection() {
           <div className="mt-4"><Button onClick={() => setShowSnaps(false)}>Đóng</Button></div>
         </Modal>
       )}
-    </div>
+    </Fold>
   )
 }

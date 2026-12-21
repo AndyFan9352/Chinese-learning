@@ -4,7 +4,8 @@ const tabs = [
   { to: '/', label: 'Hôm nay', icon: '今' },
   { to: '/vocab', label: 'Từ vựng', icon: '词' },
   { to: '/review', label: 'Ôn tập', icon: '复' },
-  { to: '/grammar', label: 'Ngữ pháp · Đọc', icon: '语' },
+  { to: '/grammar', label: 'Ngữ pháp', icon: '语' },
+  { to: '/progress', label: 'Tiến độ', icon: '进' },
   { to: '/settings', label: 'Cài đặt', icon: '设' },
 ]
 
@@ -17,7 +18,7 @@ export default function TabBar() {
   const active = (to: string) =>
     (to === '/' ? pathname === '/' : pathname.startsWith(to)) || !!ALSO_ACTIVE[to]?.some((p) => pathname.startsWith(p))
   return (
-    <nav className="tabbar pb-safe pointer-events-none fixed inset-x-0 bottom-0 flex justify-center px-4 pb-3">
+    <nav className="tabbar pb-safe pointer-events-none fixed inset-x-0 bottom-0 flex justify-center px-2 pb-3">
       <ul
         className="pointer-events-auto mb-1 flex items-center gap-1 rounded-full bg-white/65 p-1.5 shadow-[0_12px_30px_-12px_rgba(30,60,110,0.45)] ring-1 ring-white backdrop-blur-xl dark:bg-slate-900/70 dark:ring-white/10"
       >
@@ -28,14 +29,14 @@ export default function TabBar() {
               <NavLink
                 to={t.to}
                 aria-label={t.label}
-                className={`flex h-12 items-center justify-center gap-1.5 rounded-full transition-all ${
+                className={`flex h-11 items-center justify-center gap-1.5 rounded-full transition-all ${
                   on
-                    ? 'bg-stone-900 px-4 text-white dark:bg-slate-100 dark:text-slate-900'
-                    : 'w-12 bg-white/70 text-stone-600 ring-1 ring-white dark:bg-white/5 dark:text-slate-300 dark:ring-white/10'
+                    ? 'bg-stone-900 px-3.5 text-white dark:bg-slate-100 dark:text-slate-900'
+                    : 'w-11 bg-white/70 text-stone-600 ring-1 ring-white dark:bg-white/5 dark:text-slate-300 dark:ring-white/10'
                 }`}
               >
                 <span className="hanzi text-lg leading-none">{t.icon}</span>
-                {on && <span className="whitespace-nowrap text-sm font-medium">{t.label}</span>}
+                {on && <span className="whitespace-nowrap text-sm font-medium">{t.to === '/grammar' && pathname.startsWith('/reading') ? 'Bài đọc' : t.label}</span>}
               </NavLink>
             </li>
           )

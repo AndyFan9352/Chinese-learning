@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { connectSync, disconnectSync, getSyncConfig, onSyncChange, syncNow, type SyncConfig } from '../db/sync'
 import Button from './Button'
 import { Input } from './form'
+import Fold from './Fold'
 import Modal from './Modal'
 
 const TOKEN_URL = 'https://github.com/settings/tokens/new?scopes=gist&description=H%E1%BB%8Dc%20ti%E1%BA%BFng%20Trung%20sync'
@@ -34,10 +35,10 @@ export default function SyncSection() {
 
   if (!cfg) {
     return (
-      <div className="card card-lilac space-y-3 p-4">
+      <Fold icon="⇅" title="Đồng bộ giữa các thiết bị" summary="Chưa kết nối · miễn phí qua GitHub">
+      <div className="space-y-3">
         <div>
-          <p className="font-medium">Đồng bộ giữa các thiết bị</p>
-          <p className="mt-1 text-sm font-light text-stone-600 dark:text-slate-300">
+          <p className="text-sm font-light text-stone-600 dark:text-slate-300">
             Lưu tiến độ, lịch sử ôn, từ bạn thêm và thẻ vào một gist bí mật trên tài khoản GitHub của bạn. Miễn phí, chỉ bạn xem được.
           </p>
         </div>
@@ -57,18 +58,17 @@ export default function SyncSection() {
         </Button>
         {msg && <p className={`text-sm ${msg.ok ? 'text-green-700 dark:text-green-400' : 'text-rose-600 dark:text-rose-400'}`}>{msg.text}</p>}
       </div>
+      </Fold>
     )
   }
 
   return (
-    <div className="card space-y-3 p-4">
-      <div className="flex items-start justify-between gap-3">
-        <div>
-          <p className="font-medium">Đồng bộ giữa các thiết bị</p>
-          <p className="mt-0.5 text-sm font-light text-stone-600 dark:text-slate-300">GitHub: {cfg.login ?? '—'} · {when(cfg.lastSyncAt)}</p>
-        </div>
-        <span className={`mt-1 h-2.5 w-2.5 shrink-0 rounded-full ${cfg.lastError ? 'bg-rose-500' : 'bg-green-500'}`} />
-      </div>
+    <Fold
+      icon="⇅"
+      title="Đồng bộ giữa các thiết bị"
+      summary={<><span className={cfg.lastError ? 'text-rose-500' : 'text-green-600'}>●</span> {cfg.login ?? '—'} · {when(cfg.lastSyncAt)}</>}
+    >
+    <div className="space-y-3">
       {cfg.lastError && !msg && <p className="text-sm text-rose-600 dark:text-rose-400">{cfg.lastError}</p>}
       <p className="text-xs font-light text-stone-500 dark:text-slate-400">
         Tự động đồng bộ khi mở ứng dụng và vài giây sau khi bạn ôn hoặc sửa từ. Cài đặt (giới hạn mỗi ngày, giao diện) vẫn riêng cho từng máy.
@@ -91,5 +91,6 @@ export default function SyncSection() {
         </Modal>
       )}
     </div>
+    </Fold>
   )
 }

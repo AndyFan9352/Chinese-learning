@@ -5,10 +5,8 @@ import PageHeader from '../components/PageHeader'
 import { db } from '../db/db'
 import { loadQueue } from '../db/review'
 import { useSettings } from '../db/settings'
-import { Forecast, StreakCard } from '../components/StatsCards'
-import { MonthCalendar } from '../components/MonthCalendar'
 import { suggestedReading } from '../db/readings'
-import { READING_POINTS, computeStreak, forecast } from '../lib/stats'
+import { READING_POINTS, computeStreak } from '../lib/stats'
 import { studyDay } from '../lib/studyDay'
 
 function Stat({ value, sub, label }: { value: string | number; sub?: string; label: string }) {
@@ -33,7 +31,6 @@ export default function Today() {
   const q = useLiveQuery(() => loadQueue(), [])
   const learned = useLiveQuery(() => db.cards.where('state').above(0).filter((c) => c.itemType === 'word').count(), [])
   const stats = useLiveQuery(() => db.dailyStats.toArray(), [])
-  const cards = useLiveQuery(() => db.cards.toArray(), [])
   const today = studyDay(Date.now(), settings.dayStartHour)
   const streak = stats ? computeStreak(stats, today) : null
   const done = q?.doneToday ?? 0
@@ -54,7 +51,7 @@ export default function Today() {
               {done >= goal ? 'Đã đạt mục tiêu. Giỏi lắm! 🎉' : `Còn ${goal - done} điểm để giữ chuỗi ngày.`}
             </p>
           </div>
-          <span className="icon-btn shrink-0 text-base">🔥{streak?.current ?? 0}</span>
+          <Link to="/progress" className="icon-btn shrink-0 text-base">🔥{streak?.current ?? 0}</Link>
         </div>
         <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-white/60 dark:bg-white/10">
           <div className="h-full rounded-full bg-stone-900 dark:bg-slate-100" style={{ width: `${Math.min(100, (done / goal) * 100)}%` }} />
@@ -94,21 +91,22 @@ export default function Today() {
         </Link>
       )}
 
-      <Link to="/vocab" className="card mt-3 flex items-center gap-3 p-3 pr-5">
+      <Link to="/vocab?status=learnt" className="card mt-3 flex items-center gap-3 p-3 pr-5">
         <span className="hanzi flex h-12 w-12 items-center justify-center rounded-full bg-white/60 text-xl dark:bg-white/10">词</span>
         <span className="min-w-0 flex-1">
           <span className="block font-normal">Đã học {learned ?? 0} / {wordCount ?? 0} từ</span>
-          <span className="block text-sm font-light text-stone-600 dark:text-slate-300">Xem danh sách từ vựng</span>
+          <span className="block text-sm font-light text-stone-600 dark:text-slate-300">Xem danh sách từ đã học</span>
         </span>
         <span className="text-stone-500">›</span>
       </Link>
-      {streak && stats && (
-        <div className="mt-3 space-y-3">
-          <StreakCard s={streak} goal={goal} done={done} />
-          <MonthCalendar stats={stats} today={today} frozenDays={streak.frozenDays} />
-          {cards && <Forecast data={forecast(cards, Date.now(), settings.dayStartHour, 14)} />}
-        </div>
-      )}
+      <Link to="/progress" className="card mt-3 flex items-center gap-3 p-3 pr-5">
+        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white/60 text-xl dark:bg-white/10">🔥</span>
+        <span className="min-w-0 flex-1">
+          <span className="block font-normal">Chuỗi {streak?.current ?? 0} ngày · kỷ lục {streak?.longest ?? 0}</span>
+          <span className="block text-sm font-light text-stone-600 dark:text-slate-300">Xem lịch học và dự báo ôn tập</span>
+        </span>
+        <span className="text-stone-500">›</span>
+      </Link>
     </>
   )
 }

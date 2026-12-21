@@ -9,15 +9,18 @@ import { allTags } from '../db/edit'
 
 const PAGE = 100
 const LEVELS = [1, 2, 3, 4, 5]
-type Sort = 'pinyin' | 'freq'
+type Sort = 'pinyin' | 'freq' | 'recent'
 
 export default function Vocab() {
   const [params, setParams] = useSearchParams()
   const level = Number(params.get('level') ?? 1)
   const tag = params.get('tag')
-  const [sort, setSort] = useState<Sort>('pinyin')
+  const learnt = params.get('status') === 'learnt'
+  const [pickedSort, setSort] = useState<Sort | null>(null)
+  const sort: Sort = pickedSort ?? (learnt ? 'recent' : 'pinyin')
   const [shown, setShown] = useState(PAGE)
-  const words = useLiveQuery(() => (tag ? db.words.where('tags').equals(tag).toArray() : level === 0 ? db.words.where('source').equals('user').toArray() : db.words.where('hsk').equals(level).toArray()), [level, tag])
+  const learntIds = useLiveQuery(async () => (await db.cards.where('state').above(0).filter((c) => c.itemType === 'word').toArray()).map((c) => c.itemId), [])
+  const all = useLiveQuery(() => (tag ? db.words.where('tags').equals(tag).toArray() : level === 0 ? db.words.where('source').equals('user').toArray() : db.words.where('hsk').equals(level).toArray()), [level, tag])
   const cards = useLiveQuery(async () => new Map((await db.cards.where('itemType').equals('word').toArray()).map((c) => [c.itemId, c])), [])
   const tags = useLiveQuery(() => allTags('words'), [])
   const counts = useLiveQuery(async () => {
@@ -25,10 +28,14 @@ export default function Vocab() {
     for (const l of LEVELS) c[l] = await db.words.where('hsk').equals(l).count()
     return c
   }, [])
+  const learntWords = useLiveQuery(async () => (learnt && learntIds ? (await db.words.bulkGet(learntIds)).filter((w) => !!w) : undefined), [learnt, learntIds])
+  const words = learnt ? learntWords?.filter((w) => !tag || w!.tags?.includes(tag)) as typeof all : all
   const sorted = useMemo(
-    () => words?.slice().sort((a, b) => (sort === 'freq' ? (b.freq ?? 0) - (a.freq ?? 0) : 0) || a.pinyin.localeCompare(b.pinyin, 'vi')),
-    [words, sort],
+    () => words?.slice().sort((a, b) =>
+      (sort === 'freq' ? (b.freq ?? 0) - (a.freq ?? 0) : sort === 'recent' ? (cards?.get(b.id)?.last_review ?? 0) - (cards?.get(a.id)?.last_review ?? 0) : 0) || a.pinyin.localeCompare(b.pinyin, 'vi')),
+    [words, sort, cards],
   )
+  const byLevel = learnt && words ? [1, 2, 3, 4, 5, 0].map((l) => [l, words.filter((w) => (w.source === 'user' ? 0 : w.hsk) === l).length] as const).filter(([, n]) => n) : []
   const set = (p: Record<string, string | null>) => {
     const next = new URLSearchParams(params)
     for (const [k, v] of Object.entries(p)) if (v === null) next.delete(k); else next.set(k, v)
@@ -38,11 +45,23 @@ export default function Vocab() {
 
   return (
     <>
-      <PageHeader title="Từ vựng" sub={tag ? "HSK 3.0 · cấp 1–5 và từ của bạn" : `${level === 0 ? "Từ của bạn" : `HSK ${level}`} · ${counts?.[level] ?? "…"} từ`} action={<Link to="/word/new" className="icon-btn text-2xl font-light" aria-label="Thêm từ">+</Link>} />
+      <PageHeader title="Từ vựng" sub={learnt ? `Đã học ${learntIds?.length ?? '…'} từ` : tag ? "HSK 3.0 · cấp 1–5 và từ của bạn" : `${level === 0 ? "Từ của bạn" : `HSK ${level}`} · ${counts?.[level] ?? "…"} từ`} action={<Link to="/word/new" className="icon-btn text-2xl font-light" aria-label="Thêm từ">+</Link>} />
       <Link to="/search" className="card mb-3 flex items-center gap-2 px-4 py-3 text-stone-400">
         🔍 <span>Tìm chữ Hán, pinyin hoặc nghĩa…</span>
       </Link>
-      {tag ? (
+      {learnt ? (
+        <div className="mb-3 rounded-3xl bg-white/50 px-4 py-2.5 text-sm ring-1 ring-white/80 dark:bg-white/5 dark:ring-white/10">
+          <div className="flex items-center justify-between">
+            <span>✓ Từ đã học{tag && <> · <b>#{tag}</b></>} ({words?.length ?? 0} từ)</span>
+            <button className="text-red-600 dark:text-red-400" onClick={() => set({ status: null, tag: null })}>Bỏ lọc ✕</button>
+          </div>
+          {byLevel.length > 0 && (
+            <p className="mt-0.5 text-xs font-light text-stone-500 dark:text-slate-400">
+              {byLevel.map(([l, n]) => `${l === 0 ? 'Của tôi' : `HSK ${l}`}: ${n}`).join(' · ')}
+            </p>
+          )}
+        </div>
+      ) : tag ? (
         <div className="mb-3 flex items-center justify-between rounded-full bg-white/50 px-4 py-2 text-sm ring-1 ring-white/80 dark:bg-white/5 dark:ring-white/10">
           <span>Thẻ: <b>#{tag}</b> ({words?.length ?? 0} từ)</span>
           <button className="text-red-600 dark:text-red-400" onClick={() => set({ tag: null })}>Bỏ lọc ✕</button>
@@ -59,7 +78,14 @@ export default function Vocab() {
         >
           <option value="pinyin">A–Z pinyin</option>
           <option value="freq">Phổ biến nhất</option>
+          <option value="recent">Ôn gần đây</option>
         </select>
+        <button
+          onClick={() => set({ status: learnt ? null : 'learnt' })}
+          className={`chip shrink-0 ${learnt ? 'chip-on' : ''}`}
+        >
+          ✓ Đã học{learntIds ? ` · ${learntIds.length}` : ''}
+        </button>
         {tags?.map((t) => (
           <button
             key={t}
@@ -71,7 +97,9 @@ export default function Vocab() {
         ))}
       </div>
       {!sorted ? null : sorted.length === 0 ? (
-        level === 0 && !tag ? (
+        learnt ? (
+          <p className="card p-4 text-sm">Chưa có từ nào đã học. Bắt đầu ôn tập để học từ mới nhé.</p>
+        ) : level === 0 && !tag ? (
           <div className="card card-blush p-5 text-center">
             <p className="text-lg font-light">Chưa có từ nào của bạn</p>
             <p className="mt-1 text-sm font-light text-stone-600 dark:text-slate-300">Thêm từ từ sách, lớp học hoặc phim bạn xem. Từ của bạn được học trước từ HSK.</p>
