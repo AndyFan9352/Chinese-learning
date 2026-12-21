@@ -28,7 +28,7 @@ KEY_WORDS = 8
 
 # Place names: every syllable is capitalised like a person's name.
 PLACES = '河内 胡志明市 越南 中国 北京 上海 南京 杭州 西安 西湖 龙井 黄浦江 四川 长城 天安门 会安 美国 法国 英国 日本 韩国 泰国 名古屋 东京'.split()
-STOP = set('我你他她它是的了好不很也都在有吗呢吧和这那一个们')
+STOP = set('我你他她它是的了得地着过好不很也都在有吗呢吧和这那一个们')
 
 
 def fix_quotes(py):
@@ -111,7 +111,7 @@ def main():
         for i, les in enumerate(parse(path)):
             les['hsk'] = hsk
             text = ''.join(l['zh'] for l in les['lines'])
-            for nm in sorted(set(les['names']) - set(PLACES), key=len, reverse=True):
+            for nm in sorted(set(les['names']) | set(PLACES), key=len, reverse=True):
                 text = text.replace(nm, '·')
             # Greedy longest match over the HSK list finds the words in the text.
             found, j = {}, 0
