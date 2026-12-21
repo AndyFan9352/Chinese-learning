@@ -108,7 +108,7 @@ function Questions({ r, showVi, last }: { r: Reading; showVi: boolean; last?: Re
   const top = useRef<HTMLDivElement>(null)
   if (!r.questions.length) return null
   const checked = !!result
-  const set = (i: number, v: number | boolean) => { if (!checked) setAnswers(Object.assign([...answers], { [i]: v })) }
+  const set = (i: number, v: number | boolean) => { if (!checked) setAnswers((a) => Object.assign([...a], { [i]: v })) }
   const answered = r.questions.filter((_, i) => answers[i] !== undefined).length
 
   async function submit() {

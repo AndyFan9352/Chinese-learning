@@ -1,6 +1,6 @@
 # Data sources and licenses
 
-`hsk-words.json` and `hsk-grammar.json` are built by the scripts in `scripts/`.
+`hsk-words.json`, `hsk-grammar.json` and `hsk-readings.json` are built by the scripts in `scripts/`.
 
 | Data | Source | License |
 | --- | --- | --- |
@@ -9,6 +9,8 @@
 | Vietnamese meanings | [CVDICT](https://github.com/ph0ngp/CVDICT) by Phong Phan | CC BY-SA 4.0 |
 | Example sentences with `source: "tatoeba:<id>"` | [Tatoeba](https://tatoeba.org) (sentence id links to the original) | CC BY 2.0 FR |
 | Grammar points, hand-written meanings, examples with `source: "app"` | Written for this app | CC BY-SA 4.0 |
+| Vietnamese translations of example sentences (`viBy: "claude"`) | Written for this app | CC BY-SA 4.0 |
+| Reading lessons (`hsk-readings.json`) | Original passages written for this app; topics follow a common HSK 1–2 syllabus order | CC BY-SA 4.0 |
 
 Because the word data adapts CC BY-SA material, `hsk-words.json` is shared under CC BY-SA 4.0.
 Sentence pinyin is generated automatically with pypinyin and may contain errors.

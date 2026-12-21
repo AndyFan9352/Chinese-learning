@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { SrsCard } from '../db/types'
-import { addDays, computeStreak, forecast, heatmap, weekStart } from '../lib/stats'
+import { addDays, addMonths, computeStreak, forecast, monthGrid, weekStart } from '../lib/stats'
 import { newCard } from '../lib/srs'
 
 const met = (...days: string[]) => days.map((day) => ({ day, goalMet: true }))
@@ -53,13 +53,23 @@ describe('computeStreak', () => {
   })
 })
 
-describe('heatmap and forecast', () => {
-  it('lays out weeks Monday-first ending this week', () => {
-    const cols = heatmap([{ day: '2026-12-16', reviews: 25, newCards: 5, goalMet: true }], '2026-12-17', 2, new Set())
-    expect(cols).toHaveLength(2)
-    expect(cols[0][0].day).toBe('2026-12-07')
-    expect(cols[1][2]).toMatchObject({ day: '2026-12-16', reviews: 25, goalMet: true })
-    expect(cols[1][4].future).toBe(true)
+describe('calendar and forecast', () => {
+  it('lays out a month Monday-first with padding', () => {
+    const rows = monthGrid([{ day: '2026-12-16', reviews: 25, newCards: 5, goalMet: true, readings: 1 }], '2026-12', '2026-12-17', new Set(['2026-12-10']))
+    // 1 Dec 2026 is a Tuesday: one blank before it.
+    expect(rows[0][0]).toBeNull()
+    expect(rows[0][1]?.day).toBe('2026-12-01')
+    expect(rows.flat().filter(Boolean)).toHaveLength(31)
+    expect(rows.every((r) => r.length === 7)).toBe(true)
+    const cell = rows.flat().find((c) => c?.day === '2026-12-16')
+    expect(cell).toMatchObject({ reviews: 25, readings: 1, goalMet: true, future: false })
+    expect(rows.flat().find((c) => c?.day === '2026-12-10')?.frozen).toBe(true)
+    expect(rows.flat().find((c) => c?.day === '2026-12-18')?.future).toBe(true)
+  })
+  it('steps months across years', () => {
+    expect(addMonths('2026-12', 1)).toBe('2027-01')
+    expect(addMonths('2027-01', -1)).toBe('2026-12')
+    expect(addMonths('2026-03', -14)).toBe('2025-01')
   })
   it('puts overdue cards on today and skips new cards', () => {
     const now = new Date(2026, 11, 17, 10).getTime()

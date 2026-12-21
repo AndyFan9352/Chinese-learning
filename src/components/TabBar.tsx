@@ -4,7 +4,7 @@ const tabs = [
   { to: '/', label: 'Hôm nay', icon: '今' },
   { to: '/vocab', label: 'Từ vựng', icon: '词' },
   { to: '/review', label: 'Ôn tập', icon: '复' },
-  { to: '/grammar', label: 'Ngữ pháp & Đọc', icon: '语' },
+  { to: '/grammar', label: 'Ngữ pháp · Đọc', icon: '语' },
   { to: '/settings', label: 'Cài đặt', icon: '设' },
 ]
 
@@ -35,7 +35,7 @@ export default function TabBar() {
                 }`}
               >
                 <span className="hanzi text-lg leading-none">{t.icon}</span>
-                {on && <span className="text-sm font-medium">{t.label}</span>}
+                {on && <span className="whitespace-nowrap text-sm font-medium">{t.label}</span>}
               </NavLink>
             </li>
           )

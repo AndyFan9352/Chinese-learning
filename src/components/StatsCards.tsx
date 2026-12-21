@@ -1,14 +1,10 @@
-import type { HeatCell, Streak } from '../lib/stats'
+import type { Streak } from '../lib/stats'
 
 const WD = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7']
 
 function weekday(day: string) {
   const [y, m, d] = day.split('-').map(Number)
   return WD[new Date(Date.UTC(y, m - 1, d)).getUTCDay()]
-}
-
-function ddmm(day: string) {
-  return `${day.slice(8, 10)}/${day.slice(5, 7)}`
 }
 
 export function StreakCard({ s, goal, done }: { s: Streak; goal: number; done: number }) {
@@ -26,58 +22,13 @@ export function StreakCard({ s, goal, done }: { s: Streak; goal: number; done: n
             Đóng băng: {s.freezeLeft ? <b className="text-sky-600 dark:text-sky-400">❄ còn 1</b> : <span className="text-stone-500 dark:text-slate-400">đã dùng tuần này</span>}
           </p>
           <p className="text-xs text-stone-500 dark:text-slate-400">
-            {s.todayDone ? 'Hôm nay đã tính vào chuỗi ✓' : `Còn ${left} thẻ nữa để giữ chuỗi hôm nay.`}
+            {s.todayDone ? 'Hôm nay đã tính vào chuỗi ✓' : `Còn ${left} điểm nữa để giữ chuỗi hôm nay (1 thẻ = 1 điểm, 1 bài đọc = 5 điểm).`}
           </p>
         </div>
       </div>
       <p className="mt-3 text-xs text-stone-500 dark:text-slate-400">
         Mỗi tuần có 1 lượt đóng băng: nếu lỡ một ngày, chuỗi không bị mất (tự động dùng, không cộng dồn sang tuần sau).
       </p>
-    </div>
-  )
-}
-
-function cellClass(c: HeatCell, goal: number) {
-  if (c.future) return 'bg-transparent'
-  if (c.frozen) return 'bg-sky-300 dark:bg-sky-700'
-  if (c.goalMet) return c.reviews >= goal * 2 ? 'bg-green-700 dark:bg-green-500' : 'bg-green-500 dark:bg-green-700'
-  if (c.reviews > 0) return 'bg-green-200 dark:bg-green-950'
-  return 'bg-stone-200 dark:bg-slate-800'
-}
-
-export function Heatmap({ cols, goal, today, studied }: { cols: HeatCell[][]; goal: number; today: string; studied: number }) {
-  return (
-    <div className="card p-4">
-      <div className="flex items-baseline justify-between">
-        <span className="font-medium">Lịch học</span>
-        <span className="text-xs text-stone-500 dark:text-slate-400">{studied} ngày đạt mục tiêu</span>
-      </div>
-      <div className="mt-3 flex gap-1.5">
-        <div className="flex flex-col gap-[3px] pr-0.5 text-[9px] leading-[14px] text-stone-400">
-          {['T2', '', 'T4', '', 'T6', '', 'CN'].map((l, i) => <span key={i} className="h-[14px]">{l}</span>)}
-        </div>
-        <div className="flex flex-1 justify-between">
-          {cols.map((col) => (
-            <div key={col[0].day} className="flex flex-col gap-[3px]">
-              {col.map((c) => (
-                <div
-                  key={c.day}
-                  title={`${ddmm(c.day)}: ${c.reviews} thẻ${c.frozen ? ' (đóng băng)' : ''}`}
-                  className={`flex h-[14px] w-[14px] items-center justify-center rounded-[3px] text-[8px] ${cellClass(c, goal)} ${c.day === today ? 'ring-2 ring-red-500' : ''}`}
-                >
-                  {c.frozen ? '❄' : ''}
-                </div>
-              ))}
-            </div>
-          ))}
-        </div>
-      </div>
-      <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-stone-500 dark:text-slate-400">
-        <span className="flex items-center gap-1"><i className="h-2.5 w-2.5 rounded-sm bg-green-200 dark:bg-green-950" />Có học</span>
-        <span className="flex items-center gap-1"><i className="h-2.5 w-2.5 rounded-sm bg-green-500 dark:bg-green-700" />Đạt mục tiêu</span>
-        <span className="flex items-center gap-1"><i className="h-2.5 w-2.5 rounded-sm bg-green-700 dark:bg-green-500" />Gấp đôi</span>
-        <span className="flex items-center gap-1"><i className="h-2.5 w-2.5 rounded-sm bg-sky-300 dark:bg-sky-700" />Đóng băng</span>
-      </div>
     </div>
   )
 }

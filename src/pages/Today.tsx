@@ -5,11 +5,11 @@ import PageHeader from '../components/PageHeader'
 import { db } from '../db/db'
 import { loadQueue } from '../db/review'
 import { useSettings } from '../db/settings'
-import { Forecast, Heatmap, StreakCard } from '../components/StatsCards'
-import { computeStreak, forecast, heatmap } from '../lib/stats'
+import { Forecast, StreakCard } from '../components/StatsCards'
+import { MonthCalendar } from '../components/MonthCalendar'
+import { suggestedReading } from '../db/readings'
+import { READING_POINTS, computeStreak, forecast } from '../lib/stats'
 import { studyDay } from '../lib/studyDay'
-
-const HEAT_WEEKS = 18
 
 function Stat({ value, sub, label }: { value: string | number; sub?: string; label: string }) {
   return (
@@ -40,6 +40,7 @@ export default function Today() {
   const goal = settings.dailyGoal
   const waiting = q ? q.fresh + q.learning + q.review : 0
   const wordCount = useLiveQuery(() => db.words.count(), [])
+  const reading = useLiveQuery(() => suggestedReading(), [])
   return (
     <>
       <PageHeader eyebrow={greeting()} title="Hôm nay" sub={`Ngày học bắt đầu lúc ${settings.dayStartHour}:00`} />
@@ -50,7 +51,7 @@ export default function Today() {
           <div>
             <p className="text-2xl font-light">Mục tiêu hôm nay</p>
             <p className="mt-1 text-sm font-light text-stone-600 dark:text-slate-300">
-              {done >= goal ? 'Đã đạt mục tiêu. Giỏi lắm! 🎉' : `Còn ${goal - done} thẻ để giữ chuỗi ngày.`}
+              {done >= goal ? 'Đã đạt mục tiêu. Giỏi lắm! 🎉' : `Còn ${goal - done} điểm để giữ chuỗi ngày.`}
             </p>
           </div>
           <span className="icon-btn shrink-0 text-base">🔥{streak?.current ?? 0}</span>
@@ -79,7 +80,21 @@ export default function Today() {
         {waiting ? `Bắt đầu ôn tập · ${waiting} thẻ` : 'Đã xong bài hôm nay 🎉'}
       </Link>
 
-      <Link to="/vocab" className="card card-blush mt-3 flex items-center gap-3 p-3 pr-5">
+      {reading && (
+        <Link to={`/reading/${reading.reading.id}`} className="card card-blush mt-3 flex items-center gap-3 p-3 pr-5">
+          <span className="hanzi flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white/60 text-xl dark:bg-white/10">{reading.doneToday ? '✓' : '读'}</span>
+          <span className="min-w-0 flex-1">
+            <span className="block text-sm font-light text-stone-600 dark:text-slate-300">
+              Bài đọc hôm nay · HSK {reading.reading.hsk ?? '–'}{reading.doneToday ? ' · đã xong' : ` · +${READING_POINTS} điểm`}
+            </span>
+            <span className="hanzi block truncate font-normal">{reading.reading.title}</span>
+            <span className="block truncate text-sm font-light text-stone-600 dark:text-slate-300">{reading.reading.topic}</span>
+          </span>
+          <span className="text-stone-500">›</span>
+        </Link>
+      )}
+
+      <Link to="/vocab" className="card mt-3 flex items-center gap-3 p-3 pr-5">
         <span className="hanzi flex h-12 w-12 items-center justify-center rounded-full bg-white/60 text-xl dark:bg-white/10">词</span>
         <span className="min-w-0 flex-1">
           <span className="block font-normal">Đã học {learned ?? 0} / {wordCount ?? 0} từ</span>
@@ -90,12 +105,7 @@ export default function Today() {
       {streak && stats && (
         <div className="mt-3 space-y-3">
           <StreakCard s={streak} goal={goal} done={done} />
-          <Heatmap
-            cols={heatmap(stats, today, HEAT_WEEKS, streak.frozenDays)}
-            goal={goal}
-            today={today}
-            studied={stats.filter((s) => s.goalMet).length}
-          />
+          <MonthCalendar stats={stats} today={today} frozenDays={streak.frozenDays} />
           {cards && <Forecast data={forecast(cards, Date.now(), settings.dayStartHour, 14)} />}
         </div>
       )}

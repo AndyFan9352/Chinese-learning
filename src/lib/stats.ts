@@ -74,29 +74,46 @@ export function computeStreak(stats: Pick<DailyStat, 'day' | 'goalMet'>[], today
   return { current: streak, longest, frozenDays, freezeLeft: freeze, todayDone }
 }
 
-export interface HeatCell {
+export interface DayCell {
   day: string
   reviews: number
+  readings: number
   goalMet: boolean
   frozen: boolean
   future: boolean
 }
 
-/** Weeks (Monday first) ending with the current week, oldest first. */
-export function heatmap(stats: DailyStat[], today: string, weeks: number, frozenDays: Set<string>): HeatCell[][] {
+/** "YYYY-MM" shifted by n months. */
+export function addMonths(month: string, n: number): string {
+  const [y, m] = month.split('-').map(Number)
+  const t = y * 12 + (m - 1) + n
+  return `${Math.floor(t / 12)}-${String((t % 12) + 1).padStart(2, '0')}`
+}
+
+/**
+ * Month calendar for "YYYY-MM": rows of 7 (Monday first), with null for the
+ * padding before the 1st and after the last day.
+ */
+export function monthGrid(stats: DailyStat[], month: string, today: string, frozenDays: Set<string>): (DayCell | null)[][] {
   const byDay = new Map(stats.map((s) => [s.day, s]))
-  const first = addDays(weekStart(today), -7 * (weeks - 1))
-  const cols: HeatCell[][] = []
-  for (let w = 0; w < weeks; w++) {
-    const col: HeatCell[] = []
-    for (let i = 0; i < 7; i++) {
-      const day = addDays(first, w * 7 + i)
-      const s = byDay.get(day)
-      col.push({ day, reviews: s?.reviews ?? 0, goalMet: !!s?.goalMet, frozen: frozenDays.has(day), future: day > today })
-    }
-    cols.push(col)
+  const first = `${month}-01`
+  const lead = (new Date(`${first}T00:00:00Z`).getUTCDay() + 6) % 7
+  const cells: (DayCell | null)[] = Array(lead).fill(null)
+  for (let d = first; d.startsWith(month); d = addDays(d, 1)) {
+    const s = byDay.get(d)
+    cells.push({
+      day: d,
+      reviews: s?.reviews ?? 0,
+      readings: s?.readings ?? 0,
+      goalMet: !!s?.goalMet,
+      frozen: frozenDays.has(d),
+      future: d > today,
+    })
   }
-  return cols
+  while (cells.length % 7) cells.push(null)
+  const rows: (DayCell | null)[][] = []
+  for (let i = 0; i < cells.length; i += 7) rows.push(cells.slice(i, i + 7))
+  return rows
 }
 
 /** Cards due on each of the next `days` study days (overdue cards count for today). */
