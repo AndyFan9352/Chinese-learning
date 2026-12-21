@@ -43,7 +43,8 @@ def tone(syl):
     return 0
 
 
-def sentence_pinyin(zh: str) -> str:
+def sentence_pinyin(zh: str, names=None) -> str:
+    """names: proper names in the sentence; every syllable of a name is capitalised."""
     chars = list(zh)
     raw = pinyin(zh, style=Style.TONE, errors=lambda x: list(x), neutral_tone_with_five=False)
     # One entry per Han char; non-Han runs come back as single items, expand them.
@@ -80,6 +81,13 @@ def sentence_pinyin(zh: str) -> str:
                 syl[i] = 'bu'
             else:
                 syl[i] = 'bú' if tone(nxt_syl) == 4 else 'bù'
+    for word in names or ():
+        start = 0
+        while (i := text.find(word, start)) >= 0:
+            for k in range(len(word)):
+                if syl[i + k]:
+                    syl[i + k] = syl[i + k][:1].upper() + syl[i + k][1:]
+            start = i + len(word)
     for word in PROPER:
         start = 0
         while (i := text.find(word, start)) >= 0:
@@ -101,6 +109,10 @@ def sentence_pinyin(zh: str) -> str:
             out.append(p)
         elif p.strip() and p != '—':
             out.append(p)
+    if names is not None:  # capitalise each sentence, not only the first
+        for k in range(1, len(out)):
+            if out[k - 1][-1:] in '.?!' and out[k][:1].isalpha():
+                out[k] = out[k][:1].upper() + out[k][1:]
     text = ' '.join(out)
     text = re.sub(r'"\s+(\S)', r'"\1', text, count=1)  # opening quote hugs the next word
     text = re.sub(r'(\S)\s+"$', r'\1"', text)  # closing quote hugs the previous word

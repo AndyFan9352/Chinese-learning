@@ -1,0 +1,304 @@
+# Original HSK 1 readings (topics 19–45), written for this app.
+% 李明 王月 大卫 安娜 小明 小红 小东 小美 山本 田中 王 张 李 刘 小王
+
+@ hsk1-19 | 我的同屋 | Giới thiệu về bạn cùng phòng | hsk1-shi hsk1-hui-neng
+我的同屋叫安娜，她是美国人。 = Bạn cùng phòng của tôi tên là Anna, cô ấy là người Mỹ.
+她今年二十岁，在北京大学学习汉语。 = Năm nay cô ấy hai mươi tuổi, học tiếng Trung ở Đại học Bắc Kinh.
+安娜很喜欢中国菜，她会做饺子。 = Anna rất thích món Trung Quốc, cô ấy biết làm sủi cảo.
+她每天早上都去跑步。 = Sáng nào cô ấy cũng đi chạy bộ.
+晚上我们一起学习，她教我英语，我教她汉语。 = Buổi tối chúng tôi cùng học, cô ấy dạy tôi tiếng Anh, tôi dạy cô ấy tiếng Trung.
+我们是好朋友。 = Chúng tôi là bạn tốt.
+? 安娜是哪国人？ = Anna là người nước nào? | *美国人 / 中国人 / 日本人
+? 安娜会做饺子。 = Anna biết làm sủi cảo. | T
+? 晚上安娜教"我"什么？ = Buổi tối Anna dạy "tôi" cái gì? | *英语 / 汉语 / 做饭
+
+@ hsk1-20 | 桌子上的东西 | Mô tả đồ vật trên bàn | hsk1-you hsk1-measure
+这是我的桌子。 = Đây là cái bàn của tôi.
+桌子上有很多东西。 = Trên bàn có rất nhiều đồ.
+有一本汉语书、两本英语书和三支笔。 = Có một cuốn sách tiếng Trung, hai cuốn sách tiếng Anh và ba cây bút.
+桌子上还有一个电脑，我每天用它学习。 = Trên bàn còn có một cái máy tính, ngày nào tôi cũng dùng nó để học.
+电脑旁边有一个杯子，杯子里有茶。 = Bên cạnh máy tính có một cái cốc, trong cốc có trà.
+桌子下面有我的书包。 = Dưới bàn có cặp sách của tôi.
+? 桌子上有几本英语书？ = Trên bàn có mấy cuốn sách tiếng Anh? | *两本 / 一本 / 三本
+? 杯子里有什么？ = Trong cốc có gì? | *茶 / 水 / 牛奶
+? 书包在桌子上面。 = Cặp sách ở trên bàn. | F
+
+@ hsk1-21 | 我的日本朋友 | Giới thiệu về người bạn Nhật Bản | hsk1-shi hsk1-zai
+我有一个日本朋友，他叫山本。 = Tôi có một người bạn Nhật, anh ấy tên là Yamamoto.
+山本今年二十五岁，是一个公司的职员。 = Yamamoto năm nay hai mươi lăm tuổi, là nhân viên một công ty.
+他在北京工作两年了。 = Anh ấy làm việc ở Bắc Kinh được hai năm rồi.
+山本的汉语说得很好，他也会写很多汉字。 = Yamamoto nói tiếng Trung rất giỏi, anh ấy cũng biết viết nhiều chữ Hán.
+他很喜欢喝中国茶。 = Anh ấy rất thích uống trà Trung Quốc.
+星期天我们常常一起去喝茶、聊天。 = Chủ nhật chúng tôi thường cùng đi uống trà, trò chuyện.
+? 山本是做什么的？ = Yamamoto làm nghề gì? | *公司职员 / 老师 / 学生
+? 山本在北京工作一年了。 = Yamamoto làm việc ở Bắc Kinh được một năm rồi. | F
+? 山本喜欢喝什么？ = Yamamoto thích uống gì? | *中国茶 / 咖啡 / 牛奶
+
+@ hsk1-22 | 我家人的工作 | Giới thiệu nghề nghiệp của gia đình | hsk1-shi hsk1-zai
+我家有五口人。 = Nhà tôi có năm người.
+爷爷以前是老师，现在不工作了。 = Ông trước đây là giáo viên, giờ không đi làm nữa.
+爸爸是司机，他开出租车。 = Bố là tài xế, bố lái taxi.
+妈妈是医生，在医院工作。 = Mẹ là bác sĩ, làm việc ở bệnh viện.
+哥哥在饭店工作，他做的菜很好吃。 = Anh trai làm ở nhà hàng, món anh ấy nấu rất ngon.
+我是大学生，我想以后当老师，像爷爷一样。 = Tôi là sinh viên, sau này tôi muốn làm giáo viên, giống như ông.
+? 爸爸做什么工作？ = Bố làm công việc gì? | *司机 / 医生 / 老师
+? 妈妈在饭店工作。 = Mẹ làm ở nhà hàng. | F
+? "我"以后想做什么？ = Sau này "tôi" muốn làm gì? | *老师 / 医生 / 司机
+
+@ hsk1-23 | 我的生日 | Ngày sinh nhật của tôi | hsk1-date-time hsk1-le-done
+今天是十月八号，是我的生日。 = Hôm nay là ngày mùng tám tháng mười, là sinh nhật của tôi.
+我今年十九岁了。 = Năm nay tôi mười chín tuổi rồi.
+早上，妈妈给我做了一碗长寿面。 = Buổi sáng, mẹ nấu cho tôi một bát mì trường thọ.
+中午，朋友们给我买了一个大蛋糕。 = Buổi trưa, các bạn mua cho tôi một chiếc bánh kem to.
+晚上，我们一起去饭馆吃饭、唱歌。 = Buổi tối, chúng tôi cùng đi nhà hàng ăn cơm, hát hò.
+今天我非常高兴！ = Hôm nay tôi rất vui!
+? "我"的生日是几月几号？ = Sinh nhật "tôi" là ngày bao nhiêu tháng mấy? | *十月八号 / 八月十号 / 十月十八号
+? "我"今年十八岁。 = Năm nay "tôi" mười tám tuổi. | F
+? 谁买了蛋糕？ = Ai mua bánh kem? | *朋友们 / 妈妈 / 爸爸
+
+@ hsk1-24 | 我的好朋友 | Người bạn thân của tôi | hsk1-hen-adj hsk1-ye-dou
+我的好朋友叫小红。 = Bạn thân của tôi tên là Tiểu Hồng.
+她个子不高，眼睛很大，很漂亮。 = Cô ấy không cao, mắt rất to, rất xinh.
+我们是同学，也是邻居。 = Chúng tôi là bạn cùng lớp, cũng là hàng xóm.
+每天早上我们一起去学校，下午一起回家。 = Mỗi sáng chúng tôi cùng đi học, buổi chiều cùng về nhà.
+小红学习很好，她常常帮助我。 = Tiểu Hồng học rất giỏi, cô ấy thường giúp đỡ tôi.
+我们都喜欢看书和听音乐。 = Chúng tôi đều thích đọc sách và nghe nhạc.
+? 小红的眼睛怎么样？ = Mắt của Tiểu Hồng thế nào? | *很大 / 很小 / 不大
+? 她们是同学，也是邻居。 = Họ là bạn cùng lớp, cũng là hàng xóm. | T
+? 她们都喜欢做什么？ = Họ đều thích làm gì? | *看书和听音乐 / 打篮球 / 看电视
+
+@ hsk1-25 | 去饭馆吃饭 | Đi nhà hàng ăn cơm | hsk1-xiang-yao hsk1-ji-duoshao
+服务员: 你们好！请问几位？ = Chào quý khách! Xin hỏi mấy người ạ?
+李明: 两位。 = Hai người.
+服务员: 请坐。这是菜单。 = Mời ngồi. Đây là thực đơn.
+王月: 我们要一个鱼、一个鸡蛋汤和两碗米饭。 = Cho chúng tôi một món cá, một bát canh trứng và hai bát cơm.
+服务员: 喝什么？ = Uống gì ạ?
+李明: 两杯茶。 = Hai cốc trà.
+李明: 服务员，一共多少钱？ = Em ơi, tổng cộng bao nhiêu tiền?
+服务员: 一共八十五块。 = Tổng cộng tám mươi lăm tệ.
+? 他们几个人去吃饭？ = Họ đi ăn mấy người? | *两个 / 三个 / 一个
+? 他们要了几碗米饭？ = Họ gọi mấy bát cơm? | *两碗 / 一碗 / 三碗
+? 他们喝咖啡。 = Họ uống cà phê. | F
+
+@ hsk1-26 | 吃火锅 | Đi ăn quán lẩu | hsk1-tai-le hsk1-ba
+今天很冷，晚上我和朋友们去吃火锅。 = Hôm nay rất lạnh, buổi tối tôi cùng các bạn đi ăn lẩu.
+火锅店里人很多，我们等了二十分钟。 = Quán lẩu rất đông người, chúng tôi đợi hai mươi phút.
+我们点了牛肉、羊肉、鱼和很多菜。 = Chúng tôi gọi thịt bò, thịt dê, cá và rất nhiều rau.
+大卫说："太辣了！"，然后喝了很多水。 = Đại Vệ nói: "Cay quá!", rồi uống rất nhiều nước.
+我们吃了两个小时，都吃得很饱。 = Chúng tôi ăn hai tiếng, ai cũng no căng.
+冬天吃火锅，真好！ = Mùa đông ăn lẩu, thật tuyệt!
+? 他们为什么去吃火锅？ = Vì sao họ đi ăn lẩu? | *今天很冷 / 今天是生日 / 今天很热
+? 他们等了多长时间？ = Họ đợi bao lâu? | *二十分钟 / 两个小时 / 十分钟
+? 大卫觉得火锅不辣。 = Đại Vệ thấy lẩu không cay. | F
+
+@ hsk1-27 | 我儿子生病了 | Con trai tôi bị ốm rồi | hsk1-le-change hsk1-bu-mei
+昨天晚上，我儿子说他不舒服。 = Tối qua con trai tôi nói nó thấy khó chịu.
+他头疼，也有点儿发烧。 = Nó đau đầu, cũng hơi sốt.
+今天早上，我没去上班，带他去医院。 = Sáng nay tôi không đi làm, đưa nó đến bệnh viện.
+医生说："没什么大问题，是感冒了。" = Bác sĩ nói: "Không có vấn đề gì lớn, chỉ bị cảm thôi."
+医生给他开了药，说要多喝水、多休息。 = Bác sĩ kê thuốc cho nó, dặn uống nhiều nước, nghỉ ngơi nhiều.
+下午他吃了药，睡了一觉，现在好多了。 = Buổi chiều nó uống thuốc, ngủ một giấc, giờ đỡ nhiều rồi.
+? 儿子怎么了？ = Con trai bị làm sao? | *感冒了 / 吃多了 / 很累
+? 今天"我"去上班了。 = Hôm nay "tôi" đã đi làm. | F
+? 医生说要多做什么？ = Bác sĩ dặn phải làm gì nhiều? | *喝水、休息 / 吃饭、运动 / 看书、学习
+
+@ hsk1-28 | 我的老师 | Cô giáo của tôi | hsk1-hen-adj hsk1-de-poss
+我们的汉语老师姓刘。 = Cô giáo tiếng Trung của chúng tôi họ Lưu.
+刘老师三十多岁，她很年轻，也很漂亮。 = Cô Lưu ngoài ba mươi tuổi, cô rất trẻ, cũng rất xinh.
+她上课的时候说话很慢，我们都听得懂。 = Khi lên lớp cô nói rất chậm, chúng tôi đều nghe hiểu.
+下课以后，她常常和我们聊天。 = Sau giờ học, cô thường trò chuyện với chúng tôi.
+我们有问题的时候，她都很高兴帮助我们。 = Khi chúng tôi có thắc mắc, cô đều vui vẻ giúp đỡ.
+同学们都很喜欢刘老师。 = Các bạn trong lớp đều rất quý cô Lưu.
+? 老师姓什么？ = Cô giáo họ gì? | *刘 / 李 / 王
+? 刘老师上课说话很快。 = Cô Lưu nói rất nhanh khi lên lớp. | F
+? 下课以后老师常常做什么？ = Sau giờ học cô thường làm gì? | *和学生聊天 / 回家 / 看书
+
+@ hsk1-29 | 我的家 | Ngôi nhà của tôi | hsk1-you hsk1-zai
+我家在北京，不太大，但是很漂亮。 = Nhà tôi ở Bắc Kinh, không to lắm nhưng rất đẹp.
+我家有三个房间：爸爸妈妈的房间、我的房间和一个客厅。 = Nhà tôi có ba phòng: phòng bố mẹ, phòng của tôi và một phòng khách.
+客厅里有一个电视和一张大桌子。 = Trong phòng khách có một cái tivi và một cái bàn lớn.
+我的房间很小，里面有一张床和一张书桌。 = Phòng của tôi rất nhỏ, bên trong có một chiếc giường và một cái bàn học.
+我家前面有一个小公园。 = Trước nhà tôi có một công viên nhỏ.
+晚饭以后，我们常常去公园走走。 = Sau bữa tối, chúng tôi thường ra công viên đi dạo.
+? "我"家有几个房间？ = Nhà "tôi" có mấy phòng? | *三个 / 两个 / 四个
+? 电视在"我"的房间里。 = Tivi ở trong phòng của "tôi". | F
+? "我"家前面有什么？ = Trước nhà "tôi" có gì? | *公园 / 学校 / 商店
+
+@ hsk1-30 | 上海的天气 | Nói về thời tiết Thượng Hải | hsk1-hen-adj hsk1-le-change
+我住在上海。 = Tôi sống ở Thượng Hải.
+上海的春天不冷也不热，天气很好。 = Mùa xuân ở Thượng Hải không lạnh cũng không nóng, thời tiết rất đẹp.
+夏天很热，常常下雨。 = Mùa hè rất nóng, thường xuyên mưa.
+秋天是上海最好的季节，天很蓝。 = Mùa thu là mùa đẹp nhất ở Thượng Hải, trời rất xanh.
+冬天有点儿冷，但是很少下雪。 = Mùa đông hơi lạnh, nhưng rất ít khi có tuyết.
+今天下雨了，出门的时候别忘了带伞。 = Hôm nay mưa rồi, lúc ra ngoài đừng quên mang ô.
+? 上海的夏天怎么样？ = Mùa hè ở Thượng Hải thế nào? | *很热，常常下雨 / 很冷 / 不冷也不热
+? 上海冬天常常下雪。 = Mùa đông ở Thượng Hải thường có tuyết. | F
+? 上海最好的季节是什么？ = Mùa đẹp nhất ở Thượng Hải là mùa nào? | *秋天 / 春天 / 夏天
+
+@ hsk1-31 | 我的假期 | Nói về kỳ nghỉ của bản thân | hsk1-le-done hsk1-time-order
+这个假期我去了北京。 = Kỳ nghỉ này tôi đã đi Bắc Kinh.
+我是坐飞机去的，飞了三个小时。 = Tôi đi máy bay, bay ba tiếng.
+在北京，我去了天安门和长城。 = Ở Bắc Kinh, tôi đã đến Thiên An Môn và Vạn Lý Trường Thành.
+长城很高，我爬得很累，但是很高兴。 = Trường Thành rất cao, tôi leo rất mệt nhưng rất vui.
+我还吃了北京烤鸭，非常好吃。 = Tôi còn ăn vịt quay Bắc Kinh, cực kỳ ngon.
+我在北京住了五天，买了很多东西。 = Tôi ở Bắc Kinh năm ngày, mua rất nhiều đồ.
+? "我"怎么去北京？ = "Tôi" đi Bắc Kinh bằng gì? | *坐飞机 / 坐火车 / 开车
+? "我"在北京住了五天。 = "Tôi" ở Bắc Kinh năm ngày. | T
+? "我"吃了什么？ = "Tôi" đã ăn gì? | *北京烤鸭 / 火锅 / 饺子
+
+@ hsk1-32 | 订机票 | Đặt vé máy bay | hsk1-xiang-yao hsk1-date-time
+王月: 喂，你好！我想订一张机票。 = Alo, xin chào! Tôi muốn đặt một vé máy bay.
+工作人员: 您好！您去哪儿？ = Chào chị! Chị đi đâu ạ?
+王月: 从北京到河内。 = Từ Bắc Kinh đến Hà Nội.
+工作人员: 哪天走？ = Đi ngày nào ạ?
+王月: 下个星期五，七月十二号。 = Thứ Sáu tuần sau, ngày mười hai tháng bảy.
+工作人员: 上午十点有一个，两千三百块，可以吗？ = Có chuyến mười giờ sáng, hai nghìn ba trăm tệ, được không ạ?
+王月: 可以，谢谢！ = Được, cảm ơn!
+? 王月要去哪儿？ = Vương Nguyệt muốn đi đâu? | *河内 / 北京 / 上海
+? 飞机是下午十点的。 = Chuyến bay lúc mười giờ chiều. | F
+? 机票多少钱？ = Vé máy bay bao nhiêu tiền? | *两千三百块 / 三千二百块 / 两百三十块
+
+@ hsk1-33 | 中国菜 | Giới thiệu về món ăn Trung Quốc | hsk1-you hsk1-ye-dou
+中国很大，中国菜也有很多种。 = Trung Quốc rất rộng, món ăn Trung Quốc cũng có rất nhiều loại.
+北方人喜欢吃面条和饺子，南方人喜欢吃米饭。 = Người miền Bắc thích ăn mì và sủi cảo, người miền Nam thích ăn cơm.
+四川菜很辣，上海菜有点儿甜。 = Món Tứ Xuyên rất cay, món Thượng Hải hơi ngọt.
+北京烤鸭非常有名。 = Vịt quay Bắc Kinh vô cùng nổi tiếng.
+中国人吃饭的时候常常用筷子。 = Người Trung Quốc thường dùng đũa khi ăn cơm.
+我最喜欢吃饺子，你呢？ = Tôi thích ăn sủi cảo nhất, còn bạn?
+? 北方人喜欢吃什么？ = Người miền Bắc thích ăn gì? | *面条和饺子 / 米饭 / 烤鸭
+? 上海菜很辣。 = Món Thượng Hải rất cay. | F
+? 中国人吃饭常常用什么？ = Người Trung Quốc ăn cơm thường dùng gì? | *筷子 / 刀 / 手
+
+@ hsk1-34 | 去看病 | Đi khám bệnh | hsk1-zenme hsk1-le-done
+医生: 你怎么了？ = Anh bị làm sao?
+大卫: 我肚子疼，昨天晚上没睡好。 = Tôi đau bụng, tối qua ngủ không ngon.
+医生: 昨天你吃什么了？ = Hôm qua anh ăn gì?
+大卫: 我吃了很多水果，还喝了冰水。 = Tôi ăn rất nhiều hoa quả, còn uống nước đá.
+医生: 没关系，吃点儿药就好了。 = Không sao, uống chút thuốc là khỏi.
+大卫: 我可以喝咖啡吗？ = Tôi có thể uống cà phê không?
+医生: 这几天别喝咖啡，多喝热水。 = Mấy hôm nay đừng uống cà phê, uống nhiều nước nóng vào.
+? 大卫哪儿不舒服？ = Đại Vệ khó chịu ở đâu? | *肚子 / 头 / 眼睛
+? 医生说大卫可以喝咖啡。 = Bác sĩ nói Đại Vệ có thể uống cà phê. | F
+? 医生说多喝什么？ = Bác sĩ dặn uống nhiều gì? | *热水 / 冰水 / 茶
+
+@ hsk1-35 | 学习用品 | Đồ dùng học tập | hsk1-measure hsk1-you
+明天就要开学了，妈妈带我去商店买东西。 = Ngày mai là khai giảng rồi, mẹ đưa tôi đi cửa hàng mua đồ.
+我们买了一个新书包，是蓝色的。 = Chúng tôi mua một cái cặp sách mới, màu xanh lam.
+还买了五支笔、十个本子和一本字典。 = Còn mua năm cây bút, mười quyển vở và một cuốn từ điển.
+我的书包里有很多东西，有一点儿重。 = Trong cặp sách của tôi có rất nhiều đồ, hơi nặng.
+妈妈说："你要好好学习啊！" = Mẹ nói: "Con phải học hành chăm chỉ nhé!"
+我说："好的，妈妈！" = Tôi nói: "Vâng ạ, mẹ!"
+? 新书包是什么颜色的？ = Cặp sách mới màu gì? | *蓝色 / 红色 / 黑色
+? 他们买了几个本子？ = Họ mua mấy quyển vở? | *十个 / 五个 / 一个
+? 明天开学。 = Ngày mai khai giảng. | T
+
+@ hsk1-36 | 大熊猫 | Giới thiệu gấu trúc | hsk1-shi hsk1-you
+大熊猫是中国特有的动物。 = Gấu trúc lớn là loài động vật đặc hữu của Trung Quốc.
+它们的身体是白色的，眼睛、耳朵和腿是黑色的。 = Thân của chúng màu trắng, mắt, tai và chân màu đen.
+大熊猫很胖，看起来很可爱。 = Gấu trúc rất mập, trông rất đáng yêu.
+它们最喜欢吃竹子，一天要吃很多。 = Chúng thích ăn tre nhất, một ngày phải ăn rất nhiều.
+大熊猫每天睡很长时间。 = Gấu trúc mỗi ngày ngủ rất lâu.
+很多人去动物园，都想看看大熊猫。 = Nhiều người đến sở thú đều muốn xem gấu trúc.
+? 大熊猫的耳朵是什么颜色的？ = Tai của gấu trúc màu gì? | *黑色 / 白色 / 红色
+? 大熊猫最喜欢吃什么？ = Gấu trúc thích ăn gì nhất? | *竹子 / 鱼 / 苹果
+? 大熊猫睡觉的时间很短。 = Thời gian ngủ của gấu trúc rất ngắn. | F
+
+@ hsk1-37 | 西瓜 | Quả dưa hấu | hsk1-hen-adj hsk1-de-poss
+夏天到了，天气很热。 = Mùa hè đến rồi, trời rất nóng.
+我最喜欢吃西瓜。 = Tôi thích ăn dưa hấu nhất.
+西瓜外面是绿色的，里面是红色的。 = Dưa hấu bên ngoài màu xanh, bên trong màu đỏ.
+西瓜很大，也很甜，有很多水。 = Dưa hấu rất to, cũng rất ngọt, có rất nhiều nước.
+天热的时候吃一块西瓜，很舒服。 = Lúc trời nóng ăn một miếng dưa hấu, rất dễ chịu.
+今天妈妈买了一个大西瓜，十块钱。 = Hôm nay mẹ mua một quả dưa hấu to, mười tệ.
+? 西瓜里面是什么颜色的？ = Bên trong dưa hấu màu gì? | *红色 / 绿色 / 白色
+? 妈妈买的西瓜多少钱？ = Quả dưa hấu mẹ mua bao nhiêu tiền? | *十块 / 二十块 / 五块
+? 西瓜不甜。 = Dưa hấu không ngọt. | F
+
+@ hsk1-38 | 水的好处 | Lợi ích của nước | hsk1-xiang-yao hsk1-hen-adj
+水对我们的身体很重要。 = Nước rất quan trọng đối với cơ thể chúng ta.
+人不吃饭能活很多天，但是不喝水不行。 = Con người không ăn có thể sống nhiều ngày, nhưng không uống nước thì không được.
+医生说，每个人每天要喝八杯水。 = Bác sĩ nói mỗi người mỗi ngày phải uống tám cốc nước.
+早上起床以后，先喝一杯水，对身体很好。 = Sáng ngủ dậy, uống một cốc nước trước, rất tốt cho cơ thể.
+运动以后也要多喝水。 = Sau khi vận động cũng phải uống nhiều nước.
+你今天喝了几杯水？ = Hôm nay bạn đã uống mấy cốc nước?
+? 医生说每天要喝几杯水？ = Bác sĩ nói mỗi ngày phải uống mấy cốc nước? | *八杯 / 六杯 / 十杯
+? 人不喝水也能活很多天。 = Con người không uống nước cũng sống được nhiều ngày. | F
+? 什么时候先喝一杯水？ = Lúc nào nên uống một cốc nước trước? | *早上起床以后 / 晚上睡觉以前 / 吃饭的时候
+
+@ hsk1-39 | 苹果 | Quả táo | hsk1-ye-dou hsk1-hen-adj
+苹果是很多人喜欢的水果。 = Táo là loại quả nhiều người yêu thích.
+苹果有红的，也有绿的和黄的。 = Táo có quả đỏ, cũng có quả xanh và quả vàng.
+红苹果很甜，绿苹果有点儿酸。 = Táo đỏ rất ngọt, táo xanh hơi chua.
+苹果不贵，一斤五六块钱。 = Táo không đắt, một cân Trung Quốc năm sáu tệ.
+人们说："一天一个苹果，不用去医院。" = Người ta nói: "Mỗi ngày một quả táo, không cần đến bệnh viện."
+我每天早上都吃一个苹果。 = Sáng nào tôi cũng ăn một quả táo.
+? 绿苹果是什么味道的？ = Táo xanh có vị gì? | *有点儿酸 / 很甜 / 很辣
+? 苹果很贵。 = Táo rất đắt. | F
+? "我"什么时候吃苹果？ = "Tôi" ăn táo lúc nào? | *每天早上 / 每天晚上 / 中午
+
+@ hsk1-40 | 牛油果 | Quả bơ | hsk1-hen-adj hsk1-ye-dou
+你吃过牛油果吗？ = Bạn đã ăn quả bơ bao giờ chưa?
+牛油果外面是绿色的，有的是黑色的。 = Quả bơ bên ngoài màu xanh, có quả màu đen.
+里面是黄绿色的，中间有一个很大的种子。 = Bên trong màu vàng xanh, ở giữa có một hạt rất to.
+牛油果不甜，吃起来有点儿像黄油。 = Quả bơ không ngọt, ăn vào hơi giống bơ sữa.
+在越南，人们喜欢用牛油果做饮料，加牛奶和糖。 = Ở Việt Nam, mọi người thích làm sinh tố bơ, thêm sữa và đường.
+我觉得很好喝！ = Tôi thấy rất ngon!
+? 牛油果中间有什么？ = Ở giữa quả bơ có gì? | *一个很大的种子 / 很多小种子 / 水
+? 牛油果很甜。 = Quả bơ rất ngọt. | F
+? 在越南人们用牛油果做什么？ = Ở Việt Nam người ta dùng bơ làm gì? | *饮料 / 面包 / 菜
+
+@ hsk1-41 | 喝茶 | Văn hoá uống trà | hsk1-ye-dou hsk1-de-poss
+中国人很喜欢喝茶。 = Người Trung Quốc rất thích uống trà.
+中国的茶有很多种，有绿茶、红茶、白茶和花茶。 = Trà Trung Quốc có rất nhiều loại: trà xanh, hồng trà, bạch trà và trà hoa.
+很多人早上起床就喝一杯茶。 = Nhiều người sáng ngủ dậy là uống ngay một cốc trà.
+有朋友来家里，中国人也常常请朋友喝茶。 = Có bạn đến nhà, người Trung Quốc cũng thường mời bạn uống trà.
+越南人也喜欢喝茶，特别是绿茶。 = Người Việt Nam cũng thích uống trà, đặc biệt là trà xanh.
+你喜欢喝什么茶？ = Bạn thích uống trà gì?
+? 有朋友来家里，中国人常常做什么？ = Có bạn đến nhà, người Trung Quốc thường làm gì? | *请朋友喝茶 / 请朋友吃饭 / 看电视
+? 越南人不喜欢喝茶。 = Người Việt Nam không thích uống trà. | F
+? 文中没有说哪种茶？ = Bài không nhắc đến loại trà nào? | *奶茶 / 绿茶 / 红茶
+
+@ hsk1-42 | 香蕉 | Quả chuối | hsk1-hen-adj hsk1-le-change
+香蕉是黄色的，长长的。 = Chuối màu vàng, dài dài.
+没熟的香蕉是绿色的，不好吃。 = Chuối chưa chín màu xanh, không ngon.
+香蕉熟了，就变成黄色，很甜很软。 = Chuối chín rồi sẽ thành màu vàng, rất ngọt rất mềm.
+香蕉很便宜，很多人早上吃香蕉。 = Chuối rất rẻ, nhiều người ăn chuối vào buổi sáng.
+运动以前吃一个香蕉，身体很有力气。 = Trước khi vận động ăn một quả chuối, cơ thể rất có sức.
+我家旁边的商店每天都卖香蕉。 = Cửa hàng cạnh nhà tôi ngày nào cũng bán chuối.
+? 没熟的香蕉是什么颜色的？ = Chuối chưa chín màu gì? | *绿色 / 黄色 / 红色
+? 香蕉很贵。 = Chuối rất đắt. | F
+? 什么时候吃香蕉，身体很有力气？ = Ăn chuối lúc nào thì cơ thể có sức? | *运动以前 / 睡觉以前 / 吃饭以后
+
+@ hsk1-43 | 做家务 | Làm việc nhà | hsk1-ye-dou hsk1-zhengzai
+星期天我们家人都在家。 = Chủ nhật cả nhà tôi đều ở nhà.
+上午，我们一起做家务。 = Buổi sáng, chúng tôi cùng làm việc nhà.
+爸爸在洗车，妈妈在洗衣服。 = Bố đang rửa xe, mẹ đang giặt quần áo.
+哥哥打扫房间，我洗碗。 = Anh trai dọn phòng, tôi rửa bát.
+妹妹还小，她帮妈妈拿东西。 = Em gái còn nhỏ, em giúp mẹ cầm đồ.
+做完家务，家里很干净，我们都很高兴。 = Làm xong việc nhà, nhà cửa rất sạch sẽ, chúng tôi đều rất vui.
+? 爸爸在做什么？ = Bố đang làm gì? | *洗车 / 洗衣服 / 洗碗
+? "我"打扫房间。 = "Tôi" dọn phòng. | F
+? 妹妹帮谁拿东西？ = Em gái giúp ai cầm đồ? | *妈妈 / 爸爸 / 哥哥
+
+@ hsk1-44 | 一张照片 | Giới thiệu bức ảnh | hsk1-shi hsk1-zai
+这是我们家的照片。 = Đây là ảnh của gia đình tôi.
+是去年在海边照的。 = Ảnh chụp năm ngoái ở bờ biển.
+坐在中间的是爷爷和奶奶。 = Ngồi ở giữa là ông và bà.
+爷爷左边是爸爸，奶奶右边是妈妈。 = Bên trái ông là bố, bên phải bà là mẹ.
+前面穿红衣服的小女孩是我妹妹。 = Cô bé mặc áo đỏ ở phía trước là em gái tôi.
+后面戴眼镜的是我。 = Người đeo kính ở phía sau là tôi.
+那天大家都很高兴。 = Hôm đó mọi người đều rất vui.
+? 照片是在哪儿照的？ = Ảnh chụp ở đâu? | *海边 / 公园 / 家里
+? 爷爷右边是妈妈。 = Bên phải ông là mẹ. | F
+? 穿红衣服的是谁？ = Người mặc áo đỏ là ai? | *妹妹 / 妈妈 / 奶奶
+
+@ hsk1-45 | 冰箱 | Chiếc tủ lạnh | hsk1-you hsk1-zai
+我家的冰箱很大，是白色的。 = Tủ lạnh nhà tôi rất to, màu trắng.
+冰箱里有很多东西。 = Trong tủ lạnh có rất nhiều đồ.
+上面有牛奶、鸡蛋和水果。 = Ngăn trên có sữa, trứng và hoa quả.
+下面有肉和鱼。 = Ngăn dưới có thịt và cá.
+夏天的时候，冰箱里还有冰水和冰淇淋。 = Mùa hè, trong tủ lạnh còn có nước đá và kem.
+妈妈每个星期六去超市买东西，放在冰箱里。 = Thứ Bảy nào mẹ cũng đi siêu thị mua đồ, cất vào tủ lạnh.
+? 冰箱是什么颜色的？ = Tủ lạnh màu gì? | *白色 / 黑色 / 红色
+? 冰箱下面有什么？ = Ngăn dưới tủ lạnh có gì? | *肉和鱼 / 牛奶和鸡蛋 / 水果
+? 妈妈每个星期天去超市。 = Chủ nhật nào mẹ cũng đi siêu thị. | F

@@ -1,0 +1,227 @@
+# Original HSK 1 readings, written for this app. Topic order follows
+# tiengtrungtainha.com's HSK 1 reading list; the texts are not copied.
+# Format: "@ id | Chinese title | Vietnamese topic | grammar ids"
+#         "Name: 中文 = Tiếng Việt" (dialogue line) or "中文 = Tiếng Việt" (passage line)
+#         "? question = câu hỏi | *right / wrong / wrong"  or  "? statement = câu | T/F"
+
+% 李明 王月 大卫 马大卫 小明 小红 小东 安娜 王 张 马 李
+
+@ hsk1-01 | 你叫什么名字？ | Bạn tên là gì | hsk1-shenme hsk1-ne
+李明: 你好！ = Xin chào!
+王月: 你好！ = Xin chào!
+李明: 我叫李明。你叫什么名字？ = Mình tên là Lý Minh. Bạn tên là gì?
+王月: 我叫王月。 = Mình tên là Vương Nguyệt.
+李明: 你是学生吗？ = Bạn là học sinh à?
+王月: 是，我是学生。你呢？ = Ừ, mình là học sinh. Còn bạn?
+李明: 我也是学生。认识你很高兴！ = Mình cũng là học sinh. Rất vui được làm quen với bạn!
+王月: 认识你，我也很高兴。 = Mình cũng rất vui được làm quen với bạn.
+? 女孩叫什么名字？ = Cô gái tên là gì? | *王月 / 李明 / 王明
+? 李明是老师。 = Lý Minh là giáo viên. | F
+? 他们都是学生。 = Họ đều là học sinh. | T
+
+@ hsk1-02 | 您贵姓？ | Bạn họ gì | hsk1-shenme hsk1-shi
+张老师: 你好，您贵姓？ = Chào anh, anh họ gì ạ?
+大卫: 我姓马，叫马大卫。 = Tôi họ Mã, tên là Mã Đại Vệ.
+张老师: 你是哪国人？ = Anh là người nước nào?
+大卫: 我是美国人。您姓什么？ = Tôi là người Mỹ. Còn cô họ gì?
+张老师: 我姓张，是中国人。 = Tôi họ Trương, là người Trung Quốc.
+大卫: 张老师，您好！ = Chào cô Trương!
+张老师: 你好！欢迎你来中国。 = Chào anh! Chào mừng anh đến Trung Quốc.
+? 大卫姓什么？ = Đại Vệ họ gì? | *马 / 张 / 王
+? 张老师是美国人。 = Cô Trương là người Mỹ. | F
+? 大卫是哪国人？ = Đại Vệ là người nước nào? | *美国人 / 中国人 / 日本人
+
+@ hsk1-03 | 你想吃什么？ | Bạn muốn ăn gì | hsk1-xiang-yao hsk1-haishi
+妈妈: 小明，中午你想吃什么？ = Tiểu Minh, trưa nay con muốn ăn gì?
+小明: 我想吃米饭。 = Con muốn ăn cơm.
+妈妈: 你想吃鱼还是鸡蛋？ = Con muốn ăn cá hay trứng?
+小明: 我想吃鱼。 = Con muốn ăn cá.
+妈妈: 喝什么？喝茶还是喝水？ = Uống gì? Uống trà hay uống nước?
+小明: 我不喝茶，我要喝水。 = Con không uống trà, con muốn uống nước.
+妈妈: 好，我们吃米饭、鱼，喝水。 = Được, chúng ta ăn cơm, cá và uống nước.
+? 小明想吃什么？ = Tiểu Minh muốn ăn gì? | *米饭和鱼 / 面条和鸡蛋 / 米饭和鸡蛋
+? 小明想喝茶。 = Tiểu Minh muốn uống trà. | F
+? 妈妈问小明中午吃什么。 = Mẹ hỏi Tiểu Minh trưa nay ăn gì. | T
+
+@ hsk1-04 | 你几点起床？ | Bạn mấy giờ thức dậy | hsk1-date-time hsk1-ji-duoshao
+王月: 李明，你每天几点起床？ = Lý Minh, mỗi ngày bạn mấy giờ dậy?
+李明: 我六点半起床。你呢？ = Mình dậy lúc sáu giờ rưỡi. Còn bạn?
+王月: 我七点起床。你几点去学校？ = Mình dậy lúc bảy giờ. Bạn mấy giờ đến trường?
+李明: 七点二十。我们八点上课。 = Bảy giờ hai mươi. Chúng mình tám giờ vào học.
+王月: 你几点睡觉？ = Bạn mấy giờ đi ngủ?
+李明: 晚上十点。 = Mười giờ tối.
+王月: 我十一点睡觉，太晚了！ = Mình mười một giờ mới ngủ, muộn quá!
+? 李明几点起床？ = Lý Minh mấy giờ dậy? | *六点半 / 七点 / 七点二十
+? 他们八点上课。 = Họ tám giờ vào học. | T
+? 王月晚上十点睡觉。 = Vương Nguyệt mười giờ tối đi ngủ. | F
+
+@ hsk1-05 | 看电视 | Xem TV | hsk1-xiang-yao hsk1-zhengzai
+爸爸: 你在做什么？ = Con đang làm gì đấy?
+女儿: 我在看电视呢。 = Con đang xem tivi ạ.
+爸爸: 看什么？ = Xem gì thế?
+女儿: 一个中国电影，很好看。 = Một bộ phim Trung Quốc, hay lắm.
+爸爸: 你的作业做了吗？ = Con làm bài tập chưa?
+女儿: 还没有。我看完电视就做。 = Chưa ạ. Xem tivi xong con làm ngay.
+爸爸: 不行，先做作业，八点再看电视吧。 = Không được, làm bài tập trước, tám giờ hãy xem tivi nhé.
+女儿: 好吧。 = Vâng ạ.
+? 女儿在做什么？ = Con gái đang làm gì? | *看电视 / 做作业 / 看书
+? 女儿已经做作业了。 = Con gái đã làm bài tập rồi. | F
+? 爸爸说几点看电视？ = Bố nói mấy giờ xem tivi? | *八点 / 七点 / 九点
+
+@ hsk1-06 | 吃午饭 | Ăn bữa trưa | hsk1-ba hsk1-xiang-yao
+李明: 十二点了，我们去吃午饭吧！ = Mười hai giờ rồi, chúng mình đi ăn trưa đi!
+王月: 好啊。去哪儿吃？ = Được đấy. Đi đâu ăn?
+李明: 学校前面有一个饭馆，菜很好吃。 = Trước trường có một quán ăn, đồ ăn rất ngon.
+王月: 贵不贵？ = Có đắt không?
+李明: 不贵，一个人二十块钱。 = Không đắt, mỗi người hai mươi tệ.
+王月: 太好了，我很饿。 = Tốt quá, mình đói lắm rồi.
+李明: 我也是，我们走吧。 = Mình cũng vậy, chúng mình đi thôi.
+? 饭馆在哪儿？ = Quán ăn ở đâu? | *学校前面 / 学校后面 / 医院前面
+? 一个人多少钱？ = Mỗi người bao nhiêu tiền? | *二十块 / 十二块 / 十块
+? 那个饭馆很贵。 = Quán ăn đó rất đắt. | F
+
+@ hsk1-07 | 晚饭你想吃什么？ | Bữa tối con muốn ăn gì | hsk1-xiang-yao hsk1-haishi
+妈妈: 儿子，晚饭你想吃什么？ = Con trai, bữa tối con muốn ăn gì?
+儿子: 我想吃面条。 = Con muốn ăn mì.
+妈妈: 昨天晚上吃面条了，今天吃饺子，好吗？ = Tối qua ăn mì rồi, hôm nay ăn sủi cảo nhé?
+儿子: 好！我喜欢吃饺子。 = Vâng! Con thích ăn sủi cảo.
+妈妈: 你想吃多少个？ = Con muốn ăn bao nhiêu cái?
+儿子: 十五个！ = Mười lăm cái!
+妈妈: 太多了吧？ = Nhiều quá nhỉ?
+儿子: 不多，我今天很饿。 = Không nhiều đâu, hôm nay con đói lắm.
+? 今天晚饭吃什么？ = Bữa tối hôm nay ăn gì? | *饺子 / 面条 / 米饭
+? 儿子昨天晚上吃了面条。 = Tối qua con trai đã ăn mì. | T
+? 儿子想吃几个饺子？ = Con trai muốn ăn mấy cái sủi cảo? | *十五个 / 五个 / 十个
+
+@ hsk1-08 | 你会说英语吗？ | Bạn biết nói tiếng Anh không | hsk1-hui-neng hsk1-ma
+王月: 大卫，你会说汉语吗？ = Đại Vệ, bạn biết nói tiếng Trung không?
+大卫: 会一点儿。我在学汉语。 = Biết một chút. Mình đang học tiếng Trung.
+王月: 你说得很好！ = Bạn nói giỏi lắm!
+大卫: 谢谢！你会说英语吗？ = Cảm ơn! Bạn biết nói tiếng Anh không?
+王月: 不会。你能教我吗？ = Không biết. Bạn dạy mình được không?
+大卫: 可以！你教我汉语，我教你英语。 = Được chứ! Bạn dạy mình tiếng Trung, mình dạy bạn tiếng Anh.
+王月: 太好了！ = Tuyệt quá!
+? 大卫会说一点儿汉语。 = Đại Vệ biết nói một chút tiếng Trung. | T
+? 王月会说英语。 = Vương Nguyệt biết nói tiếng Anh. | F
+? 大卫教王月什么？ = Đại Vệ dạy Vương Nguyệt cái gì? | *英语 / 汉语 / 数学
+
+@ hsk1-09 | 我是独生子 | Tôi là con một | hsk1-you hsk1-ji-duoshao
+王月: 李明，你家有几口人？ = Lý Minh, nhà bạn có mấy người?
+李明: 三口人：爸爸、妈妈和我。 = Ba người: bố, mẹ và mình.
+王月: 你没有哥哥姐姐吗？ = Bạn không có anh chị à?
+李明: 没有，我是独生子。你呢？ = Không có, mình là con một. Còn bạn?
+王月: 我家有五口人，我有一个哥哥和一个妹妹。 = Nhà mình có năm người, mình có một anh trai và một em gái.
+李明: 真好！你们家很热闹吧？ = Thích thật! Nhà bạn chắc vui lắm nhỉ?
+王月: 是啊，每天都很热闹。 = Đúng vậy, ngày nào cũng rất vui.
+? 李明家有几口人？ = Nhà Lý Minh có mấy người? | *三口 / 五口 / 四口
+? 李明有一个哥哥。 = Lý Minh có một anh trai. | F
+? 王月有一个妹妹。 = Vương Nguyệt có một em gái. | T
+
+@ hsk1-10 | 你想做什么工作？ | Bạn muốn làm công việc gì | hsk1-xiang-yao hsk1-shenme
+老师: 同学们，以后你们想做什么工作？ = Các em, sau này các em muốn làm công việc gì?
+小明: 我想做医生，帮助病人。 = Em muốn làm bác sĩ, giúp đỡ người bệnh.
+小红: 我想做老师，像您一样。 = Em muốn làm giáo viên, giống như cô.
+老师: 很好！小东，你呢？ = Rất tốt! Tiểu Đông, còn em?
+小东: 我想开出租车。 = Em muốn lái taxi.
+老师: 为什么？ = Tại sao?
+小东: 因为我喜欢开车，也喜欢认识很多人。 = Vì em thích lái xe, cũng thích quen biết nhiều người.
+? 小明想做什么？ = Tiểu Minh muốn làm gì? | *医生 / 老师 / 司机
+? 小红想做老师。 = Tiểu Hồng muốn làm giáo viên. | T
+? 小东不喜欢开车。 = Tiểu Đông không thích lái xe. | F
+
+@ hsk1-11 | 你爸爸妈妈做什么工作？ | Bố mẹ bạn làm công việc gì | hsk1-zai hsk1-shenme
+大卫: 王月，你爸爸做什么工作？ = Vương Nguyệt, bố bạn làm nghề gì?
+王月: 我爸爸是医生，他在医院工作。 = Bố mình là bác sĩ, bố làm ở bệnh viện.
+大卫: 你妈妈呢？ = Còn mẹ bạn?
+王月: 我妈妈是老师，在一个中学工作。你爸爸妈妈呢？ = Mẹ mình là giáo viên, làm ở một trường trung học. Còn bố mẹ bạn?
+大卫: 我爸爸在一个大公司工作，我妈妈在商店工作。 = Bố mình làm ở một công ty lớn, mẹ mình làm ở cửa hàng.
+王月: 他们工作忙吗？ = Công việc của họ có bận không?
+大卫: 很忙，但是他们很喜欢自己的工作。 = Rất bận, nhưng họ rất thích công việc của mình.
+? 王月的爸爸在哪儿工作？ = Bố của Vương Nguyệt làm ở đâu? | *医院 / 学校 / 公司
+? 王月的妈妈是医生。 = Mẹ của Vương Nguyệt là bác sĩ. | F
+? 大卫的妈妈在商店工作。 = Mẹ của Đại Vệ làm ở cửa hàng. | T
+
+@ hsk1-12 | 你在哪个学校学习？ | Bạn học trường nào | hsk1-zai hsk1-shenme
+李明: 你好，你也是学生吗？ = Chào bạn, bạn cũng là học sinh à?
+安娜: 是的，我是北京大学的学生。 = Đúng vậy, mình là sinh viên Đại học Bắc Kinh.
+李明: 你学习什么？ = Bạn học ngành gì?
+安娜: 我学习汉语。你在哪个学校学习？ = Mình học tiếng Trung. Bạn học ở trường nào?
+李明: 我在北京语言大学学习。 = Mình học ở Đại học Ngôn ngữ Bắc Kinh.
+安娜: 你们学校大吗？ = Trường bạn có to không?
+李明: 不太大，但是很漂亮。 = Không to lắm, nhưng rất đẹp.
+? 安娜在哪个学校学习？ = Anna học ở trường nào? | *北京大学 / 北京语言大学 / 中学
+? 安娜学习汉语。 = Anna học tiếng Trung. | T
+? 李明的学校很大。 = Trường của Lý Minh rất to. | F
+
+@ hsk1-13 | 当老师 | Làm giáo viên | hsk1-hen-adj hsk1-ye-dou
+王月: 张老师，您做老师多少年了？ = Cô Trương, cô làm giáo viên bao nhiêu năm rồi ạ?
+张老师: 二十年了。 = Hai mươi năm rồi.
+王月: 做老师累不累？ = Làm giáo viên có mệt không ạ?
+张老师: 有时候很累，但是我很高兴。 = Có lúc rất mệt, nhưng cô rất vui.
+王月: 为什么？ = Tại sao ạ?
+张老师: 因为学生们都很好，他们每天都学到新东西。 = Vì các học trò đều rất ngoan, ngày nào các em cũng học được điều mới.
+王月: 我以后也想当老师。 = Sau này em cũng muốn làm giáo viên.
+? 张老师做老师多少年了？ = Cô Trương làm giáo viên bao nhiêu năm rồi? | *二十年 / 十年 / 十二年
+? 张老师觉得做老师一点儿也不累。 = Cô Trương thấy làm giáo viên không mệt chút nào. | F
+? 王月以后想当老师。 = Sau này Vương Nguyệt muốn làm giáo viên. | T
+
+@ hsk1-14 | 我想买一张票 | Tôi muốn mua một tấm vé | hsk1-measure hsk1-ji-duoshao
+大卫: 你好，我想买一张去上海的火车票。 = Xin chào, tôi muốn mua một vé tàu đi Thượng Hải.
+售票员: 哪天的？ = Vé ngày nào ạ?
+大卫: 明天上午的。 = Sáng mai.
+售票员: 明天上午九点有一个，可以吗？ = Sáng mai có chuyến chín giờ, được không ạ?
+大卫: 可以。多少钱？ = Được. Bao nhiêu tiền?
+售票员: 五百五十块。 = Năm trăm năm mươi tệ.
+大卫: 好，给你钱。谢谢！ = Được, gửi chị tiền. Cảm ơn!
+售票员: 不客气。 = Không có gì.
+? 大卫想去哪儿？ = Đại Vệ muốn đi đâu? | *上海 / 北京 / 南京
+? 火车是明天下午的。 = Chuyến tàu vào chiều mai. | F
+? 一张票多少钱？ = Một vé bao nhiêu tiền? | *五百五十块 / 五十五块 / 五百块
+
+@ hsk1-15 | 你最喜欢什么动物？ | Bạn thích động vật nào nhất | hsk1-shenme hsk2-zui-geng
+小红: 小明，你最喜欢什么动物？ = Tiểu Minh, cậu thích con vật nào nhất?
+小明: 我最喜欢狗。我家有一只小狗。 = Tớ thích chó nhất. Nhà tớ có một chú chó nhỏ.
+小红: 它叫什么名字？ = Nó tên là gì?
+小明: 它叫"白白"，因为它是白色的。你呢？ = Nó tên là "Bạch Bạch", vì nó màu trắng. Còn cậu?
+小红: 我喜欢猫。猫很漂亮，也很安静。 = Tớ thích mèo. Mèo rất đẹp, cũng rất yên tĩnh.
+小明: 你家有猫吗？ = Nhà cậu có mèo không?
+小红: 没有，妈妈不让我养。 = Không có, mẹ không cho tớ nuôi.
+? 小明最喜欢什么动物？ = Tiểu Minh thích con vật nào nhất? | *狗 / 猫 / 鱼
+? 小明的狗是黑色的。 = Con chó của Tiểu Minh màu đen. | F
+? 小红家没有猫。 = Nhà Tiểu Hồng không có mèo. | T
+
+@ hsk1-16 | 我的家 | Giới thiệu về gia đình | hsk1-you hsk1-zai
+我叫李明，今年十八岁。 = Tôi tên là Lý Minh, năm nay mười tám tuổi.
+我家有四口人：爸爸、妈妈、姐姐和我。 = Nhà tôi có bốn người: bố, mẹ, chị gái và tôi.
+我爸爸是医生，他工作很忙。 = Bố tôi là bác sĩ, công việc của bố rất bận.
+我妈妈是老师，她做的菜很好吃。 = Mẹ tôi là giáo viên, món mẹ nấu rất ngon.
+我姐姐在北京上大学，她学习英语。 = Chị gái tôi học đại học ở Bắc Kinh, chị học tiếng Anh.
+我是高中生，我喜欢打篮球。 = Tôi là học sinh cấp ba, tôi thích chơi bóng rổ.
+我很爱我的家。 = Tôi rất yêu gia đình mình.
+? 李明家有几口人？ = Nhà Lý Minh có mấy người? | *四口 / 三口 / 五口
+? 李明的姐姐在北京上大学。 = Chị gái Lý Minh học đại học ở Bắc Kinh. | T
+? 李明的妈妈是做什么的？ = Mẹ của Lý Minh làm nghề gì? | *老师 / 医生 / 学生
+
+@ hsk1-17 | 我的一天 | Nói về một ngày của bản thân | hsk1-time-order hsk1-date-time
+我每天早上六点半起床。 = Mỗi sáng tôi dậy lúc sáu giờ rưỡi.
+七点我吃早饭，喝一杯牛奶。 = Bảy giờ tôi ăn sáng, uống một cốc sữa.
+七点半我坐公共汽车去学校。 = Bảy giờ rưỡi tôi đi xe buýt đến trường.
+上午我们有四节课，中午我在学校吃午饭。 = Buổi sáng chúng tôi có bốn tiết học, buổi trưa tôi ăn trưa ở trường.
+下午五点我回家。 = Năm giờ chiều tôi về nhà.
+晚上我先做作业，然后看一会儿电视。 = Buổi tối tôi làm bài tập trước, sau đó xem tivi một lúc.
+我十点睡觉。 = Mười giờ tôi đi ngủ.
+? 他早上喝什么？ = Buổi sáng anh ấy uống gì? | *牛奶 / 茶 / 咖啡
+? 他坐出租车去学校。 = Anh ấy đi taxi đến trường. | F
+? 他几点回家？ = Anh ấy mấy giờ về nhà? | *下午五点 / 中午十二点 / 晚上十点
+
+@ hsk1-18 | 爸爸妈妈不在家 | Bố mẹ không ở nhà | hsk1-bu-mei hsk1-zai
+今天是星期六，爸爸妈妈不在家。 = Hôm nay là thứ Bảy, bố mẹ không ở nhà.
+他们去看爷爷奶奶了。 = Bố mẹ đi thăm ông bà rồi.
+家里只有我和妹妹。 = Ở nhà chỉ có tôi và em gái.
+中午我做饭，我做了米饭和鸡蛋。 = Buổi trưa tôi nấu cơm, tôi làm cơm và trứng.
+妹妹说："哥哥做的饭很好吃！" = Em gái nói: "Anh nấu cơm ngon lắm!"
+下午我们一起看书、听音乐。 = Buổi chiều chúng tôi cùng đọc sách, nghe nhạc.
+晚上七点，爸爸妈妈回来了。 = Bảy giờ tối, bố mẹ về rồi.
+? 爸爸妈妈去哪儿了？ = Bố mẹ đi đâu rồi? | *去看爷爷奶奶 / 去工作 / 去商店
+? 中午妹妹做饭。 = Buổi trưa em gái nấu cơm. | F
+? 爸爸妈妈晚上七点回来。 = Bố mẹ về lúc bảy giờ tối. | T

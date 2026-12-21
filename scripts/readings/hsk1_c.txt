@@ -1,0 +1,286 @@
+# Original HSK 1 readings (topics 46–71), written for this app.
+% 李明 王月 大卫 安娜 小明 小红 小东 小美 王 张 李 刘 阮明庄 阮光辉 明庄 光辉
+
+@ hsk1-46 | 人民币 | Nhân dân tệ | hsk1-ji-duoshao hsk1-measure
+人民币是中国的钱。 = Nhân dân tệ là tiền của Trung Quốc.
+人民币有"元"、"角"和"分"。 = Nhân dân tệ có "nguyên", "giác" và "phân".
+一元是十角，一角是十分。 = Một nguyên bằng mười giác, một giác bằng mười phân.
+说话的时候，中国人常常说"块"和"毛"。 = Khi nói chuyện, người Trung Quốc thường nói "khối" và "mao".
+比如"五块五"，就是五元五角。 = Ví dụ "năm khối năm" chính là năm nguyên năm giác.
+现在很多中国人买东西不用现金，用手机付钱。 = Bây giờ nhiều người Trung Quốc mua đồ không dùng tiền mặt, dùng điện thoại trả tiền.
+? 一元是几角？ = Một nguyên bằng mấy giác? | *十角 / 一百角 / 五角
+? "五块五"是多少钱？ = "Năm khối năm" là bao nhiêu tiền? | *五元五角 / 五十五元 / 五元五分
+? 现在很多中国人用手机付钱。 = Bây giờ nhiều người Trung Quốc trả tiền bằng điện thoại. | T
+
+@ hsk1-47 | 我的床 | Chiếc giường của tôi | hsk1-hen-adj hsk1-zai
+我的房间里有一张床。 = Trong phòng tôi có một chiếc giường.
+这张床是去年爸爸给我买的。 = Chiếc giường này bố mua cho tôi năm ngoái.
+床不大，但是很舒服。 = Giường không to, nhưng rất thoải mái.
+床上有一个大枕头和一只小熊。 = Trên giường có một chiếc gối to và một con gấu nhỏ.
+每天晚上我在床上看一会儿书，然后睡觉。 = Mỗi tối tôi đọc sách trên giường một lúc rồi đi ngủ.
+我很喜欢我的床。 = Tôi rất thích chiếc giường của mình.
+? 床是谁买的？ = Giường do ai mua? | *爸爸 / 妈妈 / "我"
+? 床很大。 = Giường rất to. | F
+? 睡觉以前"我"做什么？ = Trước khi ngủ "tôi" làm gì? | *看书 / 看电视 / 听音乐
+
+@ hsk1-48 | 芒果 | Quả xoài | hsk1-hen-adj hsk1-ye-dou
+芒果是夏天的水果。 = Xoài là trái cây mùa hè.
+熟的芒果是黄色的，又香又甜。 = Xoài chín màu vàng, vừa thơm vừa ngọt.
+越南有很多芒果，也很便宜。 = Việt Nam có rất nhiều xoài, cũng rất rẻ.
+越南人吃绿芒果的时候，喜欢放一点儿盐和辣椒。 = Người Việt ăn xoài xanh thích chấm chút muối ớt.
+我的中国朋友第一次吃，说："有点儿酸，但是很好吃！" = Bạn Trung Quốc của tôi lần đầu ăn, nói: "Hơi chua nhưng ngon lắm!"
+我们也常常用芒果做饮料。 = Chúng tôi cũng thường dùng xoài làm đồ uống.
+? 熟的芒果是什么颜色的？ = Xoài chín màu gì? | *黄色 / 绿色 / 红色
+? 越南的芒果很贵。 = Xoài ở Việt Nam rất đắt. | F
+? 吃绿芒果的时候越南人喜欢放什么？ = Khi ăn xoài xanh người Việt thích chấm gì? | *盐和辣椒 / 糖 / 牛奶
+
+@ hsk1-49 | 山竹 | Quả măng cụt | hsk1-hen-adj hsk1-de-poss
+山竹是一种热带水果。 = Măng cụt là một loại trái cây nhiệt đới.
+它外面是紫色的，很硬。 = Bên ngoài nó màu tím, rất cứng.
+里面是白色的，很软，很甜。 = Bên trong màu trắng, rất mềm, rất ngọt.
+人们说山竹是"水果皇后"。 = Người ta gọi măng cụt là "nữ hoàng trái cây".
+每年五月到七月，市场上有很多山竹。 = Hằng năm từ tháng năm đến tháng bảy, chợ có rất nhiều măng cụt.
+我和妈妈都很喜欢吃山竹。 = Tôi và mẹ đều rất thích ăn măng cụt.
+? 山竹外面是什么颜色的？ = Bên ngoài măng cụt màu gì? | *紫色 / 白色 / 黄色
+? 山竹里面很硬。 = Bên trong măng cụt rất cứng. | F
+? 人们说山竹是什么？ = Người ta gọi măng cụt là gì? | *水果皇后 / 水果国王 / 夏天的水果
+
+@ hsk1-50 | 饺子 | Sủi cảo | hsk1-you hsk1-ye-dou
+饺子是中国人很喜欢的一种食物。 = Sủi cảo là món ăn người Trung Quốc rất yêu thích.
+饺子里面有肉和菜。 = Bên trong sủi cảo có thịt và rau.
+北方人过春节的时候，一家人一起包饺子。 = Người miền Bắc khi đón Tết, cả nhà cùng gói sủi cảo.
+饺子的样子像以前的钱，所以吃饺子的意思是"新年有钱"。 = Hình dáng sủi cảo giống đồng tiền ngày xưa, nên ăn sủi cảo có nghĩa là "năm mới có tiền".
+我也会包饺子，是我的中国朋友教我的。 = Tôi cũng biết gói sủi cảo, là bạn Trung Quốc dạy tôi.
+? 饺子里面有什么？ = Bên trong sủi cảo có gì? | *肉和菜 / 水果 / 鸡蛋和米饭
+? 北方人什么时候一起包饺子？ = Người miền Bắc cùng nhau gói sủi cảo khi nào? | *春节 / 中秋节 / 生日
+? "我"不会包饺子。 = "Tôi" không biết gói sủi cảo. | F
+
+@ hsk1-51 | 橙子 | Quả cam | hsk1-hen-adj hsk1-de-poss
+橙子是圆圆的，黄色的。 = Quả cam tròn tròn, màu vàng cam.
+橙子有很多水，有点儿酸，也很甜。 = Cam rất mọng nước, hơi chua, cũng rất ngọt.
+冬天感冒的时候，多吃橙子对身体好。 = Mùa đông khi bị cảm, ăn nhiều cam tốt cho sức khỏe.
+早上我喜欢喝一杯橙汁。 = Buổi sáng tôi thích uống một cốc nước cam.
+中国人过年的时候也喜欢买橙子，因为它的颜色像金子。 = Người Trung Quốc ăn Tết cũng thích mua cam, vì màu của nó giống vàng.
+? 橙子是什么样子的？ = Quả cam trông như thế nào? | *圆圆的 / 长长的 / 很小的
+? 早上"我"喜欢喝什么？ = Buổi sáng "tôi" thích uống gì? | *橙汁 / 牛奶 / 茶
+? 中国人过年的时候不买橙子。 = Người Trung Quốc ăn Tết không mua cam. | F
+
+@ hsk1-52 | 我的自行车 | Chiếc xe đạp | hsk1-shi hsk1-de-poss
+这是我的自行车，是红色的。 = Đây là xe đạp của tôi, màu đỏ.
+它是我十五岁的生日礼物。 = Nó là quà sinh nhật mười lăm tuổi của tôi.
+每天我骑自行车去学校，要十分钟。 = Mỗi ngày tôi đạp xe đến trường, mất mười phút.
+骑自行车很方便，不花钱，对身体也好。 = Đi xe đạp rất tiện, không tốn tiền, lại tốt cho sức khỏe.
+星期天，我和朋友们常常骑自行车去公园玩儿。 = Chủ nhật, tôi và các bạn thường đạp xe ra công viên chơi.
+? 自行车是什么颜色的？ = Xe đạp màu gì? | *红色 / 蓝色 / 黑色
+? 骑自行车去学校要多长时间？ = Đạp xe đến trường mất bao lâu? | *十分钟 / 十五分钟 / 半个小时
+? 骑自行车要花很多钱。 = Đi xe đạp tốn rất nhiều tiền. | F
+
+@ hsk1-53 | 冰淇淋 | Kem lạnh | hsk1-tai-le hsk1-xiang-yao
+今天太热了，我想吃冰淇淋。 = Hôm nay nóng quá, tôi muốn ăn kem.
+我和妹妹去商店买冰淇淋。 = Tôi và em gái đi cửa hàng mua kem.
+商店里有很多种：牛奶的、水果的、咖啡的。 = Trong cửa hàng có rất nhiều loại: vị sữa, vị trái cây, vị cà phê.
+妹妹要了一个草莓的，我要了一个巧克力的。 = Em gái lấy một cây vị dâu, tôi lấy một cây vị sô-cô-la.
+一个冰淇淋八块钱。 = Một cây kem tám tệ.
+妈妈说："别吃太多，会肚子疼的。" = Mẹ nói: "Đừng ăn nhiều quá, sẽ đau bụng đấy."
+? "我"要了什么冰淇淋？ = "Tôi" lấy kem vị gì? | *巧克力的 / 草莓的 / 咖啡的
+? 一个冰淇淋多少钱？ = Một cây kem bao nhiêu tiền? | *八块 / 十八块 / 五块
+? 妈妈说可以多吃冰淇淋。 = Mẹ nói có thể ăn nhiều kem. | F
+
+@ hsk1-54 | 我们的教室 | Phòng học | hsk1-you hsk1-zai
+这是我们的教室，在三楼。 = Đây là phòng học của chúng tôi, ở tầng ba.
+教室很大，也很干净。 = Phòng học rất rộng, cũng rất sạch.
+前面有一个大黑板，老师在黑板上写字。 = Phía trước có một cái bảng đen lớn, thầy cô viết chữ lên bảng.
+教室里有三十张桌子和三十把椅子。 = Trong phòng học có ba mươi cái bàn và ba mươi cái ghế.
+窗户旁边有很多花，是我们自己种的。 = Bên cạnh cửa sổ có nhiều hoa, do chúng tôi tự trồng.
+我很喜欢我们的教室。 = Tôi rất thích phòng học của chúng tôi.
+? 教室在几楼？ = Phòng học ở tầng mấy? | *三楼 / 二楼 / 一楼
+? 教室里有多少把椅子？ = Trong phòng học có bao nhiêu cái ghế? | *三十把 / 十三把 / 二十把
+? 窗户旁边的花是老师种的。 = Hoa bên cửa sổ là do giáo viên trồng. | F
+
+@ hsk1-55 | 我们的班 | Miêu tả lớp học | hsk1-you hsk1-ye-dou
+我们班有二十个学生。 = Lớp chúng tôi có hai mươi học sinh.
+有十二个男生，八个女生。 = Có mười hai bạn nam, tám bạn nữ.
+同学们来自很多国家：越南、日本、韩国和美国。 = Các bạn đến từ nhiều nước: Việt Nam, Nhật Bản, Hàn Quốc và Mỹ.
+我们都在学习汉语。 = Chúng tôi đều đang học tiếng Trung.
+上课的时候，我们只说汉语。 = Trong giờ học, chúng tôi chỉ nói tiếng Trung.
+下课以后，大家一起吃饭、聊天，像一个大家庭。 = Tan học, mọi người cùng ăn cơm, trò chuyện, như một gia đình lớn.
+? 班里有几个女生？ = Lớp có mấy bạn nữ? | *八个 / 十二个 / 二十个
+? 上课的时候他们说英语。 = Trong giờ học họ nói tiếng Anh. | F
+? 文中没有说哪个国家？ = Bài không nhắc đến nước nào? | *法国 / 越南 / 日本
+
+@ hsk1-56 | 身体 | Chức năng của cơ thể | hsk1-he hsk1-hen-adj
+我们用眼睛看东西。 = Chúng ta dùng mắt để nhìn.
+用耳朵听声音。 = Dùng tai để nghe âm thanh.
+用嘴吃饭、说话。 = Dùng miệng để ăn cơm, nói chuyện.
+用手写字、拿东西。 = Dùng tay để viết chữ, cầm đồ.
+用脚走路、跑步。 = Dùng chân để đi bộ, chạy.
+身体很重要，我们要多运动、多休息。 = Cơ thể rất quan trọng, chúng ta phải vận động nhiều, nghỉ ngơi nhiều.
+? 我们用什么听声音？ = Chúng ta dùng gì để nghe âm thanh? | *耳朵 / 眼睛 / 嘴
+? 我们用手走路。 = Chúng ta dùng tay để đi bộ. | F
+? 我们用嘴做什么？ = Chúng ta dùng miệng làm gì? | *吃饭、说话 / 看东西 / 写字
+
+@ hsk1-57 | 我的卧室 | Miêu tả phòng ngủ | hsk1-you hsk1-zai
+我的卧室不大，但是很漂亮。 = Phòng ngủ của tôi không rộng, nhưng rất đẹp.
+墙是蓝色的，我很喜欢这个颜色。 = Tường màu xanh lam, tôi rất thích màu này.
+床在窗户旁边，早上太阳会照进来。 = Giường ở cạnh cửa sổ, buổi sáng mặt trời chiếu vào.
+床的左边是一个衣柜，右边是一张小桌子。 = Bên trái giường là một cái tủ quần áo, bên phải là một cái bàn nhỏ.
+桌子上有一个台灯和几本书。 = Trên bàn có một cái đèn bàn và mấy cuốn sách.
+我每天在这里睡觉、看书，很舒服。 = Ngày nào tôi cũng ngủ và đọc sách ở đây, rất thoải mái.
+? 墙是什么颜色的？ = Tường màu gì? | *蓝色 / 白色 / 红色
+? 床的右边是衣柜。 = Bên phải giường là tủ quần áo. | F
+? 床在哪儿？ = Giường ở đâu? | *窗户旁边 / 门旁边 / 桌子后面
+
+@ hsk1-58 | 校服 | Đồng phục trường | hsk1-shi hsk1-ye-dou
+在我们学校，学生们都要穿校服。 = Ở trường chúng tôi, học sinh đều phải mặc đồng phục.
+我们的校服是白衣服和蓝裤子。 = Đồng phục của chúng tôi là áo trắng và quần xanh.
+星期一，大家还要戴红领巾。 = Thứ Hai, mọi người còn phải đeo khăn quàng đỏ.
+有的同学觉得校服不好看。 = Có bạn thấy đồng phục không đẹp.
+但是我觉得穿校服很好，大家都一样，不用每天想穿什么。 = Nhưng tôi thấy mặc đồng phục rất tốt, mọi người đều như nhau, không cần ngày nào cũng nghĩ mặc gì.
+? 校服的裤子是什么颜色的？ = Quần đồng phục màu gì? | *蓝色 / 白色 / 黑色
+? 星期一要戴什么？ = Thứ Hai phải đeo gì? | *红领巾 / 帽子 / 眼镜
+? "我"觉得校服不好。 = "Tôi" thấy đồng phục không tốt. | F
+
+@ hsk1-59 | 周末计划 | Kế hoạch cuối tuần | hsk1-xiang-yao hsk1-time-order
+王月: 李明，这个周末你想做什么？ = Lý Minh, cuối tuần này bạn định làm gì?
+李明: 星期六上午我要去打篮球。 = Sáng thứ Bảy mình sẽ đi chơi bóng rổ.
+王月: 下午呢？ = Còn buổi chiều?
+李明: 下午我想在家休息。你呢？ = Buổi chiều mình muốn ở nhà nghỉ ngơi. Còn bạn?
+王月: 我星期六去看电影，星期天去看奶奶。 = Thứ Bảy mình đi xem phim, Chủ nhật đi thăm bà.
+李明: 什么电影？我也想去！ = Phim gì thế? Mình cũng muốn đi!
+王月: 好啊，我们一起去吧。下午三点在电影院前面见。 = Được thôi, chúng mình đi cùng nhé. Ba giờ chiều gặp trước rạp chiếu phim.
+? 李明星期六上午做什么？ = Sáng thứ Bảy Lý Minh làm gì? | *打篮球 / 看电影 / 休息
+? 王月星期天去看奶奶。 = Chủ nhật Vương Nguyệt đi thăm bà. | T
+? 他们几点见？ = Họ gặp nhau lúc mấy giờ? | *下午三点 / 上午三点 / 下午五点
+
+@ hsk1-60 | 我的工作 | Công việc của tôi | hsk1-zai hsk1-time-order
+我叫刘东，是一个司机。 = Tôi tên là Lưu Đông, là một tài xế.
+我在一个公司开车，工作五年了。 = Tôi lái xe cho một công ty, đã làm năm năm rồi.
+我每天早上七点到公司，晚上六点回家。 = Mỗi sáng tôi bảy giờ đến công ty, sáu giờ tối về nhà.
+我的工作有点儿累，但是我很喜欢开车。 = Công việc của tôi hơi mệt, nhưng tôi rất thích lái xe.
+公司的人都对我很好。 = Mọi người trong công ty đều đối xử tốt với tôi.
+星期六和星期天我不工作，在家陪儿子玩儿。 = Thứ Bảy và Chủ nhật tôi không làm việc, ở nhà chơi với con trai.
+? 刘东做什么工作？ = Lưu Đông làm công việc gì? | *司机 / 医生 / 老师
+? 他工作多少年了？ = Anh ấy làm việc bao nhiêu năm rồi? | *五年 / 七年 / 六年
+? 周末他也工作。 = Cuối tuần anh ấy cũng làm việc. | F
+
+@ hsk1-61 | 中秋节 | Đi chơi Tết Trung Thu | hsk1-le-done hsk1-ye-dou
+八月十五是中秋节。 = Rằm tháng tám là Tết Trung Thu.
+那天晚上，月亮又大又圆。 = Tối hôm đó, trăng vừa to vừa tròn.
+我们一家人坐在一起，吃月饼、喝茶、看月亮。 = Cả nhà chúng tôi ngồi bên nhau, ăn bánh trung thu, uống trà, ngắm trăng.
+在越南，孩子们晚上还拿着灯笼出去玩儿。 = Ở Việt Nam, buổi tối trẻ em còn cầm đèn lồng đi chơi.
+今年中秋节，我和弟弟去看了舞狮，非常热闹。 = Trung Thu năm nay, tôi và em trai đi xem múa lân, cực kỳ náo nhiệt.
+? 中秋节是几月几号？ = Tết Trung Thu là ngày nào? | *八月十五 / 一月一号 / 五月五号
+? 中秋节晚上吃什么？ = Tối Trung Thu ăn gì? | *月饼 / 饺子 / 面条
+? 今年中秋节"我"去看了电影。 = Trung Thu năm nay "tôi" đi xem phim. | F
+
+@ hsk1-62 | 小明的生日 | Sinh nhật của Tiểu Minh | hsk1-le-done hsk1-date-time
+今天是小明的生日，他八岁了。 = Hôm nay là sinh nhật Tiểu Minh, cậu bé tám tuổi rồi.
+下午，他的同学们来家里了。 = Buổi chiều, các bạn cùng lớp đến nhà.
+同学们给他带来了很多礼物：书、笔和一个小汽车。 = Các bạn mang cho cậu nhiều quà: sách, bút và một chiếc ô tô đồ chơi.
+妈妈做了很多好吃的菜，还买了一个大蛋糕。 = Mẹ nấu nhiều món ngon, còn mua một chiếc bánh kem to.
+大家一起唱："祝你生日快乐！" = Mọi người cùng hát: "Chúc mừng sinh nhật!"
+小明说："谢谢大家！今天是我最高兴的一天！" = Tiểu Minh nói: "Cảm ơn mọi người! Hôm nay là ngày vui nhất của tớ!"
+? 小明今年几岁？ = Năm nay Tiểu Minh mấy tuổi? | *八岁 / 七岁 / 九岁
+? 蛋糕是同学们买的。 = Bánh kem do các bạn mua. | F
+? 同学们什么时候来？ = Các bạn đến lúc nào? | *下午 / 上午 / 晚上
+
+@ hsk1-63 | 学校的一天 | Một ngày ở trường | hsk1-time-order hsk1-date-time
+早上七点半，我到了学校。 = Bảy giờ rưỡi sáng, tôi đến trường.
+八点开始上课，第一节是数学课。 = Tám giờ bắt đầu vào học, tiết đầu là toán.
+十点我们有体育课，在外面跑步、打球。 = Mười giờ chúng tôi có tiết thể dục, chạy bộ, chơi bóng ở ngoài.
+中午十二点，我们在学校吃饭，饭后休息一个小时。 = Mười hai giờ trưa, chúng tôi ăn cơm ở trường, sau bữa nghỉ một tiếng.
+下午有汉语课和音乐课，我最喜欢音乐课。 = Buổi chiều có tiết tiếng Trung và âm nhạc, tôi thích tiết âm nhạc nhất.
+下午四点半下课，我和朋友一起回家。 = Bốn rưỡi chiều tan học, tôi cùng bạn về nhà.
+? 第一节是什么课？ = Tiết đầu là môn gì? | *数学课 / 体育课 / 音乐课
+? "我"最喜欢汉语课。 = "Tôi" thích tiết tiếng Trung nhất. | F
+? 几点下课？ = Mấy giờ tan học? | *四点半 / 四点 / 五点半
+
+@ hsk1-64 | 小明的早上 | Buổi sáng của Tiểu Minh | hsk1-time-order hsk1-le-done
+小明每天六点起床。 = Tiểu Minh dậy lúc sáu giờ mỗi ngày.
+起床以后，他先洗脸、刷牙。 = Dậy rồi, cậu rửa mặt, đánh răng trước.
+然后他和爸爸一起去外面跑步。 = Sau đó cậu cùng bố ra ngoài chạy bộ.
+六点四十，他们回家吃早饭。 = Sáu giờ bốn mươi, họ về nhà ăn sáng.
+小明的早饭是一个鸡蛋、一个包子和一杯牛奶。 = Bữa sáng của Tiểu Minh là một quả trứng, một cái bánh bao và một cốc sữa.
+七点十分，妈妈开车送他去学校。 = Bảy giờ mười, mẹ lái xe đưa cậu đến trường.
+? 小明起床以后先做什么？ = Tiểu Minh dậy rồi làm gì trước? | *洗脸、刷牙 / 吃早饭 / 跑步
+? 小明和妈妈一起跑步。 = Tiểu Minh chạy bộ cùng mẹ. | F
+? 谁送小明去学校？ = Ai đưa Tiểu Minh đến trường? | *妈妈 / 爸爸 / 爷爷
+
+@ hsk1-65 | 我爱夏天 | Tôi yêu mùa hè | hsk1-hen-adj hsk1-ye-dou
+一年有四个季节，我最喜欢夏天。 = Một năm có bốn mùa, tôi thích mùa hè nhất.
+夏天虽然很热，但是可以去游泳。 = Mùa hè tuy rất nóng nhưng có thể đi bơi.
+夏天有很多好吃的水果，比如西瓜和芒果。 = Mùa hè có nhiều trái cây ngon, ví dụ dưa hấu và xoài.
+夏天还有暑假，我不用去学校。 = Mùa hè còn có kỳ nghỉ hè, tôi không phải đến trường.
+每年暑假，爸爸妈妈都带我去海边玩儿。 = Kỳ nghỉ hè năm nào bố mẹ cũng đưa tôi ra biển chơi.
+所以我爱夏天！ = Vì vậy tôi yêu mùa hè!
+? 夏天可以做什么？ = Mùa hè có thể làm gì? | *游泳 / 滑雪 / 看雪
+? 暑假的时候"我"要去学校。 = Kỳ nghỉ hè "tôi" phải đến trường. | F
+? 每年暑假他们去哪儿？ = Kỳ nghỉ hè hằng năm họ đi đâu? | *海边 / 北京 / 奶奶家
+
+@ hsk1-66 | 迟到了 | Đi trễ | hsk1-le-change hsk1-bu-mei
+今天早上我起晚了。 = Sáng nay tôi dậy muộn.
+我的手机没电了，所以没听到闹钟。 = Điện thoại của tôi hết pin nên không nghe thấy chuông báo thức.
+我起床的时候已经七点四十了！ = Lúc tôi dậy đã bảy giờ bốn mươi rồi!
+我没吃早饭，跑着去学校。 = Tôi không ăn sáng, chạy vội đến trường.
+到教室的时候，已经八点十分了。 = Khi đến lớp đã tám giờ mười rồi.
+老师说："下次别迟到了。" = Thầy giáo nói: "Lần sau đừng đến muộn nữa."
+我说："对不起，老师。" = Tôi nói: "Em xin lỗi thầy."
+? "我"为什么起晚了？ = Vì sao "tôi" dậy muộn? | *手机没电了 / 昨天睡得很晚 / 身体不舒服
+? "我"吃了早饭。 = "Tôi" đã ăn sáng. | F
+? "我"几点到教室？ = "Tôi" đến lớp lúc mấy giờ? | *八点十分 / 七点四十 / 八点
+
+@ hsk1-67 | 打篮球 | Chơi bóng rổ | hsk1-hui-neng hsk1-de-poss
+我很喜欢打篮球。 = Tôi rất thích chơi bóng rổ.
+我是十二岁开始打篮球的，是哥哥教我的。 = Tôi bắt đầu chơi bóng rổ từ năm mười hai tuổi, anh trai dạy tôi.
+现在我每个星期打三次，每次两个小时。 = Bây giờ mỗi tuần tôi chơi ba lần, mỗi lần hai tiếng.
+打篮球让我身体很好，也让我认识了很多朋友。 = Chơi bóng rổ giúp tôi khỏe mạnh, cũng giúp tôi quen nhiều bạn bè.
+上个月我们学校有篮球比赛，我们班是第一名！ = Tháng trước trường tôi có giải bóng rổ, lớp tôi đứng thứ nhất!
+? 谁教"我"打篮球？ = Ai dạy "tôi" chơi bóng rổ? | *哥哥 / 爸爸 / 老师
+? "我"每个星期打几次篮球？ = Mỗi tuần "tôi" chơi bóng rổ mấy lần? | *三次 / 两次 / 一次
+? 比赛的时候"我"们班是第二名。 = Trong giải đấu lớp "tôi" đứng thứ hai. | F
+
+@ hsk1-68 | 去动物园 | Đi sở thú | hsk1-le-done hsk2-zui-geng
+星期天，爸爸带我和妹妹去动物园。 = Chủ nhật, bố đưa tôi và em gái đi sở thú.
+动物园很大，有很多动物。 = Sở thú rất rộng, có nhiều con vật.
+我们看了老虎、大象和猴子。 = Chúng tôi xem hổ, voi và khỉ.
+猴子很聪明，也很可爱，妹妹最喜欢它们。 = Khỉ rất thông minh, cũng rất đáng yêu, em gái thích chúng nhất.
+大象很高，鼻子很长。 = Voi rất cao, vòi rất dài.
+我们在动物园玩儿了一天，晚上才回家。 = Chúng tôi chơi ở sở thú cả ngày, tối mới về nhà.
+? 谁带他们去动物园？ = Ai đưa họ đi sở thú? | *爸爸 / 妈妈 / 爷爷
+? 妹妹最喜欢什么动物？ = Em gái thích con vật nào nhất? | *猴子 / 大象 / 老虎
+? 他们中午就回家了。 = Buổi trưa họ đã về nhà rồi. | F
+
+@ hsk1-69 | 你的梦想是什么？ | Ước mơ của bạn là gì | hsk1-xiang-yao hsk1-shenme
+老师: 小红，你的梦想是什么？ = Tiểu Hồng, ước mơ của em là gì?
+小红: 我想当医生，帮助生病的人。 = Em muốn làm bác sĩ, giúp đỡ người bị bệnh.
+老师: 很好！小东呢？ = Rất tốt! Còn Tiểu Đông?
+小东: 我想去很多国家旅游，认识很多朋友。 = Em muốn đi du lịch nhiều nước, quen biết nhiều bạn bè.
+老师: 那你要好好学习外语。 = Vậy em phải học ngoại ngữ thật tốt.
+小东: 我知道，所以我每天都学习汉语和英语。 = Em biết ạ, nên ngày nào em cũng học tiếng Trung và tiếng Anh.
+老师: 真好，老师希望你们的梦想都能实现！ = Tuyệt lắm, cô mong ước mơ của các em đều thành hiện thực!
+? 小红的梦想是什么？ = Ước mơ của Tiểu Hồng là gì? | *当医生 / 当老师 / 去旅游
+? 小东每天学习汉语和英语。 = Ngày nào Tiểu Đông cũng học tiếng Trung và tiếng Anh. | T
+? 老师说小东要好好学习什么？ = Cô giáo nói Tiểu Đông phải học tốt gì? | *外语 / 数学 / 音乐
+
+@ hsk1-70 | 我叫阮明庄 | Tôi tên là Nguyễn Minh Trang | hsk1-shi hsk1-zai
+大家好！我叫阮明庄，是越南人。 = Chào mọi người! Tôi tên là Nguyễn Minh Trang, là người Việt Nam.
+我今年二十二岁，家在河内。 = Năm nay tôi hai mươi hai tuổi, nhà ở Hà Nội.
+我在一个中国公司工作，所以我在学习汉语。 = Tôi làm việc ở một công ty Trung Quốc, vì vậy tôi đang học tiếng Trung.
+我学汉语一年了，现在会说一点儿。 = Tôi học tiếng Trung được một năm, bây giờ biết nói một chút.
+我喜欢中国音乐，也喜欢看中国电影。 = Tôi thích nhạc Trung Quốc, cũng thích xem phim Trung Quốc.
+我希望明年能去中国旅游。 = Tôi mong năm sau có thể đi du lịch Trung Quốc.
+认识大家很高兴！ = Rất vui được làm quen với mọi người!
+? 明庄的家在哪儿？ = Nhà của Minh Trang ở đâu? | *河内 / 胡志明市 / 北京
+? 明庄为什么学汉语？ = Vì sao Minh Trang học tiếng Trung? | *她在中国公司工作 / 她想当老师 / 她的朋友是中国人
+? 明庄已经去过中国。 = Minh Trang đã từng đến Trung Quốc. | F
+
+@ hsk1-71 | 我叫阮光辉 | Tôi tên là Nguyễn Quang Huy | hsk1-shi hsk1-you
+你们好！我叫阮光辉，今年十七岁，是高中生。 = Chào các bạn! Tôi tên là Nguyễn Quang Huy, năm nay mười bảy tuổi, là học sinh cấp ba.
+我家在胡志明市，家里有四口人。 = Nhà tôi ở Thành phố Hồ Chí Minh, gia đình có bốn người.
+我爸爸是工程师，妈妈是护士，还有一个弟弟。 = Bố tôi là kỹ sư, mẹ là y tá, còn có một em trai.
+我最喜欢踢足球，每天下午都和同学们一起踢。 = Tôi thích đá bóng nhất, chiều nào cũng đá cùng các bạn.
+我也很喜欢学汉语，因为汉字很有意思。 = Tôi cũng rất thích học tiếng Trung, vì chữ Hán rất thú vị.
+以后我想去中国上大学。 = Sau này tôi muốn sang Trung Quốc học đại học.
+? 光辉今年多大？ = Quang Huy năm nay bao nhiêu tuổi? | *十七岁 / 十八岁 / 七岁
+? 光辉的妈妈是做什么的？ = Mẹ của Quang Huy làm nghề gì? | *护士 / 工程师 / 老师
+? 光辉最喜欢打篮球。 = Quang Huy thích chơi bóng rổ nhất. | F
