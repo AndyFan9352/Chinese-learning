@@ -1,0 +1,224 @@
+# Original HSK 2 fill-in-the-blank lessons, written for this app.
+# Same format as hsk1.txt. Every answer is an HSK 2 word.
+
+% 小明 小红 大卫 安娜 小李 小王 王 李 张
+
+@ c2-01 | 什么时候？ | Khi nào?
+我[已经]吃过午饭了。 = Tôi đã ăn trưa rồi.
+他[经常]去图书馆看书。 = Anh ấy thường xuyên đến thư viện đọc sách.
+雨[一直]下到晚上。 = Mưa rơi mãi đến tối.
+你[刚才]去哪儿了？ = Vừa nãy bạn đi đâu thế?
+[最近]你工作忙吗？ = Dạo này công việc bạn có bận không?
+[以前]我不会说汉语。 = Trước đây tôi không biết nói tiếng Hán.
+下课[以后]我们去吃饭。 = Tan học xong chúng ta đi ăn cơm.
+我先吃饭，[然后]去学校。 = Tôi ăn cơm trước, sau đó đến trường.
+他去了北京，[后来]又去了上海。 = Anh ấy đi Bắc Kinh, sau đó lại đi Thượng Hải.
+火车[快要]开了，快上车吧！ = Tàu sắp chạy rồi, mau lên tàu đi!
+明天[就要]考试了。 = Ngày mai là thi rồi.
+我[刚]到家，还没吃饭。 = Tôi vừa về đến nhà, vẫn chưa ăn cơm.
+他[平时]很少看电视。 = Ngày thường anh ấy ít khi xem tivi.
+你[多久]去一次超市？ = Bao lâu bạn đi siêu thị một lần?
+等了[半天]，车还没来。 = Đợi mãi mà xe vẫn chưa đến.
+我[小时候]住在河内。 = Hồi nhỏ tôi sống ở Hà Nội.
+[周末]我们去公园吧。 = Cuối tuần chúng ta đi công viên nhé.
+[上周]我去看了一个电影。 = Tuần trước tôi đi xem một bộ phim.
+[下周]我要去中国。 = Tuần sau tôi sẽ sang Trung Quốc.
+这本书我看了两[遍]。 = Quyển sách này tôi đọc hai lần rồi.
+
+@ c2-02 | 怎么样的人和东西 | Người và vật thế nào
+她今天穿的衣服真[漂亮]。 = Hôm nay cô ấy mặc đẹp thật.
+这里的水果很[便宜]。 = Hoa quả ở đây rất rẻ.
+我家离学校很[近]，走路五分钟。 = Nhà tôi rất gần trường, đi bộ năm phút.
+图书馆里很[安静]。 = Trong thư viện rất yên tĩnh.
+这个小狗真[可爱]。 = Con chó nhỏ này đáng yêu thật.
+我的老师很[年轻]，才二十五岁。 = Thầy giáo tôi rất trẻ, mới hai mươi lăm tuổi.
+这里的人都很[热情]。 = Người ở đây đều rất nhiệt tình.
+老师说得很[清楚]。 = Thầy nói rất rõ ràng.
+住在学校里很[方便]。 = Sống trong trường rất tiện.
+他的汉语说得很[流利]。 = Anh ấy nói tiếng Hán rất lưu loát.
+今天不冷不热，很[凉快]。 = Hôm nay không lạnh không nóng, rất mát mẻ.
+这件衣服大小很[合适]。 = Chiếc áo này vừa vặn lắm.
+多运动对身体[健康]很好。 = Tập thể dục nhiều rất tốt cho sức khỏe.
+这个椅子坐着很[舒服]。 = Ngồi chiếc ghế này rất thoải mái.
+他的衣服很[脏]，要洗一下。 = Quần áo anh ấy rất bẩn, phải giặt một chút.
+今天我很[开心]。 = Hôm nay tôi rất vui.
+听到这个消息，她很[难过]。 = Nghe tin này, cô ấy rất buồn.
+这个菜[味道]很好。 = Món này mùi vị rất ngon.
+他[个子]很高。 = Anh ấy dáng người rất cao.
+这条路很[安全]。 = Con đường này rất an toàn.
+
+@ c2-03 | 做什么？ | Làm gì?
+谢谢你[帮助]我。 = Cảm ơn bạn đã giúp đỡ tôi.
+明天考试，我要[准备]一下。 = Mai thi, tôi phải chuẩn bị một chút.
+你想[参加]我们的晚会吗？ = Bạn có muốn tham gia buổi tối liên hoan của chúng tôi không?
+考试以前要好好[复习]。 = Trước khi thi phải ôn tập cho tốt.
+我每天[练习]写汉字。 = Ngày nào tôi cũng luyện viết chữ Hán.
+我可以[借]你的笔吗？ = Tôi có thể mượn bút của bạn không?
+这件衣服太小了，我想[换]一件。 = Chiếc áo này nhỏ quá, tôi muốn đổi chiếc khác.
+[欢迎]你来我家！ = Chào mừng bạn đến nhà tôi!
+我[相信]你能做好。 = Tôi tin bạn có thể làm tốt.
+你明年[打算]做什么？ = Năm sau bạn định làm gì?
+妈妈病了，我在家[照顾]她。 = Mẹ ốm rồi, tôi ở nhà chăm sóc mẹ.
+医生给我[检查]了身体。 = Bác sĩ đã khám sức khỏe cho tôi.
+我[懂]你的意思了。 = Tôi hiểu ý bạn rồi.
+请[拿]一下这本书。 = Cầm giúp quyển sách này một chút.
+我们[商量]一下吧。 = Chúng ta bàn bạc một chút nhé.
+他[离开]北京已经三年了。 = Anh ấy rời Bắc Kinh đã ba năm rồi.
+我明天去机场[接]你。 = Ngày mai tôi ra sân bay đón bạn.
+我[忘]了带手机。 = Tôi quên mang điện thoại.
+请大家[排队]上车。 = Mời mọi người xếp hàng lên xe.
+我想[养]一只小猫。 = Tôi muốn nuôi một con mèo nhỏ.
+
+@ c2-04 | 因为、所以、虽然、但是 | Từ nối
+[因为]下雨，所以我们没去公园。 = Vì trời mưa nên chúng tôi không đi công viên.
+因为他病了，[所以]没来上课。 = Vì anh ấy bị ốm nên không đến lớp.
+[虽然]很累，但是我很高兴。 = Tuy rất mệt nhưng tôi rất vui.
+这个菜很好吃，[但是]有点儿贵。 = Món này rất ngon, nhưng hơi đắt.
+[如果]明天下雨，我们就不去了。 = Nếu mai trời mưa thì chúng ta không đi nữa.
+这里的东西很便宜，[而且]很好。 = Đồ ở đây rất rẻ, mà lại rất tốt.
+你可以坐地铁，[或者]坐公共汽车。 = Bạn có thể đi tàu điện ngầm, hoặc đi xe buýt.
+他[不但]会说汉语，而且会写汉字。 = Anh ấy không những biết nói tiếng Hán mà còn biết viết chữ Hán.
+[只要]你努力，就能学好汉语。 = Chỉ cần bạn cố gắng thì sẽ học tốt tiếng Hán.
+你明天来，[可是]别来太晚。 = Mai bạn đến, nhưng đừng đến muộn quá.
+我想去，[不过]我没有时间。 = Tôi muốn đi, có điều tôi không có thời gian.
+他比我高，[也许]有一米八。 = Anh ấy cao hơn tôi, có lẽ cao một mét tám.
+你[一定]要来我家玩儿。 = Bạn nhất định phải đến nhà tôi chơi.
+他今天[可能]不来了。 = Hôm nay có thể anh ấy không đến nữa.
+这么晚了，你[应该]睡觉了。 = Muộn thế này rồi, bạn nên đi ngủ đi.
+我们[必须]八点以前到。 = Chúng ta phải đến trước tám giờ.
+你[比如]说，你喜欢什么颜色？ = Ví dụ nhé, bạn thích màu gì?
+我[以为]你不来了。 = Tôi tưởng bạn không đến nữa.
+他[又]来晚了。 = Anh ấy lại đến muộn nữa rồi.
+今天[特别]冷。 = Hôm nay đặc biệt lạnh.
+
+@ c2-05 | 一件、一辆、一碗 | Lượng từ
+我买了一[件]新衣服。 = Tôi mua một chiếc áo mới.
+门口停着一[辆]出租车。 = Trước cổng đang đỗ một chiếc taxi.
+我想吃一[碗]米饭。 = Tôi muốn ăn một bát cơm.
+请给我一[瓶]水。 = Cho tôi một chai nước.
+这[位]是我们的新老师。 = Vị này là thầy giáo mới của chúng tôi.
+我写了一[篇]作文。 = Tôi viết một bài văn.
+我家住在五[层]。 = Nhà tôi ở tầng năm.
+学校后边有一[座]山。 = Phía sau trường có một ngọn núi.
+我要一[份]快餐。 = Tôi lấy một suất cơm hộp.
+我给妈妈写了一[封]信。 = Tôi viết cho mẹ một bức thư.
+这[条]路很长。 = Con đường này rất dài.
+我买了两[斤]水果。 = Tôi mua hai cân hoa quả.
+这个孩子有二十[公斤]。 = Đứa trẻ này nặng hai mươi cân.
+学校离这儿三[公里]。 = Trường cách đây ba cây số.
+请等我十[分钟]。 = Xin đợi tôi mười phút.
+我们去看一[场]电影吧。 = Chúng ta đi xem một bộ phim nhé.
+请你读这个[句子]。 = Mời bạn đọc câu này.
+他买了一[套]新房子。 = Anh ấy mua một căn nhà mới.
+我吃了一[片]药。 = Tôi uống một viên thuốc.
+这[段]路车很多。 = Đoạn đường này rất đông xe.
+
+@ c2-06 | 去哪儿？怎么去？ | Đi đâu? Đi thế nào?
+我每天坐[地铁]去上班。 = Hằng ngày tôi đi tàu điện ngầm đi làm.
+我们坐[公共汽车]去吧。 = Chúng ta đi xe buýt nhé.
+太晚了，我们打[出租车]吧。 = Muộn quá rồi, chúng ta bắt taxi nhé.
+我[骑]自行车去学校。 = Tôi đạp xe đạp đến trường.
+星期天我们去[公园]玩儿。 = Chủ nhật chúng tôi đi công viên chơi.
+我去[超市]买一点儿东西。 = Tôi đi siêu thị mua ít đồ.
+我要去[银行]换钱。 = Tôi phải đến ngân hàng đổi tiền.
+孩子们很喜欢去[动物园]。 = Bọn trẻ rất thích đi sở thú.
+商店就在学校[对面]。 = Cửa hàng ở ngay đối diện trường.
+我家[离]公司很远。 = Nhà tôi cách công ty rất xa.
+一直[往]前走就到了。 = Cứ đi thẳng về phía trước là đến.
+请问，去火车站怎么[走]？ = Xin hỏi, đến ga tàu đi thế nào?
+飞机三点[起飞]。 = Máy bay cất cánh lúc ba giờ.
+我们明天早上八点[出发]。 = Tám giờ sáng mai chúng ta xuất phát.
+路上车很多，[交通]不太好。 = Trên đường rất đông xe, giao thông không tốt lắm.
+请在这儿[停车]。 = Xin dừng xe ở đây.
+这儿离[地铁站]很近。 = Chỗ này rất gần ga tàu điện ngầm.
+他去[外地]工作了。 = Anh ấy đi làm ở nơi khác rồi.
+今年我们全家去海边[旅游]。 = Năm nay cả nhà tôi đi du lịch biển.
+别忘了带[护照]。 = Đừng quên mang hộ chiếu.
+
+@ c2-07 | 身体和健康 | Cơ thể và sức khỏe
+我[头]疼，想休息一下。 = Tôi đau đầu, muốn nghỉ một chút.
+我的腿很[疼]。 = Chân tôi rất đau.
+你的[脸]怎么这么红？ = Mặt bạn sao đỏ thế?
+她的[眼睛]很大，很漂亮。 = Mắt cô ấy rất to, rất đẹp.
+走了一天，我的[脚]很累。 = Đi cả ngày, chân tôi rất mỏi.
+他的[头发]很长。 = Tóc anh ấy rất dài.
+医生说这个[药]一天吃两次。 = Bác sĩ nói thuốc này một ngày uống hai lần.
+我去[药店]买一点儿药。 = Tôi đi hiệu thuốc mua ít thuốc.
+你哪儿不[舒服]？ = Bạn khó chịu ở đâu?
+他病得很重，[住院]了。 = Anh ấy ốm rất nặng, phải nằm viện rồi.
+我奶奶身体很[健康]。 = Bà tôi sức khỏe rất tốt.
+你应该多[运动]。 = Bạn nên vận động nhiều hơn.
+我们周末去[爬山]吧。 = Cuối tuần chúng ta đi leo núi nhé.
+他每天下午打[篮球]。 = Chiều nào anh ấy cũng chơi bóng rổ.
+吃饭以前要[洗]手。 = Trước khi ăn phải rửa tay.
+我吃得太多了，很[饱]。 = Tôi ăn nhiều quá, no lắm.
+他每天晚上[洗澡]。 = Tối nào anh ấy cũng tắm.
+别[哭]了，没关系。 = Đừng khóc nữa, không sao đâu.
+你[感觉]怎么样？ = Bạn cảm thấy thế nào?
+晚上早一点儿睡觉是个好[习惯]。 = Tối ngủ sớm là một thói quen tốt.
+
+@ c2-08 | 天气和季节 | Thời tiết và mùa
+[春天]来了，花都开了。 = Mùa xuân đến rồi, hoa đều nở cả.
+[夏天]太热了，我不想出去。 = Mùa hè nóng quá, tôi không muốn ra ngoài.
+北京的[秋天]很漂亮。 = Mùa thu Bắc Kinh rất đẹp.
+[冬天]很冷，要多穿衣服。 = Mùa đông rất lạnh, phải mặc nhiều áo.
+今天是[晴]天，我们去公园吧。 = Hôm nay trời nắng, chúng ta đi công viên nhé.
+今天是[阴]天，可能会下雨。 = Hôm nay trời âm u, có thể sẽ mưa.
+外边[下雪]了，真漂亮！ = Bên ngoài tuyết rơi rồi, đẹp quá!
+今天的[气温]是二十度。 = Nhiệt độ hôm nay là hai mươi độ.
+明天[多云]，不会下雨。 = Ngày mai nhiều mây, sẽ không mưa.
+北方的冬天常常[零下]十度。 = Mùa đông miền Bắc thường âm mười độ.
+今天[温度]很高。 = Hôm nay nhiệt độ rất cao.
+我是[南方]人，不怕热。 = Tôi là người miền Nam, không sợ nóng.
+天上有很多[云]。 = Trên trời có rất nhiều mây.
+今天晚上的[月亮]很漂亮。 = Trăng tối nay rất đẹp.
+今天[风]很大，多穿一点儿衣服。 = Hôm nay gió to, mặc thêm áo vào.
+天[亮]了，我们起床吧。 = Trời sáng rồi, chúng ta dậy thôi.
+这里的[空气]很好。 = Không khí ở đây rất tốt.
+天气很好，我们去[海边]吧。 = Thời tiết đẹp, chúng ta ra biển nhé.
+[春节]是中国最大的节日。 = Tết là ngày lễ lớn nhất của Trung Quốc.
+夏天[白天]很长。 = Mùa hè ban ngày rất dài.
+
+@ c2-09 | 学习 | Học tập
+这课有很多[生词]。 = Bài này có rất nhiều từ mới.
+请用这个词写一个[句子]。 = Hãy dùng từ này viết một câu.
+今天的[作业]很多。 = Bài tập hôm nay rất nhiều.
+不认识的字可以查[词典]。 = Chữ không biết có thể tra từ điển.
+上课的时候我写[笔记]。 = Lúc lên lớp tôi ghi chép.
+他这次考试[成绩]很好。 = Lần thi này thành tích của anh ấy rất tốt.
+你的汉语[水平]很高。 = Trình độ tiếng Hán của bạn rất cao.
+只要[努力]，就能学好。 = Chỉ cần cố gắng là có thể học tốt.
+她会说[普通话]。 = Cô ấy biết nói tiếng phổ thông.
+我们的[教室]在三层。 = Phòng học của chúng tôi ở tầng ba.
+老师在[黑板]上写字。 = Thầy viết chữ trên bảng đen.
+这个[问题]我不会回答。 = Câu hỏi này tôi không biết trả lời.
+我有一个[问题]想问老师。 = Tôi có một câu hỏi muốn hỏi thầy.
+这个汉字的[意思]是什么？ = Chữ Hán này có nghĩa là gì?
+请把你的[名字]写在这儿。 = Hãy viết tên của bạn vào đây.
+九月一号[开学]。 = Ngày một tháng chín khai giảng.
+他是我们的[班长]。 = Bạn ấy là lớp trưởng của chúng tôi.
+我在学校[打印]了几张纸。 = Tôi in mấy tờ giấy ở trường.
+我想[报名]参加汉语考试。 = Tôi muốn đăng ký thi tiếng Hán.
+老师讲了一个有意思的[故事]。 = Thầy kể một câu chuyện thú vị.
+
+@ c2-10 | 生活 | Cuộc sống
+这是我送给你的生日[礼物]。 = Đây là quà sinh nhật tôi tặng bạn.
+我的[手表]不见了。 = Đồng hồ của tôi không thấy đâu nữa.
+我们一起[照相]吧。 = Chúng ta cùng chụp ảnh nhé.
+这是我们全家的[照片]。 = Đây là ảnh cả nhà tôi.
+你喜欢什么[颜色]？ = Bạn thích màu gì?
+这双[鞋]太小了。 = Đôi giày này nhỏ quá.
+我已经[习惯]这里的生活了。 = Tôi đã quen với cuộc sống ở đây rồi.
+他住的[房间]很干净。 = Căn phòng anh ấy ở rất sạch sẽ.
+我们[租]了一个房子。 = Chúng tôi thuê một căn nhà.
+今天我[请客]，你们多吃一点儿。 = Hôm nay tôi mời, các bạn ăn nhiều vào nhé.
+[干杯]！祝你生日快乐！ = Cạn ly! Chúc bạn sinh nhật vui vẻ!
+我们去[饭馆]吃饭吧。 = Chúng ta đi quán ăn ăn cơm nhé.
+我不会用[筷子]。 = Tôi không biết dùng đũa.
+过年的时候我们吃[饺子]。 = Lúc ăn Tết chúng tôi ăn sủi cảo.
+我常常在网上买[外卖]。 = Tôi thường đặt đồ ăn trên mạng.
+我给你发了一个[短信]。 = Tôi đã gửi cho bạn một tin nhắn.
+请[关机]，电影开始了。 = Xin tắt máy, phim bắt đầu rồi.
+他在一家[公司]工作。 = Anh ấy làm việc ở một công ty.
+我的[同事]都很好。 = Đồng nghiệp của tôi đều rất tốt.
+这个月我的[收入]不太多。 = Tháng này thu nhập của tôi không nhiều lắm.

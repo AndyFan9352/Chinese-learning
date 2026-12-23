@@ -1,0 +1,191 @@
+# Original HSK 1 listening (dictation) lessons, written for this app.
+# Format: "@ id | Chinese title | Vietnamese title", then one sentence per line:
+#         "Speaker: 中文 = Tiếng Việt" or "中文 = Tiếng Việt". Only the Chinese
+#         sentence is typed; the speaker name is shown.
+
+% 小明 小红 大卫 安娜 小李 小王 王 李 张
+
+@ l1-01 | 你好 | Chào hỏi
+小明: 你好！ = Chào bạn!
+小红: 你好！ = Chào bạn!
+小明: 我叫小明。 = Mình tên là Tiểu Minh.
+小明: 你叫什么名字？ = Bạn tên là gì?
+小红: 我叫小红。 = Mình tên là Tiểu Hồng.
+小明: 你是学生吗？ = Bạn là học sinh à?
+小红: 我是学生。 = Mình là học sinh.
+小红: 你呢？ = Còn bạn?
+小明: 我也是学生。 = Mình cũng là học sinh.
+小红: 认识你很高兴。 = Rất vui được làm quen với bạn.
+小明: 我也很高兴。 = Mình cũng rất vui.
+小红: 再见！ = Tạm biệt!
+
+@ l1-02 | 我的家 | Gia đình tôi
+我家有四口人。 = Nhà tôi có bốn người.
+爸爸、妈妈、哥哥和我。 = Bố, mẹ, anh trai và tôi.
+我爸爸是医生。 = Bố tôi là bác sĩ.
+我妈妈是老师。 = Mẹ tôi là giáo viên.
+哥哥二十岁。 = Anh trai hai mươi tuổi.
+他在大学学习。 = Anh ấy học ở trường đại học.
+我今年十五岁。 = Năm nay tôi mười lăm tuổi.
+我是中学生。 = Tôi là học sinh trung học.
+我们家有很多书。 = Nhà chúng tôi có rất nhiều sách.
+我们都喜欢看书。 = Chúng tôi đều thích đọc sách.
+我很爱我的家。 = Tôi rất yêu gia đình mình.
+
+@ l1-03 | 现在几点？ | Bây giờ mấy giờ?
+小李: 现在几点？ = Bây giờ mấy giờ?
+小王: 现在八点。 = Bây giờ tám giờ.
+小李: 你几点上课？ = Mấy giờ bạn vào học?
+小王: 我九点上课。 = Mình chín giờ vào học.
+小李: 你今天上什么课？ = Hôm nay bạn học môn gì?
+小王: 我今天上汉语课。 = Hôm nay mình học tiếng Hán.
+小李: 你几点下课？ = Mấy giờ bạn tan học?
+小王: 十二点下课。 = Mười hai giờ tan học.
+小李: 我们一起吃午饭吧。 = Chúng mình cùng ăn trưa nhé.
+小王: 好，下课见！ = Được, tan học gặp nhé!
+
+@ l1-04 | 今天天气怎么样？ | Hôm nay thời tiết thế nào?
+今天天气很好。 = Hôm nay thời tiết rất đẹp.
+不冷也不热。 = Không lạnh cũng không nóng.
+明天会下雨。 = Ngày mai sẽ mưa.
+下雨的时候，我不想出去。 = Lúc trời mưa, tôi không muốn ra ngoài.
+我在家看书。 = Tôi ở nhà đọc sách.
+昨天很冷。 = Hôm qua rất lạnh.
+今天下午会很热。 = Chiều nay sẽ rất nóng.
+我喜欢今天的天气。 = Tôi thích thời tiết hôm nay.
+你喜欢什么天气？ = Bạn thích thời tiết thế nào?
+
+@ l1-05 | 在饭店 | Ở nhà hàng
+服务员: 你好，你们吃什么？ = Chào anh chị, anh chị ăn gì ạ?
+大卫: 我们要两个米饭。 = Chúng tôi lấy hai suất cơm.
+大卫: 还要一个鸡蛋。 = Thêm một quả trứng nữa.
+服务员: 你们喝什么？ = Anh chị uống gì ạ?
+安娜: 我喝茶。 = Tôi uống trà.
+大卫: 我要一杯水。 = Tôi lấy một cốc nước.
+服务员: 好的，请等一下。 = Vâng, xin đợi một chút.
+安娜: 这个菜很好吃。 = Món này rất ngon.
+大卫: 你好，多少钱？ = Chào anh, bao nhiêu tiền?
+服务员: 八十块钱。 = Tám mươi tệ.
+安娜: 谢谢！ = Cảm ơn!
+服务员: 不客气，再见！ = Không có gì, tạm biệt!
+
+@ l1-06 | 买东西 | Mua đồ
+安娜: 这个水果多少钱？ = Loại quả này bao nhiêu tiền?
+老板: 五块钱一个。 = Năm tệ một quả.
+安娜: 太贵了。 = Đắt quá.
+老板: 不贵，很好吃。 = Không đắt đâu, rất ngon.
+安娜: 我买两个。 = Tôi mua hai quả.
+老板: 还要别的吗？ = Còn lấy gì khác không?
+安娜: 那个是什么？ = Cái kia là gì?
+老板: 那是中国茶。 = Đó là trà Trung Quốc.
+安娜: 我也买一点儿。 = Tôi cũng mua một ít.
+老板: 你给我二十块吧。 = Chị đưa tôi hai mươi tệ nhé.
+
+@ l1-07 | 我的学校 | Trường của tôi
+我的学校很大。 = Trường của tôi rất lớn.
+学校里有很多学生。 = Trong trường có rất nhiều học sinh.
+我们的老师是中国人。 = Giáo viên của chúng tôi là người Trung Quốc.
+她叫王老师。 = Cô ấy tên là cô Vương.
+王老师教我们汉语。 = Cô Vương dạy chúng tôi tiếng Hán.
+汉语很好玩儿。 = Tiếng Hán rất vui.
+今天我学习了十个汉字。 = Hôm nay tôi học được mười chữ Hán.
+学校前边有一个商店。 = Phía trước trường có một cửa hàng.
+下课了，我去商店买水。 = Tan học, tôi đến cửa hàng mua nước.
+我很喜欢我的学校。 = Tôi rất thích trường của mình.
+
+@ l1-08 | 周末做什么？ | Cuối tuần làm gì?
+小红: 你星期六做什么？ = Thứ bảy bạn làm gì?
+小明: 我想去看电影。 = Mình muốn đi xem phim.
+小明: 你想去吗？ = Bạn muốn đi không?
+小红: 想去。几点的电影？ = Muốn chứ. Phim mấy giờ?
+小明: 下午三点的。 = Ba giờ chiều.
+小红: 我们在哪儿见？ = Chúng mình gặp ở đâu?
+小明: 在电影院前边见。 = Gặp ở trước rạp chiếu phim.
+小红: 看了电影做什么？ = Xem phim xong làm gì?
+小明: 我们去吃饭吧。 = Chúng mình đi ăn cơm nhé.
+小红: 好，星期六见！ = Được, thứ bảy gặp nhé!
+
+@ l1-09 | 打电话 | Gọi điện thoại
+小王: 你好！ = A lô, xin chào!
+小李: 你好，我是小李。 = Chào bạn, mình là Tiểu Lý.
+小李: 你在做什么？ = Bạn đang làm gì thế?
+小王: 我在家看电视。 = Mình đang ở nhà xem tivi.
+小李: 明天你有时间吗？ = Ngày mai bạn có thời gian không?
+小王: 有时间，什么事？ = Có, chuyện gì thế?
+小李: 我们去朋友家玩儿吧。 = Chúng mình đến nhà bạn chơi nhé.
+小王: 好，几点去？ = Được đấy, mấy giờ đi?
+小李: 上午十点。 = Mười giờ sáng.
+小王: 好的，明天见。 = Được rồi, mai gặp.
+
+@ l1-10 | 坐出租车 | Đi taxi
+大卫: 你好，我去北京大学。 = Chào anh, tôi đến Đại học Bắc Kinh.
+司机: 好的，请坐。 = Vâng, mời ngồi.
+大卫: 那儿远吗？ = Chỗ đó có xa không?
+司机: 不远，二十分钟就到。 = Không xa, hai mươi phút là đến.
+大卫: 今天车多吗？ = Hôm nay đông xe không?
+司机: 现在车不多。 = Bây giờ không đông xe.
+司机: 你是哪国人？ = Anh là người nước nào?
+大卫: 我是美国人。 = Tôi là người Mỹ.
+司机: 你的汉语很好。 = Tiếng Hán của anh rất tốt.
+大卫: 谢谢，我在学习汉语。 = Cảm ơn, tôi đang học tiếng Hán.
+司机: 到了，三十块。 = Đến rồi, ba mươi tệ.
+
+@ l1-11 | 我病了 | Tôi bị ốm
+小红: 你怎么了？ = Bạn sao thế?
+小明: 我病了，不想吃饭。 = Mình bị ốm, không muốn ăn cơm.
+小红: 你去医院了吗？ = Bạn đi bệnh viện chưa?
+小明: 还没去。 = Vẫn chưa đi.
+小红: 我和你一起去吧。 = Mình đi cùng bạn nhé.
+医生: 你病了几天了？ = Bạn ốm mấy ngày rồi?
+小明: 两天了。 = Hai ngày rồi.
+医生: 你要多喝水，多睡觉。 = Bạn phải uống nhiều nước, ngủ nhiều.
+医生: 明天别去上课了。 = Ngày mai đừng đi học nữa.
+小明: 好的，谢谢医生。 = Vâng, cảm ơn bác sĩ.
+
+@ l1-12 | 生日快乐 | Chúc mừng sinh nhật
+今天是我的生日。 = Hôm nay là sinh nhật tôi.
+我今年十八岁了。 = Năm nay tôi mười tám tuổi rồi.
+我的朋友们都来了。 = Các bạn của tôi đều đến rồi.
+妈妈做了很多菜。 = Mẹ đã nấu rất nhiều món.
+爸爸给我买了一本书。 = Bố mua cho tôi một quyển sách.
+小红送我一个杯子。 = Tiểu Hồng tặng tôi một cái cốc.
+我们一起吃饭，一起唱歌。 = Chúng tôi cùng ăn cơm, cùng hát.
+大家都说：“生日快乐！” = Mọi người đều nói: "Chúc mừng sinh nhật!"
+我非常高兴。 = Tôi vô cùng vui.
+这是我最好的生日。 = Đây là sinh nhật tuyệt nhất của tôi.
+
+@ l1-13 | 我的爱好 | Sở thích của tôi
+我喜欢看书。 = Tôi thích đọc sách.
+我晚上看一个小时书。 = Buổi tối tôi đọc sách một tiếng.
+我哥哥喜欢打球。 = Anh trai tôi thích chơi bóng.
+他一个星期打三次球。 = Một tuần anh ấy chơi bóng ba lần.
+我妹妹喜欢唱歌。 = Em gái tôi thích hát.
+她很会唱歌。 = Em ấy hát rất giỏi.
+我爸爸喜欢喝茶。 = Bố tôi thích uống trà.
+我妈妈喜欢做菜。 = Mẹ tôi thích nấu ăn.
+你的爱好是什么？ = Sở thích của bạn là gì?
+我们一起去打球吧！ = Chúng ta cùng đi chơi bóng nhé!
+
+@ l1-14 | 去哪儿？ | Đi đâu?
+安娜: 请问，医院在哪儿？ = Xin hỏi, bệnh viện ở đâu?
+小李: 医院在学校后边。 = Bệnh viện ở phía sau trường học.
+安娜: 医院远吗？ = Bệnh viện có xa không?
+小李: 不远。 = Không xa.
+安娜: 我怎么去？ = Tôi đi thế nào?
+小李: 到了前边，医院就在左边。 = Đến phía trước, bệnh viện ở ngay bên trái.
+安娜: 我能走路去吗？ = Tôi đi bộ được không?
+小李: 能，五分钟就到了。 = Được, năm phút là đến.
+安娜: 太好了，谢谢你！ = Tốt quá, cảm ơn bạn!
+小李: 不客气。 = Không có gì.
+
+@ l1-15 | 我的一天 | Một ngày của tôi
+我早上六点起床。 = Buổi sáng tôi dậy lúc sáu giờ.
+七点吃早饭。 = Bảy giờ ăn sáng.
+我坐车去学校。 = Tôi đi xe đến trường.
+上午我们上汉语课。 = Buổi sáng chúng tôi học tiếng Hán.
+中午我在学校吃午饭。 = Buổi trưa tôi ăn trưa ở trường.
+下午我去图书馆看书。 = Buổi chiều tôi đến thư viện đọc sách.
+五点我回家。 = Năm giờ tôi về nhà.
+晚上我和家人一起吃饭。 = Buổi tối tôi ăn cơm cùng gia đình.
+吃了饭，我再学习一个小时。 = Ăn cơm xong, tôi học thêm một tiếng.
+我十点睡觉。 = Tôi đi ngủ lúc mười giờ.

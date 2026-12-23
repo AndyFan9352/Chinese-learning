@@ -73,7 +73,7 @@ def sentence_pinyin(zh: str, names=None) -> str:
             nxt_syl = syl[i + 1] if i + 1 < len(chars) and syl[i + 1] else ''
             if prev and prev == nxt:
                 syl[i] = 'yi'
-            elif (prev and prev in '十第') or nxt in '月号日' or not nxt_syl:
+            elif (prev and prev in '十第期') or nxt in '月号日' or not nxt_syl:
                 syl[i] = 'yī'
             else:
                 syl[i] = 'yí' if tone(nxt_syl) == 4 else 'yì'

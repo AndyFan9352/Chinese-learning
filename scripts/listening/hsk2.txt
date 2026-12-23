@@ -1,0 +1,187 @@
+# Original HSK 2 listening (dictation) lessons, written for this app.
+# Same format as hsk1.txt.
+
+% 小明 小红 大卫 安娜 小李 小王 王 李 张 马 张经理 小张
+
+@ l2-01 | 新同学 | Bạn học mới
+王老师: 同学们，这是我们班的新同学。 = Các em, đây là bạn học mới của lớp chúng ta.
+安娜: 大家好，我叫安娜。 = Chào mọi người, mình tên là Anna.
+安娜: 我是从法国来的。 = Mình đến từ Pháp.
+安娜: 我学习汉语已经一年了。 = Mình học tiếng Hán được một năm rồi.
+小明: 你的汉语说得真好！ = Bạn nói tiếng Hán giỏi thật!
+安娜: 谢谢，我还要多练习。 = Cảm ơn, mình còn phải luyện tập nhiều.
+小明: 你住在哪儿？ = Bạn sống ở đâu?
+安娜: 我住在学校旁边。 = Mình sống bên cạnh trường.
+小明: 我家也在那儿，我们可以一起来学校。 = Nhà mình cũng ở đó, chúng mình có thể cùng đến trường.
+安娜: 太好了！ = Tuyệt quá!
+小明: 有问题可以问我。 = Có vấn đề gì có thể hỏi mình.
+安娜: 好的，谢谢你。 = Được, cảm ơn bạn.
+
+@ l2-02 | 找房子 | Tìm nhà
+小李: 我想找一个新房子。 = Mình muốn tìm một căn nhà mới.
+小王: 你现在住的房子怎么了？ = Căn nhà bạn đang ở làm sao thế?
+小李: 离公司太远了。 = Cách công ty xa quá.
+小李: 每天坐车要一个多小时。 = Mỗi ngày đi xe mất hơn một tiếng.
+小王: 我家旁边有一个房子。 = Bên cạnh nhà mình có một căn nhà.
+小王: 房子不大，但是很干净。 = Nhà không lớn, nhưng rất sạch sẽ.
+小李: 一个月多少钱？ = Một tháng bao nhiêu tiền?
+小王: 两千五百块。 = Hai nghìn năm trăm tệ.
+小李: 比我现在的便宜。 = Rẻ hơn chỗ mình ở bây giờ.
+小王: 明天下午我带你去看看。 = Chiều mai mình dẫn bạn đi xem.
+小李: 好，麻烦你了。 = Được, phiền bạn rồi.
+
+@ l2-03 | 去火车站 | Đến ga tàu
+大卫: 请问，去火车站怎么走？ = Xin hỏi, đến ga tàu đi thế nào?
+小张: 你可以坐公共汽车。 = Bạn có thể đi xe buýt.
+小张: 在前边路口坐十路车。 = Ở ngã tư phía trước bắt xe số mười.
+大卫: 坐几站？ = Đi mấy bến?
+小张: 坐五站就到了。 = Đi năm bến là đến.
+大卫: 打车要多长时间？ = Đi taxi mất bao lâu?
+小张: 打车快一点儿，十五分钟左右。 = Đi taxi nhanh hơn một chút, khoảng mười lăm phút.
+大卫: 我的火车是三点的。 = Tàu của tôi lúc ba giờ.
+小张: 现在两点半，你还是打车吧。 = Bây giờ hai rưỡi, bạn nên đi taxi thì hơn.
+大卫: 好的，谢谢你！ = Được, cảm ơn bạn!
+
+@ l2-04 | 买衣服 | Mua quần áo
+安娜: 这件衣服真漂亮。 = Chiếc áo này đẹp thật.
+售货员: 你可以试试。 = Chị có thể thử xem.
+安娜: 有没有大一点儿的？ = Có cái nào lớn hơn một chút không?
+售货员: 有，你看这件怎么样？ = Có, chị xem chiếc này thế nào?
+安娜: 这件颜色也很好看。 = Chiếc này màu cũng rất đẹp.
+安娜: 多少钱一件？ = Bao nhiêu tiền một chiếc?
+售货员: 三百二十块。 = Ba trăm hai mươi tệ.
+安娜: 有点儿贵，能便宜一点儿吗？ = Hơi đắt, có thể rẻ hơn một chút không?
+售货员: 三百块吧。 = Ba trăm tệ nhé.
+安娜: 好，我要这件。 = Được, tôi lấy chiếc này.
+
+@ l2-05 | 看病 | Đi khám bệnh
+医生: 你哪儿不舒服？ = Bạn khó chịu ở đâu?
+小红: 我头很疼，身体也不舒服。 = Tôi đau đầu lắm, người cũng khó chịu.
+医生: 从什么时候开始的？ = Bắt đầu từ khi nào?
+小红: 昨天晚上开始的。 = Bắt đầu từ tối hôm qua.
+医生: 我看看，你感冒了。 = Để tôi xem, bạn bị cảm rồi.
+小红: 要吃药吗？ = Có cần uống thuốc không?
+医生: 这个药一天吃三次。 = Thuốc này một ngày uống ba lần.
+医生: 回家以后多休息，多喝热水。 = Về nhà nghỉ ngơi nhiều, uống nhiều nước ấm.
+小红: 我明天能去上班吗？ = Ngày mai tôi đi làm được không?
+医生: 最好休息两天。 = Tốt nhất là nghỉ hai ngày.
+
+@ l2-06 | 运动 | Thể thao
+我最喜欢的运动是游泳。 = Môn thể thao tôi thích nhất là bơi lội.
+我每个星期游两次。 = Mỗi tuần tôi bơi hai lần.
+游泳对身体很好。 = Bơi lội rất tốt cho sức khỏe.
+我哥哥喜欢跑步。 = Anh trai tôi thích chạy bộ.
+他每天早上跑半个小时。 = Mỗi sáng anh ấy chạy nửa tiếng.
+我爸爸以前常常打篮球。 = Trước đây bố tôi thường chơi bóng rổ.
+现在他工作很忙，没有时间运动。 = Bây giờ bố làm việc rất bận, không có thời gian tập thể thao.
+妈妈让他周末去爬山。 = Mẹ bảo bố cuối tuần đi leo núi.
+上个周末我们全家一起去爬山了。 = Cuối tuần trước cả nhà tôi cùng đi leo núi.
+虽然很累，但是大家都很开心。 = Tuy rất mệt nhưng mọi người đều rất vui.
+
+@ l2-07 | 我的工作 | Công việc của tôi
+我在一家公司工作。 = Tôi làm việc ở một công ty.
+我们公司在城市的东边。 = Công ty chúng tôi ở phía đông thành phố.
+我每天八点半到公司。 = Mỗi ngày tôi đến công ty lúc tám rưỡi.
+上午我要回很多电子邮件。 = Buổi sáng tôi phải trả lời rất nhiều email.
+下午常常要开会。 = Buổi chiều thường phải họp.
+我的同事们都对我很好。 = Các đồng nghiệp đều đối xử với tôi rất tốt.
+有时候工作很忙，要很晚才下班。 = Có lúc công việc rất bận, phải rất muộn mới tan làm.
+但是我很喜欢这个工作。 = Nhưng tôi rất thích công việc này.
+因为我可以学到很多东西。 = Vì tôi có thể học được rất nhiều điều.
+明年我想去中国工作。 = Năm sau tôi muốn sang Trung Quốc làm việc.
+
+@ l2-08 | 过生日 | Đón sinh nhật
+小王: 下个星期三是小李的生日。 = Thứ tư tuần sau là sinh nhật Tiểu Lý.
+小红: 我们送他什么礼物？ = Chúng mình tặng cậu ấy quà gì?
+小王: 他喜欢看书，送他一本书吧。 = Cậu ấy thích đọc sách, tặng cậu ấy một quyển sách nhé.
+小红: 他的书已经很多了。 = Sách của cậu ấy nhiều lắm rồi.
+小红: 我觉得送一块手表更好。 = Mình thấy tặng một chiếc đồng hồ thì tốt hơn.
+小王: 手表太贵了吧？ = Đồng hồ đắt quá nhỉ?
+小红: 我们几个同学一起买。 = Mấy bạn học chúng mình cùng mua.
+小王: 好主意！ = Ý hay đấy!
+小红: 晚上我们再请他吃饭。 = Buổi tối chúng mình mời cậu ấy ăn cơm nữa.
+小王: 先别告诉他。 = Đừng nói với cậu ấy trước nhé.
+
+@ l2-09 | 旅游 | Du lịch
+今年夏天我和朋友去上海旅游了。 = Mùa hè năm nay tôi và bạn đi du lịch Thượng Hải.
+我们是坐飞机去的。 = Chúng tôi đi bằng máy bay.
+从北京到上海要两个多小时。 = Từ Bắc Kinh đến Thượng Hải mất hơn hai tiếng.
+上海比北京热。 = Thượng Hải nóng hơn Bắc Kinh.
+我们住的酒店离河边很近。 = Khách sạn chúng tôi ở rất gần bờ sông.
+晚上的上海特别漂亮。 = Thượng Hải về đêm đặc biệt đẹp.
+我们吃了很多好吃的东西。 = Chúng tôi đã ăn rất nhiều món ngon.
+我还给家人买了一些礼物。 = Tôi còn mua một ít quà cho gia đình.
+我们在上海玩儿了五天。 = Chúng tôi chơi ở Thượng Hải năm ngày.
+明年我还想去别的城市看看。 = Năm sau tôi còn muốn đi xem các thành phố khác.
+
+@ l2-10 | 天气预报 | Dự báo thời tiết
+小明: 你看天气预报了吗？ = Bạn xem dự báo thời tiết chưa?
+小红: 看了，明天有大雨。 = Xem rồi, ngày mai có mưa to.
+小明: 那我们还去公园吗？ = Thế chúng mình còn đi công viên không?
+小红: 下雨就别去了。 = Mưa thì đừng đi nữa.
+小明: 后天天气怎么样？ = Ngày kia thời tiết thế nào?
+小红: 后天是晴天，但是有点儿冷。 = Ngày kia trời nắng, nhưng hơi lạnh.
+小明: 那我们后天去吧。 = Thế ngày kia mình đi nhé.
+小红: 好，别忘了多穿一点儿衣服。 = Được, đừng quên mặc thêm áo nhé.
+小明: 我知道了。 = Mình biết rồi.
+小红: 我们早上九点在公园门口见。 = Chín giờ sáng chúng mình gặp ở cổng công viên.
+
+@ l2-11 | 借书 | Mượn sách
+小李: 你的汉语书可以借我看看吗？ = Cho mình mượn sách tiếng Hán của bạn xem được không?
+小王: 可以，你要哪一本？ = Được, bạn cần quyển nào?
+小李: 那本红色的。 = Quyển màu đỏ kia.
+小王: 这本书有一点儿难。 = Quyển sách này hơi khó một chút.
+小李: 没关系，有不懂的我问老师。 = Không sao, chỗ nào không hiểu mình hỏi thầy.
+小王: 你什么时候还我？ = Khi nào bạn trả mình?
+小李: 下个星期一还你，行吗？ = Thứ hai tuần sau trả bạn, được không?
+小王: 行，我这几天不用。 = Được, mấy ngày này mình không dùng.
+小李: 太谢谢你了。 = Cảm ơn bạn nhiều lắm.
+小王: 不用谢。 = Không cần cảm ơn.
+
+@ l2-12 | 学做中国菜 | Học nấu món Trung Quốc
+我很喜欢吃中国菜。 = Tôi rất thích ăn món Trung Quốc.
+上个星期我开始学做中国菜。 = Tuần trước tôi bắt đầu học nấu món Trung Quốc.
+我的老师是我的中国朋友小张。 = Thầy dạy tôi là người bạn Trung Quốc Tiểu Trương.
+他做的菜又好看又好吃。 = Món anh ấy nấu vừa đẹp vừa ngon.
+第一次我做了鸡蛋汤。 = Lần đầu tiên tôi nấu canh trứng.
+我做得不太好吃。 = Tôi nấu không ngon lắm.
+小张笑着说：“没关系，再做一次。” = Tiểu Trương cười nói: "Không sao, làm lại lần nữa."
+第二次我做得好多了。 = Lần thứ hai tôi làm ngon hơn nhiều.
+现在我会做五个中国菜了。 = Bây giờ tôi biết nấu năm món Trung Quốc rồi.
+周末我想请朋友们来我家吃饭。 = Cuối tuần tôi muốn mời các bạn đến nhà ăn cơm.
+
+@ l2-13 | 在银行 | Ở ngân hàng
+大卫: 你好，我想换钱。 = Chào chị, tôi muốn đổi tiền.
+银行职员: 您要换多少？ = Anh muốn đổi bao nhiêu?
+大卫: 我要换五百美元。 = Tôi muốn đổi năm trăm đô la Mỹ.
+银行职员: 请给我看一下您的护照。 = Cho tôi xem hộ chiếu của anh một chút.
+大卫: 给您。 = Đây ạ.
+银行职员: 请在这儿写您的名字。 = Xin viết tên anh ở đây.
+大卫: 今天一美元换多少人民币？ = Hôm nay một đô la đổi được bao nhiêu nhân dân tệ?
+银行职员: 七块多。 = Hơn bảy tệ.
+银行职员: 这是您的钱，请您数一下。 = Đây là tiền của anh, xin anh đếm lại.
+大卫: 对，谢谢！ = Đúng rồi, cảm ơn!
+
+@ l2-14 | 准备考试 | Chuẩn bị thi
+小红: 下个星期就要考试了。 = Tuần sau là thi rồi.
+小明: 是啊，我有点儿紧张。 = Đúng vậy, mình hơi căng thẳng.
+小红: 你准备得怎么样了？ = Bạn chuẩn bị thế nào rồi?
+小明: 生词我都记住了，但是听力还不太好。 = Từ mới mình nhớ hết rồi, nhưng nghe vẫn chưa tốt lắm.
+小红: 你可以每天听半个小时中文。 = Bạn có thể nghe tiếng Trung nửa tiếng mỗi ngày.
+小明: 听什么好呢？ = Nghe gì thì tốt nhỉ?
+小红: 听中文歌，看中国电影都可以。 = Nghe nhạc Trung, xem phim Trung đều được.
+小明: 这个办法不错。 = Cách này hay đấy.
+小红: 我们一起复习吧。 = Chúng mình cùng ôn tập nhé.
+小明: 好，每天下课以后在图书馆见。 = Được, mỗi ngày tan học gặp nhau ở thư viện.
+
+@ l2-15 | 搬家 | Chuyển nhà
+上个星期六我搬家了。 = Thứ bảy tuần trước tôi chuyển nhà.
+新家比以前的大多了。 = Nhà mới lớn hơn nhà cũ nhiều.
+有两个房间，一个大一个小。 = Có hai phòng, một phòng lớn một phòng nhỏ.
+我的几个朋友都来帮我了。 = Mấy người bạn của tôi đều đến giúp tôi.
+我们从早上忙到下午。 = Chúng tôi bận từ sáng đến chiều.
+东西太多了，大家都很累。 = Đồ đạc nhiều quá, mọi người đều rất mệt.
+搬完以后，我请他们吃饭。 = Chuyển xong, tôi mời họ ăn cơm.
+新家旁边有一个大超市。 = Bên cạnh nhà mới có một siêu thị lớn.
+买东西非常方便。 = Mua đồ rất tiện.
+我很喜欢我的新家。 = Tôi rất thích nhà mới của mình.
