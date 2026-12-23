@@ -1,5 +1,6 @@
 import { lazy, Suspense } from 'react'
-import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
+import { Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom'
+import type { ComponentType } from 'react'
 import ErrorBoundary from './components/ErrorBoundary'
 import TabBar from './components/TabBar'
 import InstallBanner from './components/InstallBanner'
@@ -18,6 +19,15 @@ const Settings = lazy(() => import('./pages/Settings'))
 const WordForm = lazy(() => import('./pages/WordForm'))
 const GrammarForm = lazy(() => import('./pages/GrammarForm'))
 const ReadingForm = lazy(() => import('./pages/ReadingForm'))
+const DrillList = lazy(() => import('./pages/DrillList'))
+const ListenRun = lazy(() => import('./pages/ListenRun'))
+const ClozeRun = lazy(() => import('./pages/ClozeRun'))
+
+/** Start a lesson afresh when its id changes (e.g. "Bài tiếp theo"). */
+function KeyedById({ C }: { C: ComponentType }) {
+  const { id } = useParams()
+  return <C key={id} />
+}
 
 export default function App() {
   const { pathname } = useLocation()
@@ -42,6 +52,10 @@ export default function App() {
           <Route path="/reading/new" element={<ReadingForm />} />
           <Route path="/reading/:id/edit" element={<ReadingForm />} />
           <Route path="/reading/:id" element={<ReadingDetail />} />
+          <Route path="/listen" element={<DrillList key="listen" kind="listen" />} />
+          <Route path="/listen/:id" element={<KeyedById C={ListenRun} />} />
+          <Route path="/cloze" element={<DrillList key="cloze" kind="cloze" />} />
+          <Route path="/cloze/:id" element={<KeyedById C={ClozeRun} />} />
           <Route path="/progress" element={<Progress />} />
           <Route path="/review" element={<Review />} />
           <Route path="/settings" element={<Settings />} />

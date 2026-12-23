@@ -22,7 +22,7 @@ export function StreakCard({ s, goal, done }: { s: Streak; goal: number; done: n
             Đóng băng: {s.freezeLeft ? <b className="text-sky-600 dark:text-sky-400">❄ còn 1</b> : <span className="text-stone-500 dark:text-slate-400">đã dùng tuần này</span>}
           </p>
           <p className="text-xs text-stone-500 dark:text-slate-400">
-            {s.todayDone ? 'Hôm nay đã tính vào chuỗi ✓' : `Còn ${left} điểm nữa để giữ chuỗi hôm nay (1 thẻ = 1 điểm, 1 bài đọc = 5 điểm).`}
+            {s.todayDone ? 'Hôm nay đã tính vào chuỗi ✓' : `Còn ${left} điểm nữa để giữ chuỗi hôm nay (1 thẻ = 1 điểm, 1 bài đọc, nghe hoặc điền từ = 5 điểm).`}
           </p>
         </div>
       </div>

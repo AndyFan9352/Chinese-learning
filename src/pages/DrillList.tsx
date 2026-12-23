@@ -1,0 +1,69 @@
+import { useLiveQuery } from 'dexie-react-hooks'
+import { useEffect, useState } from 'react'
+import { Link, useSearchParams } from 'react-router-dom'
+import LevelTabs from '../components/LevelTabs'
+import PageHeader from '../components/PageHeader'
+import StudySwitch from '../components/StudySwitch'
+import { db } from '../db/db'
+import { bestDrillScores, DRILL_PATH, loadDrills } from '../db/drills'
+import type { Drill, DrillKind } from '../db/types'
+
+const TEXT: Record<DrillKind, { title: string; sub: string }> = {
+  listen: { title: 'Nghe chép', sub: 'Nghe từng câu và gõ lại cả câu' },
+  cloze: { title: 'Điền từ', sub: 'Chạm vào câu để nghe, gõ từ còn thiếu' },
+}
+
+/** List of built-in listening or fill-in lessons for one level, with best scores. */
+export default function DrillList({ kind }: { kind: DrillKind }) {
+  const [params, setParams] = useSearchParams()
+  const level = Number(params.get('level') ?? 1)
+  const [all, setAll] = useState<Drill[] | null>(null)
+  const [error, setError] = useState(false)
+  useEffect(() => {
+    let live = true
+    loadDrills(kind).then((d) => live && setAll(d)).catch(() => live && setError(true))
+    return () => { live = false }
+  }, [kind])
+  const best = useLiveQuery(async () => bestDrillScores(await db.drillResults.toArray()), [])
+  const list = all?.filter((d) => d.hsk === level).sort((a, b) => a.order - b.order)
+  const done = list?.filter((d) => best?.has(d.id)).length ?? 0
+  const sentences = list?.reduce((n, d) => n + d.items.length, 0) ?? 0
+  return (
+    <>
+      <StudySwitch />
+      <PageHeader title={TEXT[kind].title} sub={list ? `Đã làm ${done}/${list.length} bài · ${sentences} câu` : TEXT[kind].sub} />
+      <LevelTabs levels={[1, 2]} value={level} onChange={(l) => setParams({ level: String(l) }, { replace: true })} />
+      <p className="mb-3 px-1 text-sm font-light text-stone-500 dark:text-slate-400">{TEXT[kind].sub}. Mỗi bài xong được +5 điểm vào mục tiêu hôm nay.</p>
+      {error ? (
+        <p className="card p-4 text-sm">Không tải được bài. Hãy mở ứng dụng khi có mạng một lần.</p>
+      ) : !list ? (
+        <p className="card p-4 text-sm">Đang tải…</p>
+      ) : (
+        <ul className="card overflow-hidden">
+          {list.map((d) => {
+            const b = best?.get(d.id)
+            return (
+              <li key={d.id} className="border-b border-stone-100 last:border-0 dark:border-slate-800">
+                <Link to={`${DRILL_PATH[kind]}/${d.id}`} className="flex items-center gap-3 px-4 py-3 active:bg-white/60 dark:active:bg-white/5">
+                  <span className="w-6 shrink-0 text-right text-sm text-stone-400">{d.order}</span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate font-medium">{d.topic}</span>
+                    <span className="hanzi block truncate text-sm text-stone-500 dark:text-slate-400">
+                      {d.title}<span className="ml-2 font-sans text-xs text-stone-400">· {d.items.length} câu</span>
+                    </span>
+                  </span>
+                  {b && (
+                    <span className={`shrink-0 rounded-full px-2 py-0.5 text-xs ${b.correct === b.total ? 'bg-green-100 text-green-800 dark:bg-green-950 dark:text-green-300' : 'bg-white/70 text-stone-600 dark:bg-white/10 dark:text-slate-300'}`}>
+                      ✓ {b.correct}/{b.total}
+                    </span>
+                  )}
+                  <span className="text-stone-400">›</span>
+                </Link>
+              </li>
+            )
+          })}
+        </ul>
+      )}
+    </>
+  )
+}

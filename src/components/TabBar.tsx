@@ -10,7 +10,15 @@ const tabs = [
 ]
 
 // Detail pages belong to a tab too.
-const ALSO_ACTIVE: Record<string, string[]> = { '/vocab': ['/word/', '/search'], '/grammar': ['/reading'] }
+const ALSO_ACTIVE: Record<string, string[]> = { '/vocab': ['/word/', '/search'], '/grammar': ['/reading', '/listen', '/cloze'] }
+
+/** The 语 tab names the part you are in. */
+function subLabel(path: string) {
+  if (path.startsWith('/reading')) return 'Bài đọc'
+  if (path.startsWith('/listen')) return 'Nghe'
+  if (path.startsWith('/cloze')) return 'Điền từ'
+  return 'Ngữ pháp'
+}
 
 /** Floating pill bar: round icons, the current tab grows into a black pill with its name. */
 export default function TabBar() {
@@ -36,7 +44,7 @@ export default function TabBar() {
                 }`}
               >
                 <span className="hanzi text-lg leading-none">{t.icon}</span>
-                {on && <span className="whitespace-nowrap text-sm font-medium">{t.to === '/grammar' && pathname.startsWith('/reading') ? 'Bài đọc' : t.label}</span>}
+                {on && <span className="whitespace-nowrap text-sm font-medium">{t.to === '/grammar' ? subLabel(pathname) : t.label}</span>}
               </NavLink>
             </li>
           )

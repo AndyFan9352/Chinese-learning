@@ -6,6 +6,9 @@ import { getSettings } from './settings'
 import { requestSync } from './sync'
 import type { Drill, DrillKind, DrillResult } from './types'
 
+export const DRILL_PATH = { listen: '/listen', cloze: '/cloze' } as const
+export const DRILL_NAME = { listen: 'Nghe chép', cloze: 'Điền từ' } as const
+
 const FILES: Record<DrillKind, string> = { listen: 'data/hsk-listening.json', cloze: 'data/hsk-cloze.json' }
 const cache = new Map<DrillKind, Promise<Drill[]>>()
 
