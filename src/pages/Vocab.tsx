@@ -1,11 +1,12 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useMemo, useState } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import LevelTabs from '../components/LevelTabs'
 import PageHeader from '../components/PageHeader'
 import WordRow from '../components/WordRow'
 import { db } from '../db/db'
 import { allTags } from '../db/edit'
+import { learnNow, LEARN_NOW_COUNT } from '../db/review'
 
 const PAGE = 100
 const LEVELS = [1, 2, 3, 4, 5]
@@ -16,8 +17,10 @@ export default function Vocab() {
   const level = Number(params.get('level') ?? 1)
   const tag = params.get('tag')
   const learnt = params.get('status') === 'learnt'
+  const notLearnt = params.get('status') === 'new'
+  const nav = useNavigate()
   const [pickedSort, setSort] = useState<Sort | null>(null)
-  const sort: Sort = pickedSort ?? (learnt ? 'recent' : 'pinyin')
+  const sort: Sort = pickedSort ?? (learnt ? 'recent' : notLearnt ? 'freq' : 'pinyin')
   const [shown, setShown] = useState(PAGE)
   const learntIds = useLiveQuery(async () => (await db.cards.where('state').above(0).filter((c) => c.itemType === 'word').toArray()).map((c) => c.itemId), [])
   const all = useLiveQuery(() => (tag ? db.words.where('tags').equals(tag).toArray() : level === 0 ? db.words.where('source').equals('user').toArray() : db.words.where('hsk').equals(level).toArray()), [level, tag])
@@ -29,7 +32,8 @@ export default function Vocab() {
     return c
   }, [])
   const learntWords = useLiveQuery(async () => (learnt && learntIds ? (await db.words.bulkGet(learntIds)).filter((w) => !!w) : undefined), [learnt, learntIds])
-  const words = learnt ? learntWords?.filter((w) => !tag || w!.tags?.includes(tag)) as typeof all : all
+  const learntSet = useMemo(() => new Set(learntIds ?? []), [learntIds])
+  const words = learnt ? learntWords?.filter((w) => !tag || w!.tags?.includes(tag)) as typeof all : notLearnt ? (learntIds ? all?.filter((w) => !learntSet.has(w.id)) : undefined) : all
   const sorted = useMemo(
     () => words?.slice().sort((a, b) =>
       (sort === 'freq' ? (b.freq ?? 0) - (a.freq ?? 0) : sort === 'recent' ? (cards?.get(b.id)?.last_review ?? 0) - (cards?.get(a.id)?.last_review ?? 0) : 0) || a.pinyin.localeCompare(b.pinyin, 'vi')),
@@ -45,7 +49,7 @@ export default function Vocab() {
 
   return (
     <>
-      <PageHeader title="Từ vựng" sub={learnt ? `Đã học ${learntIds?.length ?? '…'} từ` : tag ? "HSK 3.0 · cấp 1–5 và từ của bạn" : `${level === 0 ? "Từ của bạn" : `HSK ${level}`} · ${counts?.[level] ?? "…"} từ`} action={<Link to="/word/new" className="icon-btn text-2xl font-light" aria-label="Thêm từ">+</Link>} />
+      <PageHeader title="Từ vựng" sub={learnt ? `Đã học ${learntIds?.length ?? '…'} từ` : notLearnt && !tag ? `${level === 0 ? 'Từ của bạn' : `HSK ${level}`} · chưa học ${words?.length ?? '…'} / ${counts?.[level] ?? '…'} từ` : tag ? "HSK 3.0 · cấp 1–5 và từ của bạn" : `${level === 0 ? "Từ của bạn" : `HSK ${level}`} · ${counts?.[level] ?? "…"} từ`} action={<Link to="/word/new" className="icon-btn text-2xl font-light" aria-label="Thêm từ">+</Link>} />
       <Link to="/search" className="card mb-3 flex items-center gap-2 px-4 py-3 text-stone-400">
         🔍 <span>Tìm chữ Hán, pinyin hoặc nghĩa…</span>
       </Link>
@@ -86,6 +90,12 @@ export default function Vocab() {
         >
           ✓ Đã học{learntIds ? ` · ${learntIds.length}` : ''}
         </button>
+        <button
+          onClick={() => set({ status: notLearnt ? null : 'new' })}
+          className={`chip shrink-0 ${notLearnt ? 'chip-on' : ''}`}
+        >
+          ○ Chưa học
+        </button>
         {tags?.map((t) => (
           <button
             key={t}
@@ -96,8 +106,23 @@ export default function Vocab() {
           </button>
         ))}
       </div>
+      {notLearnt && sorted && sorted.length > 0 && (
+        <div className="card card-blush mb-3 flex items-center gap-3 p-3 pl-4">
+          <span className="min-w-0 flex-1 text-sm font-light text-stone-700 dark:text-slate-200">
+            Học ngay {Math.min(LEARN_NOW_COUNT, sorted.length)} từ đầu danh sách này{sort === 'freq' ? ' (phổ biến nhất trước)' : ''}.
+          </span>
+          <button
+            className="btn-dark shrink-0 px-5 py-2.5 text-sm"
+            onClick={async () => { await learnNow(sorted.slice(0, LEARN_NOW_COUNT).map((w) => w.id)); nav('/review?go=1') }}
+          >
+            Học ngay
+          </button>
+        </div>
+      )}
       {!sorted ? null : sorted.length === 0 ? (
-        learnt ? (
+        notLearnt ? (
+          <p className="card p-4 text-sm">Bạn đã học hết từ trong mục này. 🎉</p>
+        ) : learnt ? (
           <p className="card p-4 text-sm">Chưa có từ nào đã học. Bắt đầu ôn tập để học từ mới nhé.</p>
         ) : level === 0 && !tag ? (
           <div className="card card-blush p-5 text-center">

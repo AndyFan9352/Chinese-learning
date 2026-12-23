@@ -1,6 +1,6 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import PageHeader from '../components/PageHeader'
 import { ToneHanzi, TonePinyin } from '../components/Pinyin'
 import { ExampleTranslations } from '../components/ExampleList'
@@ -80,7 +80,8 @@ function time(ts: number) {
 export default function Review() {
   const settings = useSettings()
   const [q, setQ] = useState<Q | null>(null)
-  const [started, setStarted] = useState(false)
+  const [params] = useSearchParams()
+  const [started, setStarted] = useState(() => params.get('go') === '1')
   const [card, setCard] = useState<SrsCard | null>(null)
   const [item, setItem] = useState<Item | null>(null)
   const [revealed, setRevealed] = useState(false)

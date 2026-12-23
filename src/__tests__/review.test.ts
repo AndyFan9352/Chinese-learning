@@ -1,7 +1,8 @@
 import 'fake-indexeddb/auto'
 import { beforeEach, describe, expect, it } from 'vitest'
 import { db } from '../db/db'
-import { addWordToStudy, answer, cardForWord, loadQueue, undoAnswer } from '../db/review'
+import { addWordToStudy, answer, cardForWord, learnNow, loadQueue, undoAnswer } from '../db/review'
+import { setSetting } from '../db/settings'
 import type { SrsCard, Word } from '../db/types'
 import { checkMeaning } from '../lib/answerCheck'
 import { buildQueue } from '../lib/queue'
@@ -58,6 +59,16 @@ describe('review flow', () => {
     await addWordToStudy('b')
     const q = await loadQueue()
     expect(q.items[0].kind === 'card' && q.items[0].card.itemId).toBe('b')
+  })
+  it('"Học ngay" queues the chosen words first, beyond the daily limit', async () => {
+    const store = new Map<string, string>()
+    globalThis.localStorage = { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => void store.set(k, v) } as Storage
+    await setSetting('newPerDay', 2)
+    await db.words.bulkAdd(['a', 'b', 'c', 'd', 'e'].map((id) => word(id, 1, 5)))
+    await learnNow(['e', 'd', 'c'])
+    const q = await loadQueue()
+    expect(q.fresh).toBe(5)
+    expect(q.items.slice(0, 3).map((i) => (i.kind === 'card' ? i.card.itemId : i.itemId))).toEqual(['e', 'd', 'c'])
   })
 })
 

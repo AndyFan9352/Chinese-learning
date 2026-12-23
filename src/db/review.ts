@@ -40,7 +40,7 @@ export async function loadQueue(now = Date.now()): Promise<LoadedQueue> {
     unseenGrammarIds: unseenGrammar,
     now,
     dayEnd,
-    newLeft: s.newPerDay - newDone,
+    newLeft: s.newPerDay + extraNewToday(day) - newDone,
     grammarNewLeft: s.grammarNewPerDay - newGrammarDone,
     reviewsLeft: s.reviewsPerDay - reviewsDone,
     wordsDone: newDone,
@@ -110,6 +110,31 @@ export async function addToStudy(itemType: ItemType, itemId: string) {
   const c = newCard(itemType, itemId)
   c.due = 0 // earliest among added cards → introduced first
   await db.cards.put(c)
+}
+
+export const LEARN_NOW_COUNT = 10
+const EXTRA_KEY = 'extraNew'
+
+/** New words added today with "Học ngay", on top of the daily new-word limit. */
+export function extraNewToday(day: string): number {
+  try {
+    const v = JSON.parse(localStorage.getItem(EXTRA_KEY) ?? 'null') as { day: string; n: number } | null
+    return v?.day === day ? v.n : 0
+  } catch { return 0 }
+}
+
+/**
+ * "Học ngay": queue these words first, in this order, and raise today's new-word
+ * limit by their number so they can be studied right away.
+ */
+export async function learnNow(wordIds: string[], now = Date.now()) {
+  const s = await getSettings()
+  const day = studyDay(now, s.dayStartHour)
+  const existing = new Set((await db.cards.bulkGet(wordIds.map((id) => `word:${id}`))).filter((c) => !!c).map((c) => c!.itemId))
+  const fresh = wordIds.filter((id) => !existing.has(id))
+  const first = Math.min(0, ...(await db.cards.where('state').equals(0).toArray()).map((c) => c.due)) - fresh.length - 1
+  await db.cards.bulkPut(fresh.map((id, i) => ({ ...newCard('word', id, now), due: first + i })))
+  try { localStorage.setItem(EXTRA_KEY, JSON.stringify({ day, n: extraNewToday(day) + fresh.length })) } catch { /* private mode */ }
 }
 
 export function addWordToStudy(wordId: string) {
