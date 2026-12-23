@@ -6,7 +6,7 @@ import { BACKUP_APP, BACKUP_VERSION, type BackupFile, type BackupTables } from '
 const MAX_SNAPSHOTS = 5
 
 export async function readAllTables(): Promise<BackupTables> {
-  const [words, grammar, cards, reviewLogs, dailyStats, settings, readings, readingResults] = await Promise.all([
+  const [words, grammar, cards, reviewLogs, dailyStats, settings, readings, readingResults, drillResults] = await Promise.all([
     db.words.toArray(),
     db.grammar.toArray(),
     db.cards.toArray(),
@@ -15,8 +15,9 @@ export async function readAllTables(): Promise<BackupTables> {
     db.settings.toArray(),
     db.readings.toArray(),
     db.readingResults.toArray(),
+    db.drillResults.toArray(),
   ])
-  return { words, grammar, cards, reviewLogs, dailyStats, settings, readings, readingResults }
+  return { words, grammar, cards, reviewLogs, dailyStats, settings, readings, readingResults, drillResults }
 }
 
 export async function buildBackup(): Promise<BackupFile> {
@@ -62,6 +63,7 @@ export function parseBackup(text: string): BackupFile {
       settings: t.settings ?? [],
       readings: t.readings ?? [],
       readingResults: t.readingResults ?? [],
+      drillResults: t.drillResults ?? [],
     },
   }
 }
@@ -79,7 +81,7 @@ export async function takeSnapshot(reason: string) {
 }
 
 async function writeTables(t: BackupTables) {
-  await db.transaction('rw', [db.words, db.grammar, db.cards, db.reviewLogs, db.dailyStats, db.settings, db.readings, db.readingResults], async () => {
+  await db.transaction('rw', [db.words, db.grammar, db.cards, db.reviewLogs, db.dailyStats, db.settings, db.readings, db.readingResults, db.drillResults], async () => {
     await Promise.all(DATA_TABLES.map((n) => db[n].clear()))
     await db.words.bulkPut(t.words)
     await db.grammar.bulkPut(t.grammar)
@@ -89,6 +91,7 @@ async function writeTables(t: BackupTables) {
     await db.settings.bulkPut(t.settings)
     await db.readings.bulkPut(t.readings ?? [])
     await db.readingResults.bulkPut(t.readingResults ?? [])
+    await db.drillResults.bulkPut(t.drillResults ?? [])
   })
 }
 

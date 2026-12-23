@@ -6,9 +6,9 @@ const DAY = 86_400_000
 /** A finished reading counts as this many cards toward the daily goal. */
 export const READING_POINTS = 5
 
-/** Progress toward the daily goal: cards answered plus finished readings. */
-export function dayPoints(s: Pick<DailyStat, 'reviews' | 'readings'>): number {
-  return s.reviews + READING_POINTS * (s.readings ?? 0)
+/** Progress toward the daily goal: cards answered plus finished readings, listening and fill-in lessons. */
+export function dayPoints(s: Pick<DailyStat, 'reviews' | 'readings' | 'drills'>): number {
+  return s.reviews + READING_POINTS * ((s.readings ?? 0) + (s.drills ?? 0))
 }
 
 /** "YYYY-MM-DD" ± n days (calendar arithmetic, no time zone involved). */
@@ -78,6 +78,7 @@ export interface DayCell {
   day: string
   reviews: number
   readings: number
+  drills: number
   goalMet: boolean
   frozen: boolean
   future: boolean
@@ -105,6 +106,7 @@ export function monthGrid(stats: DailyStat[], month: string, today: string, froz
       day: d,
       reviews: s?.reviews ?? 0,
       readings: s?.readings ?? 0,
+      drills: s?.drills ?? 0,
       goalMet: !!s?.goalMet,
       frozen: frozenDays.has(d),
       future: d > today,

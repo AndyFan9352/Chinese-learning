@@ -74,9 +74,10 @@ export async function answer(card: SrsCard, grade: Grade, durationMs?: number, n
       day,
       reviews,
       newCards: (stat?.newCards ?? 0) + (card.state === 0 ? 1 : 0),
-      goalMet: (stat?.goalMet ?? false) || dayPoints({ reviews, readings: stat?.readings }) >= s.dailyGoal,
+      goalMet: (stat?.goalMet ?? false) || dayPoints({ reviews, readings: stat?.readings, drills: stat?.drills }) >= s.dailyGoal,
       frozen: stat?.frozen,
       readings: stat?.readings,
+      drills: stat?.drills,
     })
     undo = { before, logId: log.id, day, stat }
   })

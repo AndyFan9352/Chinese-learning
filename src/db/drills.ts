@@ -1,0 +1,63 @@
+import { newId } from '../lib/id'
+import { dayPoints } from '../lib/stats'
+import { studyDay } from '../lib/studyDay'
+import { db } from './db'
+import { getSettings } from './settings'
+import { requestSync } from './sync'
+import type { Drill, DrillKind, DrillResult } from './types'
+
+const FILES: Record<DrillKind, string> = { listen: 'data/hsk-listening.json', cloze: 'data/hsk-cloze.json' }
+const cache = new Map<DrillKind, Promise<Drill[]>>()
+
+/** Built-in lessons ship as JSON next to the app (cached offline by the service worker). */
+export function loadDrills(kind: DrillKind): Promise<Drill[]> {
+  let p = cache.get(kind)
+  if (!p) {
+    p = fetch(FILES[kind]).then((r) => {
+      if (!r.ok) throw new Error(`HTTP ${r.status}`)
+      return r.json() as Promise<Drill[]>
+    })
+    p.catch(() => cache.delete(kind))
+    cache.set(kind, p)
+  }
+  return p
+}
+
+export async function getDrill(kind: DrillKind, id: string): Promise<Drill | undefined> {
+  return (await loadDrills(kind)).find((d) => d.id === id)
+}
+
+/** For tests: use these lessons instead of fetching. */
+export function setDrillsForTest(kind: DrillKind, drills: Drill[]) {
+  cache.set(kind, Promise.resolve(drills))
+}
+
+/** Best result per lesson. */
+export function bestDrillScores(results: DrillResult[]): Map<string, DrillResult> {
+  const m = new Map<string, DrillResult>()
+  for (const r of results) {
+    const cur = m.get(r.drillId)
+    if (!cur || r.correct / (r.total || 1) > cur.correct / (cur.total || 1)) m.set(r.drillId, r)
+  }
+  return m
+}
+
+/**
+ * Save a finished lesson. The first time a lesson is finished on a study day it
+ * counts toward the daily goal like a reading (READING_POINTS).
+ */
+export async function finishDrill(d: Drill, correct: number, now = Date.now()): Promise<DrillResult> {
+  const s = await getSettings()
+  const day = studyDay(now, s.dayStartHour)
+  const result: DrillResult = { id: newId(), drillId: d.id, kind: d.kind, day, doneAt: now, correct, total: d.items.length }
+  await db.transaction('rw', db.drillResults, db.dailyStats, async () => {
+    const firstToday = (await db.drillResults.where('day').equals(day).filter((x) => x.drillId === d.id).count()) === 0
+    await db.drillResults.add(result)
+    if (!firstToday) return
+    const stat = await db.dailyStats.get(day)
+    const next = { reviews: stat?.reviews ?? 0, newCards: stat?.newCards ?? 0, readings: stat?.readings, drills: (stat?.drills ?? 0) + 1 }
+    await db.dailyStats.put({ day, ...next, goalMet: (stat?.goalMet ?? false) || dayPoints(next) >= s.dailyGoal, frozen: stat?.frozen })
+  })
+  requestSync()
+  return result
+}

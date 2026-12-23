@@ -32,7 +32,7 @@ export async function finishReading(r: Reading, answers: (number | boolean | und
     await db.readingResults.add(result)
     if (!firstToday) return
     const stat = await db.dailyStats.get(day)
-    const next = { reviews: stat?.reviews ?? 0, newCards: stat?.newCards ?? 0, readings: (stat?.readings ?? 0) + 1 }
+    const next = { reviews: stat?.reviews ?? 0, newCards: stat?.newCards ?? 0, readings: (stat?.readings ?? 0) + 1, drills: stat?.drills }
     await db.dailyStats.put({ day, ...next, goalMet: (stat?.goalMet ?? false) || dayPoints(next) >= s.dailyGoal, frozen: stat?.frozen })
   })
   requestSync()

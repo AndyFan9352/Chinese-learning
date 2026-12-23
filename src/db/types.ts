@@ -118,6 +118,8 @@ export interface DailyStat {
   newCards: number
   /** Different readings finished that day; each counts READING_POINTS toward the goal. */
   readings?: number
+  /** Different listening / fill-in lessons finished that day; each counts READING_POINTS too. */
+  drills?: number
   /** True when the daily goal was met or a freeze covered the day. */
   goalMet: boolean
   frozen?: boolean
@@ -214,6 +216,47 @@ export interface Snapshot {
   data: BackupFile
 }
 
+export type DrillKind = 'listen' | 'cloze'
+
+/** One dictation sentence: hear it, type it. */
+export interface ListenItem {
+  zh: string
+  pinyin: string
+  vi: string
+  speaker?: string
+}
+
+/** One sentence with a missing word to type. */
+export interface ClozeItem {
+  before: string
+  answer: string
+  after: string
+  pinyin: string
+  answerPinyin: string
+  vi: string
+}
+
+/** Built-in listening or fill-in lesson (loaded from public/data, not stored). */
+export interface Drill {
+  id: string
+  kind: DrillKind
+  hsk: number
+  order: number
+  title: string
+  topic: string
+  items: (ListenItem | ClozeItem)[]
+}
+
+export interface DrillResult {
+  id: string
+  drillId: string
+  kind: DrillKind
+  day: string
+  doneAt: number
+  correct: number
+  total: number
+}
+
 export const BACKUP_APP = 'hoc-tieng-trung'
 export const BACKUP_VERSION = 1
 
@@ -226,6 +269,7 @@ export interface BackupTables {
   settings: SettingRow[]
   readings: Reading[]
   readingResults: ReadingResult[]
+  drillResults: DrillResult[]
 }
 
 export interface BackupFile {

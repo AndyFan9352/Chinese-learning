@@ -53,6 +53,7 @@
 昨天很冷。 = Hôm qua rất lạnh.
 今天下午会很热。 = Chiều nay sẽ rất nóng.
 我喜欢今天的天气。 = Tôi thích thời tiết hôm nay.
+我们下午去打球吧。 = Chiều nay chúng ta đi chơi bóng nhé.
 你喜欢什么天气？ = Bạn thích thời tiết thế nào?
 
 @ l1-05 | 在饭店 | Ở nhà hàng

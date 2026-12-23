@@ -1,7 +1,7 @@
 // Sync between devices through a secret GitHub gist that belongs to the user.
 //
 // Only the user's own data travels: words/grammar they added, edited or reset,
-// readings they added, review cards, review history, reading scores and daily stats. Built-in HSK content is already
+// readings they added, review cards, review history, reading, listening and fill-in scores and daily stats. Built-in HSK content is already
 // in every copy of the app. Settings stay per device.
 //
 // The token and gist id live in localStorage, never in the database, so they
@@ -9,7 +9,7 @@
 import { db } from './db'
 import { mergeTables } from './merge'
 import { readAllTables, takeSnapshot } from './backup'
-import type { BackupTables, DailyStat, GrammarPoint, ItemType, Reading, ReadingResult, ReviewLog, SrsCard, Word } from './types'
+import type { BackupTables, DailyStat, DrillResult, GrammarPoint, ItemType, Reading, ReadingResult, ReviewLog, SrsCard, Word } from './types'
 
 export const SYNC_FILE = 'hoc-tieng-trung-sync.json'
 const CONFIG_KEY = 'gistSync'
@@ -39,6 +39,7 @@ export interface SyncPayload {
   /** Added in app 3.0; older payloads have none. */
   readings: Reading[]
   readingResults: ReadingResult[]
+  drillResults: DrillResult[]
   deleted: Tombstone[]
 }
 
@@ -87,6 +88,7 @@ export function buildPayload(t: BackupTables, deleted: Tombstone[], now = Date.n
     dailyStats: t.dailyStats,
     readings: (t.readings ?? []).filter(touched),
     readingResults: t.readingResults ?? [],
+    drillResults: t.drillResults ?? [],
     deleted,
   }
 }
@@ -99,7 +101,7 @@ export function parsePayload(text: string): SyncPayload {
     app: 'hoc-tieng-trung-sync', version: 1, updatedAt: p.updatedAt ?? 0,
     words: p.words ?? [], grammar: p.grammar ?? [], cards: p.cards ?? [],
     reviewLogs: p.reviewLogs ?? [], dailyStats: p.dailyStats ?? [], deleted: p.deleted ?? [],
-    readings: p.readings ?? [], readingResults: p.readingResults ?? [],
+    readings: p.readings ?? [], readingResults: p.readingResults ?? [], drillResults: p.drillResults ?? [],
   }
 }
 
@@ -116,7 +118,7 @@ export function mergeTombstones(a: Tombstone[], b: Tombstone[]): Tombstone[] {
 
 export interface MergeResult {
   /** Rows to write locally (remote versions that won). */
-  put: Pick<BackupTables, 'words' | 'grammar' | 'cards' | 'reviewLogs' | 'dailyStats' | 'readings' | 'readingResults'>
+  put: Pick<BackupTables, 'words' | 'grammar' | 'cards' | 'reviewLogs' | 'dailyStats' | 'readings' | 'readingResults' | 'drillResults'>
   /** Local rows to remove because another device deleted them. */
   remove: { words: string[]; grammar: string[]; cards: string[]; reviewLogs: string[]; readings: string[]; readingResults: string[] }
   deleted: Tombstone[]
@@ -129,7 +131,7 @@ export function mergeRemote(local: BackupTables, remote: SyncPayload, localDelet
   const merged = mergeTables(local, {
     words: remote.words, grammar: remote.grammar, cards: remote.cards,
     reviewLogs: remote.reviewLogs, dailyStats: remote.dailyStats, settings: [],
-    readings: remote.readings ?? [], readingResults: remote.readingResults ?? [],
+    readings: remote.readings ?? [], readingResults: remote.readingResults ?? [], drillResults: remote.drillResults ?? [],
   })
   // A deletion wins over any edit made before it.
   const gone = new Set<string>()
@@ -141,7 +143,7 @@ export function mergeRemote(local: BackupTables, remote: SyncPayload, localDelet
   const localSet = <T,>(rows: T[]) => new Set(rows)
   const lw = localSet(local.words), lg = localSet(local.grammar), lc = localSet(local.cards)
   const ll = localSet(local.reviewLogs), ld = localSet(local.dailyStats)
-  const lr = localSet(local.readings ?? []), lrr = localSet(local.readingResults ?? [])
+  const lr = localSet(local.readings ?? []), lrr = localSet(local.readingResults ?? []), ldr = localSet(local.drillResults ?? [])
   const put = {
     words: merged.words.filter((r) => !lw.has(r) && !gone.has(`word:${r.id}`)),
     grammar: merged.grammar.filter((r) => !lg.has(r) && !gone.has(`grammar:${r.id}`)),
@@ -150,6 +152,7 @@ export function mergeRemote(local: BackupTables, remote: SyncPayload, localDelet
     dailyStats: merged.dailyStats.filter((r) => !ld.has(r) && !sameDay(r, local.dailyStats)),
     readings: merged.readings.filter((r) => !lr.has(r) && !gone.has(`reading:${r.id}`)),
     readingResults: merged.readingResults.filter((r) => !lrr.has(r) && !gone.has(`reading:${r.readingId}`)),
+    drillResults: merged.drillResults.filter((r) => !ldr.has(r)),
   }
   const remove = {
     words: local.words.filter((r) => gone.has(`word:${r.id}`)).map((r) => r.id),
@@ -165,7 +168,7 @@ export function mergeRemote(local: BackupTables, remote: SyncPayload, localDelet
 
 function sameDay(r: DailyStat, local: DailyStat[]) {
   const l = local.find((x) => x.day === r.day)
-  return !!l && l.reviews === r.reviews && l.newCards === r.newCards && l.goalMet === r.goalMet && !!l.frozen === !!r.frozen && (l.readings ?? 0) === (r.readings ?? 0)
+  return !!l && l.reviews === r.reviews && l.newCards === r.newCards && l.goalMet === r.goalMet && !!l.frozen === !!r.frozen && (l.readings ?? 0) === (r.readings ?? 0) && (l.drills ?? 0) === (r.drills ?? 0)
 }
 
 // ---------- GitHub ----------
@@ -260,7 +263,7 @@ export function syncNow(): Promise<number> {
         deleted = r.deleted
         changed = r.changed
         if (r.changed) {
-          await db.transaction('rw', [db.words, db.grammar, db.cards, db.reviewLogs, db.dailyStats, db.readings, db.readingResults], async () => {
+          await db.transaction('rw', [db.words, db.grammar, db.cards, db.reviewLogs, db.dailyStats, db.readings, db.readingResults, db.drillResults], async () => {
             await db.words.bulkPut(r.put.words)
             await db.grammar.bulkPut(r.put.grammar)
             await db.cards.bulkPut(r.put.cards)
@@ -272,6 +275,7 @@ export function syncNow(): Promise<number> {
             await db.reviewLogs.bulkDelete(r.remove.reviewLogs)
             await db.readings.bulkPut(r.put.readings)
             await db.readingResults.bulkPut(r.put.readingResults)
+            await db.drillResults.bulkPut(r.put.drillResults)
             await db.readings.bulkDelete(r.remove.readings)
             await db.readingResults.bulkDelete(r.remove.readingResults)
           })
