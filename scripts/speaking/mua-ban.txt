@@ -1,0 +1,49 @@
+@ mua-ban | 买东西 | Mua sắm
+
+= Mua quần áo | 客人=Khách | 店员=Nhân viên
+店员: 您好，想买点儿什么？ = Chào chị, chị muốn mua gì ạ?
+客人: 我想看看那件蓝色的衬衫。 = Tôi muốn xem chiếc áo sơ mi màu xanh kia.
+店员: 您穿多大号的？ = Chị mặc cỡ nào ạ?
+客人: 中号。可以试穿吗？ = Cỡ M. Mặc thử được không?
+店员: 可以，试衣间在那边。 = Được ạ, phòng thử đồ ở đằng kia.
+客人: 这件有点儿小，有大一号的吗？ = Cái này hơi nhỏ, có cái lớn hơn một cỡ không?
+店员: 有，您等一下，我去拿。 = Có, chị đợi chút, tôi đi lấy.
+客人: 这件正合适，我就买这件。 = Cái này vừa đẹp, tôi lấy cái này.
+
+= Mặc cả ở chợ | 客人=Khách | 老板=Chủ quán
+客人: 老板，苹果怎么卖？ = Ông chủ ơi, táo bán thế nào?
+老板: 八块钱一斤，又大又甜。 = Tám tệ nửa ký, vừa to vừa ngọt.
+客人: 太贵了，便宜一点儿吧。 = Đắt quá, rẻ hơn chút đi.
+老板: 您买多少？ = Chị mua bao nhiêu?
+客人: 买三斤，一共二十块，行不行？ = Mua ký rưỡi, tổng cộng hai mươi tệ, được không?
+老板: 好吧，二十就二十。还要别的吗？ = Thôi được, hai mươi thì hai mươi. Lấy gì nữa không?
+客人: 不要了，谢谢。给你钱。 = Không ạ, cảm ơn. Gửi ông tiền.
+老板: 慢走，下次再来！ = Chị đi nhé, lần sau lại ghé!
+
+= Đổi hàng | 客人=Khách | 店员=Nhân viên
+客人: 你好，这双鞋是我昨天在这儿买的。 = Chào bạn, đôi giày này hôm qua tôi mua ở đây.
+店员: 有什么问题吗？ = Có vấn đề gì không ạ?
+客人: 回家以后发现左边这只坏了。 = Về nhà tôi mới phát hiện chiếc bên trái bị hỏng.
+店员: 真对不起。您带小票了吗？ = Thật xin lỗi chị. Chị có mang hóa đơn không?
+客人: 带了，在这儿。 = Có, đây ạ.
+店员: 您想换一双还是退钱？ = Chị muốn đổi đôi khác hay hoàn tiền?
+客人: 换一双新的就行。 = Đổi cho tôi đôi mới là được.
+店员: 好的，请您检查一下这双。 = Vâng, chị kiểm tra thử đôi này ạ.
+
+* 衬衫 | áo sơ mi | 这件衬衫是新买的。 = Chiếc áo sơ mi này mới mua.
+* 颜色 | màu sắc | 你喜欢什么颜色？ = Bạn thích màu gì?
+* 中号 | cỡ M | 有中号的吗？ = Có cỡ M không?
+* 试穿 | mặc thử | 这条裤子可以试穿吗？ = Quần này mặc thử được không?
+* 合适 | vừa, phù hợp | 这双鞋很合适。 = Đôi giày này rất vừa.
+* 贵 | đắt | 这个包太贵了。 = Cái túi này đắt quá.
+* 便宜 | rẻ | 这里的水果很便宜。 = Hoa quả ở đây rất rẻ.
+* 斤 | cân Trung Quốc (nửa ký) | 我要两斤苹果。 = Tôi muốn một ký táo.
+* 小票 | hóa đơn mua hàng | 小票别丢了。 = Đừng làm mất hóa đơn.
+* 退钱 | hoàn tiền | 七天以内可以退钱。 = Trong vòng bảy ngày có thể hoàn tiền.
+
++ 有点儿 + tính từ | hơi… (không vừa ý) | 有点儿 đứng trước tính từ và thường mang ý chê. Khi so sánh thì dùng tính từ + 一点儿.
+- 这件衣服有点儿贵。 = Bộ này hơi đắt.
+- 有没有便宜一点儿的？ = Có cái nào rẻ hơn chút không?
++ A 就 A | A thì A (đành đồng ý) | Lặp lại từ hai bên 就 để nói mình chấp nhận.
+- 贵就贵吧，我很喜欢。 = Đắt thì đắt vậy, tôi thích lắm.
+- 明天就明天，没关系。 = Mai thì mai, không sao.

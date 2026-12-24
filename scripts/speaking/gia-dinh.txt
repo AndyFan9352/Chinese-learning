@@ -1,0 +1,48 @@
+@ gia-dinh | 我的家人 | Gia đình
+
+= Nhà bạn có mấy người? | 小兰=Lan | 大卫=David
+大卫: 小兰，你家有几口人？ = Lan ơi, nhà bạn có mấy người?
+小兰: 我家有五口人：爸爸、妈妈、哥哥、妹妹和我。 = Nhà mình có năm người: bố, mẹ, anh trai, em gái và mình.
+大卫: 你爸爸妈妈做什么工作？ = Bố mẹ bạn làm nghề gì?
+小兰: 爸爸是司机，妈妈在医院工作。 = Bố mình là tài xế, mẹ mình làm ở bệnh viện.
+大卫: 你哥哥结婚了吗？ = Anh trai bạn lấy vợ chưa?
+小兰: 去年结的婚，今年有了一个女儿。 = Anh ấy cưới năm ngoái, năm nay có một bé gái rồi.
+大卫: 那你当姑姑了！ = Vậy là bạn lên chức cô rồi!
+小兰: 对，她特别可爱，我每天都想看她。 = Ừ, con bé đáng yêu cực, ngày nào mình cũng muốn gặp nó.
+
+= Xem ảnh gia đình | 小兰=Lan | 大卫=David
+小兰: 你看，这是我们全家的照片。 = Bạn xem này, đây là ảnh cả nhà mình.
+大卫: 中间这位老人是谁？ = Người lớn tuổi ở giữa là ai vậy?
+小兰: 是我奶奶，她今年八十二岁了。 = Là bà nội mình, năm nay bà 82 tuổi rồi.
+大卫: 她看起来很健康。 = Trông bà rất khỏe mạnh.
+小兰: 是啊，她每天早上都去公园走路。 = Ừ, sáng nào bà cũng ra công viên đi bộ.
+大卫: 你长得像妈妈，眼睛很大。 = Bạn trông giống mẹ, mắt to.
+小兰: 大家都这么说。我妹妹更像爸爸。 = Ai cũng nói thế. Em gái mình thì giống bố hơn.
+
+= Cuối tuần với gia đình | 小兰=Lan | 大卫=David
+大卫: 周末你一般做什么？ = Cuối tuần bạn thường làm gì?
+小兰: 我一般回家跟父母一起吃饭。 = Mình thường về nhà ăn cơm với bố mẹ.
+大卫: 谁做饭？ = Ai nấu cơm?
+小兰: 妈妈做菜，我帮她洗菜，哥哥洗碗。 = Mẹ nấu, mình giúp mẹ rửa rau, anh trai rửa bát.
+大卫: 真羡慕你！我家离这儿太远了。 = Ghen tị với bạn thật! Nhà mình cách đây xa quá.
+小兰: 这个星期天来我家吧，我妈妈做的菜特别好吃。 = Chủ nhật này đến nhà mình đi, mẹ mình nấu ăn ngon lắm.
+大卫: 真的可以吗？那我买点儿水果带去。 = Thật à? Vậy mình mua ít hoa quả mang đến.
+小兰: 人来就行，不用带东西。 = Bạn đến là được rồi, không cần mang gì đâu.
+
+* 口 | lượng từ chỉ người trong nhà | 我家有四口人。 = Nhà tôi có bốn người.
+* 哥哥 | anh trai | 我哥哥比我大五岁。 = Anh trai tôi lớn hơn tôi năm tuổi.
+* 妹妹 | em gái | 妹妹还在上学。 = Em gái còn đang đi học.
+* 奶奶 | bà nội | 奶奶喜欢喝茶。 = Bà nội thích uống trà.
+* 姑姑 | cô (chị/em gái của bố) | 姑姑住在上海。 = Cô tôi sống ở Thượng Hải. | gū gu
+* 父母 | bố mẹ | 我的父母都是老师。 = Bố mẹ tôi đều là giáo viên.
+* 结婚 | kết hôn | 他们明年结婚。 = Năm sau họ kết hôn.
+* 照片 | bức ảnh | 这张照片真漂亮。 = Bức ảnh này đẹp thật.
+* 可爱 | đáng yêu | 她的女儿很可爱。 = Con gái cô ấy rất đáng yêu.
+* 健康 | khỏe mạnh | 祝您身体健康！ = Chúc ông bà mạnh khỏe!
+
++ 看起来 + tính từ | trông có vẻ… | Nêu nhận xét dựa trên những gì mình thấy.
+- 你看起来很累。 = Trông bạn có vẻ mệt.
+- 这个蛋糕看起来很好吃。 = Cái bánh này trông ngon đấy.
++ A 长得像 B | A trông giống B | Nói về ngoại hình giống nhau.
+- 弟弟长得像爸爸。 = Em trai trông giống bố.
+- 她长得不像妈妈。 = Cô ấy trông không giống mẹ.

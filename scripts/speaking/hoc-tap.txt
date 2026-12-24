@@ -1,0 +1,48 @@
+@ hoc-tap | 学习 | Học tập
+
+= Chuẩn bị thi | 阿明=Minh | 张月=Trương Nguyệt
+张月: 下个星期就要考试了，你准备得怎么样？ = Tuần sau là thi rồi, bạn chuẩn bị thế nào?
+阿明: 听力还可以，但是阅读有点儿难。 = Nghe thì tạm ổn, nhưng đọc hơi khó.
+张月: 你每天复习多长时间？ = Mỗi ngày bạn ôn bao lâu?
+阿明: 两个小时左右，生词太多，记不住。 = Khoảng hai tiếng, từ mới nhiều quá, không nhớ nổi.
+张月: 你可以把生词写在卡片上，有空就看。 = Bạn có thể viết từ mới lên thẻ, rảnh thì xem.
+阿明: 这个办法不错，我试试。 = Cách này hay đấy, để mình thử.
+张月: 要不要明天一起去图书馆？ = Mai cùng đến thư viện không?
+阿明: 好，早上八点见！ = Được, tám giờ sáng gặp nhé!
+
+= Hỏi bài thầy cô | 阿明=Minh | 李老师=Cô Lý
+阿明: 李老师，我可以问您一个问题吗？ = Cô Lý ơi, em hỏi cô một câu được không ạ?
+李老师: 当然可以，哪儿不明白？ = Tất nhiên rồi, em chưa hiểu chỗ nào?
+阿明: 这两个词的意思一样吗？ = Hai từ này nghĩa có giống nhau không ạ?
+李老师: 意思差不多，但是用法不一样。 = Nghĩa gần giống nhau, nhưng cách dùng khác nhau.
+阿明: 您能给我举个例子吗？ = Cô cho em một ví dụ được không ạ?
+李老师: 好，你看这两个句子，就清楚了。 = Được, em xem hai câu này là rõ ngay.
+阿明: 啊，我懂了！谢谢老师。 = A, em hiểu rồi! Em cảm ơn cô.
+李老师: 不客气，有问题随时来问我。 = Không có gì, có gì cứ đến hỏi cô bất cứ lúc nào.
+
+= Cách học tiếng Trung | 阿明=Minh | 张月=Trương Nguyệt
+张月: 你的汉语进步真快！怎么学的？ = Tiếng Trung của bạn tiến bộ nhanh thật! Bạn học thế nào vậy?
+阿明: 我每天听中文歌，还看中国电视剧。 = Ngày nào mình cũng nghe nhạc Trung, còn xem phim bộ Trung Quốc nữa.
+张月: 看得懂吗？ = Bạn xem có hiểu không?
+阿明: 开始看不懂，现在能懂一半了。 = Lúc đầu không hiểu, giờ hiểu được một nửa rồi.
+张月: 说话呢？跟谁练习？ = Thế còn nói? Bạn luyện với ai?
+阿明: 我跟中国朋友聊天儿，说错了也没关系。 = Mình nói chuyện với bạn Trung Quốc, nói sai cũng không sao.
+张月: 说得对，学语言不能怕说错。 = Đúng thế, học ngôn ngữ không được sợ nói sai.
+
+* 考试 | thi, kỳ thi | 明天有汉语考试。 = Ngày mai có bài thi tiếng Trung.
+* 准备 | chuẩn bị | 你准备好了吗？ = Bạn chuẩn bị xong chưa?
+* 听力 | (kỹ năng) nghe | 听力考试很难。 = Bài thi nghe rất khó.
+* 阅读 | (kỹ năng) đọc | 我想提高阅读能力。 = Tôi muốn nâng cao khả năng đọc.
+* 生词 | từ mới | 这课有二十个生词。 = Bài này có hai mươi từ mới.
+* 图书馆 | thư viện | 图书馆很安静。 = Thư viện rất yên tĩnh.
+* 例子 | ví dụ | 这个例子很简单。 = Ví dụ này rất đơn giản.
+* 句子 | câu | 请读一下这个句子。 = Hãy đọc câu này.
+* 进步 | tiến bộ | 你进步了很多。 = Bạn tiến bộ nhiều rồi.
+* 练习 | luyện tập | 我每天练习说汉语。 = Ngày nào tôi cũng luyện nói tiếng Trung.
+
++ Động từ + 得懂 / 不懂 | … hiểu / không hiểu được | Nói có đủ khả năng hiểu hay không, thường đi với 看 và 听.
+- 你听得懂吗？ = Bạn nghe có hiểu không?
+- 这本书我看不懂。 = Quyển sách này tôi đọc không hiểu.
++ 就要 … 了 | sắp… rồi | Việc sẽ xảy ra rất sớm. Có thể thêm thời gian ở phía trước.
+- 火车就要开了。 = Tàu sắp chạy rồi.
+- 我们明天就要放假了。 = Ngày mai chúng tôi được nghỉ rồi.

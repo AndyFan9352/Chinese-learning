@@ -1,0 +1,48 @@
+@ chao-hoi | 打招呼 | Chào hỏi và giới thiệu
+
+= Lần đầu gặp nhau | 阿南=Nam | 李雪=Lý Tuyết
+阿南: 你好！我叫阿南，你叫什么名字？ = Chào bạn! Mình tên là Nam, bạn tên là gì?
+李雪: 你好！我叫李雪，叫我小雪就可以。 = Chào bạn! Mình tên Lý Tuyết, gọi mình là Tiểu Tuyết được rồi.
+阿南: 小雪，认识你很高兴。 = Tiểu Tuyết, rất vui được làm quen với bạn.
+李雪: 我也很高兴。你是哪国人？ = Mình cũng rất vui. Bạn là người nước nào?
+阿南: 我是越南人，家在河内。你呢？ = Mình là người Việt Nam, nhà ở Hà Nội. Còn bạn?
+李雪: 我是中国人，从北京来的。 = Mình là người Trung Quốc, đến từ Bắc Kinh.
+阿南: 我的汉语不太好，请你多帮助我。 = Tiếng Trung của mình không tốt lắm, mong bạn giúp đỡ nhiều.
+李雪: 你说得很清楚，别担心！ = Bạn nói rõ lắm, đừng lo!
+
+= Gặp lại người quen | 阿南=Nam | 王老师=Thầy Vương
+阿南: 王老师，早上好！ = Em chào thầy Vương buổi sáng ạ!
+王老师: 早！阿南，好久不见，你最近怎么样？ = Chào em! Nam, lâu rồi không gặp, dạo này em thế nào?
+阿南: 我很好，就是有点儿忙。您身体好吗？ = Em khỏe ạ, chỉ hơi bận thôi. Thầy có khỏe không ạ?
+王老师: 很好，谢谢。你还在学汉语吗？ = Thầy khỏe, cảm ơn em. Em vẫn học tiếng Trung chứ?
+阿南: 还在学，每天晚上学一个小时。 = Em vẫn học, mỗi tối học một tiếng ạ.
+王老师: 真不错！有时间来我家坐坐。 = Giỏi lắm! Có thời gian thì đến nhà thầy chơi.
+阿南: 好的，谢谢老师。我先走了，再见！ = Vâng, em cảm ơn thầy. Em đi trước ạ, chào thầy!
+王老师: 再见，路上小心。 = Tạm biệt, đi đường cẩn thận nhé.
+
+= Giới thiệu một người bạn | 阿南=Nam | 李雪=Lý Tuyết | 小兰=Lan
+阿南: 小雪，我来介绍一下，这是我朋友小兰。 = Tiểu Tuyết, để mình giới thiệu, đây là Lan, bạn mình.
+李雪: 小兰，你好！我是阿南的同学。 = Chào Lan! Mình là bạn cùng lớp của Nam.
+小兰: 你好！阿南常常说起你。 = Chào bạn! Nam hay nhắc đến bạn lắm.
+李雪: 是吗？他说我什么了？ = Thế à? Cậu ấy nói gì về mình vậy?
+小兰: 他说你又聪明又热情。 = Cậu ấy bảo bạn vừa thông minh vừa nhiệt tình.
+阿南: 我们一起去喝杯咖啡吧。 = Bọn mình cùng đi uống cà phê đi.
+李雪: 好啊，学校旁边有一家咖啡店。 = Được đấy, cạnh trường có một quán cà phê.
+
+* 名字 | tên | 你的名字真好听。 = Tên của bạn nghe hay thật.
+* 认识 | quen biết | 我们认识三年了。 = Chúng tôi quen nhau ba năm rồi.
+* 高兴 | vui | 今天我很高兴。 = Hôm nay tôi rất vui.
+* 国 | nước, quốc gia | 你去过哪国？ = Bạn từng đến nước nào?
+* 越南 | Việt Nam | 越南的咖啡很有名。 = Cà phê Việt Nam rất nổi tiếng. | Yuè Nán
+* 介绍 | giới thiệu | 请介绍一下你自己。 = Hãy giới thiệu một chút về bản thân bạn.
+* 最近 | dạo này, gần đây | 他最近很忙。 = Dạo này anh ấy rất bận.
+* 好久不见 | lâu rồi không gặp | 好久不见，你好吗？ = Lâu rồi không gặp, bạn khỏe không?
+* 同学 | bạn học | 他是我的同学。 = Cậu ấy là bạn học của tôi.
+* 热情 | nhiệt tình | 这里的人很热情。 = Người ở đây rất nhiệt tình.
+
++ 从 + nơi chốn + 来 | đến từ… | Dùng để nói mình đến từ đâu. Thêm 的 ở cuối để nhấn mạnh nơi xuất phát.
+- 我是从越南来的。 = Tôi đến từ Việt Nam.
+- 你从哪儿来？ = Bạn từ đâu đến?
++ 又 A 又 B | vừa A vừa B | Nối hai tính chất cùng đúng với một người hoặc vật.
+- 她又漂亮又聪明。 = Cô ấy vừa xinh vừa thông minh.
+- 这个菜又便宜又好吃。 = Món này vừa rẻ vừa ngon.

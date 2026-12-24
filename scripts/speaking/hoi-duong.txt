@@ -1,0 +1,49 @@
+@ hoi-duong | 问路 | Hỏi đường
+
+= Đến ga tàu điện ngầm | 阿南=Nam | 路人=Người đi đường
+阿南: 不好意思，请问地铁站怎么走？ = Xin lỗi, cho tôi hỏi đến ga tàu điện ngầm đi thế nào?
+路人: 一直往前走，到红绿灯往左拐。 = Đi thẳng về phía trước, đến đèn giao thông thì rẽ trái.
+阿南: 离这儿远吗？ = Có xa đây không?
+路人: 不远，走路五六分钟就到了。 = Không xa, đi bộ năm sáu phút là đến.
+阿南: 地铁站旁边有什么？ = Cạnh ga có gì?
+路人: 旁边有一个很大的超市，很容易找到。 = Bên cạnh có một siêu thị rất to, dễ tìm lắm.
+阿南: 明白了，谢谢您！ = Tôi hiểu rồi, cảm ơn bác!
+路人: 不客气。 = Không có gì.
+
+= Đi taxi | 阿南=Nam | 司机=Tài xế
+司机: 您好，您去哪儿？ = Chào anh, anh đi đâu?
+阿南: 我去火车站，大概要多长时间？ = Tôi đến ga tàu hỏa, mất khoảng bao lâu?
+司机: 不堵车的话，二十分钟。 = Nếu không tắc đường thì hai mươi phút.
+阿南: 我的火车是十点的，来得及吗？ = Tàu của tôi lúc mười giờ, có kịp không?
+司机: 来得及，您放心。 = Kịp, anh yên tâm.
+阿南: 师傅，前面堵车了吗？ = Bác tài ơi, phía trước tắc đường à?
+司机: 有点儿堵，我们走另外一条路。 = Hơi tắc, mình đi đường khác.
+阿南: 好，就在前面停吧，谢谢。 = Vâng, dừng ở phía trước là được, cảm ơn bác.
+
+= Đi nhầm xe buýt | 阿南=Nam | 阿姨=Cô
+阿南: 阿姨，这路车到人民公园吗？ = Cô ơi, xe này có đến công viên Nhân Dân không ạ?
+阿姨: 不到，你坐错车了。 = Không đến, cháu đi nhầm xe rồi.
+阿南: 啊？那我应该坐几路车？ = Ơ? Vậy cháu phải đi xe số mấy ạ?
+阿姨: 你在下一站下车，然后换八路车。 = Cháu xuống ở trạm sau, rồi đổi sang xe số 8.
+阿南: 要坐几站？ = Phải đi mấy trạm ạ?
+阿姨: 坐三站就到了，公园在马路对面。 = Ba trạm là đến, công viên ở bên kia đường.
+阿南: 太感谢您了！ = Cháu cảm ơn cô nhiều lắm!
+阿姨: 没事，看好你的包。 = Không có gì, để ý túi của cháu nhé.
+
+* 地铁站 | ga tàu điện ngầm | 地铁站就在前面。 = Ga tàu điện ngầm ở ngay phía trước.
+* 一直 | thẳng, liên tục | 一直走就到了。 = Cứ đi thẳng là đến.
+* 红绿灯 | đèn giao thông | 前面有一个红绿灯。 = Phía trước có đèn giao thông.
+* 往左拐 | rẽ trái | 到路口往左拐。 = Đến ngã tư thì rẽ trái.
+* 往右拐 | rẽ phải | 过了银行往右拐。 = Qua ngân hàng thì rẽ phải.
+* 旁边 | bên cạnh | 学校旁边有医院。 = Cạnh trường có bệnh viện.
+* 对面 | đối diện | 我家在超市对面。 = Nhà tôi ở đối diện siêu thị.
+* 堵车 | tắc đường | 早上常常堵车。 = Buổi sáng hay tắc đường.
+* 师傅 | bác tài, bác thợ | 师傅，请开慢一点儿。 = Bác tài ơi, đi chậm một chút.
+* 换车 | đổi xe | 去机场要换车吗？ = Ra sân bay có phải đổi xe không?
+
++ 往 + hướng + động từ | … về phía | Chỉ hướng của hành động: 往前走, 往左拐.
+- 往前走一百米。 = Đi về phía trước một trăm mét.
+- 到路口往右拐。 = Đến ngã tư thì rẽ phải.
++ … 的话 | nếu… | Đặt cuối vế điều kiện, dùng nhiều khi nói. Có thể thêm 如果 ở đầu.
+- 下雨的话，我就不去了。 = Nếu mưa thì tôi không đi nữa.
+- 有时间的话，给我打电话。 = Nếu có thời gian thì gọi cho tôi.

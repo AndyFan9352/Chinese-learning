@@ -1,0 +1,49 @@
+@ an-uong | 在饭馆 | Ăn uống
+
+= Gọi món | 客人=Khách | 服务员=Phục vụ
+服务员: 欢迎光临！请问几位？ = Kính chào quý khách! Mình đi mấy người ạ?
+客人: 三位。有靠窗的桌子吗？ = Ba người. Có bàn cạnh cửa sổ không?
+服务员: 有，这边请。这是菜单。 = Có ạ, mời đi lối này. Đây là thực đơn.
+客人: 你们这儿什么菜最好吃？ = Quán mình món nào ngon nhất?
+服务员: 我们的烤鱼很受欢迎。 = Món cá nướng của quán được rất nhiều người thích.
+客人: 辣不辣？我不能吃辣的。 = Có cay không? Tôi không ăn được cay.
+服务员: 可以不放辣椒。 = Có thể không cho ớt ạ.
+客人: 好，来一条烤鱼、一个青菜、三碗米饭。 = Được, cho một con cá nướng, một đĩa rau xanh, ba bát cơm.
+
+= Thanh toán | 客人=Khách | 服务员=Phục vụ
+客人: 服务员，买单！ = Phục vụ ơi, tính tiền!
+服务员: 好的，一共一百六十八块。 = Vâng, tổng cộng 168 tệ.
+客人: 这个菜我们没点吧？ = Món này chúng tôi không gọi mà nhỉ?
+服务员: 我看一下。对不起，是我们写错了。 = Để tôi xem. Xin lỗi, bên tôi ghi nhầm ạ.
+客人: 没关系。那一共多少钱？ = Không sao. Vậy tổng cộng bao nhiêu?
+服务员: 一百四十块。您怎么付？ = 140 tệ. Anh thanh toán bằng gì ạ?
+客人: 微信。没吃完的菜可以打包吗？ = WeChat. Đồ ăn còn lại gói mang về được không?
+服务员: 可以，我去给您拿盒子。 = Được ạ, tôi đi lấy hộp cho anh.
+
+= Cùng nấu ăn ở nhà | 小兰=Lan | 李雪=Lý Tuyết
+李雪: 今天我教你包饺子吧！ = Hôm nay mình dạy bạn gói sủi cảo nhé!
+小兰: 太好了，我一直想学。要准备什么？ = Hay quá, mình muốn học lâu rồi. Cần chuẩn bị gì?
+李雪: 面、猪肉、白菜和鸡蛋。 = Bột mì, thịt lợn, cải thảo và trứng gà.
+小兰: 我来洗菜，你来切肉。 = Mình rửa rau, bạn thái thịt nhé.
+李雪: 好。你看，先放肉，然后这样包。 = Được. Bạn xem này, cho thịt vào trước, rồi gói thế này.
+小兰: 我包的不好看，像一个包子。 = Cái mình gói không đẹp, trông như cái bánh bao.
+李雪: 没关系，好吃就行！ = Không sao, ngon là được!
+小兰: 下次我教你做越南春卷。 = Lần sau mình dạy bạn làm nem Việt Nam.
+
+* 菜单 | thực đơn | 请给我菜单。 = Cho tôi xin thực đơn.
+* 服务员 | nhân viên phục vụ | 服务员，来一杯茶。 = Phục vụ ơi, cho một cốc trà.
+* 点 | gọi (món) | 你想点什么？ = Bạn muốn gọi món gì?
+* 辣 | cay | 这个菜太辣了。 = Món này cay quá.
+* 米饭 | cơm | 我要一碗米饭。 = Tôi muốn một bát cơm.
+* 烤鱼 | cá nướng | 这家的烤鱼很有名。 = Cá nướng quán này rất nổi tiếng.
+* 买单 | thanh toán | 今天我来买单。 = Hôm nay để tôi trả tiền.
+* 打包 | gói mang về | 这个菜请打包。 = Món này gói mang về giúp tôi.
+* 饺子 | sủi cảo | 过年的时候吃饺子。 = Dịp Tết ăn sủi cảo.
+* 碗 | bát | 桌子上有两个碗。 = Trên bàn có hai cái bát.
+
++ 来 + số lượng + món | cho tôi… (gọi món) | Cách nói tự nhiên khi gọi đồ ăn uống, 来 thay cho 要.
+- 来两杯咖啡。 = Cho hai cốc cà phê.
+- 再来一碗面。 = Cho thêm một bát mì.
++ 先 … 然后 … | trước tiên… rồi… | Kể các bước theo thứ tự.
+- 先洗手，然后吃饭。 = Rửa tay trước rồi ăn cơm.
+- 我们先点菜，然后聊天儿。 = Chúng ta gọi món trước rồi nói chuyện.

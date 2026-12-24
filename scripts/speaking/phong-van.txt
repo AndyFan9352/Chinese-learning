@@ -1,0 +1,49 @@
+@ phong-van | 面试 | Phỏng vấn
+
+= Giới thiệu bản thân | 应聘者=Ứng viên | 面试官=Người phỏng vấn
+面试官: 请先做一个简单的自我介绍。 = Mời bạn giới thiệu ngắn gọn về bản thân.
+应聘者: 您好，我叫阮明，今年二十六岁，大学专业是经济。 = Xin chào, tôi tên là Nguyễn Minh, năm nay 26 tuổi, chuyên ngành đại học là kinh tế.
+面试官: 你有相关的工作经验吗？ = Bạn có kinh nghiệm làm việc liên quan không?
+应聘者: 有，我在一家公司做了三年市场工作。 = Có ạ, tôi đã làm marketing ba năm ở một công ty.
+面试官: 你的汉语说得很流利，学了多久？ = Bạn nói tiếng Trung rất trôi chảy, học bao lâu rồi?
+应聘者: 学了四年，工作中也经常用。 = Tôi học bốn năm, trong công việc cũng thường dùng.
+面试官: 很好。你会用哪些办公软件？ = Tốt lắm. Bạn biết dùng những phần mềm văn phòng nào?
+应聘者: 常用的我都会，也会做简单的设计。 = Những phần mềm thông dụng tôi đều biết, cũng biết thiết kế đơn giản.
+
+= Điểm mạnh và lý do ứng tuyển | 应聘者=Ứng viên | 面试官=Người phỏng vấn
+面试官: 你为什么想来我们公司？ = Vì sao bạn muốn đến công ty chúng tôi?
+应聘者: 贵公司发展很快，我想在这里学到更多东西。 = Quý công ty phát triển rất nhanh, tôi muốn học được nhiều hơn ở đây.
+面试官: 你觉得自己最大的优点是什么？ = Bạn thấy ưu điểm lớn nhất của mình là gì?
+应聘者: 我做事认真，也喜欢跟别人合作。 = Tôi làm việc nghiêm túc, cũng thích hợp tác với người khác.
+面试官: 那缺点呢？ = Thế còn khuyết điểm?
+应聘者: 有时候太着急，我正在学习安排好时间。 = Đôi khi tôi quá nóng vội, tôi đang học cách sắp xếp thời gian cho tốt.
+面试官: 工作压力大的时候，你怎么办？ = Khi áp lực công việc lớn, bạn làm thế nào?
+应聘者: 我会先做最重要的事，下班后去运动。 = Tôi sẽ làm việc quan trọng nhất trước, tan làm thì đi tập thể thao.
+
+= Lương và thời gian bắt đầu | 应聘者=Ứng viên | 面试官=Người phỏng vấn
+面试官: 你希望的工资是多少？ = Mức lương bạn mong muốn là bao nhiêu?
+应聘者: 我希望每个月八千到一万块。 = Tôi mong muốn từ 8.000 đến 10.000 tệ mỗi tháng.
+面试官: 我们可以考虑。你有什么问题想问吗？ = Chúng tôi có thể cân nhắc. Bạn có câu hỏi gì không?
+应聘者: 请问公司有没有培训的机会？ = Cho tôi hỏi công ty có cơ hội đào tạo không ạ?
+面试官: 有，新员工要参加两个星期的培训。 = Có, nhân viên mới phải tham gia khóa đào tạo hai tuần.
+应聘者: 太好了。什么时候能知道结果？ = Tốt quá. Khi nào có thể biết kết quả ạ?
+面试官: 三天以内，我们会打电话通知你。 = Trong vòng ba ngày, chúng tôi sẽ gọi điện báo cho bạn.
+应聘者: 谢谢您给我这个机会。 = Cảm ơn anh đã cho tôi cơ hội này.
+
+* 面试 | phỏng vấn | 我明天有一个面试。 = Ngày mai tôi có một buổi phỏng vấn.
+* 自我介绍 | giới thiệu bản thân | 请用汉语做自我介绍。 = Hãy giới thiệu bản thân bằng tiếng Trung.
+* 专业 | chuyên ngành | 你的专业是什么？ = Chuyên ngành của bạn là gì?
+* 经验 | kinh nghiệm | 他的工作经验很丰富。 = Anh ấy có kinh nghiệm làm việc phong phú.
+* 流利 | trôi chảy | 她的英语很流利。 = Tiếng Anh của cô ấy rất trôi chảy.
+* 优点 | ưu điểm | 每个人都有优点。 = Ai cũng có ưu điểm.
+* 缺点 | khuyết điểm | 我的缺点是太急。 = Khuyết điểm của tôi là quá vội.
+* 压力 | áp lực | 最近压力很大。 = Gần đây áp lực rất lớn.
+* 培训 | đào tạo | 下个月有新的培训。 = Tháng sau có khóa đào tạo mới.
+* 机会 | cơ hội | 这是一个好机会。 = Đây là một cơ hội tốt.
+
++ Động từ + 了 + thời gian | đã làm được bao lâu | Khoảng thời gian đứng sau động từ và 了.
+- 我学了两年汉语。 = Tôi đã học tiếng Trung hai năm.
+- 他在这里工作了五年。 = Anh ấy đã làm việc ở đây năm năm.
++ … 的时候 | khi… | Nêu thời điểm việc khác xảy ra, đặt ở đầu câu.
+- 面试的时候别紧张。 = Khi phỏng vấn đừng căng thẳng.
+- 有问题的时候可以问我。 = Khi có vấn đề có thể hỏi tôi.

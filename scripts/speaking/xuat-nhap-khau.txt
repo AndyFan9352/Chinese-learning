@@ -1,0 +1,49 @@
+@ xuat-nhap-khau | 进出口 | Xuất nhập khẩu
+
+= Hỏi giá | 阿兰=Lan | 陈经理=Giám đốc Trần
+阿兰: 陈经理，您好！我们对贵公司的咖啡机很感兴趣。 = Chào giám đốc Trần! Chúng tôi rất quan tâm đến máy pha cà phê của quý công ty.
+陈经理: 谢谢！您打算订多少台？ = Cảm ơn chị! Chị dự định đặt bao nhiêu máy?
+阿兰: 第一次先订两百台，请您报个价。 = Lần đầu đặt trước 200 máy, anh báo giá giúp tôi.
+陈经理: 两百台的话，每台四百五十块。 = Nếu 200 máy thì mỗi máy 450 tệ.
+阿兰: 价格有点儿高，能不能打折？ = Giá hơi cao, có thể chiết khấu không?
+陈经理: 如果订三百台，可以打九折。 = Nếu đặt 300 máy thì có thể giảm 10%.
+阿兰: 好，我跟老板商量一下，明天回复您。 = Được, tôi bàn với sếp rồi mai trả lời anh.
+陈经理: 没问题，我先把报价单发给您。 = Không vấn đề gì, tôi gửi bảng báo giá cho chị trước.
+
+= Giao hàng và thanh toán | 阿兰=Lan | 陈经理=Giám đốc Trần
+阿兰: 我们决定订三百台。什么时候可以发货？ = Chúng tôi quyết định đặt 300 máy. Khi nào có thể giao hàng?
+陈经理: 签合同以后，二十天左右发货。 = Khoảng 20 ngày sau khi ký hợp đồng.
+阿兰: 是海运还是空运？ = Vận chuyển đường biển hay đường hàng không?
+陈经理: 海运便宜，到海防港大概一个星期。 = Đường biển rẻ hơn, đến cảng Hải Phòng mất khoảng một tuần.
+阿兰: 那就海运吧。怎么付款？ = Vậy đi đường biển nhé. Thanh toán thế nào?
+陈经理: 先付百分之三十的定金，发货以前付清。 = Trả trước 30% tiền đặt cọc, trước khi giao hàng thì thanh toán hết.
+阿兰: 可以。请把这些都写在合同里。 = Được. Anh ghi hết những điều này vào hợp đồng nhé.
+陈经理: 好的，合同今天下午发给您。 = Vâng, chiều nay tôi gửi hợp đồng cho chị.
+
+= Hàng có vấn đề | 阿兰=Lan | 陈经理=Giám đốc Trần
+阿兰: 陈经理，货收到了，但是有十台坏了。 = Giám đốc Trần, đã nhận được hàng, nhưng có 10 máy bị hỏng.
+陈经理: 真抱歉！是包装的问题吗？ = Thật xin lỗi chị! Là do đóng gói phải không?
+阿兰: 应该是，有几个箱子破了。 = Chắc là vậy, có mấy thùng bị rách.
+陈经理: 麻烦您拍几张照片发给我。 = Phiền chị chụp vài tấm ảnh gửi cho tôi.
+阿兰: 已经发到您的邮箱了。你们怎么处理？ = Đã gửi vào email của anh rồi. Bên anh xử lý thế nào?
+陈经理: 我们免费再发十台，运费我们付。 = Chúng tôi gửi lại miễn phí 10 máy, phí vận chuyển chúng tôi trả.
+阿兰: 好，希望下次注意包装。 = Được, mong lần sau chú ý đóng gói.
+陈经理: 一定，谢谢您的理解。 = Nhất định rồi, cảm ơn chị đã thông cảm.
+
+* 进口 | nhập khẩu | 这些水果是进口的。 = Số hoa quả này là hàng nhập khẩu.
+* 出口 | xuất khẩu | 越南出口很多咖啡。 = Việt Nam xuất khẩu nhiều cà phê.
+* 报价 | báo giá | 请给我们报价。 = Vui lòng báo giá cho chúng tôi.
+* 打折 | giảm giá | 这件衣服打八折。 = Bộ này giảm 20%.
+* 合同 | hợp đồng | 合同已经签了。 = Hợp đồng đã ký rồi.
+* 发货 | giao hàng, xuất hàng | 我们明天发货。 = Ngày mai chúng tôi xuất hàng.
+* 海运 | vận chuyển đường biển | 海运比空运慢。 = Đường biển chậm hơn đường hàng không.
+* 付款 | thanh toán | 请在月底以前付款。 = Vui lòng thanh toán trước cuối tháng.
+* 定金 | tiền đặt cọc | 我们已经付了定金。 = Chúng tôi đã trả tiền đặt cọc.
+* 包装 | đóng gói, bao bì | 这个包装很漂亮。 = Bao bì này rất đẹp.
+
++ 打 + số + 折 | giảm giá (còn mấy phần mười) | Số trước 折 là phần còn phải trả: 打九折 trả 90%, tức giảm 10%.
+- 今天全部打八折。 = Hôm nay giảm 20% tất cả.
+- 能打七折吗？ = Giảm 30% được không?
++ 跟 + người + 商量 | bàn bạc với ai | 跟 đưa ra người cùng thực hiện hành động.
+- 我要跟经理商量一下。 = Tôi phải bàn với giám đốc một chút.
+- 这件事你跟他商量了吗？ = Việc này bạn đã bàn với anh ấy chưa?

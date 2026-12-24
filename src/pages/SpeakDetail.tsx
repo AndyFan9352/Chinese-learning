@@ -139,7 +139,7 @@ export default function SpeakDetail() {
   const [tab, setTab] = useState<Tab>('talk')
   const [parts, toggle] = useParts()
   const l = lessons?.find((x) => x.id === id)
-  if (error || (lessons && !l?.conversations.length)) return <p className="p-4">Không tìm thấy bài này.</p>
+  if (error || (lessons && !l)) return <p className="p-4">Không tìm thấy bài này.</p>
   if (!l) return null
   const tabs: { id: Tab; label: string }[] = [
     { id: 'talk', label: 'Hội thoại' },

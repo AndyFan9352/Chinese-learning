@@ -1,0 +1,47 @@
+@ so-thich | 爱好 | Sở thích
+
+= Bạn thích làm gì? | 阿南=Nam | 李雪=Lý Tuyết
+李雪: 阿南，你有什么爱好？ = Nam ơi, bạn có sở thích gì?
+阿南: 我喜欢踢足球，也喜欢听音乐。你呢？ = Mình thích đá bóng, cũng thích nghe nhạc. Còn bạn?
+李雪: 我对画画儿很感兴趣。 = Mình rất hứng thú với vẽ tranh.
+阿南: 你画了多长时间了？ = Bạn vẽ được bao lâu rồi?
+李雪: 从小就开始画，已经十年了。 = Mình vẽ từ nhỏ, được mười năm rồi.
+阿南: 真厉害！可以让我看看你的画儿吗？ = Giỏi quá! Cho mình xem tranh của bạn được không?
+李雪: 可以啊，明天我带几张来。 = Được chứ, mai mình mang vài bức đến.
+
+= Rủ nhau tập thể thao | 阿南=Nam | 李雪=Lý Tuyết
+阿南: 你平时做运动吗？ = Bình thường bạn có tập thể thao không?
+李雪: 很少。我工作太忙，没有时间。 = Ít lắm. Mình bận việc quá, không có thời gian.
+阿南: 每天跑二十分钟就够了。 = Mỗi ngày chạy hai mươi phút là đủ rồi.
+李雪: 我不喜欢跑步，太累了。 = Mình không thích chạy bộ, mệt lắm.
+阿南: 那游泳怎么样？又好玩儿又舒服。 = Thế bơi thì sao? Vừa vui vừa thoải mái.
+李雪: 可是我不会游泳。 = Nhưng mình không biết bơi.
+阿南: 我可以教你，一点儿也不难。 = Mình dạy bạn được, không khó chút nào đâu.
+李雪: 好吧，那这个周末试一试。 = Được rồi, vậy cuối tuần này thử xem.
+
+= Du lịch và chụp ảnh | 阿南=Nam | 李雪=Lý Tuyết
+李雪: 这些照片都是你拍的吗？ = Mấy bức ảnh này đều do bạn chụp à?
+阿南: 是啊，我一有时间就去旅行、拍照。 = Ừ, cứ có thời gian là mình đi du lịch, chụp ảnh.
+李雪: 你去过哪些地方？ = Bạn đã đến những nơi nào rồi?
+阿南: 越南的城市我差不多都去过了，还去过云南。 = Các thành phố ở Việt Nam mình đi gần hết rồi, còn đến cả Vân Nam nữa.
+李雪: 你最喜欢哪儿？ = Bạn thích nơi nào nhất?
+阿南: 最喜欢大理，那里的山和水都很美。 = Thích nhất là Đại Lý, núi non sông nước ở đó đều rất đẹp.
+李雪: 下次旅行叫上我吧！ = Lần sau đi du lịch nhớ rủ mình nhé!
+
+* 爱好 | sở thích | 我的爱好是看书。 = Sở thích của tôi là đọc sách.
+* 踢足球 | đá bóng | 他们下午踢足球。 = Buổi chiều họ đá bóng.
+* 画画儿 | vẽ tranh | 妹妹喜欢画画儿。 = Em gái thích vẽ tranh. | huà huàr
+* 感兴趣 | hứng thú | 我对历史感兴趣。 = Tôi hứng thú với lịch sử. | gǎn xìng qù
+* 厉害 | giỏi, lợi hại | 你真厉害！ = Bạn giỏi thật!
+* 运动 | vận động, thể thao | 运动对身体好。 = Thể thao tốt cho sức khỏe.
+* 跑步 | chạy bộ | 我每天早上跑步。 = Sáng nào tôi cũng chạy bộ.
+* 游泳 | bơi | 夏天我常去游泳。 = Mùa hè tôi hay đi bơi.
+* 旅行 | du lịch | 我想去中国旅行。 = Tôi muốn đi du lịch Trung Quốc.
+* 拍照 | chụp ảnh | 这里可以拍照吗？ = Ở đây chụp ảnh được không?
+
++ 对 … 感兴趣 | hứng thú với… | Đặt thứ mình thích giữa 对 và 感兴趣. Phủ định dùng 不感兴趣.
+- 她对音乐很感兴趣。 = Cô ấy rất hứng thú với âm nhạc.
+- 我对足球不感兴趣。 = Tôi không hứng thú với bóng đá.
++ 一 A 就 B | cứ A là B | Việc B xảy ra ngay sau việc A.
+- 我一下班就回家。 = Tôi cứ tan làm là về nhà.
+- 他一看书就想睡觉。 = Cậu ấy cứ đọc sách là buồn ngủ.

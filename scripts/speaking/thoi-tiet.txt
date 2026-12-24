@@ -1,0 +1,47 @@
+@ thoi-tiet | 天气 | Thời tiết
+
+= Hôm nay trời thế nào? | 小兰=Lan | 大卫=David
+小兰: 今天天气怎么样？ = Hôm nay thời tiết thế nào?
+大卫: 外面在下雨，有点儿冷。 = Ngoài trời đang mưa, hơi lạnh.
+小兰: 昨天还是晴天呢！ = Hôm qua trời vẫn nắng mà!
+大卫: 是啊，春天的天气变得很快。 = Ừ, thời tiết mùa xuân thay đổi nhanh lắm.
+小兰: 我没带雨伞，怎么办？ = Mình không mang ô, làm sao đây?
+大卫: 我有两把，借给你一把。 = Mình có hai cái, cho bạn mượn một cái.
+小兰: 太谢谢你了！ = Cảm ơn bạn nhiều lắm!
+大卫: 多穿点儿衣服，别感冒了。 = Mặc thêm áo vào, đừng để bị cảm.
+
+= Xem dự báo thời tiết | 小兰=Lan | 大卫=David
+大卫: 你看天气预报了吗？明天多少度？ = Bạn xem dự báo thời tiết chưa? Mai bao nhiêu độ?
+小兰: 明天二十五到三十度，是晴天。 = Mai từ 25 đến 30 độ, trời nắng.
+大卫: 那我们可以去爬山了。 = Vậy chúng mình đi leo núi được rồi.
+小兰: 可是预报说，下午可能刮大风。 = Nhưng dự báo nói chiều có thể có gió to.
+大卫: 那我们早上早点儿去，中午就回来。 = Thế thì sáng mình đi sớm, trưa là về.
+小兰: 好，记得带水和帽子。 = Được, nhớ mang nước và mũ nhé.
+
+= Bốn mùa | 小兰=Lan | 大卫=David
+大卫: 越南也有四个季节吗？ = Việt Nam cũng có bốn mùa à?
+小兰: 北方有，南方只有雨季和旱季。 = Miền Bắc có, còn miền Nam chỉ có mùa mưa và mùa khô.
+大卫: 河内的冬天冷不冷？ = Mùa đông ở Hà Nội có lạnh không?
+小兰: 没有北京冷，但是很潮湿。 = Không lạnh bằng Bắc Kinh, nhưng rất ẩm.
+大卫: 你最喜欢哪个季节？ = Bạn thích mùa nào nhất?
+小兰: 秋天，不冷也不热，最舒服。 = Mùa thu, không lạnh cũng không nóng, dễ chịu nhất.
+大卫: 我喜欢冬天，因为可以滑雪。 = Mình thích mùa đông vì được trượt tuyết.
+小兰: 我从来没见过雪，真想去看看！ = Mình chưa bao giờ thấy tuyết, muốn đi xem quá!
+
+* 天气 | thời tiết | 今天天气真好。 = Hôm nay thời tiết đẹp thật.
+* 下雨 | mưa | 明天可能下雨。 = Ngày mai có thể mưa.
+* 晴天 | trời nắng | 我喜欢晴天。 = Tôi thích trời nắng.
+* 刮风 | nổi gió | 外面刮风了。 = Bên ngoài nổi gió rồi.
+* 雨伞 | cái ô | 出门带把雨伞吧。 = Ra ngoài mang theo ô đi.
+* 度 | độ | 今天三十五度，太热了。 = Hôm nay 35 độ, nóng quá.
+* 天气预报 | dự báo thời tiết | 我每天看天气预报。 = Ngày nào tôi cũng xem dự báo thời tiết.
+* 季节 | mùa | 一年有四个季节。 = Một năm có bốn mùa.
+* 感冒 | bị cảm | 我感冒了，不能去。 = Tôi bị cảm, không đi được.
+* 潮湿 | ẩm ướt | 房间里很潮湿。 = Trong phòng rất ẩm.
+
++ A 没有 B + tính từ | A không… bằng B | So sánh kém: A không đạt mức của B.
+- 今天没有昨天热。 = Hôm nay không nóng bằng hôm qua.
+- 我没有他高。 = Tôi không cao bằng anh ấy.
++ 从来没 + động từ + 过 | chưa bao giờ… | Nhấn mạnh trước nay chưa từng làm việc gì.
+- 我从来没去过海边。 = Tôi chưa bao giờ ra biển.
+- 他从来没迟到过。 = Anh ấy chưa bao giờ đến muộn.

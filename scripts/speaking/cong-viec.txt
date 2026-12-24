@@ -1,0 +1,48 @@
+@ cong-viec | 工作 | Công việc
+
+= Bạn làm nghề gì? | 阿南=Nam | 陈静=Trần Tĩnh
+陈静: 你做什么工作？ = Bạn làm công việc gì?
+阿南: 我在一家贸易公司做销售。你呢？ = Mình làm kinh doanh ở một công ty thương mại. Còn bạn?
+陈静: 我是会计，在银行上班。 = Mình là kế toán, làm ở ngân hàng.
+阿南: 工作忙不忙？ = Công việc có bận không?
+陈静: 月底最忙，常常加班。 = Cuối tháng bận nhất, hay phải tăng ca.
+阿南: 我也是，不过同事们都很好。 = Mình cũng vậy, nhưng đồng nghiệp ai cũng tốt.
+陈静: 那很重要，工作环境好，心情就好。 = Điều đó quan trọng lắm, môi trường làm việc tốt thì tâm trạng cũng tốt.
+
+= Trao đổi với sếp | 阿南=Nam | 刘经理=Giám đốc Lưu
+刘经理: 阿南，报告写完了吗？ = Nam, báo cáo viết xong chưa?
+阿南: 还差一点儿，今天下班以前能写完。 = Còn một chút nữa ạ, trước giờ tan làm hôm nay sẽ xong.
+刘经理: 好，写完以后发到我的邮箱。 = Được, viết xong gửi vào email cho tôi.
+阿南: 没问题。经理，明天的会议几点开始？ = Vâng ạ. Giám đốc ơi, cuộc họp ngày mai mấy giờ bắt đầu?
+刘经理: 改到下午三点了，客户上午来不了。 = Đổi sang ba giờ chiều rồi, buổi sáng khách hàng không đến được.
+阿南: 需要我准备什么资料？ = Tôi cần chuẩn bị tài liệu gì ạ?
+刘经理: 把上个月的销售数据打印五份。 = In năm bản số liệu bán hàng tháng trước nhé.
+阿南: 好的，我马上去做。 = Vâng, tôi làm ngay ạ.
+
+= Nói chuyện sau giờ làm | 阿南=Nam | 陈静=Trần Tĩnh
+陈静: 终于下班了！今天累死了。 = Cuối cùng cũng tan làm! Hôm nay mệt chết đi được.
+阿南: 走，一起去吃点儿东西吧。 = Đi, cùng đi ăn chút gì đi.
+陈静: 好。对了，听说你要换工作？ = Được. À này, nghe nói bạn sắp đổi việc à?
+阿南: 我还在考虑，新公司离家比较近。 = Mình vẫn đang cân nhắc, công ty mới gần nhà hơn.
+陈静: 工资怎么样？ = Lương thế nào?
+阿南: 比现在高一点儿，但是经常要出差。 = Cao hơn bây giờ một chút, nhưng hay phải đi công tác.
+陈静: 别着急决定，再想一想。 = Đừng vội quyết định, nghĩ thêm chút nữa đi.
+阿南: 你说得对，我下个星期再告诉他们。 = Bạn nói đúng, tuần sau mình mới trả lời họ.
+
+* 公司 | công ty | 我们公司有五十个人。 = Công ty chúng tôi có năm mươi người.
+* 同事 | đồng nghiệp | 他是我的新同事。 = Anh ấy là đồng nghiệp mới của tôi.
+* 会计 | kế toán | 她在公司当会计。 = Cô ấy làm kế toán ở công ty. | kuài jì
+* 加班 | tăng ca | 今天晚上要加班。 = Tối nay phải tăng ca.
+* 报告 | báo cáo | 这份报告很重要。 = Bản báo cáo này rất quan trọng.
+* 会议 | cuộc họp | 会议两点开始。 = Cuộc họp bắt đầu lúc hai giờ.
+* 客户 | khách hàng | 客户对我们很满意。 = Khách hàng rất hài lòng với chúng tôi.
+* 打印 | in | 请帮我打印一下。 = In giúp tôi với.
+* 工资 | tiền lương | 工资每个月五号发。 = Lương được trả vào mùng 5 hằng tháng.
+* 出差 | đi công tác | 他去上海出差了。 = Anh ấy đi công tác Thượng Hải rồi.
+
++ Động từ + 不了 | không thể… | 不了 (bù liǎo) nói rằng hoàn cảnh không cho phép làm việc đó.
+- 我明天去不了。 = Ngày mai tôi không đi được.
+- 这么多菜，我吃不了。 = Nhiều món thế này, tôi ăn không hết.
++ 比 … + tính từ + 一点儿 | … hơn một chút | So sánh hai bên, chênh lệch nhỏ.
+- 新公司比这里远一点儿。 = Công ty mới xa hơn ở đây một chút.
+- 今天比昨天忙一点儿。 = Hôm nay bận hơn hôm qua một chút.

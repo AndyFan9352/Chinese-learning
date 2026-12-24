@@ -1,0 +1,47 @@
+@ ban-be | 新朋友 | Bạn bè
+
+= Bạn mới trong lớp | 阿明=Minh | 张月=Trương Nguyệt
+阿明: 你好，这儿有人坐吗？ = Chào bạn, chỗ này có ai ngồi chưa?
+张月: 没有，请坐。你是新来的同学吧？ = Chưa có, mời bạn ngồi. Bạn là bạn học mới à?
+阿明: 对，我上个星期刚到。 = Ừ, tuần trước mình vừa mới đến.
+张月: 你习惯这里的生活了吗？ = Bạn quen với cuộc sống ở đây chưa?
+阿明: 差不多习惯了，就是还没有朋友。 = Gần quen rồi, chỉ là chưa có bạn bè.
+张月: 那我们现在就是朋友了！ = Vậy giờ chúng mình là bạn rồi!
+阿明: 太好了！可以加你的微信吗？ = Hay quá! Mình kết bạn WeChat với bạn được không?
+张月: 当然可以，你扫我吧。 = Tất nhiên, bạn quét mã của mình đi.
+
+= Hẹn đi chơi | 阿明=Minh | 张月=Trương Nguyệt
+张月: 喂，阿明，星期六你有空吗？ = A lô, Minh à, thứ Bảy bạn rảnh không?
+阿明: 上午要去图书馆，下午有空。怎么了？ = Buổi sáng mình phải đến thư viện, chiều thì rảnh. Sao thế?
+张月: 我们几个朋友想去看电影，你来不来？ = Mấy đứa bọn mình muốn đi xem phim, bạn đi không?
+阿明: 好啊！几点？在哪儿见面？ = Được chứ! Mấy giờ? Gặp nhau ở đâu?
+张月: 两点半，在地铁站门口见。 = Hai rưỡi, gặp ở cửa ga tàu điện ngầm.
+阿明: 没问题。看完电影一起吃晚饭吧。 = Không vấn đề gì. Xem phim xong cùng ăn tối nhé.
+张月: 好主意！别迟到啊。 = Ý hay đấy! Đừng đến muộn nhé.
+
+= Giúp đỡ bạn bè | 阿明=Minh | 张月=Trương Nguyệt
+阿明: 小月，你怎么了？好像不太高兴。 = Tiểu Nguyệt, bạn sao thế? Hình như không vui lắm.
+张月: 我这次考试没考好，心里很难过。 = Kỳ thi này mình làm bài không tốt, trong lòng buồn lắm.
+阿明: 别难过，一次考试不代表什么。 = Đừng buồn, một lần thi không nói lên điều gì cả.
+张月: 可是我准备了很长时间。 = Nhưng mình đã chuẩn bị rất lâu.
+阿明: 哪儿不懂，我们一起复习，好吗？ = Chỗ nào chưa hiểu, bọn mình cùng ôn lại nhé?
+张月: 谢谢你，有你这个朋友真好。 = Cảm ơn bạn, có người bạn như bạn thật tốt.
+阿明: 别客气，你也帮过我很多次。 = Đừng khách sáo, bạn cũng giúp mình nhiều lần rồi mà.
+
+* 朋友 | bạn bè | 他有很多朋友。 = Anh ấy có nhiều bạn.
+* 习惯 | quen, thói quen | 我习惯早起。 = Tôi quen dậy sớm.
+* 微信 | WeChat | 你有微信吗？ = Bạn có WeChat không?
+* 扫 | quét (mã) | 请扫这里。 = Vui lòng quét ở đây.
+* 有空 | rảnh | 你明天有空吗？ = Ngày mai bạn rảnh không?
+* 见面 | gặp mặt | 我们在哪儿见面？ = Chúng ta gặp nhau ở đâu?
+* 迟到 | đến muộn | 对不起，我迟到了。 = Xin lỗi, tôi đến muộn.
+* 主意 | ý kiến, ý tưởng | 这是个好主意。 = Đây là một ý hay. | zhǔ yi
+* 难过 | buồn | 别难过了。 = Đừng buồn nữa.
+* 复习 | ôn tập | 我晚上复习汉语。 = Buổi tối tôi ôn tiếng Trung.
+
++ 刚 + động từ | vừa mới… | Việc vừa xảy ra trước đó không lâu. 刚 đứng ngay trước động từ.
+- 我刚到家。 = Tôi vừa về đến nhà.
+- 他刚下课。 = Cậu ấy vừa tan học.
++ Động từ + 完 | làm xong… | 完 đứng sau động từ để nói việc đã xong.
+- 我看完这本书了。 = Tôi đọc xong quyển sách này rồi.
+- 吃完饭再走吧。 = Ăn xong rồi hãy đi.

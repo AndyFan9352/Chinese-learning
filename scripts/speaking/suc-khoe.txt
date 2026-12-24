@@ -1,0 +1,50 @@
+@ suc-khoe | 看医生 | Khám bệnh
+
+= Gặp bác sĩ | 病人=Bệnh nhân | 医生=Bác sĩ
+医生: 请坐。你哪儿不舒服？ = Mời ngồi. Bạn khó chịu ở đâu?
+病人: 医生，我头疼，还一直咳嗽。 = Bác sĩ ơi, tôi đau đầu, còn ho suốt.
+医生: 什么时候开始的？ = Bắt đầu từ khi nào?
+病人: 从前天晚上开始的。 = Từ tối hôm kia ạ.
+医生: 量一下体温吧。三十八度五，发烧了。 = Đo nhiệt độ nhé. 38 độ 5, sốt rồi.
+病人: 严重吗？ = Có nặng không ạ?
+医生: 不严重，是感冒，吃几天药就好了。 = Không nặng, là cảm thôi, uống thuốc vài ngày là khỏi.
+病人: 谢谢医生。 = Cảm ơn bác sĩ.
+
+= Mua thuốc | 病人=Bệnh nhân | 药师=Dược sĩ
+药师: 这是您的药，一共两种。 = Đây là thuốc của anh, có hai loại.
+病人: 这个药怎么吃？ = Thuốc này uống thế nào?
+药师: 白色的一天三次，一次两片。 = Loại màu trắng ngày ba lần, mỗi lần hai viên.
+病人: 饭前吃还是饭后吃？ = Uống trước hay sau bữa ăn?
+药师: 饭后半个小时吃。 = Uống sau bữa ăn nửa tiếng.
+病人: 黄色的呢？ = Còn loại màu vàng?
+药师: 睡觉以前吃一片就可以了。 = Uống một viên trước khi ngủ là được.
+病人: 我对有的药过敏，这个没问题吧？ = Tôi bị dị ứng với một số thuốc, loại này không sao chứ?
+药师: 您最好先问一下医生。 = Tốt nhất anh nên hỏi bác sĩ trước.
+
+= Xin nghỉ ốm | 阿明=Minh | 王经理=Giám đốc Vương
+阿明: 王经理，您好，我今天想请一天假。 = Chào giám đốc Vương, hôm nay tôi muốn xin nghỉ một ngày.
+王经理: 你怎么了？声音听起来不太好。 = Cậu sao thế? Giọng nghe không ổn lắm.
+阿明: 我发烧了，嗓子也很疼。 = Tôi bị sốt, họng cũng rất đau.
+王经理: 去医院看了吗？ = Đi bệnh viện khám chưa?
+阿明: 看了，医生让我在家休息。 = Khám rồi ạ, bác sĩ bảo tôi nghỉ ở nhà.
+王经理: 好，你好好休息，工作的事别担心。 = Được, cậu nghỉ ngơi cho tốt, việc công ty đừng lo.
+阿明: 谢谢经理，我明天应该能上班。 = Cảm ơn giám đốc, chắc mai tôi đi làm được.
+王经理: 不着急，身体最重要。 = Không vội, sức khỏe là quan trọng nhất.
+
+* 舒服 | thoải mái, dễ chịu | 我今天不舒服。 = Hôm nay tôi không khỏe.
+* 头疼 | đau đầu | 我头疼，想睡觉。 = Tôi đau đầu, muốn ngủ.
+* 咳嗽 | ho | 他咳嗽得很厉害。 = Anh ấy ho rất nặng. | ké sou
+* 发烧 | sốt | 孩子发烧了。 = Con bị sốt rồi.
+* 体温 | nhiệt độ cơ thể | 先量一下体温。 = Đo nhiệt độ trước đã.
+* 药 | thuốc | 别忘了吃药。 = Đừng quên uống thuốc.
+* 片 | viên (thuốc), lát | 一次吃一片。 = Mỗi lần uống một viên.
+* 过敏 | dị ứng | 我对海鲜过敏。 = Tôi bị dị ứng hải sản.
+* 请假 | xin nghỉ | 我明天要请假。 = Ngày mai tôi phải xin nghỉ. | qǐng jià
+* 休息 | nghỉ ngơi | 你应该多休息。 = Bạn nên nghỉ ngơi nhiều.
+
++ 从 … 开始 | bắt đầu từ… | Nêu mốc bắt đầu của một việc.
+- 从明天开始，我每天跑步。 = Bắt đầu từ mai, ngày nào tôi cũng chạy bộ.
+- 他从昨天开始发烧。 = Anh ấy sốt từ hôm qua.
++ 让 + người + động từ | bảo / để ai làm gì | Người đứng sau 让 là người thực hiện hành động.
+- 医生让我多喝水。 = Bác sĩ bảo tôi uống nhiều nước.
+- 妈妈不让我喝酒。 = Mẹ không cho tôi uống rượu.
