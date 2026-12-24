@@ -5,6 +5,7 @@ import PageHeader from '../components/PageHeader'
 import WordRow from '../components/WordRow'
 import { db } from '../db/db'
 import { DRILL_PATH, loadDrills } from '../db/drills'
+import { loadSpeaking } from '../db/speaking'
 import type { BookmarkType, SrsCard, Word } from '../db/types'
 
 const GROUPS: { type: BookmarkType; label: string }[] = [
@@ -12,6 +13,7 @@ const GROUPS: { type: BookmarkType; label: string }[] = [
   { type: 'grammar', label: 'Ngữ pháp' },
   { type: 'reading', label: 'Bài đọc' },
   { type: 'listen', label: 'Nghe chép' },
+  { type: 'speak', label: 'Nói' },
   { type: 'cloze', label: 'Điền từ' },
 ]
 
@@ -34,6 +36,7 @@ async function loadSaved(): Promise<Saved> {
       grammar: grammar.flatMap((g) => (g ? [{ id: g.id, to: `/grammar/${g.id}`, title: g.title, sub: g.pattern, hsk: g.hsk }] : [])),
       reading: readings.flatMap((r) => (r ? [{ id: r.id, to: `/reading/${r.id}`, title: r.topic, sub: r.title, hsk: r.hsk }] : [])),
       listen: [],
+      speak: [],
       cloze: [],
     },
   }
@@ -49,16 +52,25 @@ async function loadSavedDrills(kind: 'listen' | 'cloze', ids: string[]): Promise
   })
 }
 
+async function loadSavedSpeaking(ids: string[]): Promise<Lesson[]> {
+  if (!ids.length) return []
+  const all = await loadSpeaking().catch(() => [])
+  return ids.flatMap((id) => {
+    const l = all.find((x) => x.id === id)
+    return l ? [{ id, to: `/speak/${id}`, title: l.topic, sub: l.title }] : []
+  })
+}
+
 export default function Saved() {
   const [params, setParams] = useSearchParams()
   const nav = useNavigate()
   const type = params.get('type') as BookmarkType | null
   const base = useLiveQuery(loadSaved, [])
-  const drillIds = useLiveQuery(async () => (await db.bookmarks.where('type').anyOf('listen', 'cloze').toArray()).filter((b) => b.on).sort((a, b) => b.updatedAt - a.updatedAt), [])
+  const drillIds = useLiveQuery(async () => (await db.bookmarks.where('type').anyOf('listen', 'speak', 'cloze').toArray()).filter((b) => b.on).sort((a, b) => b.updatedAt - a.updatedAt), [])
   const drills = useLiveQuery(async () => {
     if (!drillIds) return undefined
-    const pick = (k: 'listen' | 'cloze') => loadSavedDrills(k, drillIds.filter((b) => b.type === k).map((b) => b.itemId))
-    return { listen: await pick('listen'), cloze: await pick('cloze') }
+    const ids = (k: BookmarkType) => drillIds.filter((b) => b.type === k).map((b) => b.itemId)
+    return { listen: await loadSavedDrills('listen', ids('listen')), speak: await loadSavedSpeaking(ids('speak')), cloze: await loadSavedDrills('cloze', ids('cloze')) }
   }, [drillIds])
   if (!base || !drills) return null
   const lessons = { ...base.lessons, ...drills }

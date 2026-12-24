@@ -1,0 +1,71 @@
+# Original speaking lesson written for this app.
+#   @ id | Chinese title | Vietnamese topic
+#   = conversation title | learner's role = Vietnamese | other role = Vietnamese
+#   speaker: sentence = translation
+#   * word | meaning | example = translation      (optional 4th field: pinyin)
+#   + pattern | meaning | explanation, then "- example = translation" lines
+@ khach-san | 在酒店 | Khách sạn
+
+= Đặt phòng qua điện thoại | 客人=Khách | 前台=Lễ tân
+前台: 您好，这里是花园酒店。 = Xin chào, khách sạn Hoa Viên xin nghe.
+客人: 你好，我想订一个房间。 = Chào chị, tôi muốn đặt một phòng.
+前台: 您打算哪天来？住几个晚上？ = Anh dự định đến ngày nào? Ở mấy đêm ạ?
+客人: 这个星期五来，住两个晚上。 = Thứ Sáu tuần này tôi đến, ở hai đêm.
+前台: 您要单人间还是双人间？ = Anh muốn phòng đơn hay phòng đôi?
+客人: 双人间。一个晚上多少钱？ = Phòng đôi. Một đêm bao nhiêu tiền?
+前台: 三百八十块，早餐也在里面。 = 380 tệ, đã gồm bữa sáng.
+客人: 好，那就订这个吧。 = Được, vậy đặt phòng này nhé.
+
+= Nhận phòng | 客人=Khách | 前台=Lễ tân
+客人: 你好，我姓阮，星期三打电话订了房间。 = Chào chị, tôi họ Nguyễn, thứ Tư tôi đã gọi điện đặt phòng.
+前台: 请等一下。找到了，双人间，住两晚，对吗？ = Anh đợi một chút. Thấy rồi ạ, phòng đôi, ở hai đêm, đúng không ạ?
+客人: 对。这是我的护照。 = Đúng rồi. Đây là hộ chiếu của tôi.
+前台: 谢谢。还要先付两百块押金。 = Cảm ơn anh. Anh cần trả trước 200 tệ tiền cọc.
+客人: 可以用手机付吗？ = Trả bằng điện thoại được không?
+前台: 当然可以。这是您的房卡，房间在八楼。 = Tất nhiên là được. Đây là thẻ phòng của anh, phòng ở tầng tám.
+客人: 早餐几点开始？ = Bữa sáng bắt đầu lúc mấy giờ?
+前台: 六点半开始，餐厅在一楼。 = Bắt đầu lúc 6 rưỡi, nhà ăn ở tầng một.
+
+= Phòng có vấn đề | 客人=Khách | 前台=Lễ tân
+客人: 喂，前台吗？我房间的空调坏了。 = A lô, lễ tân phải không? Điều hòa phòng tôi hỏng rồi.
+前台: 真不好意思。您住哪个房间？ = Thật xin lỗi anh. Anh ở phòng nào ạ?
+客人: 八零六。房间里太热了，睡不着。 = 806. Trong phòng nóng quá, không ngủ được.
+前台: 我马上叫人上去看看。 = Tôi gọi người lên xem ngay.
+客人: 如果修不好，能换一个房间吗？ = Nếu không sửa được thì đổi phòng khác được không?
+前台: 没问题，我们给您换。 = Không vấn đề gì, chúng tôi sẽ đổi cho anh.
+客人: 对了，再给我拿两条毛巾吧。 = À, mang thêm cho tôi hai cái khăn nhé.
+前台: 好的，请您等几分钟。 = Vâng, anh đợi vài phút ạ.
+
+= Trả phòng | 客人=Khách | 前台=Lễ tân
+客人: 早上好，我要退房。 = Chào buổi sáng, tôi muốn trả phòng.
+前台: 好的，请把房卡给我。 = Vâng, anh cho tôi xin thẻ phòng.
+客人: 给你。押金怎么退？ = Đây. Tiền cọc hoàn lại thế nào?
+前台: 会退到您的手机上，今天就能收到。 = Tiền sẽ hoàn về điện thoại của anh, hôm nay là nhận được.
+客人: 我的飞机是晚上的，行李能放在这儿吗？ = Chuyến bay của tôi vào buổi tối, để hành lý ở đây được không?
+前台: 可以，放在这边就行。 = Được ạ, anh để ở bên này là được.
+客人: 太好了，谢谢你们。 = Tốt quá, cảm ơn các bạn.
+前台: 不客气，欢迎您下次再来。 = Không có gì ạ, hẹn gặp lại anh lần sau.
+
+* 酒店 | khách sạn | 这家酒店离车站很近。 = Khách sạn này rất gần nhà ga.
+* 前台 | quầy lễ tân | 有问题可以问前台。 = Có vấn đề gì có thể hỏi lễ tân.
+* 订 | đặt (phòng, vé) | 我在网上订了房间。 = Tôi đã đặt phòng trên mạng.
+* 单人间 | phòng đơn | 单人间便宜一点儿。 = Phòng đơn rẻ hơn một chút.
+* 双人间 | phòng đôi | 双人间有两张床。 = Phòng đôi có hai giường.
+* 护照 | hộ chiếu | 别忘了带护照。 = Đừng quên mang hộ chiếu.
+* 押金 | tiền đặt cọc | 押金是多少？ = Tiền cọc là bao nhiêu?
+* 房卡 | thẻ phòng | 我的房卡不见了。 = Tôi mất thẻ phòng rồi.
+* 早餐 | bữa sáng | 早餐很好吃。 = Bữa sáng rất ngon.
+* 空调 | điều hòa | 请开一下空调。 = Làm ơn bật điều hòa.
+* 毛巾 | khăn | 这条毛巾是新的。 = Cái khăn này là khăn mới.
+* 行李 | hành lý | 我的行李很多。 = Tôi có nhiều hành lý.
+* 退房 | trả phòng | 十二点以前要退房。 = Phải trả phòng trước 12 giờ.
+
++ A 还是 B？ | A hay B? | Dùng để hỏi khi người nghe chọn một trong hai. Câu đã có 还是 thì không thêm 吗.
+- 您住一天还是两天？ = Anh ở một ngày hay hai ngày?
+- 你要茶还是咖啡？ = Bạn muốn trà hay cà phê?
++ 把 + đồ vật + 给 + người | đưa cái gì cho ai | Đưa đồ vật lên trước động từ, hay dùng khi nhờ hoặc yêu cầu.
+- 请把护照给我。 = Làm ơn đưa hộ chiếu cho tôi.
+- 我把房卡给前台了。 = Tôi đưa thẻ phòng cho lễ tân rồi.
++ Động từ + 不 + kết quả | không… được | Nói rằng muốn làm nhưng không đạt kết quả.
+- 我昨天晚上睡不着。 = Tối qua tôi không ngủ được.
+- 空调今天修不好。 = Điều hòa hôm nay không sửa xong được.

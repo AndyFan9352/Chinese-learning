@@ -247,6 +247,23 @@ export interface Drill {
   items: (ListenItem | ClozeItem)[]
 }
 
+export interface SpeakLine {
+  zh: string
+  pinyin: string
+  vi: string
+}
+
+/** Topic lesson: conversations, words and grammar (loaded from public/data, not stored). */
+export interface SpeakLesson {
+  id: string
+  title: string
+  topic: string
+  /** roles[0] is the learner's side. */
+  conversations: { title: string; roles: { zh: string; vi: string }[]; lines: (SpeakLine & { role: number })[] }[]
+  words: { hanzi: string; pinyin: string; vi: string; example: SpeakLine; /** Set when it is a built-in word. */ wordId?: string }[]
+  grammar: { pattern: string; meaning: string; note: string; examples: SpeakLine[] }[]
+}
+
 export interface DrillResult {
   id: string
   drillId: string
@@ -259,7 +276,7 @@ export interface DrillResult {
   missed?: number[]
 }
 
-export type BookmarkType = 'word' | 'grammar' | 'reading' | DrillKind
+export type BookmarkType = 'word' | 'grammar' | 'reading' | 'speak' | DrillKind
 
 /** A saved word or lesson. Removed ones stay with on = false so other devices learn about it. */
 export interface Bookmark {
