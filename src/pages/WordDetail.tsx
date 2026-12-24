@@ -1,5 +1,6 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { Link, useNavigate, useParams } from 'react-router-dom'
+import { SavedToggle } from '../components/BookmarkButton'
 import MemoryBadge from '../components/MemoryBadge'
 import { ToneHanzi, TonePinyin } from '../components/Pinyin'
 import ExampleList from '../components/ExampleList'
@@ -49,7 +50,10 @@ export default function WordDetail() {
           <button onClick={() => (history.length > 1 ? nav(-1) : nav('/vocab'))} className="text-sm text-red-600 dark:text-red-400">
             ‹ Quay lại
           </button>
-          <Link to={`/word/${w.id}/edit`} className="btn-soft px-4 py-2 text-sm">✎ Sửa</Link>
+          <span className="flex items-center gap-2">
+            <SavedToggle type="word" itemId={w.id} />
+            <Link to={`/word/${w.id}/edit`} className="btn-soft px-4 py-2 text-sm">✎ Sửa</Link>
+          </span>
         </div>
       </div>
       <div className="space-y-3">

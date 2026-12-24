@@ -2,6 +2,7 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { Link } from 'react-router-dom'
 import BackupReminder from '../components/BackupReminder'
 import PageHeader from '../components/PageHeader'
+import { BookmarkIcon } from '../components/BookmarkButton'
 import { db } from '../db/db'
 import { loadQueue } from '../db/review'
 import { useSettings } from '../db/settings'
@@ -37,6 +38,7 @@ export default function Today() {
   const goal = settings.dailyGoal
   const waiting = q ? q.fresh + q.learning + q.review : 0
   const wordCount = useLiveQuery(() => db.words.count(), [])
+  const saved = useLiveQuery(() => db.bookmarks.filter((b) => b.on).count(), [])
   const reading = useLiveQuery(() => suggestedReading(), [])
   return (
     <>
@@ -96,6 +98,14 @@ export default function Today() {
         <span className="min-w-0 flex-1">
           <span className="block font-normal">Đã học {learned ?? 0} / {wordCount ?? 0} từ</span>
           <span className="block text-sm font-light text-stone-600 dark:text-slate-300">Xem danh sách từ đã học</span>
+        </span>
+        <span className="text-stone-500">›</span>
+      </Link>
+      <Link to="/saved" className="card mt-3 flex items-center gap-3 p-3 pr-5">
+        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white/60 dark:bg-white/10"><BookmarkIcon on className="h-5 w-5" /></span>
+        <span className="min-w-0 flex-1">
+          <span className="block font-normal">Đã lưu{saved ? ` · ${saved} mục` : ''}</span>
+          <span className="block text-sm font-light text-stone-600 dark:text-slate-300">Từ và bài tập bạn đánh dấu</span>
         </span>
         <span className="text-stone-500">›</span>
       </Link>

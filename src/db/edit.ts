@@ -1,6 +1,7 @@
 import { newId } from '../lib/id'
 import { newCard } from '../lib/srs'
 import { numberedToMarked, pinyinKey } from '../lib/pinyin'
+import { setBookmark } from './bookmarks'
 import { db } from './db'
 import { recordDeletion, requestSync } from './sync'
 import type { Example, Exercise, GrammarPoint, ItemType, Word } from './types'
@@ -101,6 +102,7 @@ async function removeItem(itemType: ItemType, itemId: string) {
     await db.cards.delete(cardId)
     await db.reviewLogs.where('cardId').equals(cardId).delete()
   })
+  await setBookmark(itemType, itemId, false)
   recordDeletion(itemType, itemId)
   requestSync()
 }

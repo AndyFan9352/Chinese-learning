@@ -1,4 +1,4 @@
-import type { BackupTables, DailyStat, SrsCard } from './types'
+import type { BackupTables, DailyStat, DrillResult, SrsCard } from './types'
 
 function byKey<T>(rows: T[], key: (r: T) => string): Map<string, T> {
   return new Map(rows.map((r) => [key(r), r]))
@@ -21,6 +21,11 @@ function moreStudied(a: SrsCard, b: SrsCard): SrsCard {
   const lb = b.last_review ?? 0
   if (lb !== la) return lb > la ? b : a
   return b.reps > a.reps ? b : a
+}
+
+/** Same attempt on two devices: the one with fewer sentences left to fix is further along. */
+function fewerMissed(a: DrillResult, b: DrillResult): DrillResult {
+  return a.missed && b.missed && b.missed.length < a.missed.length ? b : a
 }
 
 function combineDay(a: DailyStat, b: DailyStat): DailyStat {
@@ -57,6 +62,7 @@ export function mergeTables(local: BackupTables, incoming: BackupTables): Backup
     settings,
     readings: mergeBy(local.readings ?? [], incoming.readings ?? [], (r) => r.id, newerEdit),
     readingResults: mergeBy(local.readingResults ?? [], incoming.readingResults ?? [], (r) => r.id, (a) => a),
-    drillResults: mergeBy(local.drillResults ?? [], incoming.drillResults ?? [], (r) => r.id, (a) => a),
+    drillResults: mergeBy(local.drillResults ?? [], incoming.drillResults ?? [], (r) => r.id, fewerMissed),
+    bookmarks: mergeBy(local.bookmarks ?? [], incoming.bookmarks ?? [], (r) => r.id, newerEdit),
   }
 }

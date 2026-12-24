@@ -10,7 +10,7 @@ const tabs = [
 ]
 
 // Detail pages belong to a tab too.
-const ALSO_ACTIVE: Record<string, string[]> = { '/vocab': ['/word/', '/search'], '/grammar': ['/reading', '/listen', '/cloze'] }
+const ALSO_ACTIVE: Record<string, string[]> = { '/': ['/saved'], '/vocab': ['/word/', '/search'], '/grammar': ['/reading', '/listen', '/cloze'] }
 
 /** The 语 tab names the part you are in. */
 function subLabel(path: string) {

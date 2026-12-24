@@ -4,18 +4,22 @@ import { Link } from 'react-router-dom'
 import LevelTabs from '../components/LevelTabs'
 import MemoryBadge from '../components/MemoryBadge'
 import PageHeader from '../components/PageHeader'
+import BookmarkButton from '../components/BookmarkButton'
+import SavedLink from '../components/SavedLink'
 import StudySwitch from '../components/StudySwitch'
+import { useBookmarks } from '../db/bookmarks'
 import { db } from '../db/db'
 
 export default function Grammar() {
   const [level, setLevel] = useState(1)
+  const saved = useBookmarks('grammar')
   const points = useLiveQuery(() => (level === 0 ? db.grammar.where('source').equals('user').toArray() : db.grammar.where('hsk').equals(level).toArray()), [level])
   const cards = useLiveQuery(async () => new Map((await db.cards.where('itemType').equals('grammar').toArray()).map((c) => [c.itemId, c])), [])
   const sorted = points?.slice().sort((a, b) => (a.order ?? 999) - (b.order ?? 999) || a.title.localeCompare(b.title))
   return (
     <>
       <StudySwitch />
-      <PageHeader title="Ngữ pháp" sub="Điểm ngữ pháp cốt lõi và ghi chú của bạn" action={<Link to="/grammar/new" className="icon-btn text-2xl font-light" aria-label="Thêm ngữ pháp">+</Link>} />
+      <PageHeader title="Ngữ pháp" sub="Điểm ngữ pháp cốt lõi và ghi chú của bạn" action={<span className="flex gap-2"><SavedLink type="grammar" /><Link to="/grammar/new" className="icon-btn text-2xl font-light" aria-label="Thêm ngữ pháp">+</Link></span>} />
       <LevelTabs levels={[1, 2, 0]} value={level} onChange={setLevel} />
       {!sorted ? null : sorted.length === 0 ? (
         level === 0 ? (
@@ -38,7 +42,7 @@ export default function Grammar() {
                   <span className="block truncate text-sm text-stone-500 dark:text-slate-400">{g.pattern}</span>
                 </span>
                 {cards?.get(g.id) && <MemoryBadge card={cards.get(g.id)} compact />}
-                <span className="text-stone-300 dark:text-slate-600">›</span>
+                <BookmarkButton type="grammar" itemId={g.id} on={saved.has(g.id)} />
               </Link>
             </li>
           ))}

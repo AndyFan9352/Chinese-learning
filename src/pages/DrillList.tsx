@@ -3,9 +3,12 @@ import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import LevelTabs from '../components/LevelTabs'
 import PageHeader from '../components/PageHeader'
+import BookmarkButton from '../components/BookmarkButton'
+import SavedLink from '../components/SavedLink'
 import StudySwitch from '../components/StudySwitch'
+import { useBookmarks } from '../db/bookmarks'
 import { db } from '../db/db'
-import { bestDrillScores, DRILL_PATH, loadDrills } from '../db/drills'
+import { bestDrillScores, DRILL_PATH, latestDrillResults, loadDrills } from '../db/drills'
 import type { Drill, DrillKind } from '../db/types'
 
 const TEXT: Record<DrillKind, { title: string; sub: string }> = {
@@ -24,14 +27,17 @@ export default function DrillList({ kind }: { kind: DrillKind }) {
     loadDrills(kind).then((d) => live && setAll(d)).catch(() => live && setError(true))
     return () => { live = false }
   }, [kind])
-  const best = useLiveQuery(async () => bestDrillScores(await db.drillResults.toArray()), [])
+  const saved = useBookmarks(kind)
+  const results = useLiveQuery(() => db.drillResults.toArray(), [])
+  const best = results && bestDrillScores(results)
+  const latest = results && latestDrillResults(results)
   const list = all?.filter((d) => d.hsk === level).sort((a, b) => a.order - b.order)
   const done = list?.filter((d) => best?.has(d.id)).length ?? 0
   const sentences = list?.reduce((n, d) => n + d.items.length, 0) ?? 0
   return (
     <>
       <StudySwitch />
-      <PageHeader title={TEXT[kind].title} sub={list ? `Đã làm ${done}/${list.length} bài · ${sentences} câu` : TEXT[kind].sub} />
+      <PageHeader title={TEXT[kind].title} sub={list ? `Đã làm ${done}/${list.length} bài · ${sentences} câu` : TEXT[kind].sub} action={<SavedLink type={kind} />} />
       <LevelTabs levels={[1, 2]} value={level} onChange={(l) => setParams({ level: String(l) }, { replace: true })} />
       <p className="mb-3 px-1 text-sm font-light text-stone-500 dark:text-slate-400">{TEXT[kind].sub}. Mỗi bài xong được +5 điểm vào mục tiêu hôm nay.</p>
       {error ? (
@@ -42,6 +48,7 @@ export default function DrillList({ kind }: { kind: DrillKind }) {
         <ul className="card overflow-hidden">
           {list.map((d) => {
             const b = best?.get(d.id)
+            const wrong = latest?.get(d.id)?.missed?.length ?? 0
             return (
               <li key={d.id} className="border-b border-stone-100 last:border-0 dark:border-slate-800">
                 <Link to={`${DRILL_PATH[kind]}/${d.id}`} className="flex items-center gap-3 px-4 py-3 active:bg-white/60 dark:active:bg-white/5">
@@ -49,7 +56,7 @@ export default function DrillList({ kind }: { kind: DrillKind }) {
                   <span className="min-w-0 flex-1">
                     <span className="block truncate font-medium">{d.topic}</span>
                     <span className="hanzi block truncate text-sm text-stone-500 dark:text-slate-400">
-                      {d.title}<span className="ml-2 font-sans text-xs text-stone-400">· {d.items.length} câu</span>
+                      {d.title}<span className="ml-2 font-sans text-xs text-stone-400">· {d.items.length} câu</span>{wrong > 0 && <span className="ml-1 font-sans text-xs text-rose-600 dark:text-rose-400">· {wrong} câu sai</span>}
                     </span>
                   </span>
                   {b && (
@@ -57,7 +64,7 @@ export default function DrillList({ kind }: { kind: DrillKind }) {
                       ✓ {b.correct}/{b.total}
                     </span>
                   )}
-                  <span className="text-stone-400">›</span>
+                  <BookmarkButton type={kind} itemId={d.id} on={saved.has(d.id)} />
                 </Link>
               </li>
             )

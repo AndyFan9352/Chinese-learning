@@ -6,7 +6,7 @@ import { BACKUP_APP, BACKUP_VERSION, type BackupFile, type BackupTables } from '
 const MAX_SNAPSHOTS = 5
 
 export async function readAllTables(): Promise<BackupTables> {
-  const [words, grammar, cards, reviewLogs, dailyStats, settings, readings, readingResults, drillResults] = await Promise.all([
+  const [words, grammar, cards, reviewLogs, dailyStats, settings, readings, readingResults, drillResults, bookmarks] = await Promise.all([
     db.words.toArray(),
     db.grammar.toArray(),
     db.cards.toArray(),
@@ -16,8 +16,9 @@ export async function readAllTables(): Promise<BackupTables> {
     db.readings.toArray(),
     db.readingResults.toArray(),
     db.drillResults.toArray(),
+    db.bookmarks.toArray(),
   ])
-  return { words, grammar, cards, reviewLogs, dailyStats, settings, readings, readingResults, drillResults }
+  return { words, grammar, cards, reviewLogs, dailyStats, settings, readings, readingResults, drillResults, bookmarks }
 }
 
 export async function buildBackup(): Promise<BackupFile> {
@@ -64,6 +65,7 @@ export function parseBackup(text: string): BackupFile {
       readings: t.readings ?? [],
       readingResults: t.readingResults ?? [],
       drillResults: t.drillResults ?? [],
+      bookmarks: t.bookmarks ?? [],
     },
   }
 }
@@ -81,7 +83,7 @@ export async function takeSnapshot(reason: string) {
 }
 
 async function writeTables(t: BackupTables) {
-  await db.transaction('rw', [db.words, db.grammar, db.cards, db.reviewLogs, db.dailyStats, db.settings, db.readings, db.readingResults, db.drillResults], async () => {
+  await db.transaction('rw', [db.words, db.grammar, db.cards, db.reviewLogs, db.dailyStats, db.settings, db.readings, db.readingResults, db.drillResults, db.bookmarks], async () => {
     await Promise.all(DATA_TABLES.map((n) => db[n].clear()))
     await db.words.bulkPut(t.words)
     await db.grammar.bulkPut(t.grammar)
@@ -92,6 +94,7 @@ async function writeTables(t: BackupTables) {
     await db.readings.bulkPut(t.readings ?? [])
     await db.readingResults.bulkPut(t.readingResults ?? [])
     await db.drillResults.bulkPut(t.drillResults ?? [])
+    await db.bookmarks.bulkPut(t.bookmarks ?? [])
   })
 }
 

@@ -1,6 +1,7 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
+import { SavedToggle } from '../components/BookmarkButton'
 import Button from '../components/Button'
 import Modal from '../components/Modal'
 import { NoVoiceNote } from '../components/SpeakButton'
@@ -197,12 +198,15 @@ export default function ReadingDetail() {
     <>
       <div className="flex items-center justify-between pt-4">
         <Link to="/reading" className="text-sm text-stone-500 dark:text-slate-400">‹ Bài đọc</Link>
-        {r.source === 'user' && (
-          <span className="flex gap-3 text-sm">
-            <Link to={`/reading/${r.id}/edit`} className="text-stone-600 dark:text-slate-300">Sửa</Link>
-            <button type="button" className="text-rose-600 dark:text-rose-400" onClick={() => setConfirm(true)}>Xoá</button>
-          </span>
-        )}
+        <span className="flex items-center gap-3 text-sm">
+          {r.source === 'user' && (
+            <>
+              <Link to={`/reading/${r.id}/edit`} className="text-stone-600 dark:text-slate-300">Sửa</Link>
+              <button type="button" className="text-rose-600 dark:text-rose-400" onClick={() => setConfirm(true)}>Xoá</button>
+            </>
+          )}
+          <SavedToggle type="reading" itemId={r.id} />
+        </span>
       </div>
       <header className="pb-4 pt-5">
         <p className="label">{r.source === 'user' ? 'Bài của bạn' : `HSK ${r.hsk} · Bài ${r.order}`}{r.hsk && r.source === 'user' ? ` · HSK ${r.hsk}` : ''}</p>

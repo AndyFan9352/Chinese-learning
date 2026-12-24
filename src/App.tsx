@@ -19,6 +19,7 @@ const Settings = lazy(() => import('./pages/Settings'))
 const WordForm = lazy(() => import('./pages/WordForm'))
 const GrammarForm = lazy(() => import('./pages/GrammarForm'))
 const ReadingForm = lazy(() => import('./pages/ReadingForm'))
+const Saved = lazy(() => import('./pages/Saved'))
 const DrillList = lazy(() => import('./pages/DrillList'))
 const ListenRun = lazy(() => import('./pages/ListenRun'))
 const ClozeRun = lazy(() => import('./pages/ClozeRun'))
@@ -56,6 +57,7 @@ export default function App() {
           <Route path="/listen/:id" element={<KeyedById C={ListenRun} />} />
           <Route path="/cloze" element={<DrillList key="cloze" kind="cloze" />} />
           <Route path="/cloze/:id" element={<KeyedById C={ClozeRun} />} />
+          <Route path="/saved" element={<Saved />} />
           <Route path="/progress" element={<Progress />} />
           <Route path="/review" element={<Review />} />
           <Route path="/settings" element={<Settings />} />

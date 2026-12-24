@@ -255,6 +255,20 @@ export interface DrillResult {
   doneAt: number
   correct: number
   total: number
+  /** Item indexes still to practise; shrinks when "only the wrong ones" is redone. */
+  missed?: number[]
+}
+
+export type BookmarkType = 'word' | 'grammar' | 'reading' | DrillKind
+
+/** A saved word or lesson. Removed ones stay with on = false so other devices learn about it. */
+export interface Bookmark {
+  /** `${type}:${itemId}` */
+  id: string
+  type: BookmarkType
+  itemId: string
+  on: boolean
+  updatedAt: number
 }
 
 export const BACKUP_APP = 'hoc-tieng-trung'
@@ -270,6 +284,7 @@ export interface BackupTables {
   readings: Reading[]
   readingResults: ReadingResult[]
   drillResults: DrillResult[]
+  bookmarks: Bookmark[]
 }
 
 export interface BackupFile {

@@ -1,34 +1,31 @@
 import { useRef, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import Button from '../components/Button'
-import { DrillDone, DrillHeader, Marks, SpeedButtons } from '../components/Drill'
+import { DrillShell, Marks, SpeedButtons } from '../components/Drill'
 import { NoVoiceNote } from '../components/SpeakButton'
-import { db } from '../db/db'
-import { finishDrill } from '../db/drills'
-import type { DrillResult, ListenItem } from '../db/types'
+import type { ListenItem } from '../db/types'
 import { diffChars } from '../lib/dictation'
 import { speak } from '../lib/tts'
-import { useDrill } from './useDrill'
+import { useDrill, useDrillRun, type DrillData } from './useDrill'
 
 type Phase = 'typing' | 'wrong' | 'right' | 'shown'
 
 /** Dictation: hear each sentence, type all of it, see the wrong characters marked. */
 export default function ListenRun() {
   const { id = '' } = useParams()
-  const { drill: d, next, missing } = useDrill('listen', id)
-  const [i, setI] = useState(0)
+  const { data, missing } = useDrill('listen', id)
+  if (missing) return <p className="p-4">Không tìm thấy bài này.</p>
+  return data ? <Run {...data} /> : null
+}
+
+function Run({ drill: d, next, last }: DrillData) {
+  const run = useDrillRun(d, last)
   const [typed, setTyped] = useState('')
   const [phase, setPhase] = useState<Phase>('typing')
   const [tries, setTries] = useState(0)
-  const [results, setResults] = useState<boolean[]>([])
-  const [done, setDone] = useState<{ res: DrillResult; counted: boolean } | null>(null)
   const input = useRef<HTMLTextAreaElement>(null)
 
-
-  if (missing) return <p className="p-4">Không tìm thấy bài này.</p>
-  if (!d) return null
-  const item = d.items[i] as ListenItem
-  const correct = results.filter(Boolean).length
+  const item = d.items[run.index] as ListenItem
   const check = diffChars(item?.zh ?? '', typed)
 
   function play(rate = 0.85) { speak(item.zh, rate) }
@@ -40,45 +37,25 @@ export default function ListenRun() {
     else setPhase('wrong')
   }
 
-  async function advance(ok: boolean) {
-    const all = [...results, ok]
-    setResults(all)
-    if (i + 1 < d!.items.length) {
-      setI(i + 1); setTyped(''); setPhase('typing'); setTries(0)
-      speak((d!.items[i + 1] as ListenItem).zh)
-      setTimeout(() => input.current?.focus(), 50)
-      return
-    }
-    const before = await db.drillResults.where('drillId').equals(d!.id).toArray()
-    const res = await finishDrill(d!, all.filter(Boolean).length)
-    setDone({ res, counted: !before.some((b) => b.day === res.day) })
-    window.scrollTo({ top: 0, behavior: 'smooth' })
-  }
-
-  function redo() { setI(0); setTyped(''); setPhase('typing'); setTries(0); setResults([]); setDone(null) }
-
-  if (done) {
-    const items = d.items as ListenItem[]
-    return (
-      <>
-        <DrillHeader d={d} index={d.items.length} correct={done.res.correct} />
-        <DrillDone d={d} result={done.res} counted={done.counted} next={next} onRedo={redo}
-          missed={items.filter((_, k) => !results[k]).map((it) => ({ label: it.zh, vi: it.vi }))} />
-      </>
-    )
+  /** Clear the box when moving on, also into a redo started from the result screen. */
+  async function advance() {
+    const nextIndex = await run.advance(phase === 'shown' ? 'shown' : tries > 1 ? 'fixed' : 'ok')
+    setTyped(''); setPhase('typing'); setTries(0)
+    if (nextIndex === null) { document.querySelector('main')?.scrollTo({ top: 0, behavior: 'smooth' }); return }
+    speak((d.items[nextIndex] as ListenItem).zh)
+    setTimeout(() => input.current?.focus(), 50)
   }
 
   const finished = phase === 'right' || phase === 'shown'
   return (
-    <>
-      <DrillHeader d={d} index={i} correct={correct} />
+    <DrillShell d={d} next={next} run={run}>
       <div className="card space-y-4 p-4">
         <div className="flex items-center justify-between gap-3">
           <SpeedButtons onPlay={() => play()} onSlow={() => play(0.55)} />
           {item.speaker && <span className="hanzi rounded-full bg-white/70 px-3 py-1 text-sm text-stone-600 dark:bg-white/10 dark:text-slate-300">{item.speaker}</span>}
         </div>
         <p className="text-sm font-light text-stone-500 dark:text-slate-400">
-          {i === 0 && !tries && !typed ? 'Nhấn 🔊 để nghe, rồi gõ lại cả câu bằng chữ Hán.' : 'Gõ lại cả câu bằng chữ Hán. Không cần gõ dấu câu.'}
+          {run.pos === 0 && !tries && !typed ? 'Nhấn 🔊 để nghe, rồi gõ lại cả câu bằng chữ Hán.' : 'Gõ lại cả câu bằng chữ Hán. Không cần gõ dấu câu.'}
         </p>
         <textarea
           ref={input}
@@ -107,7 +84,7 @@ export default function ListenRun() {
           </div>
         )}
         {finished ? (
-          <Button variant="primary" onClick={() => advance(phase === 'right')}>{i + 1 < d.items.length ? 'Câu tiếp →' : 'Xem kết quả'}</Button>
+          <Button variant="primary" onClick={advance}>{run.pos + 1 < run.queue.length ? 'Câu tiếp →' : 'Xem kết quả'}</Button>
         ) : (
           <div className="space-y-2">
             <Button variant="primary" disabled={!typed.trim()} onClick={submit}>Kiểm tra</Button>
@@ -116,6 +93,6 @@ export default function ListenRun() {
         )}
       </div>
       <div className="mt-3"><NoVoiceNote /></div>
-    </>
+    </DrillShell>
   )
 }

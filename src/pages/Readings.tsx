@@ -3,7 +3,10 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import LevelTabs from '../components/LevelTabs'
 import PageHeader from '../components/PageHeader'
+import BookmarkButton from '../components/BookmarkButton'
+import SavedLink from '../components/SavedLink'
 import StudySwitch from '../components/StudySwitch'
+import { useBookmarks } from '../db/bookmarks'
 import { db } from '../db/db'
 import { readingOrder } from '../db/readings'
 import type { ReadingResult } from '../db/types'
@@ -20,6 +23,7 @@ function bestScores(results: ReadingResult[]) {
 
 export default function Readings() {
   const [level, setLevel] = useState(1)
+  const saved = useBookmarks('reading')
   const list = useLiveQuery(
     () => (level === 0 ? db.readings.where('source').equals('user').toArray() : db.readings.where('hsk').equals(level).filter((r) => r.source === 'builtin').toArray()),
     [level],
@@ -33,7 +37,7 @@ export default function Readings() {
       <PageHeader
         title="Bài đọc"
         sub={sorted && level !== 0 ? `Đã làm ${done}/${sorted.length} bài · theo chủ đề HSK` : 'Đọc, nghe và trả lời câu hỏi'}
-        action={<Link to="/reading/new" className="icon-btn text-2xl font-light" aria-label="Thêm bài đọc">+</Link>}
+        action={<span className="flex gap-2"><SavedLink type="reading" /><Link to="/reading/new" className="icon-btn text-2xl font-light" aria-label="Thêm bài đọc">+</Link></span>}
       />
       <LevelTabs levels={[1, 2, 0]} value={level} onChange={setLevel} />
       {!sorted ? null : sorted.length === 0 ? (
@@ -65,7 +69,7 @@ export default function Readings() {
                       ✓ {b.correct}/{b.total}
                     </span>
                   )}
-                  <span className="text-stone-300 dark:text-slate-600">›</span>
+                  <BookmarkButton type="reading" itemId={r.id} on={saved.has(r.id)} />
                 </Link>
               </li>
             )

@@ -1,37 +1,32 @@
 import { useRef, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import Button from '../components/Button'
-import { DrillDone, DrillHeader } from '../components/Drill'
+import { clozeText, DrillShell } from '../components/Drill'
 import { NoVoiceNote } from '../components/SpeakButton'
-import { db } from '../db/db'
-import { finishDrill } from '../db/drills'
-import type { ClozeItem, DrillResult } from '../db/types'
+import type { ClozeItem } from '../db/types'
 import { sameWord } from '../lib/dictation'
 import { speak } from '../lib/tts'
-import { useDrill } from './useDrill'
+import { useDrill, useDrillRun, type DrillData } from './useDrill'
 
 type Phase = 'typing' | 'wrong' | 'right' | 'shown'
-
-const full = (it: ClozeItem) => it.before + it.answer + it.after
 
 /** Fill in the blank: tap the sentence to hear all of it, type the missing word. */
 export default function ClozeRun() {
   const { id = '' } = useParams()
-  const { drill: d, next, missing } = useDrill('cloze', id)
-  const [i, setI] = useState(0)
+  const { data, missing } = useDrill('cloze', id)
+  if (missing) return <p className="p-4">Không tìm thấy bài này.</p>
+  return data ? <Run {...data} /> : null
+}
+
+function Run({ drill: d, next, last }: DrillData) {
+  const run = useDrillRun(d, last)
   const [typed, setTyped] = useState('')
   const [phase, setPhase] = useState<Phase>('typing')
   const [hint, setHint] = useState(false)
   const [tries, setTries] = useState(0)
-  const [results, setResults] = useState<boolean[]>([])
-  const [done, setDone] = useState<{ res: DrillResult; counted: boolean } | null>(null)
   const input = useRef<HTMLInputElement>(null)
 
-
-  if (missing) return <p className="p-4">Không tìm thấy bài này.</p>
-  if (!d) return null
-  const item = d.items[i] as ClozeItem
-  const correct = results.filter(Boolean).length
+  const item = d.items[run.index] as ClozeItem
 
   function submit() {
     if (!typed.trim()) return
@@ -39,31 +34,12 @@ export default function ClozeRun() {
     setPhase(sameWord(item.answer, typed) ? 'right' : 'wrong')
   }
 
-  async function advance(ok: boolean) {
-    const all = [...results, ok]
-    setResults(all)
-    if (i + 1 < d!.items.length) {
-      setI(i + 1); setTyped(''); setPhase('typing'); setHint(false); setTries(0)
-      setTimeout(() => input.current?.focus(), 50)
-      return
-    }
-    const before = await db.drillResults.where('drillId').equals(d!.id).toArray()
-    const res = await finishDrill(d!, all.filter(Boolean).length)
-    setDone({ res, counted: !before.some((b) => b.day === res.day) })
-    window.scrollTo({ top: 0, behavior: 'smooth' })
-  }
-
-  function redo() { setI(0); setTyped(''); setPhase('typing'); setHint(false); setTries(0); setResults([]); setDone(null) }
-
-  if (done) {
-    const items = d.items as ClozeItem[]
-    return (
-      <>
-        <DrillHeader d={d} index={d.items.length} correct={done.res.correct} />
-        <DrillDone d={d} result={done.res} counted={done.counted} next={next} onRedo={redo}
-          missed={items.filter((_, k) => !results[k]).map((it) => ({ label: full(it), vi: it.vi }))} />
-      </>
-    )
+  /** Clear the box when moving on, also into a redo started from the result screen. */
+  async function advance() {
+    const nextIndex = await run.advance(phase === 'shown' ? 'shown' : tries > 1 ? 'fixed' : 'ok')
+    setTyped(''); setPhase('typing'); setTries(0); setHint(false)
+    if (nextIndex === null) { document.querySelector('main')?.scrollTo({ top: 0, behavior: 'smooth' }); return }
+    setTimeout(() => input.current?.focus(), 50)
   }
 
   const finished = phase === 'right' || phase === 'shown'
@@ -73,15 +49,14 @@ export default function ClozeRun() {
     : phase === 'wrong' ? 'bg-rose-50 ring-rose-300 dark:bg-rose-950/40'
     : 'bg-white ring-stone-300 focus:ring-stone-500 dark:bg-white/10 dark:ring-slate-600'
   return (
-    <>
-      <DrillHeader d={d} index={i} correct={correct} />
+    <DrillShell d={d} next={next} run={run}>
       <div className="card space-y-4 p-4">
         <p className="text-sm font-light text-stone-500 dark:text-slate-400">Chạm vào câu để nghe cả câu, rồi gõ từ còn thiếu.</p>
         <div
           role="button"
           tabIndex={0}
-          onClick={(e) => { if (e.target !== input.current) speak(full(item)) }}
-          onKeyDown={(e) => { if (e.key === ' ' && e.target !== input.current) { e.preventDefault(); speak(full(item)) } }}
+          onClick={(e) => { if (e.target !== input.current) speak(clozeText(item)) }}
+          onKeyDown={(e) => { if (e.key === ' ' && e.target !== input.current) { e.preventDefault(); speak(clozeText(item)) } }}
           className="hanzi cursor-pointer rounded-2xl bg-white/50 p-4 text-2xl leading-[2.4] active:bg-white/80 dark:bg-white/5"
         >
           <span className="mr-1 align-middle text-base">🔊</span>
@@ -92,7 +67,7 @@ export default function ClozeRun() {
             value={phase === 'shown' ? item.answer : typed}
             readOnly={finished}
             onChange={(e) => { setTyped(e.target.value); if (phase === 'wrong') setPhase('typing') }}
-            onKeyDown={(e) => { if (e.key === 'Enter' && !e.nativeEvent.isComposing) { e.preventDefault(); if (finished) advance(phase === 'right'); else submit() } }}
+            onKeyDown={(e) => { if (e.key === 'Enter' && !e.nativeEvent.isComposing) { e.preventDefault(); if (finished) advance(); else submit() } }}
             aria-label="Từ còn thiếu"
             style={{ width }}
             className={`mx-1 rounded-xl px-2 py-0.5 text-center align-middle text-2xl outline-none ring-2 ${boxCls}`}
@@ -115,15 +90,15 @@ export default function ClozeRun() {
           </div>
         )}
         {finished ? (
-          <Button variant="primary" onClick={() => advance(phase === 'right')}>{i + 1 < d.items.length ? 'Câu tiếp →' : 'Xem kết quả'}</Button>
+          <Button variant="primary" onClick={advance}>{run.pos + 1 < run.queue.length ? 'Câu tiếp →' : 'Xem kết quả'}</Button>
         ) : (
           <div className="space-y-2">
             <Button variant="primary" disabled={!typed.trim()} onClick={submit}>Kiểm tra</Button>
-            <button type="button" className="w-full text-center text-sm text-stone-500 underline dark:text-slate-400" onClick={() => { setPhase('shown'); speak(full(item)) }}>Xem đáp án</button>
+            <button type="button" className="w-full text-center text-sm text-stone-500 underline dark:text-slate-400" onClick={() => { setPhase('shown'); speak(clozeText(item)) }}>Xem đáp án</button>
           </div>
         )}
       </div>
       <div className="mt-3"><NoVoiceNote /></div>
-    </>
+    </DrillShell>
   )
 }

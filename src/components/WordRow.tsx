@@ -1,12 +1,13 @@
 import { Link } from 'react-router-dom'
 import type { SrsCard, Word } from '../db/types'
+import BookmarkButton from './BookmarkButton'
 import MemoryBadge from './MemoryBadge'
 import { ToneHanzi, TonePinyin } from './Pinyin'
 import SpeakButton from './SpeakButton'
 import Stars from './Stars'
 import PosBadges from './PosBadges'
 
-export default function WordRow({ w, card }: { w: Word; card?: SrsCard }) {
+export default function WordRow({ w, card, saved }: { w: Word; card?: SrsCard; saved: boolean }) {
   return (
     <li className="border-b border-stone-100 last:border-0 dark:border-slate-800">
       <Link to={`/word/${w.id}`} className="flex items-center gap-3 px-4 py-3 active:bg-white/60 dark:active:bg-white/5">
@@ -22,7 +23,10 @@ export default function WordRow({ w, card }: { w: Word; card?: SrsCard }) {
             {card && <MemoryBadge card={card} compact />}
           </span>
         </span>
-        <SpeakButton text={w.hanzi} size="sm" />
+        <span className="flex shrink-0 items-center gap-1">
+          <SpeakButton text={w.hanzi} size="sm" />
+          <BookmarkButton type="word" itemId={w.id} on={saved} />
+        </span>
       </Link>
     </li>
   )

@@ -1,6 +1,7 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
+import { SavedToggle } from '../components/BookmarkButton'
 import ExampleList from '../components/ExampleList'
 import ExerciseView from '../components/ExerciseView'
 import MemoryBadge from '../components/MemoryBadge'
@@ -70,7 +71,10 @@ export default function GrammarDetail() {
       <div className="pb-3 pt-4">
         <div className="flex items-center justify-between">
           <Link to="/grammar" className="text-sm text-red-600 dark:text-red-400">‹ Ngữ pháp</Link>
-          <Link to={`/grammar/${g.id}/edit`} className="btn-soft px-4 py-2 text-sm">✎ Sửa</Link>
+          <span className="flex items-center gap-2">
+            <SavedToggle type="grammar" itemId={g.id} />
+            <Link to={`/grammar/${g.id}/edit`} className="btn-soft px-4 py-2 text-sm">✎ Sửa</Link>
+          </span>
         </div>
         <h1 className="mt-1 text-[34px] font-light leading-tight tracking-tight">{g.title}</h1>
         <div className="mt-1 flex flex-wrap items-center gap-2">

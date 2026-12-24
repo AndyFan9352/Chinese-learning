@@ -45,14 +45,30 @@ export function bestDrillScores(results: DrillResult[]): Map<string, DrillResult
   return m
 }
 
+/** Newest result per lesson. */
+export function latestDrillResults(results: DrillResult[]): Map<string, DrillResult> {
+  const m = new Map<string, DrillResult>()
+  for (const r of results) {
+    const cur = m.get(r.drillId)
+    if (!cur || r.doneAt > cur.doneAt) m.set(r.drillId, r)
+  }
+  return m
+}
+
+/** After redoing only the wrong sentences: keep the score, remember what is still wrong. */
+export async function updateMissed(resultId: string, missed: number[]) {
+  await db.drillResults.update(resultId, { missed })
+  requestSync()
+}
+
 /**
  * Save a finished lesson. The first time a lesson is finished on a study day it
  * counts toward the daily goal like a reading (READING_POINTS).
  */
-export async function finishDrill(d: Drill, correct: number, now = Date.now()): Promise<DrillResult> {
+export async function finishDrill(d: Drill, correct: number, missed: number[] = [], now = Date.now()): Promise<DrillResult> {
   const s = await getSettings()
   const day = studyDay(now, s.dayStartHour)
-  const result: DrillResult = { id: newId(), drillId: d.id, kind: d.kind, day, doneAt: now, correct, total: d.items.length }
+  const result: DrillResult = { id: newId(), drillId: d.id, kind: d.kind, day, doneAt: now, correct, total: d.items.length, missed }
   await db.transaction('rw', db.drillResults, db.dailyStats, async () => {
     const firstToday = (await db.drillResults.where('day').equals(day).filter((x) => x.drillId === d.id).count()) === 0
     await db.drillResults.add(result)

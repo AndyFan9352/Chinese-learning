@@ -3,7 +3,9 @@ import { useMemo, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import LevelTabs from '../components/LevelTabs'
 import PageHeader from '../components/PageHeader'
+import SavedLink from '../components/SavedLink'
 import WordRow from '../components/WordRow'
+import { useBookmarks } from '../db/bookmarks'
 import { db } from '../db/db'
 import { allTags } from '../db/edit'
 import { learnNow, LEARN_NOW_COUNT } from '../db/review'
@@ -19,6 +21,7 @@ export default function Vocab() {
   const learnt = params.get('status') === 'learnt'
   const notLearnt = params.get('status') === 'new'
   const nav = useNavigate()
+  const saved = useBookmarks('word')
   const [pickedSort, setSort] = useState<Sort | null>(null)
   const sort: Sort = pickedSort ?? (learnt ? 'recent' : notLearnt ? 'freq' : 'pinyin')
   const [shown, setShown] = useState(PAGE)
@@ -49,7 +52,7 @@ export default function Vocab() {
 
   return (
     <>
-      <PageHeader title="Từ vựng" sub={learnt ? `Đã học ${learntIds?.length ?? '…'} từ` : notLearnt && !tag ? `${level === 0 ? 'Từ của bạn' : `HSK ${level}`} · chưa học ${words?.length ?? '…'} / ${counts?.[level] ?? '…'} từ` : tag ? "HSK 3.0 · cấp 1–5 và từ của bạn" : `${level === 0 ? "Từ của bạn" : `HSK ${level}`} · ${counts?.[level] ?? "…"} từ`} action={<Link to="/word/new" className="icon-btn text-2xl font-light" aria-label="Thêm từ">+</Link>} />
+      <PageHeader title="Từ vựng" sub={learnt ? `Đã học ${learntIds?.length ?? '…'} từ` : notLearnt && !tag ? `${level === 0 ? 'Từ của bạn' : `HSK ${level}`} · chưa học ${words?.length ?? '…'} / ${counts?.[level] ?? '…'} từ` : tag ? "HSK 3.0 · cấp 1–5 và từ của bạn" : `${level === 0 ? "Từ của bạn" : `HSK ${level}`} · ${counts?.[level] ?? "…"} từ`} action={<span className="flex gap-2"><SavedLink type="word" /><Link to="/word/new" className="icon-btn text-2xl font-light" aria-label="Thêm từ">+</Link></span>} />
       <Link to="/search" className="card mb-3 flex items-center gap-2 px-4 py-3 text-stone-400">
         🔍 <span>Tìm chữ Hán, pinyin hoặc nghĩa…</span>
       </Link>
@@ -136,7 +139,7 @@ export default function Vocab() {
       ) : (
         <>
           <ul className="card overflow-hidden">
-            {sorted.slice(0, shown).map((w) => <WordRow key={w.id} w={w} card={cards?.get(w.id)} />)}
+            {sorted.slice(0, shown).map((w) => <WordRow key={w.id} w={w} card={cards?.get(w.id)} saved={saved.has(w.id)} />)}
           </ul>
           {shown < sorted.length && (
             <button className="mt-3 w-full btn-soft py-3.5 text-sm" onClick={() => setShown(shown + PAGE)}>

@@ -1,6 +1,7 @@
 import { newId } from '../lib/id'
 import { dayPoints } from '../lib/stats'
 import { studyDay } from '../lib/studyDay'
+import { setBookmark } from './bookmarks'
 import { db } from './db'
 import { getSettings } from './settings'
 import { recordDeletion, requestSync } from './sync'
@@ -115,6 +116,7 @@ export async function deleteReading(id: string) {
     await db.readings.delete(id)
     await db.readingResults.where('readingId').equals(id).delete()
   })
+  await setBookmark('reading', id, false)
   recordDeletion('reading', id)
   requestSync()
 }
