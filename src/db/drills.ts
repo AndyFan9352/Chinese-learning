@@ -55,6 +55,14 @@ export function latestDrillResults(results: DrillResult[]): Map<string, DrillRes
   return m
 }
 
+/** What is left to fix in a lesson: 'unknown' when an old result did not record which sentences were wrong. */
+export function wrongLeft(latest?: DrillResult, best?: DrillResult): number | 'unknown' {
+  if (!latest) return 0
+  if (latest.missed) return latest.missed.length
+  const top = best ?? latest
+  return top.correct < top.total ? 'unknown' : 0
+}
+
 /** After redoing only the wrong sentences: keep the score, remember what is still wrong. */
 export async function updateMissed(resultId: string, missed: number[]) {
   await db.drillResults.update(resultId, { missed })

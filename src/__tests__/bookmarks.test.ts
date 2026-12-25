@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it } from 'vitest'
 import { buildBackup, importBackup, parseBackup, readAllTables } from '../db/backup'
 import { setBookmark } from '../db/bookmarks'
 import { db } from '../db/db'
-import { finishDrill, latestDrillResults, updateMissed } from '../db/drills'
+import { finishDrill, latestDrillResults, updateMissed, wrongLeft } from '../db/drills'
 import { deleteWord } from '../db/edit'
 import { mergeTables } from '../db/merge'
 import { buildPayload, mergeRemote, parsePayload } from '../db/sync'
@@ -63,4 +63,14 @@ describe('redoing wrong sentences', () => {
     const again = await finishDrill(d, 4, [], r.doneAt + 5)
     expect(latestDrillResults(await db.drillResults.toArray()).get('x')!.id).toBe(again.id)
   })
+})
+
+it('knows what is left to fix in a finished lesson', () => {
+  const r = (correct: number, missed?: number[]) => ({ id: 'r', drillId: 'x', kind: 'listen', day: '2026-12-24', doneAt: 1, correct, total: 10, missed }) as const
+  expect(wrongLeft()).toBe(0)
+  expect(wrongLeft({ ...r(8, [1, 2]), missed: [1, 2] })).toBe(2)
+  expect(wrongLeft({ ...r(8), missed: [] })).toBe(0)
+  const old = { ...r(8), missed: undefined }
+  expect(wrongLeft(old, old)).toBe('unknown')
+  expect(wrongLeft(old, { ...r(10), missed: undefined })).toBe(0)
 })

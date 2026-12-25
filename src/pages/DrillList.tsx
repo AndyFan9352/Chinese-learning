@@ -8,7 +8,7 @@ import SavedLink from '../components/SavedLink'
 import StudySwitch from '../components/StudySwitch'
 import { useBookmarks } from '../db/bookmarks'
 import { db } from '../db/db'
-import { bestDrillScores, DRILL_PATH, latestDrillResults, loadDrills } from '../db/drills'
+import { bestDrillScores, DRILL_PATH, latestDrillResults, loadDrills, wrongLeft } from '../db/drills'
 import type { Drill, DrillKind } from '../db/types'
 
 const TEXT: Record<DrillKind, { title: string; sub: string }> = {
@@ -48,15 +48,16 @@ export default function DrillList({ kind }: { kind: DrillKind }) {
         <ul className="card overflow-hidden">
           {list.map((d) => {
             const b = best?.get(d.id)
-            const wrong = latest?.get(d.id)?.missed?.length ?? 0
+            const wrong = wrongLeft(latest?.get(d.id), b)
+            const path = `${DRILL_PATH[kind]}/${d.id}`
             return (
               <li key={d.id} className="border-b border-stone-100 last:border-0 dark:border-slate-800">
-                <Link to={`${DRILL_PATH[kind]}/${d.id}`} className="flex items-center gap-3 px-4 py-3 active:bg-white/60 dark:active:bg-white/5">
+                <Link to={path} className="flex items-center gap-3 px-4 py-3 active:bg-white/60 dark:active:bg-white/5">
                   <span className="w-6 shrink-0 text-right text-sm text-stone-400">{d.order}</span>
                   <span className="min-w-0 flex-1">
                     <span className="block truncate font-medium">{d.topic}</span>
                     <span className="hanzi block truncate text-sm text-stone-500 dark:text-slate-400">
-                      {d.title}<span className="ml-2 font-sans text-xs text-stone-400">· {d.items.length} câu</span>{wrong > 0 && <span className="ml-1 font-sans text-xs text-rose-600 dark:text-rose-400">· {wrong} câu sai</span>}
+                      {d.title}<span className="ml-2 font-sans text-xs text-stone-400">· {d.items.length} câu</span>
                     </span>
                   </span>
                   {b && (
@@ -66,6 +67,12 @@ export default function DrillList({ kind }: { kind: DrillKind }) {
                   )}
                   <BookmarkButton type={kind} itemId={d.id} on={saved.has(d.id)} />
                 </Link>
+                {wrong !== 0 && (
+                  <div className="flex flex-wrap gap-2 pb-3 pl-[52px] pr-4">
+                    {wrong !== 'unknown' && <Link to={`${path}?do=wrong`} className="rounded-full bg-rose-100 px-3.5 py-2 text-xs font-medium text-rose-700 active:opacity-80 dark:bg-rose-950 dark:text-rose-300">Chỉ làm {wrong} câu sai</Link>}
+                    <Link to={`${path}?do=all`} className="btn-soft px-3.5 py-2 text-xs">Làm lại cả bài</Link>
+                  </div>
+                )}
               </li>
             )
           })}

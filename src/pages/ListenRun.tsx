@@ -20,8 +20,9 @@ export default function ListenRun() {
   return data ? <Run {...data} /> : null
 }
 
-function Run({ drill: d, next, last }: DrillData) {
-  const run = useDrillRun(d, last)
+function Run(data: DrillData) {
+  const { drill: d, next } = data
+  const run = useDrillRun(data)
   const [typed, setTyped] = useState('')
   const [phase, setPhase] = useState<Phase>('typing')
   const [tries, setTries] = useState(0)

@@ -53,9 +53,18 @@ export function DrillShell({ d, next, run, children }: { d: Drill; next?: Drill;
   )
 }
 
-/** Opening a lesson that still has wrong sentences: redo everything or only those. */
+/** Opening a lesson that was not all correct: redo everything or only the wrong sentences. */
 function DrillChoose({ d, run }: { d: Drill; run: DrillRun }) {
   const n = run.lastMissed.length
+  if (!n) return (
+    <div className="card space-y-3 p-5">
+      <div>
+        <p className="text-xl font-light">Lần trước đúng {run.last?.correct}/{run.last?.total}</p>
+        <p className="mt-1 text-sm font-light text-stone-600 dark:text-slate-300">Lần đó ứng dụng chưa ghi lại câu nào sai. Làm cả bài một lần, sau đó bạn có thể chỉ làm các câu sai.</p>
+      </div>
+      <Button variant="primary" onClick={() => run.start(false)}>Làm cả bài · {d.items.length} câu</Button>
+    </div>
+  )
   return (
     <div className="card space-y-3 p-5">
       <div>

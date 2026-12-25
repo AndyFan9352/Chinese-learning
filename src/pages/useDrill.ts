@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { db } from '../db/db'
-import { finishDrill, latestDrillResults, loadDrills, updateMissed } from '../db/drills'
+import { bestDrillScores, finishDrill, latestDrillResults, loadDrills, updateMissed, wrongLeft } from '../db/drills'
 import type { Drill, DrillKind, DrillResult } from '../db/types'
 import { correctCount, missedItems, type Mark, type Marks } from '../lib/drillRun'
 
-export interface DrillData { drill: Drill; next?: Drill; last?: DrillResult }
+export interface DrillData { drill: Drill; next?: Drill; last?: DrillResult; best?: DrillResult }
 
 /** The lesson with this id, the next one of the same level, and the last result. */
 export function useDrill(kind: DrillKind, id: string) {
@@ -16,7 +17,7 @@ export function useDrill(kind: DrillKind, id: string) {
       const drill = all.find((d) => d.id === id)
       if (!drill) return setState({ missing: true })
       const next = all.filter((d) => d.hsk === drill.hsk && d.order > drill.order).sort((a, b) => a.order - b.order)[0]
-      setState({ data: { drill, next, last: latestDrillResults(results).get(id) }, missing: false })
+      setState({ data: { drill, next, last: latestDrillResults(results).get(id), best: bestDrillScores(results).get(id) }, missing: false })
     }).catch(() => live && setState({ missing: true }))
     return () => { live = false }
   }, [kind, id])
@@ -25,15 +26,21 @@ export function useDrill(kind: DrillKind, id: string) {
 
 export interface DrillDoneState { result: DrillResult; counted: boolean; right: number; total: number; missed: number[]; retry: boolean }
 
-/** Walks through all sentences of a lesson, or only the ones missed last time. */
-export function useDrillRun(d: Drill, last?: DrillResult) {
+/**
+ * Walks through all sentences of a lesson, or only the ones missed last time.
+ * The lesson list links with ?do=wrong or ?do=all, which skips the question.
+ */
+export function useDrillRun({ drill: d, last, best }: DrillData) {
+  const [params] = useSearchParams()
   const [result, setResult] = useState(last)
   const lastMissed = (result?.missed ?? []).filter((i) => i < d.items.length)
-  const [stage, setStage] = useState<'choose' | 'run' | 'done'>(lastMissed.length ? 'choose' : 'run')
-  const [queue, setQueue] = useState<number[]>(() => d.items.map((_, i) => i))
+  const ask = params.get('do')
+  const [onlyWrong] = useState(ask === 'wrong' && lastMissed.length > 0)
+  const [stage, setStage] = useState<'choose' | 'run' | 'done'>(!onlyWrong && ask !== 'all' && wrongLeft(last, best) ? 'choose' : 'run')
+  const [queue, setQueue] = useState<number[]>(() => (onlyWrong ? lastMissed : d.items.map((_, i) => i)))
   const [pos, setPos] = useState(0)
   const [marks, setMarks] = useState<Marks>({})
-  const [retry, setRetry] = useState(false)
+  const [retry, setRetry] = useState(onlyWrong)
   const [done, setDone] = useState<DrillDoneState | null>(null)
 
   // A double tap on the last button must not save the lesson twice.
@@ -73,7 +80,7 @@ export function useDrillRun(d: Drill, last?: DrillResult) {
   /** Whether a sentence's text may be shown in the whole-text tab without giving the answer away. */
   const revealed = (i: number) => stage === 'done' || i in marks || (stage === 'run' && !queue.includes(i))
 
-  return { stage, queue, pos, index: queue[pos], marks, retry, done, lastMissed, start, advance, revealed, correct: correctCount(marks) }
+  return { stage, last: result, queue, pos, index: queue[pos], marks, retry, done, lastMissed, start, advance, revealed, correct: correctCount(marks) }
 }
 
 export type DrillRun = ReturnType<typeof useDrillRun>
