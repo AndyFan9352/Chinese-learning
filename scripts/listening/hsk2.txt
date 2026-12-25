@@ -185,3 +185,123 @@
 新家旁边有一个大超市。 = Bên cạnh nhà mới có một siêu thị lớn.
 买东西非常方便。 = Mua đồ rất tiện.
 我很喜欢我的新家。 = Tôi rất thích nhà mới của mình.
+
+@ l2-16 | 去公园 | Đi công viên
+小红: 今天是晴天，我们去公园吧。 = Hôm nay trời nắng, mình đi công viên đi.
+小明: 好主意！骑自行车去怎么样？ = Ý hay đấy! Đi bằng xe đạp thế nào?
+小红: 可以，公园离我家不太远。 = Được, công viên cách nhà mình không xa lắm.
+小明: 要不要带一些水果？ = Có cần mang ít hoa quả không?
+小红: 要，我再带两瓶水。 = Có, mình mang thêm hai chai nước nữa.
+小明: 公园里的花开了吗？ = Hoa trong công viên nở chưa?
+小红: 开了，红的黄的都有。 = Nở rồi, đỏ vàng đều có.
+小明: 那我要多照几张照片。 = Vậy mình phải chụp nhiều ảnh mới được.
+小红: 听说湖边的风景最好。 = Nghe nói cảnh bên hồ đẹp nhất.
+小明: 我们先去湖边，然后去爬山。 = Mình ra bờ hồ trước, sau đó đi leo núi.
+
+@ l2-17 | 学开车 | Học lái xe
+最近我在学开车。 = Dạo này tôi đang học lái xe.
+我每个周末都去练习。 = Cuối tuần nào tôi cũng đi tập.
+教我的老师姓马。 = Thầy dạy tôi họ Mã.
+他说话声音很大，但是人很好。 = Thầy nói to nhưng người rất tốt.
+刚开始的时候，我特别怕。 = Lúc mới bắt đầu, tôi rất sợ.
+我开得很慢，也不会停车。 = Tôi lái rất chậm, cũng không biết đỗ xe.
+练习了一个月以后，我开得越来越好了。 = Sau một tháng luyện tập, tôi lái ngày càng tốt.
+下个星期就要考试了。 = Tuần sau là thi rồi.
+如果通过了考试，我就带爸妈去旅游。 = Nếu thi đỗ, tôi sẽ đưa bố mẹ đi du lịch.
+马老师说我一定没问题。 = Thầy Mã nói tôi nhất định không có vấn đề gì.
+
+@ l2-18 | 买手机 | Mua điện thoại
+店员: 您好，想看哪种手机？ = Chào anh, anh muốn xem loại điện thoại nào?
+大卫: 我的手机太慢了，想换一个新的。 = Điện thoại của tôi chậm quá, muốn đổi cái mới.
+店员: 这个是今年最流行的。 = Cái này là loại thịnh hành nhất năm nay.
+大卫: 比旧的快多少？ = Nhanh hơn cái cũ bao nhiêu?
+店员: 快一倍，照相也更清楚。 = Nhanh gấp đôi, chụp ảnh cũng rõ hơn.
+大卫: 有别的颜色吗？ = Có màu khác không?
+店员: 有黑色、白色和蓝色。 = Có màu đen, trắng và xanh lam.
+大卫: 蓝色的很漂亮，多少钱？ = Màu xanh đẹp đấy, bao nhiêu tiền?
+店员: 三千五百块，现在买送一副耳机。 = Ba nghìn năm trăm tệ, mua bây giờ tặng một tai nghe.
+大卫: 好，我用银行卡付钱。 = Được, tôi trả bằng thẻ ngân hàng.
+
+@ l2-19 | 在饭馆点菜 | Gọi món ở quán ăn
+服务员: 欢迎！请问一共几位？ = Xin chào! Xin hỏi tổng cộng mấy người ạ?
+小李: 四位。请给我们菜单。 = Bốn người. Cho chúng tôi thực đơn.
+服务员: 今天的鱼很新鲜，要不要来一条？ = Cá hôm nay rất tươi, mình có dùng một con không ạ?
+小李: 好，再来一个牛肉和两个青菜。 = Được, thêm một món thịt bò và hai món rau.
+服务员: 米饭还是饺子？ = Cơm hay sủi cảo ạ?
+小李: 二十个饺子，两碗米饭。 = Hai mươi cái sủi cảo, hai bát cơm.
+服务员: 喝点儿什么？ = Mình uống gì ạ?
+小李: 四杯热茶，谢谢。 = Bốn cốc trà nóng, cảm ơn.
+服务员: 菜二十分钟以后就好。 = Hai mươi phút nữa món sẽ xong ạ.
+小李: 可以快点儿吗？我们有点儿饿了。 = Nhanh hơn được không? Chúng tôi hơi đói rồi.
+
+@ l2-20 | 周末打工 | Làm thêm cuối tuần
+我在一家饭馆打工。 = Tôi làm thêm ở một quán ăn.
+这家饭馆离学校很近。 = Quán ăn này rất gần trường.
+我只在周末工作。 = Tôi chỉ làm việc vào cuối tuần.
+早上十点到，晚上六点下班。 = Sáng mười giờ đến, tối sáu giờ tan làm.
+客人多的时候特别忙。 = Lúc đông khách thì đặc biệt bận.
+我要给客人送菜，还要洗碗。 = Tôi phải bưng món cho khách, còn phải rửa bát.
+虽然很累，但是同事们都很友好。 = Tuy mệt nhưng đồng nghiệp đều rất thân thiện.
+经理常常请我们吃晚饭。 = Quản lý thường mời chúng tôi ăn tối.
+第一次拿到钱，我给妈妈买了礼物。 = Lần đầu nhận được tiền, tôi mua quà cho mẹ.
+打工让我懂得了很多道理。 = Làm thêm giúp tôi hiểu ra nhiều điều.
+
+@ l2-21 | 我家的小狗 | Chú chó nhỏ nhà tôi
+我家有一只小狗，叫豆豆。 = Nhà tôi có một chú chó nhỏ tên là Đậu Đậu.
+它全身都是白的，只有耳朵是黑的。 = Toàn thân nó màu trắng, chỉ có tai màu đen.
+它的眼睛又大又亮。 = Mắt nó vừa to vừa sáng.
+我每天早上带它出去跑步。 = Sáng nào tôi cũng dẫn nó ra ngoài chạy bộ.
+它跑得比我快多了。 = Nó chạy nhanh hơn tôi nhiều.
+我回家的时候，它总是在门口等我。 = Lúc tôi về nhà, nó luôn đợi tôi ở cửa.
+豆豆最喜欢吃鸡肉。 = Đậu Đậu thích ăn thịt gà nhất.
+有一次它病了，我难过得哭了。 = Có một lần nó ốm, tôi buồn đến phát khóc.
+医生说休息几天就会好的。 = Bác sĩ nói nghỉ vài ngày là khỏi.
+对我来说，它就像家人一样。 = Đối với tôi, nó giống như người nhà vậy.
+
+@ l2-22 | 春节回家 | Về nhà ăn Tết
+阿兰: 春节你打算回家吗？ = Tết bạn định về nhà không?
+小张: 当然，我已经买好火车票了。 = Tất nhiên, mình mua xong vé tàu rồi.
+阿兰: 坐火车要多长时间？ = Đi tàu mất bao lâu?
+小张: 大概六个小时。 = Khoảng sáu tiếng.
+阿兰: 你们家春节都做什么？ = Nhà bạn dịp Tết làm những gì?
+小张: 大家一起包饺子，看晚会。 = Mọi người cùng gói sủi cảo, xem chương trình đón Tết.
+阿兰: 孩子们一定很高兴。 = Bọn trẻ chắc chắn vui lắm.
+小张: 对，他们能穿新衣服，还能拿到红包。 = Đúng, chúng được mặc quần áo mới, còn được nhận lì xì.
+阿兰: 我们越南人春节也给孩子红包。 = Người Việt Nam mình dịp Tết cũng lì xì cho trẻ con.
+小张: 真的吗？那祝你春节快乐！ = Thật à? Vậy chúc bạn năm mới vui vẻ!
+
+@ l2-23 | 钱包不见了 | Mất ví
+安娜: 糟了，我的钱包不见了！ = Hỏng rồi, ví của mình không thấy đâu nữa!
+小王: 别急，你最后一次用钱包是什么时候？ = Đừng cuống, lần cuối bạn dùng ví là khi nào?
+安娜: 刚才在超市买东西的时候。 = Lúc nãy khi mua đồ ở siêu thị.
+小王: 会不会放在超市了？ = Có khi nào để ở siêu thị rồi không?
+安娜: 有可能，我们回去找找吧。 = Có thể, mình quay lại tìm đi.
+小王: 钱包里有什么？ = Trong ví có gì?
+安娜: 有两百块钱、银行卡和学生证。 = Có hai trăm tệ, thẻ ngân hàng và thẻ sinh viên.
+小王: 你看，服务员手里拿的是不是你的？ = Bạn xem, cái nhân viên đang cầm trên tay có phải của bạn không?
+安娜: 是我的！太感谢你们了！ = Đúng của mình! Cảm ơn mọi người nhiều lắm!
+小王: 以后一定要小心一点儿。 = Sau này nhất định phải cẩn thận hơn nhé.
+
+@ l2-24 | 打电话请假 | Gọi điện xin nghỉ
+小明: 喂，李老师，您好！我是小明。 = A lô, em chào cô Lý ạ! Em là Tiểu Minh.
+李老师: 小明，有什么事吗？ = Tiểu Minh à, có việc gì không em?
+小明: 我今天不能去上课了，想请一天假。 = Hôm nay em không đi học được, em muốn xin nghỉ một ngày.
+李老师: 你怎么了？身体不舒服吗？ = Em sao thế? Trong người không khỏe à?
+小明: 我头疼，昨天晚上还发烧了。 = Em bị đau đầu, tối qua còn bị sốt nữa.
+李老师: 去医院检查了吗？ = Em đi bệnh viện kiểm tra chưa?
+小明: 去过了，医生让我在家休息。 = Em đi rồi ạ, bác sĩ bảo em nghỉ ở nhà.
+李老师: 那你好好休息，多喝水。 = Vậy em nghỉ ngơi cho tốt, uống nhiều nước nhé.
+小明: 老师，今天的作业是什么？ = Cô ơi, bài tập hôm nay là gì ạ?
+李老师: 别担心，我会发给你的。 = Đừng lo, cô sẽ gửi cho em.
+
+@ l2-25 | 我的汉语 | Tiếng Hán của tôi
+我学汉语已经一年多了。 = Tôi học tiếng Hán đã hơn một năm rồi.
+刚开始的时候，我觉得汉字太难了。 = Lúc mới bắt đầu, tôi thấy chữ Hán khó quá.
+我常常忘记生词，也听不懂老师的话。 = Tôi thường quên từ mới, cũng nghe không hiểu lời thầy giáo.
+朋友告诉我，学习要一点儿一点儿来。 = Bạn tôi nói với tôi rằng học thì phải từng chút một.
+所以我每天都学十个生词。 = Vì vậy ngày nào tôi cũng học mười từ mới.
+我还一边走路一边听中文歌。 = Tôi còn vừa đi bộ vừa nghe nhạc tiếng Trung.
+现在我能看懂简单的短信了。 = Bây giờ tôi đã đọc hiểu được tin nhắn đơn giản.
+虽然说得不快，但是大家都听得懂。 = Tuy nói không nhanh nhưng mọi người đều nghe hiểu.
+我觉得汉语越来越有意思了。 = Tôi thấy tiếng Hán ngày càng thú vị.
+明年我想去中国留学。 = Sang năm tôi muốn đi du học Trung Quốc.

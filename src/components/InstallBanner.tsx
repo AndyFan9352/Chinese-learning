@@ -8,7 +8,8 @@ export default function InstallBanner() {
   const [hidden, setHidden] = useState(
     () => isStandalone() || sessionStorage.getItem('hideInstall') === '1',
   )
-  if (hidden) return null
+  // Also hidden once closed on another screen.
+  if (hidden || sessionStorage.getItem('hideInstall') === '1') return null
   const hide = () => {
     sessionStorage.setItem('hideInstall', '1')
     setHidden(true)

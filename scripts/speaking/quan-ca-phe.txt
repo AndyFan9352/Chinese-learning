@@ -1,0 +1,49 @@
+@ quan-ca-phe | 在咖啡店 | Quán cà phê, trà sữa
+
+= Gọi đồ uống | 阿南=Nam | 店员=Nhân viên
+店员: 您好，想喝点儿什么？ = Chào anh, anh muốn uống gì ạ?
+阿南: 一杯珍珠奶茶，中杯。 = Một cốc trà sữa trân châu, cỡ vừa.
+店员: 要冰的还是热的？ = Anh uống đá hay uống nóng?
+阿南: 冰的，少放一点儿冰。 = Uống đá, cho ít đá thôi.
+店员: 甜度呢？要几分糖？ = Độ ngọt thì sao ạ? Anh lấy mấy phần đường?
+阿南: 半糖就行。 = Nửa đường là được.
+店员: 在这儿喝还是带走？ = Anh uống ở đây hay mang đi?
+阿南: 带走。多少钱？ = Mang đi. Bao nhiêu tiền?
+店员: 十八块，请到那边等一下。 = 18 tệ, mời anh sang bên kia đợi một chút.
+
+= Hẹn bạn ở quán | 阿南=Nam | 小雪=Tuyết
+小雪: 对不起，我来晚了，你等了很久吧？ = Xin lỗi, mình đến muộn, bạn đợi lâu lắm rồi nhỉ?
+阿南: 没有，我也刚到。你喝什么？我请客。 = Đâu có, mình cũng vừa đến. Bạn uống gì? Mình mời.
+小雪: 那我要一杯热咖啡，不加糖。 = Vậy mình lấy một cốc cà phê nóng, không đường.
+阿南: 不加糖？不苦吗？ = Không đường? Không đắng à?
+小雪: 我习惯了。这里的蛋糕也不错。 = Mình quen rồi. Bánh ngọt ở đây cũng ngon lắm.
+阿南: 那我们点一块，一起吃吧。 = Vậy gọi một miếng, mình ăn chung nhé.
+小雪: 这家店真安静，适合聊天儿。 = Quán này yên tĩnh thật, hợp để nói chuyện.
+
+= Cà phê Việt Nam | 阿南=Nam | 小雪=Tuyết
+小雪: 听说越南咖啡很有名，是真的吗？ = Nghe nói cà phê Việt Nam rất nổi tiếng, thật không?
+阿南: 当然！我们喜欢加牛奶和冰块。 = Tất nhiên! Bọn mình thích cho thêm sữa và đá.
+小雪: 味道怎么样？ = Vị thế nào?
+阿南: 又香又甜，不过有点儿浓。 = Vừa thơm vừa ngọt, nhưng hơi đậm.
+小雪: 喝了会不会睡不着？ = Uống vào có bị mất ngủ không?
+阿南: 晚上最好别喝。下次我带给你尝尝。 = Buổi tối tốt nhất đừng uống. Lần sau mình mang cho bạn nếm thử.
+小雪: 太好了，我等着！ = Tuyệt quá, mình chờ đấy!
+
+* 咖啡 | cà phê | 我早上喝咖啡。 = Buổi sáng tôi uống cà phê.
+* 奶茶 | trà sữa | 她很喜欢喝奶茶。 = Cô ấy rất thích uống trà sữa.
+* 冰 | đá; lạnh | 我不要冰。 = Tôi không lấy đá.
+* 糖 | đường | 少放一点儿糖。 = Cho ít đường thôi.
+* 带走 | mang đi | 两杯咖啡，带走。 = Hai cốc cà phê, mang đi.
+* 大杯 | cốc lớn | 我要一个大杯的。 = Tôi lấy một cốc lớn.
+* 请客 | mời, đãi | 今天我请客。 = Hôm nay tôi mời.
+* 苦 | đắng | 这杯咖啡太苦了。 = Cốc cà phê này đắng quá.
+* 香 | thơm | 这个茶真香。 = Trà này thơm thật.
+* 尝 | nếm | 你尝一下这个。 = Bạn nếm thử cái này đi.
+* 蛋糕 | bánh ngọt | 我想吃一块蛋糕。 = Tôi muốn ăn một miếng bánh ngọt.
+
++ A 还是 B？ | A hay B? | Hỏi lựa chọn; câu trả lời chọn một trong hai.
+- 你要热的还是冰的？ = Bạn muốn nóng hay đá?
+- 你喝茶还是喝咖啡？ = Bạn uống trà hay cà phê?
++ 少/多 + động từ | làm ít đi / nhiều lên | 少 và 多 đứng trước động từ.
+- 少放一点儿盐。 = Cho ít muối thôi.
+- 你要多喝水。 = Bạn nên uống nhiều nước.

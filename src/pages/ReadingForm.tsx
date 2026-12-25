@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import Button from '../components/Button'
 import { Errors, Field, FormCard, Input, TextArea, inputCls } from '../components/form'
+import { BackButton, useGoBack } from '../components/PageStack'
 import PageHeader from '../components/PageHeader'
 import { db } from '../db/db'
 import { parseLines, saveReading, validateReading } from '../db/readings'
@@ -26,6 +27,7 @@ export default function ReadingForm() {
 
 function Form({ existing }: { existing?: Reading }) {
   const nav = useNavigate()
+  const { back } = useGoBack()
   const [title, setTitle] = useState(existing?.title ?? '')
   const [topic, setTopic] = useState(existing?.topic ?? '')
   const [hsk, setHsk] = useState(existing?.hsk ? String(existing.hsk) : '')
@@ -60,14 +62,15 @@ function Form({ existing }: { existing?: Reading }) {
         ...(l.speaker ? { speakerPinyin: speakers[s++] } : {}),
       }))
       const r = await saveReading(input, existing)
-      nav(`/reading/${r.id}`, { replace: true })
+      if (existing) back(`/reading/${r.id}`)
+      else nav(`/reading/${r.id}`, { replace: true })
     } finally { setBusy(false) }
   }
 
   return (
     <>
       <div className="pt-4">
-        <button onClick={() => nav(-1)} className="text-sm text-stone-500 dark:text-slate-400">‹ Huỷ</button>
+        <BackButton fallback="/reading" label="Huỷ" />
       </div>
       <PageHeader eyebrow="Bài đọc của bạn" title={existing ? 'Sửa bài đọc' : 'Thêm bài đọc'} sub="Bài bạn thêm chỉ lưu trên thiết bị của bạn (và bản đồng bộ riêng nếu bật)." />
       <div className="space-y-3">

@@ -190,3 +190,123 @@
 晚上我和家人一起吃饭。 = Buổi tối tôi ăn cơm cùng gia đình.
 吃了饭，我再学习一个小时。 = Ăn cơm xong, tôi học thêm một tiếng.
 我十点睡觉。 = Tôi đi ngủ lúc mười giờ.
+
+@ l1-16 | 在机场 | Ở sân bay
+小李: 你几点到机场？ = Mấy giờ bạn đến sân bay?
+小王: 我十点到。 = Mình đến lúc mười giờ.
+小李: 你的机票呢？ = Vé máy bay của bạn đâu?
+小王: 机票在我的手机里。 = Vé máy bay ở trong điện thoại của mình.
+小李: 飞机几点起飞？ = Máy bay mấy giờ cất cánh?
+小王: 飞机十二点半起飞。 = Máy bay cất cánh lúc mười hai rưỡi.
+小李: 你想吃点儿什么吗？ = Bạn muốn ăn chút gì không?
+小王: 我不饿，我想喝水。 = Mình không đói, mình muốn uống nước.
+小李: 到了北京给我打电话。 = Đến Bắc Kinh thì gọi điện cho mình nhé.
+小王: 好的，再见！ = Được rồi, tạm biệt!
+
+@ l1-17 | 我的手机呢？ | Điện thoại của tôi đâu?
+小明: 妈妈，我的手机呢？ = Mẹ ơi, điện thoại của con đâu?
+妈妈: 在不在桌子上？ = Có ở trên bàn không?
+小明: 不在，桌子上只有书。 = Không có ạ, trên bàn chỉ có sách.
+妈妈: 在不在书包里？ = Có ở trong cặp không?
+小明: 书包里也没有。 = Trong cặp cũng không có.
+妈妈: 你昨天晚上在哪儿看手机？ = Tối qua con xem điện thoại ở đâu?
+小明: 我在床上看的。 = Con xem ở trên giường ạ.
+妈妈: 我给你打个电话。 = Để mẹ gọi vào máy con.
+小明: 我听到了，在床下边！ = Con nghe thấy rồi, ở dưới gầm giường!
+妈妈: 找到了就好。 = Tìm thấy là tốt rồi.
+
+@ l1-18 | 我们的新家 | Nhà mới của chúng tôi
+我们有一个新家。 = Chúng tôi có một ngôi nhà mới.
+新家在学校旁边。 = Nhà mới ở cạnh trường học.
+家里有三个房间。 = Trong nhà có ba phòng.
+我的房间不大，但是很好看。 = Phòng của tôi không to nhưng rất đẹp.
+房间里有一张床和一张桌子。 = Trong phòng có một cái giường và một cái bàn.
+桌子上有电脑和书。 = Trên bàn có máy tính và sách.
+妈妈喜欢在家里做饭。 = Mẹ thích nấu cơm ở nhà.
+爸爸在房间里看电视。 = Bố xem tivi trong phòng.
+家的前边有很多树。 = Trước nhà có rất nhiều cây.
+我真喜欢我们的新家。 = Tôi rất thích nhà mới của chúng tôi.
+
+@ l1-19 | 我的好朋友 | Bạn thân của tôi
+我的好朋友叫大卫。 = Bạn thân của tôi tên là David.
+他是外国学生。 = Bạn ấy là học sinh nước ngoài.
+他今年十九岁。 = Năm nay bạn ấy mười chín tuổi.
+他的汉语很好。 = Tiếng Hán của bạn ấy rất tốt.
+我们在一个班学习。 = Chúng tôi học cùng một lớp.
+下课以后，我们一起打球。 = Tan học, chúng tôi cùng chơi bóng.
+他很喜欢吃中国菜。 = Bạn ấy rất thích ăn món Trung Quốc.
+他常常来我家玩儿。 = Bạn ấy thường đến nhà tôi chơi.
+我妈妈也很喜欢他。 = Mẹ tôi cũng rất quý bạn ấy.
+我们是最好的朋友。 = Chúng tôi là bạn thân nhất của nhau.
+
+@ l1-20 | 去看电影 | Đi xem phim
+小红: 你晚上有时间吗？ = Buổi tối bạn có thời gian không?
+小明: 有，什么事？ = Có, có việc gì thế?
+小红: 我们去看电影吧。 = Chúng mình đi xem phim đi.
+小明: 好啊，看什么电影？ = Được thôi, xem phim gì?
+小红: 看一个新的中国电影。 = Xem một phim Trung Quốc mới.
+小明: 电影几点开始？ = Phim mấy giờ bắt đầu?
+小红: 晚上七点半。 = Bảy rưỡi tối.
+小明: 电影票贵不贵？ = Vé xem phim có đắt không?
+小红: 不贵，三十块钱一张。 = Không đắt, ba mươi tệ một vé.
+小明: 那我们七点在电影院门口见。 = Vậy bảy giờ mình gặp nhau ở cửa rạp nhé.
+
+@ l1-21 | 在书店 | Ở hiệu sách
+店员: 你好，你想买什么书？ = Chào bạn, bạn muốn mua sách gì?
+大卫: 我想买一本汉语书。 = Tôi muốn mua một quyển sách tiếng Hán.
+店员: 这本怎么样？ = Quyển này thế nào?
+大卫: 这本太难了，我看不懂。 = Quyển này khó quá, tôi đọc không hiểu.
+店员: 那你看看这本。 = Vậy bạn xem thử quyển này.
+大卫: 这本很好，字很大。 = Quyển này tốt, chữ rất to.
+店员: 书里还有中国地图。 = Trong sách còn có bản đồ Trung Quốc.
+大卫: 多少钱一本？ = Bao nhiêu tiền một quyển?
+店员: 四十五块。 = Bốn mươi lăm tệ.
+大卫: 好，我买两本。 = Được, tôi mua hai quyển.
+
+@ l1-22 | 我起晚了 | Tôi dậy muộn
+今天早上我起晚了。 = Sáng nay tôi dậy muộn.
+我七点五十分才起床。 = Bảy giờ năm mươi tôi mới dậy.
+我没有时间吃早饭。 = Tôi không có thời gian ăn sáng.
+我拿了一个包子就走了。 = Tôi cầm một cái bánh bao rồi đi luôn.
+路上车很多。 = Trên đường rất nhiều xe.
+我八点二十分到学校。 = Tám giờ hai mươi tôi đến trường.
+老师已经上课了。 = Thầy giáo đã bắt đầu dạy rồi.
+我说："老师，对不起！" = Tôi nói: "Em xin lỗi thầy!"
+老师说："没关系，请坐。" = Thầy nói: "Không sao, mời em ngồi."
+今天晚上我要早点儿睡觉。 = Tối nay tôi phải đi ngủ sớm.
+
+@ l1-23 | 下雨了 | Mưa rồi
+小李: 外边下雨了。 = Bên ngoài mưa rồi.
+小王: 是吗？雨大不大？ = Thế à? Mưa có to không?
+小李: 很大，我们不能去打球了。 = To lắm, chúng mình không đi chơi bóng được rồi.
+小王: 那我们做什么呢？ = Vậy chúng mình làm gì đây?
+小李: 在家听歌，怎么样？ = Ở nhà nghe nhạc, thế nào?
+小王: 好，我还想吃点儿东西。 = Được, mình còn muốn ăn chút gì đó.
+小李: 家里有水果和面包。 = Trong nhà có hoa quả và bánh mì.
+小王: 太好了，我最爱吃面包。 = Tuyệt quá, mình thích ăn bánh mì nhất.
+小李: 你看，雨小了。 = Bạn xem, mưa nhỏ đi rồi.
+小王: 那我们一会儿出去走走吧。 = Vậy lát nữa mình ra ngoài đi dạo nhé.
+
+@ l1-24 | 去朋友家吃饭 | Đến nhà bạn ăn cơm
+小红: 请进，请进！ = Mời vào, mời vào!
+大卫: 你的家真干净。 = Nhà bạn sạch thật đấy.
+小红: 谢谢，请坐。你喝茶吗？ = Cảm ơn, mời ngồi. Bạn uống trà không?
+大卫: 好，请给我一杯茶。 = Có, cho mình một cốc trà nhé.
+小红: 这是我妈妈做的菜。 = Đây là món mẹ mình nấu.
+大卫: 真好吃！这是什么菜？ = Ngon thật! Đây là món gì?
+小红: 这是鸡蛋面条儿。 = Đây là mì trứng.
+大卫: 我也想学做中国菜。 = Mình cũng muốn học nấu món Trung Quốc.
+小红: 我妈妈可以教你。 = Mẹ mình có thể dạy bạn.
+大卫: 那太好了，谢谢！ = Thế thì tốt quá, cảm ơn!
+
+@ l1-25 | 请问，怎么走？ | Xin hỏi, đi thế nào?
+安娜: 请问，去医院怎么走？ = Xin hỏi, đến bệnh viện đi thế nào ạ?
+先生: 医院在学校的北边。 = Bệnh viện ở phía bắc trường học.
+安娜: 学校在哪儿？ = Trường học ở đâu ạ?
+先生: 你看，前边就是学校。 = Bạn nhìn kìa, phía trước chính là trường học.
+安娜: 离这儿远吗？ = Có xa đây không ạ?
+先生: 不远，走路十分钟。 = Không xa, đi bộ mười phút.
+安娜: 我可以坐车去吗？ = Tôi đi xe đến được không?
+先生: 可以，车站在右边。 = Được, bến xe ở bên phải.
+安娜: 谢谢您！ = Cảm ơn ông!
+先生: 不客气，慢走。 = Không có gì, đi cẩn thận nhé.

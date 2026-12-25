@@ -1,0 +1,50 @@
+@ thue-nha | 租房子 | Thuê nhà
+
+= Hỏi qua điện thoại | 阿兰=Lan | 房东=Chủ nhà
+阿兰: 您好，我在网上看到您有房子出租。 = Chào bác, cháu thấy trên mạng bác có nhà cho thuê.
+房东: 对，是一个一室一厅，在五楼。 = Ừ, là căn một phòng ngủ một phòng khách, ở tầng năm.
+阿兰: 离地铁站远吗？ = Có xa ga tàu điện ngầm không ạ?
+房东: 不远，走路八分钟就到。 = Không xa, đi bộ tám phút là đến.
+阿兰: 一个月房租多少钱？ = Tiền thuê một tháng bao nhiêu ạ?
+房东: 两千五，水电费另外算。 = Hai nghìn rưỡi, tiền điện nước tính riêng.
+阿兰: 我明天可以去看看吗？ = Mai cháu đến xem được không ạ?
+房东: 可以，你下班以后来吧。 = Được, cháu tan làm rồi đến nhé.
+
+= Xem nhà | 阿兰=Lan | 房东=Chủ nhà
+房东: 请进，这是客厅，那边是厨房。 = Mời vào, đây là phòng khách, bên kia là bếp.
+阿兰: 房间很亮，也很干净。 = Phòng rất sáng, cũng rất sạch.
+房东: 家具都有，空调和洗衣机是新买的。 = Nội thất có đủ, điều hòa và máy giặt mới mua.
+阿兰: 有没有网络？ = Có mạng không ạ?
+房东: 有，网费已经包在房租里了。 = Có, tiền mạng đã gồm trong tiền thuê rồi.
+阿兰: 晚上吵不吵？ = Buổi tối có ồn không ạ?
+房东: 很安静，邻居都是上班的人。 = Rất yên tĩnh, hàng xóm đều là người đi làm.
+
+= Thương lượng và ký hợp đồng | 阿兰=Lan | 房东=Chủ nhà
+阿兰: 我很喜欢这个房子，能便宜一点儿吗？ = Cháu rất thích căn này, bác bớt chút được không ạ?
+房东: 你打算住多长时间？ = Cháu định ở bao lâu?
+阿兰: 至少一年。 = Ít nhất một năm ạ.
+房东: 那每个月两千三吧。 = Vậy mỗi tháng hai nghìn ba nhé.
+阿兰: 太好了！要付押金吗？ = Tuyệt quá! Có phải đặt cọc không ạ?
+房东: 要付一个月的押金，走的时候还给你。 = Phải đặt cọc một tháng, lúc đi bác trả lại cháu.
+阿兰: 没问题，我什么时候能搬进来？ = Không vấn đề gì ạ, khi nào cháu dọn vào được?
+房东: 今天签合同，周末就可以搬。 = Hôm nay ký hợp đồng, cuối tuần là chuyển được.
+
+* 租 | thuê | 我想租一个房子。 = Tôi muốn thuê một căn nhà.
+* 房东 | chủ nhà | 房东人很好。 = Chủ nhà rất tốt.
+* 房租 | tiền thuê nhà | 这里的房租很贵。 = Tiền thuê nhà ở đây rất đắt.
+* 客厅 | phòng khách | 客厅里有电视。 = Trong phòng khách có tivi.
+* 厨房 | nhà bếp | 妈妈在厨房做饭。 = Mẹ đang nấu cơm trong bếp.
+* 家具 | đồ nội thất | 房间里没有家具。 = Trong phòng không có đồ nội thất.
+* 洗衣机 | máy giặt | 洗衣机坏了。 = Máy giặt hỏng rồi.
+* 邻居 | hàng xóm | 我的邻居很友好。 = Hàng xóm của tôi rất thân thiện.
+* 押金 | tiền đặt cọc | 押金是多少？ = Tiền đặt cọc là bao nhiêu?
+* 合同 | hợp đồng | 请先看一下合同。 = Mời xem hợp đồng trước.
+* 搬家 | chuyển nhà | 我下个星期搬家。 = Tuần sau tôi chuyển nhà.
+* 安静 | yên tĩnh | 这里晚上很安静。 = Ở đây buổi tối rất yên tĩnh.
+
++ A 离 B + 远/近 | A cách B xa/gần | Hỏi và nói khoảng cách giữa hai nơi.
+- 我家离公司很近。 = Nhà tôi rất gần công ty.
+- 学校离这儿远吗？ = Trường có xa đây không?
++ thời gian/quãng đường + 就 + động từ | chỉ cần … là … | 就 cho thấy người nói thấy nhanh hoặc ít.
+- 走路五分钟就到。 = Đi bộ năm phút là đến.
+- 他学了一个月就会了。 = Anh ấy học một tháng là biết.

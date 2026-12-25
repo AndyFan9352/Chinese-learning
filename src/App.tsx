@@ -1,7 +1,8 @@
 import { lazy, Suspense } from 'react'
-import { Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom'
+import { createRoutesFromElements, Navigate, Route, useParams, useRoutes, type Location } from 'react-router-dom'
 import type { ComponentType } from 'react'
 import ErrorBoundary from './components/ErrorBoundary'
+import PageStack from './components/PageStack'
 import TabBar from './components/TabBar'
 import InstallBanner from './components/InstallBanner'
 import Today from './pages/Today'
@@ -32,44 +33,56 @@ function KeyedById({ C }: { C: ComponentType }) {
   return <C key={id} />
 }
 
+// Built once, so a kept screen is not rendered again when the address changes.
+const routes = createRoutesFromElements(
+  <>
+    <Route path="/" element={<Today />} />
+    <Route path="/vocab" element={<Vocab />} />
+    <Route path="/word/new" element={<WordForm />} />
+    <Route path="/word/:id/edit" element={<WordForm />} />
+    <Route path="/word/:id" element={<WordDetail />} />
+    <Route path="/search" element={<Search />} />
+    <Route path="/grammar" element={<Grammar />} />
+    <Route path="/grammar/new" element={<GrammarForm />} />
+    <Route path="/grammar/:id/edit" element={<GrammarForm />} />
+    <Route path="/grammar/:id" element={<GrammarDetail />} />
+    <Route path="/reading" element={<Readings />} />
+    <Route path="/reading/new" element={<ReadingForm />} />
+    <Route path="/reading/:id/edit" element={<ReadingForm />} />
+    <Route path="/reading/:id" element={<ReadingDetail />} />
+    <Route path="/listen" element={<DrillList key="listen" kind="listen" />} />
+    <Route path="/listen/:id" element={<KeyedById C={ListenRun} />} />
+    <Route path="/speak" element={<SpeakList />} />
+    <Route path="/speak/:id" element={<KeyedById C={SpeakDetail} />} />
+    <Route path="/cloze" element={<DrillList key="cloze" kind="cloze" />} />
+    <Route path="/cloze/:id" element={<KeyedById C={ClozeRun} />} />
+    <Route path="/saved" element={<Saved />} />
+    <Route path="/progress" element={<Progress />} />
+    <Route path="/review" element={<Review />} />
+    <Route path="/settings" element={<Settings />} />
+    <Route path="*" element={<Navigate to="/" replace />} />
+  </>,
+)
+
+function Screen({ location }: { location: Location }) {
+  return useRoutes(routes, location)
+}
+
+const renderScreen = (location: Location) => (
+  <>
+    <InstallBanner />
+    <ErrorBoundary resetKey={location.pathname}>
+      <Suspense fallback={null}>
+        <Screen location={location} />
+      </Suspense>
+    </ErrorBoundary>
+  </>
+)
+
 export default function App() {
-  const { pathname } = useLocation()
   return (
     <div className="mx-auto flex h-full max-w-lg flex-col">
-      <main className="pt-safe main-pad flex-1 overflow-y-auto px-4">
-        <InstallBanner />
-        <ErrorBoundary resetKey={pathname}>
-        <Suspense fallback={null}>
-        <Routes>
-          <Route path="/" element={<Today />} />
-          <Route path="/vocab" element={<Vocab />} />
-          <Route path="/word/new" element={<WordForm />} />
-          <Route path="/word/:id/edit" element={<WordForm />} />
-          <Route path="/word/:id" element={<WordDetail />} />
-          <Route path="/search" element={<Search />} />
-          <Route path="/grammar" element={<Grammar />} />
-          <Route path="/grammar/new" element={<GrammarForm />} />
-          <Route path="/grammar/:id/edit" element={<GrammarForm />} />
-          <Route path="/grammar/:id" element={<GrammarDetail />} />
-          <Route path="/reading" element={<Readings />} />
-          <Route path="/reading/new" element={<ReadingForm />} />
-          <Route path="/reading/:id/edit" element={<ReadingForm />} />
-          <Route path="/reading/:id" element={<ReadingDetail />} />
-          <Route path="/listen" element={<DrillList key="listen" kind="listen" />} />
-          <Route path="/listen/:id" element={<KeyedById C={ListenRun} />} />
-          <Route path="/speak" element={<SpeakList />} />
-          <Route path="/speak/:id" element={<KeyedById C={SpeakDetail} />} />
-          <Route path="/cloze" element={<DrillList key="cloze" kind="cloze" />} />
-          <Route path="/cloze/:id" element={<KeyedById C={ClozeRun} />} />
-          <Route path="/saved" element={<Saved />} />
-          <Route path="/progress" element={<Progress />} />
-          <Route path="/review" element={<Review />} />
-          <Route path="/settings" element={<Settings />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
-        </Suspense>
-        </ErrorBoundary>
-      </main>
+      <PageStack render={renderScreen} />
       <TabBar />
     </div>
   )

@@ -1,6 +1,7 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
-import { useNavigate, useSearchParams } from 'react-router-dom'
+import { useSearchParams } from 'react-router-dom'
+import { useGoBack } from '../components/PageStack'
 import WordRow from '../components/WordRow'
 import { useBookmarks } from '../db/bookmarks'
 import { db } from '../db/db'
@@ -8,13 +9,13 @@ import { searchWords } from '../lib/search'
 
 export default function Search() {
   const [params, setParams] = useSearchParams()
-  const nav = useNavigate()
+  const { back } = useGoBack()
   // The box keeps its own text. Binding it to the URL re-renders it late, and a
   // Vietnamese (Telex/VNI) keyboard then types the letters twice: "hhọc".
   const [q, setQ] = useState(() => params.get('q') ?? '')
   const saveTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
   useEffect(() => () => clearTimeout(saveTimer.current), [])
-  /** Remember the query in the URL, so going back from a word shows the same results. */
+  /** Remember the query in the URL, so reloading the app shows the same results. */
   const saveQuery = (text: string) => {
     clearTimeout(saveTimer.current)
     if (text !== (params.get('q') ?? '')) setParams(text ? { q: text } : {}, { replace: true })
@@ -42,7 +43,7 @@ export default function Search() {
           placeholder="学习 · xuexi · xue2xi2 · học tập"
           className="card min-w-0 flex-1 px-4 py-3 text-base outline-none placeholder:text-stone-400"
         />
-        <button className="text-sm text-red-600 dark:text-red-400" onClick={() => nav(-1)}>Huỷ</button>
+        <button className="text-sm text-red-600 dark:text-red-400" onClick={() => back('/vocab')}>Huỷ</button>
       </div>
       {!q ? (
         <div className="card p-4 text-sm text-stone-600 dark:text-slate-300">
@@ -59,7 +60,7 @@ export default function Search() {
       ) : (
         <>
           <p className="mb-2 text-xs text-stone-500 dark:text-slate-400">{results.length >= 100 ? '100+ kết quả' : `${results.length} kết quả`}</p>
-          <ul className="card overflow-hidden" onClickCapture={() => saveQuery(q)}>
+          <ul className="card overflow-hidden">
             {results.map((w) => <WordRow key={w.id} w={w} card={cards?.get(w.id)} saved={saved.has(w.id)} />)}
           </ul>
         </>

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import BookmarkButton, { SavedToggle } from '../components/BookmarkButton'
+import { BackButton } from '../components/PageStack'
 import { ToneHanzi, TonePinyin } from '../components/Pinyin'
 import SpeakButton, { NoVoiceNote } from '../components/SpeakButton'
 import { useBookmarks } from '../db/bookmarks'
@@ -149,7 +150,7 @@ export default function SpeakDetail() {
   return (
     <>
       <div className="flex items-center justify-between pt-4">
-        <Link to="/speak" className="text-sm text-stone-500 dark:text-slate-400">‹ Nói</Link>
+        <BackButton fallback="/speak" />
         <SavedToggle type="speak" itemId={l.id} />
       </div>
       <header className="pb-4 pt-3">

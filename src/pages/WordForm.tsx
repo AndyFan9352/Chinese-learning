@@ -5,6 +5,7 @@ import { Errors, ExamplesEditor, Field, FormCard, Input, MeaningsEditor, PosPick
 import Modal from '../components/Modal'
 import Button from '../components/Button'
 import { TonePinyin } from '../components/Pinyin'
+import { BackButton, useGoBack } from '../components/PageStack'
 import PageHeader from '../components/PageHeader'
 import { takeSnapshot } from '../db/backup'
 import { db } from '../db/db'
@@ -23,6 +24,7 @@ export default function WordForm() {
 
 function Form({ existing }: { existing?: Word }) {
   const nav = useNavigate()
+  const { back, backPast } = useGoBack()
   const [hanzi, setHanzi] = useState(existing?.hanzi ?? '')
   const [pinyin, setPinyin] = useState(existing?.pinyin ?? '')
   const [meanings, setMeanings] = useState<string[]>(existing ? wordMeanings(existing) : [''])
@@ -52,7 +54,9 @@ function Form({ existing }: { existing?: Word }) {
     setBusy(true)
     try {
       const w = await saveWord(input, existing)
-      nav(`/word/${w.id}`, { replace: true })
+      // An edit returns to the page it was opened from; a new one shows its page.
+      if (existing) back(`/word/${w.id}`)
+      else nav(`/word/${w.id}`, { replace: true })
     } finally { setBusy(false) }
   }
 
@@ -62,7 +66,7 @@ function Form({ existing }: { existing?: Word }) {
   return (
     <>
       <div className="flex items-center justify-between pt-4">
-        <button onClick={() => nav(-1)} className="text-sm text-stone-500 dark:text-slate-400">‹ Huỷ</button>
+        <BackButton fallback="/vocab" label="Huỷ" />
       </div>
       <PageHeader eyebrow={existing ? 'Sửa từ' : 'Từ mới của bạn'} title={existing ? existing.hanzi : 'Thêm từ'} />
       <div className="space-y-3">
@@ -145,10 +149,10 @@ function Form({ existing }: { existing?: Word }) {
                 if (confirm === 'delete') {
                   await takeSnapshot('Trước khi xoá từ ' + existing.hanzi)
                   await deleteWord(existing.id)
-                  nav('/vocab', { replace: true })
+                  backPast(`/word/${existing.id}`, '/vocab')
                 } else {
                   await resetToBuiltin('word', existing.id)
-                  nav(`/word/${existing.id}`, { replace: true })
+                  back(`/word/${existing.id}`)
                 }
               }}
             >

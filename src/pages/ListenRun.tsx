@@ -2,9 +2,11 @@ import { useRef, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import Button from '../components/Button'
 import { DrillShell, Marks, SpeedButtons } from '../components/Drill'
+import { SentenceGrammar } from '../components/LessonGrammar'
 import { NoVoiceNote } from '../components/SpeakButton'
 import type { ListenItem } from '../db/types'
 import { diffChars } from '../lib/dictation'
+import { visiblePage } from '../lib/pageStack'
 import { speak } from '../lib/tts'
 import { useDrill, useDrillRun, type DrillData } from './useDrill'
 
@@ -41,7 +43,7 @@ function Run({ drill: d, next, last }: DrillData) {
   async function advance() {
     const nextIndex = await run.advance(phase === 'shown' ? 'shown' : tries > 1 ? 'fixed' : 'ok')
     setTyped(''); setPhase('typing'); setTries(0)
-    if (nextIndex === null) { document.querySelector('main')?.scrollTo({ top: 0, behavior: 'smooth' }); return }
+    if (nextIndex === null) { visiblePage()?.scrollTo({ top: 0, behavior: 'smooth' }); return }
     speak((d.items[nextIndex] as ListenItem).zh)
     setTimeout(() => input.current?.focus(), 50)
   }
@@ -81,6 +83,7 @@ function Run({ drill: d, next, last }: DrillData) {
             {phase === 'right' ? <p className="hanzi mt-1 text-xl">{item.zh}</p> : <Marks marks={check.expected} className="mt-1 block text-xl" />}
             <p className="mt-1 text-sm text-stone-600 dark:text-slate-300">{item.pinyin}</p>
             <p className="text-sm font-light text-stone-500 dark:text-slate-400">{item.vi}</p>
+            <SentenceGrammar zh={item.zh} />
           </div>
         )}
         {finished ? (

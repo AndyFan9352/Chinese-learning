@@ -1,0 +1,47 @@
+@ sinh-nhat-tet | 生日和春节 | Sinh nhật và Tết
+
+= Mời dự sinh nhật | 小兰=Lan | 大卫=David
+小兰: 大卫，星期六是我的生日，你能来吗？ = David, thứ bảy là sinh nhật mình, bạn đến được không?
+大卫: 当然能！几点开始？在哪儿？ = Tất nhiên là được! Mấy giờ bắt đầu? Ở đâu?
+小兰: 晚上六点，在我家。 = Sáu giờ tối, ở nhà mình.
+大卫: 要我带点儿什么吗？ = Có cần mình mang gì không?
+小兰: 不用，人来就好。 = Không cần, bạn đến là vui rồi.
+大卫: 那我可以带一个朋友吗？ = Vậy mình dẫn theo một người bạn được không?
+小兰: 可以啊，人多热闹！ = Được chứ, đông càng vui!
+
+= Tặng quà | 小兰=Lan | 大卫=David
+大卫: 生日快乐！这是送给你的。 = Chúc mừng sinh nhật! Cái này tặng bạn.
+小兰: 谢谢！你太客气了。可以打开吗？ = Cảm ơn bạn! Bạn khách sáo quá. Mình mở ra được không?
+大卫: 可以，看看喜不喜欢。 = Được, xem có thích không nào.
+小兰: 哇，是一条围巾！颜色真漂亮。 = Oa, là một chiếc khăn quàng! Màu đẹp quá.
+大卫: 你喜欢就好。快许个愿吧！ = Bạn thích là được. Mau ước một điều đi!
+小兰: 好，大家一起吃蛋糕！ = Được, mọi người cùng ăn bánh nào!
+
+= Chúc Tết | 小兰=Lan | 李雪=Lý Tuyết
+李雪: 小兰，新年快乐！祝你身体健康！ = Lan ơi, chúc mừng năm mới! Chúc bạn mạnh khỏe!
+小兰: 谢谢，也祝你工作顺利！ = Cảm ơn, cũng chúc bạn công việc thuận lợi!
+李雪: 越南人也过春节吗？ = Người Việt Nam cũng ăn Tết à?
+小兰: 对，我们跟中国同一天过年。 = Ừ, bọn mình ăn Tết cùng ngày với Trung Quốc.
+李雪: 你们过年吃什么？ = Tết các bạn ăn gì?
+小兰: 我们吃粽子，孩子们还能收到红包。 = Bọn mình ăn bánh chưng, trẻ con còn được nhận lì xì.
+李雪: 我们北方人一定要吃饺子。 = Người miền Bắc bọn mình nhất định phải ăn sủi cảo.
+小兰: 那明年来我家过年吧！ = Vậy sang năm đến nhà mình ăn Tết nhé!
+
+* 生日 | sinh nhật | 我的生日是五月三号。 = Sinh nhật tôi là ngày mùng ba tháng năm.
+* 快乐 | vui vẻ | 祝你生日快乐！ = Chúc bạn sinh nhật vui vẻ!
+* 礼物 | quà | 这是给你的礼物。 = Đây là quà tặng bạn.
+* 送 | tặng | 他送我一本书。 = Anh ấy tặng tôi một quyển sách.
+* 热闹 | náo nhiệt, đông vui | 过年的时候很热闹。 = Dịp Tết rất đông vui.
+* 过年 | ăn Tết, đón năm mới | 你回家过年吗？ = Bạn có về nhà ăn Tết không?
+* 红包 | bao lì xì | 奶奶给我一个红包。 = Bà cho tôi một bao lì xì.
+* 祝 | chúc | 祝你考试顺利！ = Chúc bạn thi tốt!
+* 健康 | khỏe mạnh | 身体健康最重要。 = Sức khỏe là quan trọng nhất.
+* 顺利 | thuận lợi | 祝你工作顺利。 = Chúc bạn công việc thuận lợi.
+* 春节 | Tết Nguyên đán | 春节是最重要的节日。 = Tết là ngày lễ quan trọng nhất.
+
++ 祝 + người + lời chúc | chúc ai… | Lời chúc đứng ngay sau người, không cần động từ.
+- 祝你新年快乐！ = Chúc bạn năm mới vui vẻ!
+- 祝大家身体健康！ = Chúc mọi người mạnh khỏe!
++ 送给 + người | tặng cho ai | 给 đi sau 送 để chỉ người nhận.
+- 这本书送给你。 = Quyển sách này tặng bạn.
+- 我想送给妈妈一件衣服。 = Tôi muốn tặng mẹ một bộ quần áo.

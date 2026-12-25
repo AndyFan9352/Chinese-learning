@@ -1,7 +1,8 @@
 import { useLiveQuery } from 'dexie-react-hooks'
-import { Link, useNavigate, useSearchParams } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import BookmarkButton, { BookmarkIcon } from '../components/BookmarkButton'
 import PageHeader from '../components/PageHeader'
+import { BackButton } from '../components/PageStack'
 import WordRow from '../components/WordRow'
 import { db } from '../db/db'
 import { DRILL_PATH, loadDrills } from '../db/drills'
@@ -63,7 +64,6 @@ async function loadSavedSpeaking(ids: string[]): Promise<Lesson[]> {
 
 export default function Saved() {
   const [params, setParams] = useSearchParams()
-  const nav = useNavigate()
   const type = params.get('type') as BookmarkType | null
   const base = useLiveQuery(loadSaved, [])
   const drillIds = useLiveQuery(async () => (await db.bookmarks.where('type').anyOf('listen', 'speak', 'cloze').toArray()).filter((b) => b.on).sort((a, b) => b.updatedAt - a.updatedAt), [])
@@ -82,7 +82,7 @@ export default function Saved() {
   return (
     <>
       <div className="pt-4">
-        <button onClick={() => (history.length > 1 ? nav(-1) : nav('/'))} className="text-sm text-stone-500 dark:text-slate-400">‹ Quay lại</button>
+        <BackButton fallback="/" />
       </div>
       <PageHeader title="Đã lưu" sub={`${total} mục bạn đã đánh dấu`} />
       <div className="mb-3 flex flex-wrap gap-2">

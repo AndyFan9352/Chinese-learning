@@ -1,0 +1,48 @@
+@ ngan-hang | 在银行 | Ở ngân hàng
+
+= Đổi tiền | 阿明=Minh | 职员=Nhân viên
+职员: 您好，请问您办什么业务？ = Chào anh, anh cần làm thủ tục gì ạ?
+阿明: 我想换钱，把美元换成人民币。 = Tôi muốn đổi tiền, đổi đô la Mỹ sang nhân dân tệ.
+职员: 您要换多少？ = Anh muốn đổi bao nhiêu?
+阿明: 三百美元。今天的汇率是多少？ = 300 đô. Tỷ giá hôm nay là bao nhiêu?
+职员: 在那个屏幕上，您可以看一下。 = Ở trên màn hình kia, anh xem nhé.
+阿明: 好的，就换三百吧。 = Được, đổi 300 nhé.
+职员: 请给我您的护照，再填一下这张表。 = Cho em xin hộ chiếu, và anh điền vào tờ đơn này ạ.
+
+= Mở tài khoản | 阿明=Minh | 职员=Nhân viên
+阿明: 你好，外国人可以开银行卡吗？ = Chào bạn, người nước ngoài mở thẻ ngân hàng được không?
+职员: 可以，您带护照了吗？ = Được ạ, anh có mang hộ chiếu không?
+阿明: 带了，还需要别的吗？ = Có, còn cần gì khác không?
+职员: 还需要您的手机号码和地址。 = Cần thêm số điện thoại và địa chỉ của anh.
+阿明: 要等多长时间？ = Phải đợi bao lâu?
+职员: 二十分钟左右。请在这里签名。 = Khoảng hai mươi phút. Mời anh ký tên vào đây.
+阿明: 签好了。可以用手机付钱吗？ = Ký xong rồi. Có trả tiền bằng điện thoại được không?
+职员: 可以，把卡加到手机里就行。 = Được ạ, thêm thẻ vào điện thoại là được.
+
+= Máy rút tiền nuốt thẻ | 阿明=Minh | 职员=Nhân viên
+阿明: 不好意思，取款机把我的卡吃了！ = Xin lỗi, máy rút tiền nuốt mất thẻ của tôi rồi!
+职员: 别着急，您输错密码了吗？ = Anh đừng lo, anh nhập sai mật khẩu à?
+阿明: 我忘了密码，试了三次。 = Tôi quên mật khẩu, thử ba lần.
+职员: 输错三次，卡就会被留下。 = Nhập sai ba lần thì thẻ sẽ bị giữ lại.
+阿明: 那我现在怎么办？ = Vậy giờ tôi phải làm sao?
+职员: 您给我护照，我帮您取出来。 = Anh đưa em hộ chiếu, em lấy ra giúp anh.
+阿明: 谢谢！我还想改一下密码。 = Cảm ơn! Tôi cũng muốn đổi mật khẩu.
+
+* 银行 | ngân hàng | 银行几点开门？ = Ngân hàng mấy giờ mở cửa?
+* 换钱 | đổi tiền | 我去银行换钱。 = Tôi đến ngân hàng đổi tiền.
+* 人民币 | nhân dân tệ | 我没有人民币。 = Tôi không có nhân dân tệ.
+* 美元 | đô la Mỹ | 一百美元是多少人民币？ = 100 đô la Mỹ là bao nhiêu nhân dân tệ?
+* 汇率 | tỷ giá | 今天的汇率很好。 = Tỷ giá hôm nay rất tốt.
+* 银行卡 | thẻ ngân hàng | 我的银行卡不见了。 = Tôi mất thẻ ngân hàng rồi.
+* 密码 | mật khẩu | 请输入密码。 = Mời nhập mật khẩu.
+* 取钱 | rút tiền | 我要取五百块钱。 = Tôi muốn rút năm trăm tệ.
+* 存钱 | gửi tiền | 他每个月都存钱。 = Tháng nào anh ấy cũng gửi tiền tiết kiệm.
+* 签名 | ký tên | 请在这里签名。 = Hãy ký tên ở đây.
+* 填 | điền | 请填一下这张表。 = Hãy điền vào tờ đơn này.
+
++ 把 A 换成 B | đổi A thành B | 成 sau động từ cho biết kết quả của sự thay đổi.
+- 请把美元换成人民币。 = Hãy đổi đô la Mỹ sang nhân dân tệ.
+- 我想把房间换成大一点儿的。 = Tôi muốn đổi sang phòng lớn hơn một chút.
++ 被 + động từ + kết quả | bị … | Câu bị động; người thực hiện có thể lược bỏ.
+- 我的卡被拿走了。 = Thẻ của tôi bị lấy đi rồi.
+- 手机被弟弟摔坏了。 = Điện thoại bị em trai làm rơi hỏng rồi.

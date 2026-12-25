@@ -1,12 +1,14 @@
 import { useLiveQuery } from 'dexie-react-hooks'
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import { Link, useParams } from 'react-router-dom'
 import { SavedToggle } from '../components/BookmarkButton'
 import MemoryBadge from '../components/MemoryBadge'
+import { BackButton } from '../components/PageStack'
 import { ToneHanzi, TonePinyin } from '../components/Pinyin'
 import ExampleList from '../components/ExampleList'
 import SpeakButton, { NoVoiceNote } from '../components/SpeakButton'
 import Stars from '../components/Stars'
 import StrokeOrder from '../components/StrokeOrder'
+import WordGrammar from '../components/WordGrammar'
 import { db } from '../db/db'
 import { addWordToStudy } from '../db/review'
 import { setSuspended } from '../db/edit'
@@ -28,7 +30,6 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 
 export default function WordDetail() {
   const { id = '' } = useParams()
-  const nav = useNavigate()
   const w = useLiveQuery(() => db.words.get(id), [id])
   const card = useLiveQuery(() => db.cards.get(`word:${id}`), [id])
   const parts = useLiveQuery(async () => {
@@ -47,9 +48,7 @@ export default function WordDetail() {
     <>
       <div className="pb-2 pt-4">
         <div className="flex items-center justify-between">
-          <button onClick={() => (history.length > 1 ? nav(-1) : nav('/vocab'))} className="text-sm text-red-600 dark:text-red-400">
-            ‹ Quay lại
-          </button>
+          <BackButton fallback="/vocab" />
           <span className="flex items-center gap-2">
             <SavedToggle type="word" itemId={w.id} />
             <Link to={`/word/${w.id}/edit`} className="btn-soft px-4 py-2 text-sm">✎ Sửa</Link>
@@ -129,6 +128,8 @@ export default function WordDetail() {
             </ul>
           </Section>
         )}
+
+        <WordGrammar w={w} />
 
         <Section title="Câu ví dụ">
           <ExampleList examples={w.examples} />

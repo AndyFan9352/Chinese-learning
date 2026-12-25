@@ -5,6 +5,7 @@ import PageHeader from '../components/PageHeader'
 import { ToneHanzi, TonePinyin } from '../components/Pinyin'
 import { ExampleTranslations } from '../components/ExampleList'
 import SpeakButton, { NoVoiceNote } from '../components/SpeakButton'
+import { WordGrammarBrief } from '../components/WordGrammar'
 import { db } from '../db/db'
 import ExerciseView from '../components/ExerciseView'
 import { answer, cardFor, loadQueue, undoAnswer, type Undo } from '../db/review'
@@ -118,7 +119,22 @@ export default function Review() {
     await show(qi.kind === 'card' ? qi.card : cardFor(qi.itemType, qi.itemId), say)
   }, [show])
 
-  useEffect(() => { next() }, [next, contentCount])
+  /**
+   * Runs on opening, when content changes, and on coming back from another page.
+   * A card already in view stays as it was (answer shown, exercise checked)
+   * unless it was studied, paused or deleted meanwhile.
+   */
+  const inView = useRef<SrsCard | null>(null)
+  useEffect(() => { inView.current = started ? card : null }, [started, card])
+  const refresh = useCallback(async () => {
+    const c = inView.current
+    if (!c) return next()
+    const [now, it] = await Promise.all([db.cards.get(c.id), loadItem(c)])
+    if (!it || now?.suspended || (now?.last_review ?? 0) !== (c.last_review ?? 0)) return next()
+    setItem(it)
+    setQ(await loadQueue())
+  }, [next])
+  useEffect(() => { refresh() }, [refresh, contentCount])
 
   const inSession = started && !!card && !!item
   useEffect(() => {
@@ -310,6 +326,7 @@ export default function Review() {
                 <ExampleTranslations e={word.examples[0]} showSource={false} />
               </div>
             )}
+            <WordGrammarBrief w={word} />
             <Link to={`/word/${word.id}`} className="mt-3 inline-block text-sm text-red-600 underline dark:text-red-400">Xem chi tiết từ</Link>
           </div>
         )}

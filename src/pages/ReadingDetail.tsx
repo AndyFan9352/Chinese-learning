@@ -1,9 +1,10 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useEffect, useRef, useState } from 'react'
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import { Link, useParams } from 'react-router-dom'
 import { SavedToggle } from '../components/BookmarkButton'
 import Button from '../components/Button'
 import Modal from '../components/Modal'
+import { BackButton, useGoBack } from '../components/PageStack'
 import { NoVoiceNote } from '../components/SpeakButton'
 import { takeSnapshot } from '../db/backup'
 import { db } from '../db/db'
@@ -176,7 +177,7 @@ function Questions({ r, showVi, last }: { r: Reading; showVi: boolean; last?: Re
 
 export default function ReadingDetail() {
   const { id = '' } = useParams()
-  const nav = useNavigate()
+  const { backPast } = useGoBack()
   const r = useLiveQuery(async () => (await db.readings.get(id)) ?? null, [id])
   const last = useLiveQuery(async () => (await db.readingResults.where('readingId').equals(id).toArray()).sort((a, b) => b.doneAt - a.doneAt)[0], [id])
   const [showPinyin, togglePinyin] = useToggle('readingPinyin', true)
@@ -197,7 +198,7 @@ export default function ReadingDetail() {
   return (
     <>
       <div className="flex items-center justify-between pt-4">
-        <Link to="/reading" className="text-sm text-stone-500 dark:text-slate-400">‹ Bài đọc</Link>
+        <BackButton fallback="/reading" />
         <span className="flex items-center gap-3 text-sm">
           {r.source === 'user' && (
             <>
@@ -238,7 +239,7 @@ export default function ReadingDetail() {
           <p className="text-sm font-light">Bài đọc và điểm các lần làm sẽ bị xoá. Một bản sao lưu tự động vẫn được giữ trong Cài đặt.</p>
           <div className="mt-4 grid grid-cols-2 gap-2">
             <Button onClick={() => setConfirm(false)}>Huỷ</Button>
-            <Button variant="danger" onClick={async () => { await takeSnapshot('Trước khi xoá bài đọc'); await deleteReading(r.id); nav('/reading', { replace: true }) }}>Xoá</Button>
+            <Button variant="danger" onClick={async () => { await takeSnapshot('Trước khi xoá bài đọc'); await deleteReading(r.id); backPast(`/reading/${r.id}`, '/reading') }}>Xoá</Button>
           </div>
         </Modal>
       )}

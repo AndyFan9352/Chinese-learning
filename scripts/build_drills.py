@@ -72,9 +72,34 @@ def lessons_of(path):
     return out, names
 
 
+# Readings pypinyin gets wrong in context: (characters, its reading, right reading).
+FIXES = [
+    ('睡不着', 'shuì bù zhe', 'shuì bù zháo'), ('一楼', 'yì lóu', 'yī lóu'), ('大一号', 'dà yī hào', 'dà yí hào'),
+    ('我教你', 'jiào nǐ', 'jiāo nǐ'), ('可以教你', 'jiào nǐ', 'jiāo nǐ'), ('量一下', 'liàng yí xià', 'liáng yí xià'),
+    ('照片', 'zhào piān', 'zhào piàn'), ('画儿', 'huà ér', 'huàr'), ('聊天儿', 'tiān ér', 'tiānr'), ('中文', 'zhōng wén', 'Zhōng wén'),
+    # Neutral tones.
+    ('行李', 'xíng lǐ', 'xíng li'), ('奶奶', 'nǎi nǎi', 'nǎi nai'), ('姑姑', 'gū gū', 'gū gu'), ('清楚', 'qīng chǔ', 'qīng chu'),
+    ('咳嗽', 'ké sòu', 'ké sou'), ('师傅', 'shī fù', 'shī fu'), ('主意', 'zhǔ yì', 'zhǔ yi'), ('商量', 'shāng liáng', 'shāng liang'),
+    ('麻烦', 'má fán', 'má fan'), ('地方', 'dì fāng', 'dì fang'), ('厉害', 'lì hài', 'lì hai'), ('明白', 'míng bái', 'míng bai'),
+    ('合同', 'hé tóng', 'hé tong'), ('坐坐', 'zuò zuò', 'zuò zuo'), ('消息', 'xiāo xī', 'xiāo xi'),
+    ('教我们', 'jiào wǒ', 'jiāo wǒ'), ('小时觉', 'shí jué', 'shí jiào'), ('一加一', 'yì jiā yì', 'yī jiā yī'),
+    ('教我', 'jiào wǒ', 'jiāo wǒ'), ('教你', 'jiào nǐ', 'jiāo nǐ'), ('水果和', 'guǒ huó', 'guǒ hé'),
+    ('耳朵', 'ěr duǒ', 'ěr duo'), ('面条儿', 'tiáo ér', 'tiáor'), ('天津', 'tiān jīn', 'Tiān Jīn'), ('豆豆', 'dòu dòu', 'Dòu Dou'),
+    ('还可以', 'huán kě', 'hái kě'), ('还给你', 'hái gěi', 'huán gěi'), ('头发', 'tóu fà', 'tóu fa'), ('热闹', 'rè nào', 'rè nao'),
+    ('现在不在', 'zài bu zài', 'zài bú zài'), ('王医生', 'wáng yī', 'Wáng yī'), ('哇', 'Wa,', 'Wā,'),
+]
+
+# 张 after a number or 这/那 is the measure word, not the surname.
+SHEETS = re.compile(r'[一二两三四五六七八九十几这那]张')
+
+
 def py(zh, names):
-    used = [nm for nm in sorted(names, key=len, reverse=True) if nm in zh]
-    return fix_quotes(sentence_pinyin(zh, used)), used
+    used = [nm for nm in sorted(names, key=len, reverse=True) if nm in zh and not (nm == '张' and SHEETS.search(zh))]
+    pinyin = fix_quotes(sentence_pinyin(zh, used))
+    for han, wrong, right in FIXES:
+        if han in zh:
+            pinyin = pinyin.replace(wrong, right).replace(wrong.capitalize(), right[0].upper() + right[1:])
+    return pinyin, used
 
 
 def build_listening(level, problems):
@@ -117,7 +142,7 @@ def build_cloze(level, pinyin_of, problems):
                 before, answer, after = m.groups()
                 full = before + answer + after
                 pinyin, used = py(full, names)
-                ans_py = pinyin_of.get(answer) or sentence_pinyin(answer, [n for n in used if n in answer])
+                ans_py = pinyin_of.get(answer) or sentence_pinyin(answer, [n for n in used if n in answer]).lower()
                 items.append({'before': before, 'answer': answer, 'after': after, 'pinyin': pinyin, 'answerPinyin': ans_py, 'vi': vi})
                 hard = above_level(full, hsk, level, names)
                 if hard:

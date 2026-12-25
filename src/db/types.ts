@@ -253,6 +253,13 @@ export interface SpeakLine {
   vi: string
 }
 
+/** How to use one word in a sentence (loaded from public/data, not stored). */
+export interface WordPattern {
+  pattern: string
+  note: string
+  example: SpeakLine
+}
+
 /** Topic lesson: conversations, words and grammar (loaded from public/data, not stored). */
 export interface SpeakLesson {
   id: string

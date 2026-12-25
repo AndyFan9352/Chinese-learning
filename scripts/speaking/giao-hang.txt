@@ -1,0 +1,48 @@
+@ giao-hang | 网购和快递 | Mua hàng online và giao hàng
+
+= Nhận hàng | 阿明=Minh | 快递员=Người giao hàng
+快递员: 您好，您有一个快递，在家吗？ = Chào anh, anh có một bưu kiện, anh có nhà không?
+阿明: 我现在不在家，下午可以送吗？ = Giờ tôi không ở nhà, chiều giao được không?
+快递员: 下午我不在这边。放在门口行吗？ = Chiều tôi không ở khu này. Để ở cửa được không?
+阿明: 放门口不太安全。 = Để ở cửa không an toàn lắm.
+快递员: 那我放在楼下的快递柜里吧。 = Vậy tôi để trong tủ nhận hàng dưới lầu nhé.
+阿明: 好的，怎么取呢？ = Được, lấy ra thế nào?
+快递员: 我把取件码发到您手机上。 = Tôi gửi mã lấy hàng vào điện thoại của anh.
+阿明: 明白了，辛苦您了！ = Tôi hiểu rồi, anh vất vả quá!
+
+= Hỏi người bán | 阿明=Minh | 客服=Chăm sóc khách hàng
+阿明: 你好，我买的鞋还没到。 = Chào bạn, đôi giày tôi mua vẫn chưa đến.
+客服: 您好，请告诉我您的订单号。 = Chào anh, cho em xin mã đơn hàng ạ.
+阿明: 四七二九。已经等了一个星期了。 = 4729. Đợi một tuần rồi.
+客服: 我查一下。您的鞋昨天已经发货了。 = Để em kiểm tra. Giày của anh hôm qua đã gửi đi rồi ạ.
+阿明: 什么时候能到？ = Khi nào thì đến?
+客服: 如果没问题，后天就能到。 = Nếu không có vấn đề gì thì ngày kia đến ạ.
+阿明: 好吧，那我再等两天。 = Thôi được, vậy tôi đợi thêm hai ngày.
+
+= Trả hàng | 阿明=Minh | 客服=Chăm sóc khách hàng
+阿明: 鞋收到了，可是太小了，穿不上。 = Nhận được giày rồi, nhưng nhỏ quá, không đi vừa.
+客服: 您想换大一号的还是退货？ = Anh muốn đổi to hơn một cỡ hay trả hàng ạ?
+阿明: 换大一号的。运费谁付？ = Đổi to hơn một cỡ. Ai trả phí vận chuyển?
+客服: 运费我们付，您不用担心。 = Phí vận chuyển bên em trả, anh không cần lo ạ.
+阿明: 那我怎么把鞋寄回去？ = Vậy tôi gửi trả giày thế nào?
+客服: 明天会有快递员去您家取。 = Ngày mai sẽ có người đến nhà anh lấy.
+阿明: 太方便了，谢谢！ = Tiện quá, cảm ơn!
+
+* 快递 | chuyển phát, bưu kiện | 我去楼下拿快递。 = Tôi xuống lầu lấy bưu kiện.
+* 网上 | trên mạng | 我常常在网上买东西。 = Tôi thường mua đồ trên mạng.
+* 门口 | cửa ra vào | 请放在门口。 = Hãy để ở cửa.
+* 收到 | nhận được | 我收到你的礼物了。 = Mình nhận được quà của bạn rồi.
+* 订单 | đơn hàng | 我想看一下我的订单。 = Tôi muốn xem đơn hàng của mình.
+* 发货 | gửi hàng | 你们什么时候发货？ = Khi nào các bạn gửi hàng?
+* 寄 | gửi (bưu điện) | 我要寄一个包裹。 = Tôi muốn gửi một bưu kiện.
+* 取 | lấy, nhận | 我明天去取。 = Ngày mai tôi đi lấy.
+* 退货 | trả hàng | 这个可以退货吗？ = Cái này trả lại được không?
+* 运费 | phí vận chuyển | 运费是多少？ = Phí vận chuyển bao nhiêu?
+* 地址 | địa chỉ | 请写一下你的地址。 = Bạn viết địa chỉ giúp nhé.
+
++ 把 + vật + động từ + 到 + nơi | đưa, gửi vật đến đâu | Dùng 把 khi nói vật được chuyển đến nơi khác.
+- 我把鞋放到柜子里了。 = Tôi để giày vào tủ rồi.
+- 请把东西送到我家。 = Hãy giao đồ đến nhà tôi.
++ Động từ + 上 / 不上 | (mặc) vừa / không vừa | 穿不上 là quá nhỏ, không mặc hoặc đi vào được.
+- 这条裤子我穿不上。 = Cái quần này tôi mặc không vừa.
+- 外面冷，穿上大衣吧。 = Ngoài trời lạnh, mặc áo khoác vào đi.

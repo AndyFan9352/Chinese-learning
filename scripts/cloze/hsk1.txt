@@ -223,3 +223,113 @@
 我[是]越南人。 = Tôi là người Việt Nam.
 我[有]一个妹妹。 = Tôi có một em gái.
 我们[去]看电影吧。 = Chúng ta đi xem phim nhé.
+
+@ c1-11 | 在学校 | Ở trường học
+我们学校有很多[学生]。 = Trường chúng tôi có rất nhiều học sinh.
+请打开[书]，看第十页。 = Hãy mở sách ra, xem trang mười.
+今天的[课文]很长。 = Bài khóa hôm nay rất dài.
+这个汉字怎么[写]？ = Chữ Hán này viết thế nào?
+老师[教]我们唱中文歌。 = Cô giáo dạy chúng tôi hát bài tiếng Trung.
+你[听]，老师在叫你。 = Bạn nghe kìa, thầy giáo đang gọi bạn.
+下午我们有汉语[考试]。 = Buổi chiều chúng tôi có bài thi tiếng Hán.
+请[回答]我的问题。 = Hãy trả lời câu hỏi của tôi.
+我在[图书馆]看书。 = Tôi đọc sách ở thư viện.
+同学们都在[教学楼]里上课。 = Các bạn học sinh đều đang học trong tòa nhà giảng dạy.
+他学习很[认真]。 = Bạn ấy học rất nghiêm túc.
+我们中午十二点[下课]。 = Mười hai giờ trưa chúng tôi tan học.
+他生病了，今天[请假]。 = Bạn ấy bị ốm, hôm nay xin nghỉ.
+这个[字]我不认识。 = Chữ này tôi không biết.
+我弟弟是[小学生]。 = Em trai tôi là học sinh tiểu học.
+七月和八月学校[放假]。 = Tháng bảy và tháng tám trường nghỉ.
+你[明白]老师说的话吗？ = Bạn có hiểu lời thầy giáo nói không?
+我想上[大学]。 = Tôi muốn học đại học.
+请大家[跟]我读。 = Mời mọi người đọc theo tôi.
+我[忘]了带本子。 = Tôi quên mang vở rồi.
+
+@ c1-12 | 买东西 | Mua đồ
+这个多少[钱]？ = Cái này bao nhiêu tiền?
+我去[商店]买牛奶。 = Tôi đi cửa hàng mua sữa.
+这件衣服太[贵]了。 = Cái áo này đắt quá.
+你要买[几]个包子？ = Bạn muốn mua mấy cái bánh bao?
+苹果五[块]钱一斤。 = Táo năm tệ một cân.
+我想买一[些]水果。 = Tôi muốn mua một ít hoa quả.
+请[给]我两个面包。 = Cho tôi hai cái bánh mì.
+我的钱包里[没有]钱了。 = Trong ví của tôi hết tiền rồi.
+这个杯子真[好看]。 = Cái cốc này đẹp thật.
+还要[别的]吗？ = Còn cần thứ khác không?
+我可以用[手机]给钱吗？ = Tôi trả tiền bằng điện thoại được không?
+这本书二十块，那本三十块，[一共]五十块。 = Quyển này hai mươi tệ, quyển kia ba mươi tệ, tổng cộng năm mươi tệ.
+妈妈[买]了很多菜。 = Mẹ mua rất nhiều rau.
+这个[包]是谁的？ = Cái túi này là của ai?
+我想[看看]那个手机。 = Tôi muốn xem thử cái điện thoại kia.
+今天商场里[人]很多。 = Hôm nay trong trung tâm thương mại rất đông người.
+这件衣服有[小]的吗？ = Cái áo này có cỡ nhỏ không?
+你喜欢[哪]个杯子？ = Bạn thích cái cốc nào?
+我[要]一杯茶，谢谢。 = Tôi muốn một cốc trà, cảm ơn.
+我没有[零]钱。 = Tôi không có tiền lẻ.
+
+@ c1-13 | 出门和坐车 | Ra ngoài và đi xe
+我每天[坐]公共汽车上班。 = Ngày nào tôi cũng đi xe buýt đi làm.
+[火车]几点到？ = Tàu hỏa mấy giờ đến?
+爸爸会[开车]。 = Bố biết lái xe.
+我们[打车]去机场吧。 = Chúng ta bắt taxi ra sân bay đi.
+你的[车票]在哪儿？ = Vé xe của bạn ở đâu?
+请问，[车站]在哪儿？ = Xin hỏi, bến xe ở đâu?
+他坐[飞机]去北京。 = Anh ấy đi Bắc Kinh bằng máy bay.
+[路上]车很多，请慢点儿开。 = Trên đường nhiều xe, làm ơn lái chậm chút.
+学校很近，我[走路]去。 = Trường rất gần, tôi đi bộ đến.
+请在[前边]停车。 = Làm ơn dừng xe ở phía trước.
+到了，我们[下车]吧。 = Đến rồi, chúng ta xuống xe thôi.
+商店在车站的[左边]。 = Cửa hàng ở bên trái bến xe.
+医院在路的[右边]。 = Bệnh viện ở bên phải đường.
+从我家[到]学校要二十分钟。 = Từ nhà tôi đến trường mất hai mươi phút.
+你[怎么]去学校？ = Bạn đến trường bằng cách nào?
+我晚上九点才[回家]。 = Chín giờ tối tôi mới về nhà.
+他不在家，他[出去]了。 = Anh ấy không ở nhà, anh ấy ra ngoài rồi.
+坐了八个小时的车，我很[累]。 = Ngồi xe tám tiếng, tôi rất mệt.
+我想去[外国]学习。 = Tôi muốn ra nước ngoài học.
+北京[离]天津不远。 = Bắc Kinh cách Thiên Tân không xa.
+
+@ c1-14 | 想、要、会、能、可以 | Động từ năng nguyện
+我[会]说一点儿汉语。 = Tôi biết nói một chút tiếng Hán.
+你[想]喝什么？ = Bạn muốn uống gì?
+这里不[可以]打电话。 = Ở đây không được gọi điện thoại.
+我病了，今天不[能]去上课。 = Tôi bị ốm, hôm nay không thể đi học.
+天冷了，你[要]多穿衣服。 = Trời lạnh rồi, bạn phải mặc nhiều áo vào.
+弟弟三岁，还不[会]写字。 = Em trai ba tuổi, còn chưa biết viết chữ.
+老师，我[可以]进来吗？ = Thưa thầy, em có thể vào không ạ?
+你看，下午[会]下雨。 = Bạn xem, buổi chiều sẽ mưa.
+我不[想]吃饭，我不饿。 = Tôi không muốn ăn cơm, tôi không đói.
+你[能]帮我找一下手机吗？ = Bạn có thể tìm điện thoại giúp mình không?
+我很[喜欢]听中国歌。 = Tôi rất thích nghe nhạc Trung Quốc.
+我[觉得]汉字很好看。 = Tôi thấy chữ Hán rất đẹp.
+你[知道]他住在哪儿吗？ = Bạn có biết anh ấy sống ở đâu không?
+别[忘记]给妈妈打电话。 = Đừng quên gọi điện cho mẹ.
+你还[记得]我的名字吗？ = Bạn còn nhớ tên mình không?
+他在[准备]明天的考试。 = Anh ấy đang chuẩn bị cho bài thi ngày mai.
+我[认识]那个医生。 = Tôi quen bác sĩ kia.
+请[等]我五分钟。 = Xin đợi tôi năm phút.
+[请]你再说一次。 = Mời bạn nói lại một lần nữa.
+有事可以[问]我。 = Có việc gì cứ hỏi tôi.
+
+@ c1-15 | 了、着、过、在、吧 | Trợ từ và phó từ nhỏ
+我昨天买[了]一本书。 = Hôm qua tôi đã mua một quyển sách.
+妈妈[正在]做饭，你等一下。 = Mẹ đang nấu cơm, bạn đợi một chút.
+我们一起去[吧]！ = Chúng mình cùng đi nhé!
+你去[过]北京吗？ = Bạn đã từng đến Bắc Kinh chưa?
+门开[着]，请进。 = Cửa đang mở, mời vào.
+我很好，你[呢]？ = Mình khỏe, còn bạn?
+你是中国人[吗]？ = Bạn là người Trung Quốc phải không?
+这是妈妈[的]手机。 = Đây là điện thoại của mẹ.
+今天[太]热了！ = Hôm nay nóng quá!
+他喜欢喝茶，我[也]喜欢喝茶。 = Anh ấy thích uống trà, tôi cũng thích uống trà.
+我们[都]是学生。 = Chúng tôi đều là học sinh.
+他[不]是老师，是医生。 = Anh ấy không phải giáo viên, là bác sĩ.
+昨天我[没]去学校。 = Hôm qua tôi không đến trường.
+我的朋友汉语[很]好。 = Bạn tôi giỏi tiếng Hán lắm.
+明天[再]来吧，今天太晚了。 = Ngày mai lại đến nhé, hôm nay muộn quá rồi.
+我[还]没吃饭呢。 = Tôi vẫn chưa ăn cơm.
+你喝茶[还是]喝水？ = Bạn uống trà hay uống nước?
+爸爸[和]妈妈都在家。 = Bố và mẹ đều ở nhà.
+你[别]说话，孩子在睡觉。 = Bạn đừng nói chuyện, em bé đang ngủ.
+我[先]吃饭，再看电视。 = Tôi ăn cơm trước rồi mới xem tivi.

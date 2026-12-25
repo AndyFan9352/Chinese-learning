@@ -18,10 +18,10 @@ beforeEach(async () => {
 })
 
 describe('built-in lessons', () => {
-  it('has 15 listening and 10 fill-in lessons per level', () => {
+  it('has 25 listening and 15 fill-in lessons per level', () => {
     for (const hsk of [1, 2]) {
-      expect(listening.filter((d) => d.hsk === hsk)).toHaveLength(15)
-      expect(cloze.filter((d) => d.hsk === hsk)).toHaveLength(10)
+      expect(listening.filter((d) => d.hsk === hsk)).toHaveLength(25)
+      expect(cloze.filter((d) => d.hsk === hsk)).toHaveLength(15)
       for (const d of cloze.filter((x) => x.hsk === hsk)) expect(d.items).toHaveLength(20)
     }
     for (const d of listening) {

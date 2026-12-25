@@ -5,6 +5,7 @@ import { SavedToggle } from '../components/BookmarkButton'
 import ExampleList from '../components/ExampleList'
 import ExerciseView from '../components/ExerciseView'
 import MemoryBadge from '../components/MemoryBadge'
+import { BackButton } from '../components/PageStack'
 import { db } from '../db/db'
 import { addToStudy } from '../db/review'
 import { setSuspended } from '../db/edit'
@@ -70,7 +71,7 @@ export default function GrammarDetail() {
     <>
       <div className="pb-3 pt-4">
         <div className="flex items-center justify-between">
-          <Link to="/grammar" className="text-sm text-red-600 dark:text-red-400">‹ Ngữ pháp</Link>
+          <BackButton fallback="/grammar" />
           <span className="flex items-center gap-2">
             <SavedToggle type="grammar" itemId={g.id} />
             <Link to={`/grammar/${g.id}/edit`} className="btn-soft px-4 py-2 text-sm">✎ Sửa</Link>

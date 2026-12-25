@@ -1,0 +1,47 @@
+@ cat-toc | 理发 | Cắt tóc
+
+= Ở tiệm cắt tóc | 阿南=Nam | 理发师=Thợ cắt tóc
+理发师: 你好，想剪头发吗？ = Chào bạn, bạn muốn cắt tóc à?
+阿南: 对，剪短一点儿。 = Vâng, cắt ngắn đi một chút.
+理发师: 要剪多短？ = Cắt ngắn chừng nào?
+阿南: 两边短一点儿，上面别剪太多。 = Hai bên ngắn một chút, phía trên đừng cắt nhiều quá.
+理发师: 好的，先洗头吧，这边请。 = Được, gội đầu trước nhé, mời đi lối này.
+阿南: 水有点儿烫。 = Nước hơi nóng.
+理发师: 对不起，现在怎么样？ = Xin lỗi, giờ thế nào?
+阿南: 现在正好。 = Giờ vừa rồi.
+
+= Xem kiểu tóc | 小月=Nguyệt | 理发师=Thợ cắt tóc
+小月: 我想换个发型，您觉得什么样的适合我？ = Tôi muốn đổi kiểu tóc, anh thấy kiểu nào hợp với tôi?
+理发师: 你的脸比较小，短发会很好看。 = Mặt bạn khá nhỏ, tóc ngắn sẽ rất đẹp.
+小月: 我怕剪短了会后悔。 = Tôi sợ cắt ngắn rồi sẽ hối hận.
+理发师: 那先剪到这儿，不喜欢可以再剪。 = Vậy cắt đến đây trước, không thích thì cắt thêm.
+小月: 好。染头发要多长时间？ = Được. Nhuộm tóc mất bao lâu?
+理发师: 大概两个小时。你想染什么颜色？ = Khoảng hai tiếng. Bạn muốn nhuộm màu gì?
+小月: 棕色的，不要太亮。 = Màu nâu, đừng sáng quá.
+
+= Khen tóc mới | 小月=Nguyệt | 小雪=Tuyết
+小雪: 小月，你剪头发了？真好看！ = Nguyệt, bạn cắt tóc à? Đẹp quá!
+小月: 真的吗？我还不太习惯呢。 = Thật không? Mình vẫn chưa quen lắm.
+小雪: 真的，你看起来更年轻了。 = Thật mà, trông bạn trẻ hơn đấy.
+小月: 谢谢！就在学校对面的那家店剪的。 = Cảm ơn! Mình cắt ở tiệm đối diện trường đấy.
+小雪: 贵不贵？我也想去。 = Có đắt không? Mình cũng muốn đi.
+小月: 不贵，学生还可以打折。 = Không đắt, học sinh còn được giảm giá.
+小雪: 太好了，周末你陪我去吧！ = Tuyệt quá, cuối tuần bạn đi cùng mình nhé!
+
+* 头发 | tóc | 她的头发很长。 = Tóc cô ấy rất dài.
+* 剪 | cắt | 我想剪头发。 = Tôi muốn cắt tóc.
+* 短 | ngắn | 请剪短一点儿。 = Cắt ngắn đi một chút.
+* 长 | dài | 头发太长了。 = Tóc dài quá rồi.
+* 洗头 | gội đầu | 先洗头，再剪。 = Gội đầu trước rồi cắt.
+* 理发 | cắt tóc | 他一个月理发一次。 = Anh ấy một tháng cắt tóc một lần.
+* 发型 | kiểu tóc | 我喜欢这个发型。 = Tôi thích kiểu tóc này.
+* 染 | nhuộm | 妈妈想染头发。 = Mẹ muốn nhuộm tóc.
+* 适合 | hợp với | 这个颜色很适合你。 = Màu này rất hợp với bạn.
+* 年轻 | trẻ | 你看起来很年轻。 = Trông bạn rất trẻ.
+
++ Động từ + tính từ + 一点儿 | làm cho … hơn một chút | Tính từ sau động từ chỉ kết quả mong muốn.
+- 剪短一点儿。 = Cắt ngắn đi một chút.
+- 请说慢一点儿。 = Xin nói chậm một chút.
++ 适合 + người | hợp với ai | 适合 là động từ, đứng trực tiếp trước người.
+- 短发很适合你。 = Tóc ngắn rất hợp với bạn.
+- 这件衣服不适合我。 = Cái áo này không hợp với tôi.

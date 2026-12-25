@@ -1,0 +1,45 @@
+@ goi-dien | 打电话 | Gọi điện thoại
+
+= Tìm người qua điện thoại | 阿兰=Lan | 同事=Đồng nghiệp
+阿兰: 喂，您好！请问陈静在吗？ = A lô, chào chị! Cho hỏi Trần Tĩnh có đó không ạ?
+同事: 她不在，出去开会了。您是哪位？ = Cô ấy không có ở đây, đi họp rồi. Ai đấy ạ?
+阿兰: 我是她的朋友阿兰。她什么时候回来？ = Em là Lan, bạn của chị ấy. Khi nào chị ấy về ạ?
+同事: 大概三点左右。要不要留个话？ = Khoảng ba giờ. Em có muốn nhắn lại gì không?
+阿兰: 麻烦您让她给我回个电话。 = Phiền chị bảo chị ấy gọi lại cho em.
+同事: 好，她有你的号码吗？ = Được, cô ấy có số của em không?
+阿兰: 有。谢谢您，再见！ = Có ạ. Cảm ơn chị, tạm biệt chị!
+
+= Tín hiệu kém | 阿兰=Lan | 陈静=Trần Tĩnh
+陈静: 喂，阿兰，你找我吗？ = A lô, Lan à, bạn tìm mình à?
+阿兰: 对，你说什么？我听不清楚。 = Ừ, bạn nói gì cơ? Mình nghe không rõ.
+陈静: 我这儿信号不好，你等一下。 = Chỗ mình sóng yếu, bạn đợi chút.
+阿兰: 好，我不挂。 = Được, mình không cúp máy đâu.
+陈静: 现在呢？听得见吗？ = Giờ thì sao? Nghe được chưa?
+阿兰: 听见了！我想问你周末有没有空。 = Nghe được rồi! Mình muốn hỏi cuối tuần bạn có rảnh không.
+陈静: 星期六有空，我们见面再说吧！ = Thứ bảy mình rảnh, gặp nhau rồi nói nhé!
+
+= Gọi nhầm số | 阿兰=Lan | 先生=Người đàn ông
+先生: 喂，是王医生吗？ = A lô, có phải bác sĩ Vương không?
+阿兰: 不是，您打错了。 = Không phải ạ, bác gọi nhầm rồi.
+先生: 这不是五八二六零三吗？ = Đây không phải số 582603 à?
+阿兰: 不是，最后一个数字是九。 = Không ạ, số cuối là số chín.
+先生: 哎呀，真不好意思，打扰你了！ = Ôi, ngại quá, làm phiền cháu rồi!
+阿兰: 没事儿，再见。 = Không sao ạ, chào bác.
+
+* 喂 | a lô | 喂，你好！ = A lô, chào bạn!
+* 号码 | số (điện thoại) | 你的手机号码是多少？ = Số điện thoại của bạn là bao nhiêu?
+* 留话 | để lại lời nhắn | 他不在，你要留话吗？ = Anh ấy không có ở đây, bạn muốn nhắn lại không?
+* 回电话 | gọi lại | 我晚上给你回电话。 = Tối mình gọi lại cho bạn.
+* 信号 | tín hiệu, sóng | 电梯里没有信号。 = Trong thang máy không có sóng.
+* 挂 | cúp (máy) | 先别挂电话。 = Khoan hãy cúp máy.
+* 听见 | nghe thấy | 你听见了吗？ = Bạn nghe thấy không?
+* 打错 | gọi nhầm | 对不起，我打错了。 = Xin lỗi, tôi gọi nhầm.
+* 打扰 | làm phiền | 对不起，打扰一下。 = Xin lỗi, làm phiền một chút.
+* 短信 | tin nhắn | 我给你发短信。 = Mình nhắn tin cho bạn.
+
++ 听 + 得 / 不 + kết quả | nghe được / không nghe được | 得 đặt giữa động từ và kết quả là làm được, 不 là không làm được.
+- 你听得见吗？ = Bạn nghe được không?
+- 我看不清楚。 = Tôi nhìn không rõ.
++ 麻烦 + người + động từ | phiền ai làm gì | Cách nhờ vả lịch sự.
+- 麻烦您等一下。 = Phiền anh đợi một chút.
+- 麻烦你告诉她。 = Phiền bạn nói với cô ấy.

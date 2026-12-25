@@ -41,7 +41,7 @@ export default function Settings() {
         <Credits />
       </div>
       <p className="mt-6 text-center text-xs text-stone-400">
-        Học tiếng Trung · phiên bản 6.0 · miễn phí, dữ liệu nằm trên máy bạn
+        Học tiếng Trung · phiên bản 7.0 · miễn phí, dữ liệu nằm trên máy bạn
       </p>
     </>
   )

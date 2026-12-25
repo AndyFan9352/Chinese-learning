@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import { DRILL_NAME, DRILL_PATH } from '../db/drills'
+import { DRILL_PATH } from '../db/drills'
 import type { ClozeItem, Drill, ListenItem } from '../db/types'
 import type { Mark } from '../lib/dictation'
 import { READING_POINTS } from '../lib/stats'
@@ -8,6 +8,8 @@ import { speak, speakAll } from '../lib/tts'
 import type { DrillDoneState, DrillRun } from '../pages/useDrill'
 import { SavedToggle } from './BookmarkButton'
 import Button from './Button'
+import LessonGrammar, { GrammarSummary } from './LessonGrammar'
+import { BackButton } from './PageStack'
 import { NoVoiceNote } from './SpeakButton'
 
 export const clozeText = (it: ClozeItem) => it.before + it.answer + it.after
@@ -15,14 +17,14 @@ const itemText = (it: ListenItem | ClozeItem) => ('zh' in it ? it.zh : clozeText
 
 /** Title, "do the exercise / whole text" tabs, progress, and the start and end screens. */
 export function DrillShell({ d, next, run, children }: { d: Drill; next?: Drill; run: DrillRun; children: ReactNode }) {
-  const [tab, setTab] = useState<'run' | 'full'>('run')
+  const [tab, setTab] = useState<'run' | 'full' | 'grammar'>('run')
   const n = run.queue.length
   const at = run.stage === 'done' ? n : run.pos
   const tabCls = (on: boolean) => `flex-1 rounded-full py-2.5 text-sm ${on ? 'bg-stone-900 font-medium text-white dark:bg-slate-100 dark:text-slate-900' : 'text-stone-600 dark:text-slate-300'}`
   return (
     <>
       <div className="flex items-center justify-between pt-4">
-        <Link to={DRILL_PATH[d.kind]} className="text-sm text-stone-500 dark:text-slate-400">‹ {DRILL_NAME[d.kind]}</Link>
+        <BackButton fallback={DRILL_PATH[d.kind]} />
         <SavedToggle type={d.kind} itemId={d.id} />
       </div>
       <header className="pb-4 pt-3">
@@ -33,8 +35,9 @@ export function DrillShell({ d, next, run, children }: { d: Drill; next?: Drill;
       <div role="tablist" className="mb-3 flex rounded-full bg-white/50 p-1 ring-1 ring-white/80 dark:bg-white/5 dark:ring-white/10">
         <button role="tab" aria-selected={tab === 'run'} className={tabCls(tab === 'run')} onClick={() => setTab('run')}>Làm bài</button>
         <button role="tab" aria-selected={tab === 'full'} className={tabCls(tab === 'full')} onClick={() => setTab('full')}>Toàn bài</button>
+        <button role="tab" aria-selected={tab === 'grammar'} className={tabCls(tab === 'grammar')} onClick={() => setTab('grammar')}>Ngữ pháp</button>
       </div>
-      {tab === 'full' ? <FullText d={d} run={run} /> : run.stage === 'choose' ? <DrillChoose d={d} run={run} /> : (
+      {tab === 'grammar' ? <LessonGrammar d={d} /> : tab === 'full' ? <FullText d={d} run={run} /> : run.stage === 'choose' ? <DrillChoose d={d} run={run} /> : (
         <>
           <div className="mb-3 flex items-center gap-3">
             <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-white/60 dark:bg-white/10">
@@ -43,6 +46,7 @@ export function DrillShell({ d, next, run, children }: { d: Drill; next?: Drill;
             <span className="shrink-0 text-xs text-stone-500 dark:text-slate-400">{run.retry ? 'Câu sai' : 'Câu'} {Math.min(at + 1, n)}/{n} · đúng {run.correct}</span>
           </div>
           {run.done ? <DrillDone d={d} done={run.done} next={next} onStart={run.start} /> : children}
+          <GrammarSummary d={d} onOpen={() => setTab('grammar')} />
         </>
       )}
     </>

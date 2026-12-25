@@ -8,8 +8,8 @@ const count = (s: string, re: RegExp) => (s.match(re) ?? []).length
 
 describe('speaking lessons', () => {
   it('has every part filled in for each topic', () => {
-    expect(lessons).toHaveLength(14)
-    expect(new Set(lessons.map((l) => l.id)).size).toBe(14)
+    expect(lessons).toHaveLength(22)
+    expect(new Set(lessons.map((l) => l.id)).size).toBe(22)
     for (const l of lessons) {
       expect(l.conversations.length).toBeGreaterThanOrEqual(3)
       for (const c of l.conversations) {

@@ -1,0 +1,47 @@
+@ san-bay | 在机场 | Ở sân bay
+
+= Làm thủ tục | 阿兰=Lan | 工作人员=Nhân viên
+工作人员: 您好，请给我您的护照和机票。 = Chào chị, cho em xin hộ chiếu và vé máy bay.
+阿兰: 给您。我可以要一个靠窗的座位吗？ = Đây ạ. Cho tôi một chỗ cạnh cửa sổ được không?
+工作人员: 可以。您有几件行李要托运？ = Được ạ. Chị có mấy kiện hành lý ký gửi?
+阿兰: 一个箱子，这个包我自己带。 = Một cái vali, túi này tôi tự mang.
+工作人员: 箱子有点儿重，超了两公斤。 = Vali hơi nặng, quá hai cân ạ.
+阿兰: 那我拿几本书出来。 = Vậy tôi lấy mấy quyển sách ra.
+工作人员: 现在可以了。这是您的登机牌，十二号门。 = Giờ được rồi ạ. Đây là thẻ lên máy bay của chị, cửa số 12.
+
+= Chuyến bay bị hoãn | 阿兰=Lan | 先生=Người đàn ông
+阿兰: 请问，去河内的飞机是在这儿等吗？ = Xin hỏi, chuyến bay đi Hà Nội đợi ở đây phải không ạ?
+先生: 对，不过飞机晚点了。 = Đúng rồi, nhưng máy bay bị trễ giờ.
+阿兰: 啊？要晚多久？ = Hả? Trễ bao lâu ạ?
+先生: 广播说因为下大雨，要晚一个小时。 = Loa thông báo nói vì mưa to nên trễ một tiếng.
+阿兰: 那我先去吃点儿东西。 = Vậy tôi đi ăn chút gì đã.
+先生: 别走太远，随时可能登机。 = Đừng đi xa quá, có thể lên máy bay bất cứ lúc nào.
+阿兰: 好的，谢谢您提醒我。 = Vâng, cảm ơn anh đã nhắc tôi.
+
+= Nhập cảnh và lấy hành lý | 阿兰=Lan | 工作人员=Nhân viên
+工作人员: 您来中国做什么？ = Chị đến Trung Quốc làm gì?
+阿兰: 我来旅游，也看看朋友。 = Tôi đến du lịch, cũng thăm bạn bè.
+工作人员: 打算住多久？ = Chị định ở bao lâu?
+阿兰: 十天，这是我的酒店地址。 = Mười ngày, đây là địa chỉ khách sạn của tôi.
+工作人员: 好的，祝您旅途愉快！ = Được rồi, chúc chị chuyến đi vui vẻ!
+阿兰: 谢谢。请问在哪儿取行李？ = Cảm ơn. Xin hỏi lấy hành lý ở đâu ạ?
+工作人员: 往前走，下楼就看见了。 = Đi thẳng, xuống lầu là thấy ạ.
+
+* 机场 | sân bay | 我们几点去机场？ = Mấy giờ chúng ta ra sân bay?
+* 护照 | hộ chiếu | 别忘了带护照。 = Đừng quên mang hộ chiếu.
+* 机票 | vé máy bay | 机票已经买好了。 = Vé máy bay mua xong rồi.
+* 登机牌 | thẻ lên máy bay | 请看一下您的登机牌。 = Mời xem thẻ lên máy bay của quý khách.
+* 座位 | chỗ ngồi | 我的座位在哪儿？ = Chỗ ngồi của tôi ở đâu?
+* 行李 | hành lý | 我的行李还没出来。 = Hành lý của tôi vẫn chưa ra.
+* 箱子 | vali | 这个箱子很重。 = Cái vali này rất nặng.
+* 晚点 | trễ giờ | 火车晚点了。 = Tàu bị trễ giờ.
+* 登机 | lên máy bay | 现在开始登机。 = Bây giờ bắt đầu lên máy bay.
+* 起飞 | cất cánh | 飞机马上起飞。 = Máy bay sắp cất cánh.
+* 地址 | địa chỉ | 这是酒店的地址。 = Đây là địa chỉ khách sạn.
+
++ 因为 …，(所以) … | vì … nên … | 所以 có thể lược bỏ trong khẩu ngữ.
+- 因为下雨，飞机晚点了。 = Vì trời mưa nên máy bay trễ giờ.
+- 因为太累，所以他睡着了。 = Vì quá mệt nên anh ấy ngủ thiếp đi.
++ 往 + hướng + động từ | đi về phía … | Dùng để chỉ đường.
+- 往前走一百米。 = Đi về phía trước một trăm mét.
+- 到了路口往左拐。 = Đến ngã tư thì rẽ trái.

@@ -4,6 +4,7 @@ import { useNavigate, useParams } from 'react-router-dom'
 import Button from '../components/Button'
 import { Errors, ExamplesEditor, Field, FormCard, Input, TagsInput, TextArea, inputCls } from '../components/form'
 import Modal from '../components/Modal'
+import { BackButton, useGoBack } from '../components/PageStack'
 import PageHeader from '../components/PageHeader'
 import { takeSnapshot } from '../db/backup'
 import { db } from '../db/db'
@@ -44,6 +45,7 @@ export default function GrammarForm() {
 
 function Form({ existing }: { existing?: GrammarPoint }) {
   const nav = useNavigate()
+  const { back, backPast } = useGoBack()
   const [title, setTitle] = useState(existing?.title ?? '')
   const [hsk, setHsk] = useState(existing?.hsk ? String(existing.hsk) : '')
   const [pattern, setPattern] = useState(existing?.pattern ?? '')
@@ -70,14 +72,16 @@ function Form({ existing }: { existing?: GrammarPoint }) {
     setBusy(true)
     try {
       const g = await saveGrammar(input, existing)
-      nav(`/grammar/${g.id}`, { replace: true })
+      // An edit returns to the page it was opened from; a new one shows its page.
+      if (existing) back(`/grammar/${g.id}`)
+      else nav(`/grammar/${g.id}`, { replace: true })
     } finally { setBusy(false) }
   }
 
   return (
     <>
       <div className="pt-4">
-        <button onClick={() => nav(-1)} className="text-sm text-stone-500 dark:text-slate-400">‹ Huỷ</button>
+        <BackButton fallback="/grammar" label="Huỷ" />
       </div>
       <PageHeader eyebrow={existing ? 'Sửa ngữ pháp' : 'Ngữ pháp của bạn'} title={existing ? 'Sửa điểm ngữ pháp' : 'Thêm ngữ pháp'} />
       <div className="space-y-3">
@@ -171,10 +175,10 @@ function Form({ existing }: { existing?: GrammarPoint }) {
                 if (confirm === 'delete') {
                   await takeSnapshot('Trước khi xoá ngữ pháp ' + existing.title)
                   await deleteGrammar(existing.id)
-                  nav('/grammar', { replace: true })
+                  backPast(`/grammar/${existing.id}`, '/grammar')
                 } else {
                   await resetToBuiltin('grammar', existing.id)
-                  nav(`/grammar/${existing.id}`, { replace: true })
+                  back(`/grammar/${existing.id}`)
                 }
               }}
             >

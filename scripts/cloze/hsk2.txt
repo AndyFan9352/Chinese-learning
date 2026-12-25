@@ -222,3 +222,113 @@
 他在一家[公司]工作。 = Anh ấy làm việc ở một công ty.
 我的[同事]都很好。 = Đồng nghiệp của tôi đều rất tốt.
 这个月我的[收入]不太多。 = Tháng này thu nhập của tôi không nhiều lắm.
+
+@ c2-11 | 从、离、给、对、往 | Giới từ
+我家[离]地铁站很近。 = Nhà tôi cách ga tàu điện ngầm rất gần.
+请[往]前走，然后右转。 = Hãy đi về phía trước, sau đó rẽ phải.
+他[对]每个人都很友好。 = Anh ấy thân thiện với mọi người.
+我晚上[给]你发短信。 = Tối mình nhắn tin cho bạn.
+[从]星期一到星期五我都上课。 = Từ thứ hai đến thứ sáu tôi đều đi học.
+我想[跟]你一起去旅行。 = Mình muốn đi du lịch cùng bạn.
+我们应该[向]他学习。 = Chúng ta nên học tập anh ấy.
+大家都[为]你高兴。 = Mọi người đều vui cho bạn.
+我[在]一家电脑公司工作。 = Tôi làm việc ở một công ty máy tính.
+今天[比]昨天暖和一点儿。 = Hôm nay ấm hơn hôm qua một chút.
+他[通过]了昨天的考试。 = Anh ấy đã vượt qua kỳ thi hôm qua.
+[因为]堵车，他来晚了。 = Vì tắc đường nên anh ấy đến muộn.
+我跟图书馆[借]了三本书。 = Tôi mượn thư viện ba quyển sách.
+他[当]了二十年老师。 = Ông ấy làm giáo viên hai mươi năm.
+我每天都要[经过]这家书店。 = Ngày nào tôi cũng đi ngang hiệu sách này.
+他坐在窗边，头[靠]着墙。 = Anh ấy ngồi bên cửa sổ, đầu tựa vào tường.
+银行就在超市[对面]。 = Ngân hàng ở ngay đối diện siêu thị.
+下课[以后]我去打工。 = Tan học xong tôi đi làm thêm.
+睡觉[以前]要刷牙。 = Trước khi đi ngủ phải đánh răng.
+除了他[以外]，大家都到了。 = Ngoài anh ấy ra, mọi người đều đến rồi.
+
+@ c2-12 | 比一比 | So sánh
+哥哥比我高，爸爸比哥哥[更]高。 = Anh trai cao hơn tôi, bố còn cao hơn anh.
+这是我看过的[最]好的电影。 = Đây là bộ phim hay nhất tôi từng xem.
+我的手机跟你的[一样]。 = Điện thoại của tôi giống của bạn.
+坐公交车[不如]骑自行车快。 = Đi xe buýt không nhanh bằng đi xe đạp.
+弟弟[没有]我高。 = Em trai không cao bằng tôi.
+这两个词的意思[相同]。 = Ý nghĩa của hai từ này giống nhau.
+她长得[像]妈妈。 = Cô ấy trông giống mẹ.
+天气[越来越]冷了。 = Thời tiết ngày càng lạnh.
+这个房间比那个大[一点儿]。 = Phòng này to hơn phòng kia một chút.
+他跑步跑[得]比我快。 = Anh ấy chạy nhanh hơn tôi.
+我[特别]喜欢吃鱼。 = Tôi đặc biệt thích ăn cá.
+今天的作业[有点儿]多。 = Bài tập hôm nay hơi nhiều.
+这双鞋又[便宜]又好看。 = Đôi giày này vừa rẻ vừa đẹp.
+北方的冬天比南方[冷]多了。 = Mùa đông miền Bắc lạnh hơn miền Nam nhiều.
+这个箱子很[轻]，我自己能拿。 = Cái vali này rất nhẹ, tôi tự xách được.
+这条路比那条路[近]。 = Con đường này gần hơn con đường kia.
+我比妹妹[大]两岁。 = Tôi lớn hơn em gái hai tuổi.
+他的汉语水平[提高]得很快。 = Trình độ tiếng Hán của anh ấy nâng cao rất nhanh.
+你怎么来得[这么]早？ = Sao bạn đến sớm thế?
+他的房间不大，[但是]很干净。 = Phòng của anh ấy không to nhưng rất sạch.
+
+@ c2-13 | 去旅行 | Đi du lịch
+我打算明年去中国[旅行]。 = Tôi định sang năm đi du lịch Trung Quốc.
+我们住的[酒店]在海边。 = Khách sạn chúng tôi ở nằm bên bờ biển.
+出国要带[护照]。 = Ra nước ngoài phải mang hộ chiếu.
+飞机还有半个小时就[起飞]了。 = Nửa tiếng nữa là máy bay cất cánh.
+这个城市的[交通]很方便。 = Giao thông của thành phố này rất thuận tiện.
+我们在山上照了很多[照片]。 = Chúng tôi chụp rất nhiều ảnh trên núi.
+我想去[海边]看日出。 = Tôi muốn ra bờ biển ngắm mặt trời mọc.
+周末我们去[爬山]吧。 = Cuối tuần chúng mình đi leo núi nhé.
+机场的[出口]在哪儿？ = Lối ra của sân bay ở đâu?
+坐[地铁]去比打车快。 = Đi tàu điện ngầm nhanh hơn đi taxi.
+我们早上七点从家[出发]。 = Bảy giờ sáng chúng tôi xuất phát từ nhà.
+我给朋友们买了一些[礼物]。 = Tôi mua một ít quà cho bạn bè.
+很多[游客]来这里看雪。 = Rất nhiều du khách đến đây ngắm tuyết.
+[导游]带我们参观了这个地方。 = Hướng dẫn viên dẫn chúng tôi tham quan nơi này.
+北京的秋天是[旅游]的好时候。 = Mùa thu Bắc Kinh là thời điểm tốt để du lịch.
+这里的[风景]真漂亮！ = Phong cảnh ở đây đẹp thật!
+别[担心]，我们有地图。 = Đừng lo, chúng ta có bản đồ.
+坐船过[河]只要十分钟。 = Đi thuyền qua sông chỉ mất mười phút.
+昨天我们[参观]了一所大学。 = Hôm qua chúng tôi tham quan một trường đại học.
+我[希望]以后能再来这里。 = Tôi hy vọng sau này lại có thể đến đây.
+
+@ c2-14 | 工作 | Công việc
+他在一家大[公司]上班。 = Anh ấy làm ở một công ty lớn.
+我们[经理]今天不在。 = Quản lý của chúng tôi hôm nay không có ở đây.
+我跟[同事]们一起吃午饭。 = Tôi ăn trưa cùng các đồng nghiệp.
+请把[名单]给我看看。 = Đưa danh sách cho tôi xem.
+他的[办公室]在三楼。 = Văn phòng của anh ấy ở tầng ba.
+我每天[工作]八个小时。 = Mỗi ngày tôi làm việc tám tiếng.
+我想[换]一个工作。 = Tôi muốn đổi công việc.
+这个[计划]很好，我们就这样做吧。 = Kế hoạch này rất tốt, chúng ta cứ làm thế đi.
+大家对这件事有什么[意见]？ = Mọi người có ý kiến gì về việc này?
+这个问题我们要再[讨论]一下。 = Vấn đề này chúng ta phải thảo luận thêm.
+请[通知]大家明天开会。 = Hãy thông báo cho mọi người ngày mai họp.
+我[已经]给顾客打过电话了。 = Tôi đã gọi điện cho khách hàng rồi.
+他工作很[努力]。 = Anh ấy làm việc rất chăm chỉ.
+这是一个很好的[机会]。 = Đây là một cơ hội rất tốt.
+明天休息，不用[上班]。 = Ngày mai nghỉ, không phải đi làm.
+她的[收入]比以前高了。 = Thu nhập của cô ấy cao hơn trước.
+我用电脑[打印]了两份。 = Tôi dùng máy tính in hai bản.
+你能帮我[检查]一下吗？ = Bạn kiểm tra giúp tôi một chút được không?
+你[应该]早点儿告诉我。 = Bạn nên nói cho tôi biết sớm hơn.
+工作的时候要[小心]。 = Lúc làm việc phải cẩn thận.
+
+@ c2-15 | 做完、听懂、看见 | Bổ ngữ kết quả và xu hướng
+作业我都做[完]了。 = Bài tập tôi làm xong hết rồi.
+老师说得太快，我没听[懂]。 = Thầy nói nhanh quá, tôi nghe không hiểu.
+我找[到]我的护照了。 = Tôi tìm thấy hộ chiếu của mình rồi.
+饭做[好]了，快来吃吧。 = Cơm nấu xong rồi, mau đến ăn đi.
+你[看见]我的眼镜了吗？ = Bạn có thấy kính của tôi không?
+外边冷，我们[进去]吧。 = Bên ngoài lạnh, chúng ta vào trong đi.
+他从楼上走[下]来了。 = Anh ấy từ trên lầu đi xuống rồi.
+请大家站[起来]。 = Mời mọi người đứng dậy.
+你什么时候[回来]？ = Khi nào bạn về?
+这个字你写[错]了。 = Chữ này bạn viết sai rồi.
+这件衣服洗[干净]了。 = Cái áo này giặt sạch rồi.
+我吃[饱]了，不能再吃了。 = Tôi ăn no rồi, không ăn thêm được nữa.
+请你再说一[遍]。 = Xin bạn nói lại một lần nữa.
+我记[住]了他的电话号码。 = Tôi đã nhớ được số điện thoại của anh ấy.
+老师[走]进教室来了。 = Thầy giáo đi vào lớp rồi.
+衣服[挂]在那边。 = Quần áo treo ở đằng kia.
+我在路上[碰见]了一个老同学。 = Trên đường tôi tình cờ gặp một bạn học cũ.
+他[拿出]一张纸来写字。 = Anh ấy lấy ra một tờ giấy để viết chữ.
+他[突然]站了起来。 = Anh ấy đột nhiên đứng dậy.
+天黑了，请[开]灯。 = Trời tối rồi, làm ơn bật đèn.
