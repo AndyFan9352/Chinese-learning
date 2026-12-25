@@ -46,6 +46,7 @@ export function DrillShell({ d, next, run, children }: { d: Drill; next?: Drill;
             <span className="shrink-0 text-xs text-stone-500 dark:text-slate-400">{run.retry ? 'Câu sai' : 'Câu'} {Math.min(at + 1, n)}/{n} · đúng {run.correct}</span>
           </div>
           {run.done ? <DrillDone d={d} done={run.done} next={next} onStart={run.start} /> : children}
+          {!run.done && run.pos > 0 && <button type="button" onClick={() => run.start(run.retry, run.queue)} className="mt-3 w-full py-1 text-center text-sm text-stone-500 underline dark:text-slate-400">Làm lại từ đầu</button>}
           <GrammarSummary d={d} onOpen={() => setTab('grammar')} />
         </>
       )}

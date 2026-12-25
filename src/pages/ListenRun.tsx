@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useRef } from 'react'
 import { useParams } from 'react-router-dom'
 import Button from '../components/Button'
 import { DrillShell, Marks, SpeedButtons } from '../components/Drill'
@@ -9,8 +9,6 @@ import { diffChars } from '../lib/dictation'
 import { visiblePage } from '../lib/pageStack'
 import { speak } from '../lib/tts'
 import { useDrill, useDrillRun, type DrillData } from './useDrill'
-
-type Phase = 'typing' | 'wrong' | 'right' | 'shown'
 
 /** Dictation: hear each sentence, type all of it, see the wrong characters marked. */
 export default function ListenRun() {
@@ -23,9 +21,7 @@ export default function ListenRun() {
 function Run(data: DrillData) {
   const { drill: d, next } = data
   const run = useDrillRun(data)
-  const [typed, setTyped] = useState('')
-  const [phase, setPhase] = useState<Phase>('typing')
-  const [tries, setTries] = useState(0)
+  const { typed, phase, tries } = run.draft
   const input = useRef<HTMLTextAreaElement>(null)
 
   const item = d.items[run.index] as ListenItem
@@ -35,15 +31,11 @@ function Run(data: DrillData) {
 
   function submit() {
     if (!typed.trim()) return
-    setTries(tries + 1)
-    if (check.ok) setPhase('right')
-    else setPhase('wrong')
+    run.edit({ tries: tries + 1, phase: check.ok ? 'right' : 'wrong' })
   }
 
-  /** Clear the box when moving on, also into a redo started from the result screen. */
   async function advance() {
     const nextIndex = await run.advance(phase === 'shown' ? 'shown' : tries > 1 ? 'fixed' : 'ok')
-    setTyped(''); setPhase('typing'); setTries(0)
     if (nextIndex === null) { visiblePage()?.scrollTo({ top: 0, behavior: 'smooth' }); return }
     speak((d.items[nextIndex] as ListenItem).zh)
     setTimeout(() => input.current?.focus(), 50)
@@ -66,7 +58,7 @@ function Run(data: DrillData) {
           rows={2}
           value={typed}
           readOnly={finished}
-          onChange={(e) => { setTyped(e.target.value); if (phase === 'wrong') setPhase('typing') }}
+          onChange={(e) => run.edit({ typed: e.target.value, phase: phase === 'wrong' ? 'typing' : phase })}
           onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); if (!finished) submit() } }}
           placeholder="Gõ câu bạn nghe được…"
           className={`hanzi w-full resize-none rounded-2xl bg-white/80 px-4 py-3 text-xl outline-none ring-1 dark:bg-white/5 ${phase === 'right' ? 'ring-green-400' : phase === 'wrong' ? 'ring-rose-300' : 'ring-white focus:ring-stone-400 dark:ring-white/10'}`}
@@ -92,7 +84,7 @@ function Run(data: DrillData) {
         ) : (
           <div className="space-y-2">
             <Button variant="primary" disabled={!typed.trim()} onClick={submit}>Kiểm tra</Button>
-            <button type="button" className="w-full text-center text-sm text-stone-500 underline dark:text-slate-400" onClick={() => setPhase('shown')}>Xem đáp án</button>
+            <button type="button" className="w-full text-center text-sm text-stone-500 underline dark:text-slate-400" onClick={() => run.edit({ phase: 'shown' })}>Xem đáp án</button>
           </div>
         )}
       </div>

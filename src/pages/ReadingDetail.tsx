@@ -12,6 +12,7 @@ import { deleteReading, finishReading, isRight } from '../db/readings'
 import type { Reading, ReadingQuestion, ReadingResult } from '../db/types'
 import { READING_POINTS } from '../lib/stats'
 import { speak, speakAll } from '../lib/tts'
+import { readingAnswers, saveReadingAnswers } from '../lib/unfinished'
 
 function useToggle(key: string, initial: boolean): [boolean, () => void] {
   const [on, setOn] = useState(() => (localStorage.getItem(key) ?? String(initial)) === 'true')
@@ -104,13 +105,18 @@ function choiceCls(q: ReadingQuestion, value: number | boolean, given: number | 
 }
 
 function Questions({ r, showVi, last }: { r: Reading; showVi: boolean; last?: ReadingResult }) {
-  const [answers, setAnswers] = useState<(number | boolean | undefined)[]>([])
+  const [answers, setAnswers] = useState(() => readingAnswers(r.id))
   const [result, setResult] = useState<{ res: ReadingResult; counted: boolean } | null>(null)
   const [busy, setBusy] = useState(false)
   const top = useRef<HTMLDivElement>(null)
   if (!r.questions.length) return null
   const checked = !!result
-  const set = (i: number, v: number | boolean) => { if (!checked) setAnswers((a) => Object.assign([...a], { [i]: v })) }
+  const set = (i: number, v: number | boolean) => {
+    if (checked) return
+    const next = Object.assign([...answers], { [i]: v })
+    setAnswers(next)
+    saveReadingAnswers(r.id, next)
+  }
   const answered = r.questions.filter((_, i) => answers[i] !== undefined).length
 
   async function submit() {
@@ -118,6 +124,7 @@ function Questions({ r, showVi, last }: { r: Reading; showVi: boolean; last?: Re
     try {
       const day = (await db.readingResults.where('readingId').equals(r.id).toArray()).map((x) => x.day)
       const res = await finishReading(r, answers)
+      saveReadingAnswers(r.id, [])
       setResult({ res, counted: !day.includes(res.day) })
       top.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
     } finally { setBusy(false) }

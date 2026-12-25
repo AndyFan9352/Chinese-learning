@@ -10,6 +10,7 @@ import { useBookmarks } from '../db/bookmarks'
 import { db } from '../db/db'
 import { bestDrillScores, DRILL_PATH, latestDrillResults, loadDrills, wrongLeft } from '../db/drills'
 import type { Drill, DrillKind } from '../db/types'
+import { drillPlace, useUnfinished } from '../lib/unfinished'
 
 const TEXT: Record<DrillKind, { title: string; sub: string }> = {
   listen: { title: 'Nghe chép', sub: 'Nghe từng câu và gõ lại cả câu' },
@@ -28,6 +29,7 @@ export default function DrillList({ kind }: { kind: DrillKind }) {
     return () => { live = false }
   }, [kind])
   const saved = useBookmarks(kind)
+  const unfinished = useUnfinished()
   const results = useLiveQuery(() => db.drillResults.toArray(), [])
   const best = results && bestDrillScores(results)
   const latest = results && latestDrillResults(results)
@@ -50,6 +52,8 @@ export default function DrillList({ kind }: { kind: DrillKind }) {
             const b = best?.get(d.id)
             const wrong = wrongLeft(latest?.get(d.id), b)
             const fixed = wrong === 0 && !!b && b.correct < b.total
+            const whole = drillPlace(d.id, false, d.items.length, unfinished)
+            const redo = wrong !== 0 ? drillPlace(d.id, true, d.items.length, unfinished) : undefined
             const path = `${DRILL_PATH[kind]}/${d.id}`
             return (
               <li key={d.id} className="border-b border-stone-100 last:border-0 dark:border-slate-800">
@@ -68,10 +72,11 @@ export default function DrillList({ kind }: { kind: DrillKind }) {
                   )}
                   <BookmarkButton type={kind} itemId={d.id} on={saved.has(d.id)} />
                 </Link>
-                {(wrong !== 0 || fixed) && (
+                {(wrong !== 0 || fixed || whole) && (
                   <div className="flex flex-wrap gap-2 pb-3 pl-[52px] pr-4">
-                    {wrong !== 0 && <Link to={wrong === 'unknown' ? path : `${path}?do=wrong`} className="rounded-full bg-rose-100 px-3.5 py-2 text-xs font-medium text-rose-700 active:opacity-80 dark:bg-rose-950 dark:text-rose-300">{wrong === 'unknown' ? 'Chọn câu sai để làm' : `Chỉ làm ${wrong} câu sai`}</Link>}
-                    <Link to={`${path}?do=all`} className="btn-soft px-3.5 py-2 text-xs">Làm lại cả bài</Link>
+                    {whole && <Link to={`${path}?do=all`} className="btn-dark px-3.5 py-2 text-xs">Làm tiếp · câu {whole.pos + 1}/{whole.queue.length}</Link>}
+                    {wrong !== 0 && <Link to={wrong === 'unknown' ? `${path}?do=pick` : `${path}?do=wrong`} className="rounded-full bg-rose-100 px-3.5 py-2 text-xs font-medium text-rose-700 active:opacity-80 dark:bg-rose-950 dark:text-rose-300">{wrong === 'unknown' ? 'Chọn câu sai để làm' : redo ? `Làm tiếp câu sai · ${redo.pos + 1}/${redo.queue.length}` : `Chỉ làm ${wrong} câu sai`}</Link>}
+                    <Link to={`${path}?do=${whole ? 'restart' : 'all'}`} className="btn-soft px-3.5 py-2 text-xs">{whole ? 'Làm lại từ đầu' : 'Làm lại cả bài'}</Link>
                     {fixed && <span className="self-center text-xs font-light text-stone-500 dark:text-slate-400">Đã sửa hết câu sai</span>}
                   </div>
                 )}

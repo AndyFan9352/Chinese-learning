@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useRef } from 'react'
 import { useParams } from 'react-router-dom'
 import Button from '../components/Button'
 import { clozeText, DrillShell } from '../components/Drill'
@@ -9,8 +9,6 @@ import { sameWord } from '../lib/dictation'
 import { visiblePage } from '../lib/pageStack'
 import { speak } from '../lib/tts'
 import { useDrill, useDrillRun, type DrillData } from './useDrill'
-
-type Phase = 'typing' | 'wrong' | 'right' | 'shown'
 
 /** Fill in the blank: tap the sentence to hear all of it, type the missing word. */
 export default function ClozeRun() {
@@ -23,24 +21,18 @@ export default function ClozeRun() {
 function Run(data: DrillData) {
   const { drill: d, next } = data
   const run = useDrillRun(data)
-  const [typed, setTyped] = useState('')
-  const [phase, setPhase] = useState<Phase>('typing')
-  const [hint, setHint] = useState(false)
-  const [tries, setTries] = useState(0)
+  const { typed, phase, tries, hint } = run.draft
   const input = useRef<HTMLInputElement>(null)
 
   const item = d.items[run.index] as ClozeItem
 
   function submit() {
     if (!typed.trim()) return
-    setTries(tries + 1)
-    setPhase(sameWord(item.answer, typed) ? 'right' : 'wrong')
+    run.edit({ tries: tries + 1, phase: sameWord(item.answer, typed) ? 'right' : 'wrong' })
   }
 
-  /** Clear the box when moving on, also into a redo started from the result screen. */
   async function advance() {
     const nextIndex = await run.advance(phase === 'shown' ? 'shown' : tries > 1 ? 'fixed' : 'ok')
-    setTyped(''); setPhase('typing'); setTries(0); setHint(false)
     if (nextIndex === null) { visiblePage()?.scrollTo({ top: 0, behavior: 'smooth' }); return }
     setTimeout(() => input.current?.focus(), 50)
   }
@@ -69,7 +61,7 @@ function Run(data: DrillData) {
             lang="zh-CN"
             value={phase === 'shown' ? item.answer : typed}
             readOnly={finished}
-            onChange={(e) => { setTyped(e.target.value); if (phase === 'wrong') setPhase('typing') }}
+            onChange={(e) => run.edit({ typed: e.target.value, phase: phase === 'wrong' ? 'typing' : phase })}
             onKeyDown={(e) => { if (e.key === 'Enter' && !e.nativeEvent.isComposing) { e.preventDefault(); if (finished) advance(); else submit() } }}
             aria-label="Từ còn thiếu"
             style={{ width }}
@@ -80,7 +72,7 @@ function Run(data: DrillData) {
         <p className="font-light text-stone-600 dark:text-slate-300">{item.vi}</p>
         {!finished && (
           <div className="flex items-center gap-2 text-sm">
-            <button type="button" className="chip" onClick={() => setHint(true)}>💡 Gợi ý</button>
+            <button type="button" className="chip" onClick={() => run.edit({ hint: true })}>💡 Gợi ý</button>
             {hint && <span className="text-stone-600 dark:text-slate-300">pinyin: <b className="font-medium">{item.answerPinyin}</b> · {item.answer.length} chữ</span>}
           </div>
         )}
@@ -98,7 +90,7 @@ function Run(data: DrillData) {
         ) : (
           <div className="space-y-2">
             <Button variant="primary" disabled={!typed.trim()} onClick={submit}>Kiểm tra</Button>
-            <button type="button" className="w-full text-center text-sm text-stone-500 underline dark:text-slate-400" onClick={() => { setPhase('shown'); speak(clozeText(item)) }}>Xem đáp án</button>
+            <button type="button" className="w-full text-center text-sm text-stone-500 underline dark:text-slate-400" onClick={() => { run.edit({ phase: 'shown' }); speak(clozeText(item)) }}>Xem đáp án</button>
           </div>
         )}
       </div>
