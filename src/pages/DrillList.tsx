@@ -49,6 +49,7 @@ export default function DrillList({ kind }: { kind: DrillKind }) {
           {list.map((d) => {
             const b = best?.get(d.id)
             const wrong = wrongLeft(latest?.get(d.id), b)
+            const fixed = wrong === 0 && !!b && b.correct < b.total
             const path = `${DRILL_PATH[kind]}/${d.id}`
             return (
               <li key={d.id} className="border-b border-stone-100 last:border-0 dark:border-slate-800">
@@ -67,10 +68,11 @@ export default function DrillList({ kind }: { kind: DrillKind }) {
                   )}
                   <BookmarkButton type={kind} itemId={d.id} on={saved.has(d.id)} />
                 </Link>
-                {wrong !== 0 && (
+                {(wrong !== 0 || fixed) && (
                   <div className="flex flex-wrap gap-2 pb-3 pl-[52px] pr-4">
-                    {wrong !== 'unknown' && <Link to={`${path}?do=wrong`} className="rounded-full bg-rose-100 px-3.5 py-2 text-xs font-medium text-rose-700 active:opacity-80 dark:bg-rose-950 dark:text-rose-300">Chỉ làm {wrong} câu sai</Link>}
+                    {wrong !== 0 && <Link to={wrong === 'unknown' ? path : `${path}?do=wrong`} className="rounded-full bg-rose-100 px-3.5 py-2 text-xs font-medium text-rose-700 active:opacity-80 dark:bg-rose-950 dark:text-rose-300">{wrong === 'unknown' ? 'Chọn câu sai để làm' : `Chỉ làm ${wrong} câu sai`}</Link>}
                     <Link to={`${path}?do=all`} className="btn-soft px-3.5 py-2 text-xs">Làm lại cả bài</Link>
+                    {fixed && <span className="self-center text-xs font-light text-stone-500 dark:text-slate-400">Đã sửa hết câu sai</span>}
                   </div>
                 )}
               </li>

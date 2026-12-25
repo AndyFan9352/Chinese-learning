@@ -56,15 +56,7 @@ export function DrillShell({ d, next, run, children }: { d: Drill; next?: Drill;
 /** Opening a lesson that was not all correct: redo everything or only the wrong sentences. */
 function DrillChoose({ d, run }: { d: Drill; run: DrillRun }) {
   const n = run.lastMissed.length
-  if (!n) return (
-    <div className="card space-y-3 p-5">
-      <div>
-        <p className="text-xl font-light">Lần trước đúng {run.last?.correct}/{run.last?.total}</p>
-        <p className="mt-1 text-sm font-light text-stone-600 dark:text-slate-300">Lần đó ứng dụng chưa ghi lại câu nào sai. Làm cả bài một lần, sau đó bạn có thể chỉ làm các câu sai.</p>
-      </div>
-      <Button variant="primary" onClick={() => run.start(false)}>Làm cả bài · {d.items.length} câu</Button>
-    </div>
-  )
+  if (!n) return <PickWrong d={d} run={run} />
   return (
     <div className="card space-y-3 p-5">
       <div>
@@ -73,6 +65,37 @@ function DrillChoose({ d, run }: { d: Drill; run: DrillRun }) {
       </div>
       <Button variant="primary" onClick={() => run.start(true)}>Chỉ làm {n} câu sai</Button>
       <Button onClick={() => run.start(false)}>Làm lại cả bài · {d.items.length} câu</Button>
+    </div>
+  )
+}
+
+/** An old result knows the score but not which sentences were wrong: let the learner tick them. */
+function PickWrong({ d, run }: { d: Drill; run: DrillRun }) {
+  const [picked, setPicked] = useState<number[]>([])
+  const { correct = 0, total = 0 } = run.last ?? {}
+  const toggle = (i: number) => setPicked(picked.includes(i) ? picked.filter((x) => x !== i) : [...picked, i].sort((a, b) => a - b))
+  return (
+    <div className="card space-y-3 p-5">
+      <div>
+        <p className="text-xl font-light">Lần trước đúng {correct}/{total}, sai {total - correct} câu</p>
+        <p className="mt-1 text-sm font-light text-stone-600 dark:text-slate-300">Lần đó ứng dụng chưa ghi lại câu nào sai. Chọn câu bạn muốn làm lại, hoặc làm cả bài.</p>
+      </div>
+      <Button variant="primary" disabled={!picked.length} onClick={() => run.startPicked(picked)}>{picked.length ? `Chỉ làm ${picked.length} câu đã chọn` : 'Chọn câu bên dưới'}</Button>
+      <Button onClick={() => run.start(false)}>Làm lại cả bài · {d.items.length} câu</Button>
+      <ul className="space-y-2 pt-1">
+        {d.items.map((it, i) => {
+          const on = picked.includes(i)
+          return (
+            <li key={i}>
+              <button type="button" aria-pressed={on} onClick={() => toggle(i)} className={`flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-left text-sm ${on ? 'bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300' : 'bg-white/60 dark:bg-white/5'}`}>
+                <span className="w-5 shrink-0 text-right text-xs opacity-60">{i + 1}</span>
+                <span className="min-w-0 flex-1 font-light">{it.vi}</span>
+                <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-xs ring-1 ${on ? 'ring-rose-300' : 'ring-stone-300 dark:ring-slate-600'}`}>{on && '✓'}</span>
+              </button>
+            </li>
+          )
+        })}
+      </ul>
     </div>
   )
 }

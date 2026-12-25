@@ -46,10 +46,18 @@ export function useDrillRun({ drill: d, last, best }: DrillData) {
   // A double tap on the last button must not save the lesson twice.
   const saving = useRef(false)
 
-  function start(onlyMissed: boolean) {
-    setQueue(onlyMissed ? lastMissed : d.items.map((_, i) => i))
+  function start(onlyMissed: boolean, wrong = lastMissed) {
+    setQueue(onlyMissed ? wrong : d.items.map((_, i) => i))
     setRetry(onlyMissed)
     setPos(0); setMarks({}); setDone(null); setStage('run')
+  }
+
+  /** For an old result that did not record its wrong sentences: remember the ones picked by hand, then redo them. */
+  async function startPicked(picked: number[]) {
+    if (!result || !picked.length) return
+    await updateMissed(result.id, picked)
+    setResult({ ...result, missed: picked })
+    start(true, picked)
   }
 
   /** Record the current sentence. Resolves to the next sentence's index, or null at the end. */
@@ -80,7 +88,7 @@ export function useDrillRun({ drill: d, last, best }: DrillData) {
   /** Whether a sentence's text may be shown in the whole-text tab without giving the answer away. */
   const revealed = (i: number) => stage === 'done' || i in marks || (stage === 'run' && !queue.includes(i))
 
-  return { stage, last: result, queue, pos, index: queue[pos], marks, retry, done, lastMissed, start, advance, revealed, correct: correctCount(marks) }
+  return { stage, last: result, queue, pos, index: queue[pos], marks, retry, done, lastMissed, start, startPicked, advance, revealed, correct: correctCount(marks) }
 }
 
 export type DrillRun = ReturnType<typeof useDrillRun>

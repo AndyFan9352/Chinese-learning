@@ -55,11 +55,10 @@ html, body, #root { height: 100%; }
 body {
   @apply text-stone-900 dark:text-slate-100 antialiased;
   font-family: var(--font-sans);
-  background: linear-gradient(180deg, #e7eef8 0%, #d3e1f3 55%, #bfd3ee 100%) fixed;
 }
-.dark body {
-  background: linear-gradient(180deg, #141b28 0%, #111723 60%, #0d121b 100%) fixed;
-}
+/* The plain colour fills any part of the iPhone screen the page does not reach (white otherwise). */
+html { background: #bfd3ee linear-gradient(180deg, #e7eef8 0%, #d3e1f3 55%, #bfd3ee 100%) fixed; }
+html.dark { background: #0d121b linear-gradient(180deg, #141b28 0%, #111723 60%, #0d121b 100%) fixed; }
 b, strong, h1, h2, h3 { font-weight: 500; }
 h1 { font-weight: 300; }
 .hanzi { font-family: "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", "WenQuanYi Zen Hei", serif; }
