@@ -22,20 +22,39 @@ import { useStoryPlayer } from './useStoryPlayer'
 type Tab = 'listen' | 'grammar' | 'words'
 type Player = ReturnType<typeof useStoryPlayer>
 
+type Part = 'pinyin' | 'vi'
+const PARTS: { id: Part; label: string; cls: string }[] = [
+  { id: 'pinyin', label: 'Pinyin', cls: 'text-stone-500 dark:text-slate-400' },
+  { id: 'vi', label: 'Nghĩa', cls: 'font-light text-stone-700 dark:text-slate-300' },
+]
+
+/** Pinyin and meaning stay hidden until asked for: under one sentence, or everywhere at once. */
+function useReveal() {
+  const [allPinyin, togglePinyin] = useStoredToggle('storyPinyin', false)
+  const [allVi, toggleVi] = useStoredToggle('storyVi', false)
+  const [open, setOpen] = useState<Record<string, boolean>>({})
+  const all = { pinyin: allPinyin, vi: allVi }
+  return {
+    all,
+    toggleAll: (p: Part) => { setOpen((o) => Object.fromEntries(Object.entries(o).filter(([k]) => !k.startsWith(p)))); (p === 'pinyin' ? togglePinyin : toggleVi)() },
+    shown: (p: Part, i: number) => open[p + i] ?? all[p],
+    toggle: (p: Part, i: number) => setOpen((o) => ({ ...o, [p + i]: !(o[p + i] ?? all[p]) })),
+  }
+}
+
 /** The text by section; the sentence being read is lit and kept in view. */
-function Listen({ s, player }: { s: Story; player: Player }) {
-  const [showPinyin, togglePinyin] = useStoredToggle('storyPinyin', true)
-  const [showVi, toggleVi] = useStoredToggle('storyVi', true)
-  const current = useRef<HTMLButtonElement>(null)
+function Listen({ s, player, reveal }: { s: Story; player: Player; reveal: ReturnType<typeof useReveal> }) {
+  const current = useRef<HTMLDivElement>(null)
   const { at, playing } = player
   useEffect(() => { if (playing) current.current?.scrollIntoView({ behavior: 'smooth', block: 'center' }) }, [at, playing])
   const starts = s.sections.map((_, k) => s.sections.slice(0, k).reduce((n, x) => n + x.lines.length, 0))
   return (
     <div className="space-y-3">
       <div className="flex items-center gap-2">
-        <span className="label mr-1">Hiện</span>
-        <button type="button" aria-pressed={showPinyin} onClick={togglePinyin} className={`chip ${showPinyin ? 'chip-on' : ''}`}>Pinyin</button>
-        <button type="button" aria-pressed={showVi} onClick={toggleVi} className={`chip ${showVi ? 'chip-on' : ''}`}>Tiếng Việt</button>
+        <span className="label mr-1">Hiện cả bài</span>
+        {PARTS.map((p) => (
+          <button key={p.id} type="button" aria-pressed={reveal.all[p.id]} onClick={() => reveal.toggleAll(p.id)} className={`chip ${reveal.all[p.id] ? 'chip-on' : ''}`}>{p.label}</button>
+        ))}
       </div>
       <NoVoiceNote />
       {s.sections.map((sec, k) => (
@@ -45,11 +64,18 @@ function Listen({ s, player }: { s: Story; player: Player }) {
             const i = starts[k] + j
             const on = i === at
             return (
-              <button key={i} ref={on ? current : undefined} type="button" aria-current={on || undefined} onClick={() => player.pick(i)} className={`block w-full rounded-2xl px-3 py-2 text-left transition-colors ${on ? 'bg-sky-100 ring-1 ring-sky-200 dark:bg-sky-950 dark:ring-sky-900' : 'active:bg-white/60 dark:active:bg-white/5'}`}>
-                <span className="hanzi block text-xl leading-relaxed">{x.zh}</span>
-                {showPinyin && <span className="block text-sm text-stone-500 dark:text-slate-400">{x.pinyin}</span>}
-                {showVi && <span className="block text-sm font-light text-stone-700 dark:text-slate-300">{x.vi}</span>}
-              </button>
+              <div key={i} ref={on ? current : undefined} aria-current={on || undefined} className={`rounded-2xl px-3 py-2 transition-colors ${on ? 'bg-sky-100 ring-1 ring-sky-200 dark:bg-sky-950 dark:ring-sky-900' : ''}`}>
+                <button type="button" onClick={() => player.pick(i)} className="block w-full text-left active:opacity-60">
+                  <span className="hanzi block text-xl leading-relaxed">{x.zh}</span>
+                  {PARTS.map((p) => reveal.shown(p.id, i) && <span key={p.id} className={`block text-sm ${p.cls}`}>{x[p.id]}</span>)}
+                </button>
+                <div className="-ml-1 mt-1 flex gap-1.5">
+                  {PARTS.map((p) => {
+                    const shown = reveal.shown(p.id, i)
+                    return <button key={p.id} type="button" aria-pressed={shown} onClick={() => reveal.toggle(p.id, i)} className={`rounded-full px-3 py-1.5 text-xs ${shown ? 'bg-stone-200/80 text-stone-700 dark:bg-white/15 dark:text-slate-200' : 'bg-white/70 text-stone-500 ring-1 ring-stone-200 dark:bg-white/5 dark:text-slate-400 dark:ring-white/10'}`}>{p.label}</button>
+                  })}
+                </div>
+              </div>
             )
           })}
         </section>
@@ -201,6 +227,7 @@ function StoryView({ s, next }: { s: Story; next?: Story }) {
   const [tab, setTab] = useState<Tab>('listen')
   const texts = useMemo(() => storyLines(s).map((x) => x.zh), [s])
   const player = useStoryPlayer(s.id, texts)
+  const reveal = useReveal()
   const tabs: { id: Tab; label: string }[] = [{ id: 'listen', label: 'Nghe' }, { id: 'grammar', label: 'Ngữ pháp' }, { id: 'words', label: 'Từ khóa' }]
   return (
     <>
@@ -220,7 +247,7 @@ function StoryView({ s, next }: { s: Story; next?: Story }) {
       </div>
       {tab === 'grammar' ? <Grammar s={s} /> : tab === 'words' ? <Words s={s} /> : (
         <>
-          <Listen s={s} player={player} />
+          <Listen s={s} player={player} reveal={reveal} />
           <Finish s={s} next={next} onDone={player.reset} />
           <PlayerBar player={player} total={texts.length} />
         </>

@@ -19,22 +19,114 @@ HAN = re.compile(r'[\u4e00-\u9fff]')
 sys.path.insert(0, HERE)
 from build_drills import load_levels, py  # noqa: E402
 
+# In list order: easier stories first.
 STORIES = [
+    dict(id='nha-toi', title='我的家', topic='Nhà của tôi', hsk=1, grammar=[
+        'hsk1-zai', 'hsk1-bu-tai', 'hsk1-you', 'hsk1-de-poss', 'hsk1-you', 'hsk1-you', 'hsk1-bu-mei', 'hsk1-zai', 'hsk1-zai',
+        'hsk1-ye-dou', 'hsk1-ye-dou', 'hsk1-ji-duoshao']),
+    dict(id='ban-toi', title='我的朋友', topic='Bạn của tôi', hsk=1, grammar=[
+        'hsk1-jiao-sui', 'hsk1-jiao-sui', 'hsk1-shi', 'hsk2-zui-geng', 'hsk1-zai', 'hsk1-xihuan', 'hsk1-hui-neng', 'hsk2-de-shihou',
+        'hsk2-de-complement', 'hsk2-result-comp', 'hsk1-yiqi', 'hsk1-jiao-sui']),
+    dict(id='cuoi-tuan-1', title='我的周末', topic='Cuối tuần của tôi', part=1, hsk=1, grammar=[
+        'hsk2-xian-zai', 'hsk1-ye-dou', 'hsk2-gei-dui-gen', 'hsk1-zai', 'hsk1-bu-tai', 'hsk2-keshi', 'hsk1-you-de', 'hsk1-date-time']),
+    dict(id='cuoi-tuan-2', title='我的周末', topic='Cuối tuần của tôi', part=2, hsk=1, grammar=[
+        'hsk1-xiang-yao', 'hsk1-duoshaoqian', 'hsk1-measure', 'hsk2-xian-zai', 'hsk1-ye-dou', 'hsk1-yiqi', 'hsk1-shenme',
+        'hsk1-de-poss']),
+    dict(id='buoi-sang', title='我的早上', topic='Buổi sáng của tôi', hsk=2, grammar=[
+        'hsk1-shi', 'hsk1-time-order', 'hsk1-bu-tai', 'hsk1-xiang-yao', 'hsk2-result-comp', 'hsk2-xian-zai', 'hsk1-hui-neng',
+        'hsk1-ye-dou', 'hsk2-zhi', 'hsk2-de-complement', 'hsk1-le-done', 'hsk1-haishi', 'hsk2-result-comp', 'hsk2-ruguo']),
     dict(id='hoa-qua', title='我喜欢的水果和茶', topic='Hoa quả và đồ uống tôi thích', hsk=2, grammar=[
-        'hsk1-yixia', 'hsk2-yi-jiu', 'hsk2-gei-dui-gen', 'hsk2-ruguo', 'hsk2-yinwei', 'hsk1-bu-tai', 'hsk2-yibian',
-        'hsk2-zui-geng', 'hsk2-yihou', 'hsk2-xian-zai', 'hsk1-yixia', 'hsk2-result-comp', 'hsk2-de-shihou', 'hsk2-v-duo-le',
-        'hsk1-hui-neng', 'hsk2-zhi', 'hsk2-you-you', 'hsk1-tai-le', 'hsk1-haishi']),
+        'hsk1-yixia', 'hsk2-yi-jiu', 'hsk2-gei-dui-gen', 'hsk2-ruguo', 'hsk2-yinwei', 'hsk1-bu-tai', 'hsk2-yibian', 'hsk2-zui-geng',
+        'hsk2-yihou', 'hsk2-xian-zai', 'hsk1-yixia', 'hsk2-result-comp', 'hsk2-de-shihou', 'hsk2-v-duo-le', 'hsk1-hui-neng',
+        'hsk2-zhi', 'hsk2-you-you', 'hsk1-tai-le', 'hsk1-haishi']),
+    dict(id='mon-an-1', title='我喜欢吃的东西', topic='Món ăn tôi thích', part=1, hsk=2, grammar=[
+        'hsk2-zui-geng', 'hsk2-yinwei', 'hsk1-youshihou', 'hsk1-ye-dou', 'hsk1-bu-tai', 'hsk2-de-shihou', 'hsk2-shi-de',
+        'hsk1-tai-le']),
+    dict(id='mon-an-2', title='我喜欢吃的东西', topic='Món ăn tôi thích', part=2, hsk=2, grammar=[
+        'hsk2-de-complement', 'hsk2-bi', 'hsk2-suiran', 'hsk2-zai-you', 'hsk2-yibian', 'hsk2-gei-dui-gen', 'hsk2-yihou', 'hsk2-biru']),
+    dict(id='nha-hang', title='去饭店吃饭', topic='Đi ăn ở nhà hàng', hsk=2, grammar=[
+        'hsk1-yixia', 'hsk1-v-bu-v', 'hsk1-ba', 'hsk2-jiu-cai', 'hsk2-jiu-cai', 'hsk1-you-de', 'hsk2-zui-geng', 'hsk2-yibian',
+        'hsk2-duration', 'hsk1-youshihou', 'hsk2-erqie', 'hsk2-yinggai', 'hsk2-de-shihou', 'hsk2-zhi', 'hsk1-v-bu-v', 'hsk2-guo']),
+    dict(id='sieu-thi', title='去商店买东西', topic='Đi siêu thị mua đồ', hsk=2, grammar=[
+        'hsk1-bu-mei', 'hsk1-yixia', 'hsk2-jiu-cai', 'hsk1-xiang-yao', 'hsk1-you', 'hsk1-you', 'hsk1-duoshaoqian', 'hsk2-youdianr',
+        'hsk2-youdianr', 'hsk2-zhe', 'hsk2-bi', 'hsk2-keshi', 'hsk2-zai-you', 'hsk2-yigong', 'hsk2-yiding', 'hsk2-de-complement']),
     dict(id='mua-quan-ao-1', title='买衣服', topic='Đi mua quần áo', part=1, hsk=3, grammar=[
         'hsk1-xiang-yao', 'hsk2-you-you', 'hsk3-bijiao', 'hsk1-haishi', 'hsk1-ye-dou', 'hsk1-juede', 'hsk1-yixia', 'hsk1-v-bu-v']),
     dict(id='mua-quan-ao-2', title='买衣服', topic='Đi mua quần áo', part=2, hsk=3, grammar=[
-        'hsk2-youdianr', 'hsk2-youdianr', 'hsk1-v-bu-v', 'hsk2-result-comp', 'hsk1-tai-le', 'hsk2-meiyou-yiyang', 'hsk2-xian-zai', 'hsk3-v-qilai']),
+        'hsk2-youdianr', 'hsk2-youdianr', 'hsk1-v-bu-v', 'hsk2-result-comp', 'hsk1-tai-le', 'hsk2-meiyou-yiyang', 'hsk2-xian-zai',
+        'hsk3-v-qilai']),
+    dict(id='mua-quan-ao-3', title='买衣服', topic='Đi mua quần áo', part=3, hsk=3, grammar=[
+        'hsk2-zhi', 'hsk2-yiwei', 'hsk3-bijiao', 'hsk2-youdianr', 'hsk2-ruguo', 'hsk2-yinggai', 'hsk1-xiang-yao', 'hsk4-dazhe']),
+    dict(id='mua-quan-ao-4', title='买衣服', topic='Đi mua quần áo', part=4, hsk=3, grammar=[
+        'hsk2-yigong', 'hsk4-dazhe', 'hsk3-fanwen', 'hsk2-hai-mei', 'hsk1-haishi', 'hsk6-yaobu', 'hsk1-yixia', 'hsk2-you-you']),
+    dict(id='suc-khoe-1', title='身体健康', topic='Sức khỏe', part=1, hsk=3, grammar=[
+        'hsk2-yibian', 'hsk5-chayidian', 'hsk2-yuelaiyue', 'hsk2-bi', 'hsk2-yihou', 'hsk2-zhi', 'hsk3-yidian-ye-bu',
+        'hsk4-shijian-xialai']),
+    dict(id='suc-khoe-2', title='身体健康', topic='Sức khỏe', part=2, hsk=3, grammar=[
+        'hsk2-chule', 'hsk2-tebie-shi', 'hsk2-yinwei', 'hsk5-de-buxing', 'hsk2-zhe', 'hsk3-yue-yue', 'hsk5-de-buxing',
+        'hsk4-shijian-xialai']),
+    dict(id='suc-khoe-3', title='身体健康', topic='Sức khỏe', part=3, hsk=3, grammar=[
+        'hsk3-dui-laishuo', 'hsk2-yi-jiu', 'hsk2-de-shihou', 'hsk3-ba-zi', 'hsk2-yinggai', 'hsk2-bushi-dou', 'hsk2-meiyou-yiyang',
+        'hsk2-yihou']),
+    dict(id='suc-khoe-4', title='身体健康', topic='Sức khỏe', part=4, hsk=3, grammar=[
+        'hsk3-shenme-dou', 'hsk3-keneng-buyu', 'hsk3-zhihao', 'hsk2-suiran', 'hsk2-jiu-cai', 'hsk2-gei-dui-gen', 'hsk4-bu-zenme',
+        'hsk4-shuodao']),
+    dict(id='suc-khoe-5', title='身体健康', topic='Sức khỏe', part=5, hsk=3, grammar=[
+        'hsk1-yixia', 'hsk3-rang', 'hsk2-gei-dui-gen', 'hsk2-haoxiang', 'hsk2-meiyou-yiyang', 'hsk2-youdianr', 'hsk2-gei-dui-gen',
+        'hsk2-zai-you']),
+    dict(id='suc-khoe-6', title='身体健康', topic='Sức khỏe', part=6, hsk=3, grammar=[
+        'hsk1-qing', 'hsk2-direction-comp', 'hsk1-yong', 'hsk1-xiang-yao', 'hsk1-xiang-yao', 'hsk2-duo-shao-v', 'hsk3-weile',
+        'hsk2-biru']),
+    dict(id='pho-an-sang-1', title='早餐街', topic='Phố ăn sáng', part=1, hsk=4, grammar=[
+        'hsk2-de-complement', 'hsk1-le-done', 'hsk2-hai-mei', 'hsk1-yixia', 'hsk1-you', 'hsk2-you-you', 'hsk2-youdianr', 'hsk2-keshi',
+        'hsk1-zenme', 'hsk2-zhiyao', 'hsk1-v-bu-v', 'hsk2-yigong']),
+    dict(id='pho-an-sang-2', title='早餐街', topic='Phố ăn sáng', part=2, hsk=4, grammar=[
+        'hsk2-gang', 'hsk1-duoshaoqian', 'hsk2-shi-de', 'hsk2-xiang-yiyang', 'hsk2-zai-you', 'hsk1-v-bu-v', 'hsk2-duo-shao-v',
+        'hsk1-bu-tai', 'hsk2-na-jiu', 'hsk2-de-complement', 'hsk3-keneng-buyu', 'hsk3-weile']),
+    dict(id='pho-an-sang-3', title='早餐街', topic='Phố ăn sáng', part=3, hsk=4, grammar=[
+        'hsk2-ci-bian', 'hsk1-yixia', 'hsk3-yidian-ye-bu', 'hsk3-v-zai', 'hsk4-kanlai', 'hsk2-yijing', 'hsk2-erqie', 'hsk4-genju',
+        'hsk2-result-comp', 'hsk2-meiyou-yiyang', 'hsk1-qing', 'hsk7-chen']),
+    dict(id='pho-an-sang-4', title='早餐街', topic='Phố ăn sáng', part=4, hsk=4, grammar=[
+        'hsk2-zui-geng', 'hsk1-qing', 'hsk1-duoshaoqian', 'hsk1-ji-duoshao', 'hsk1-you', 'hsk1-hui-neng', 'hsk2-direction-comp',
+        'hsk2-yao-le', 'hsk1-duoshaoqian', 'hsk2-yigong', 'hsk1-buyong']),
+    dict(id='khong-ruc-ro-1', title='不耀眼的人生', topic='Không rực rỡ', part=1, hsk=5, grammar=[
+        'hsk2-ruguo', 'hsk2-bushi-dou', 'hsk3-bingbu', 'hsk3-zhiyou-cai', 'hsk5-suizhe', 'hsk1-de-trang', 'hsk3-rang', 'hsk5-lingren']),
+    dict(id='khong-ruc-ro-2', title='不耀眼的人生', topic='Không rực rỡ', part=2, hsk=5, grammar=[
+        'hsk3-bingbu', 'hsk3-wangwang', 'hsk4-que', 'hsk6-zuyi', 'hsk1-de-poss', 'hsk3-zongshi', 'hsk4-buguo-shi', 'hsk2-de-shihou']),
+    dict(id='khong-ruc-ro-3', title='不耀眼的人生', topic='Không rực rỡ', part=3, hsk=5, grammar=[
+        'hsk3-you-jueding', 'hsk4-zaiyu', 'hsk3-conglai-bu', 'hsk1-yong', 'hsk6-zhongjiang', 'hsk3-zhidao', 'hsk2-de-complement',
+        'hsk2-na-jiu']),
 ]
+
+
+# Slips in the sheet, corrected here so its rows stay as Andy wrote them.
+ZH_TYPOS = [('喉哙', '喉咙'), ('都试看看', '都试试看'), ('好嘻', '好嘞')]
+PINYIN_TYPOS = [
+    ('chúfwáng', 'chúfáng'), ('yīchuàn', 'yīyuàn'), ('yīgyuàn', 'yīyuàn'), ('dǎzé', 'dǎzhé'), ('Dǎbiāo', 'Dǎbāo'), ('dǎbiāo', 'dǎbāo'),
+    ('gǎbiàn', 'gǎibiàn'), ('shuìzáo', 'shuìzháo'), ('xiàzhe', 'xiàozhe'), ('chàbudē', 'chàbuduō'),
+]
+# Readings of key words that pypinyin or the word list gets wrong.
+READINGS = {
+    '多少钱': 'duō shao qián', '小姑娘': 'xiǎo gū niang', '嘴巴甜': 'zuǐ ba tián', '炸': 'zhá', '馅儿': 'xiànr', '豆腐脑': 'dòu fu nǎo',
+    '热干面': 'rè gān miàn', '芝麻酱': 'zhī ma jiàng', '空座位': 'kòng zuò wèi', '靠窗户': 'kào chuāng hu', '煎饼果子': 'jiān bing guǒ zi',
+    '喉咙': 'hóu lóng',
+}
+
+
+def fix_pinyin(p):
+    for wrong, right in PINYIN_TYPOS:
+        p = p.replace(wrong, right)
+    return p
 
 
 def full_width(zh):
     """The sheet mixes half-width marks into Chinese text."""
+    for wrong, right in ZH_TYPOS:
+        zh = zh.replace(wrong, right)
     zh = zh.translate(str.maketrans({',': '，', '?': '？', '!': '！', ':': '：', ';': '；'}))
-    return re.sub(r'"([^"]*)"', r'“\1”', zh)
+    zh = re.sub(r'"([^"]*)"', r'“\1”', zh)
+    # A quotation that runs over several rows leaves one mark in a row.
+    return re.sub(r'"(?=.)', '“', zh).replace('"', '”')
 
 
 def check_pinyin(zh, pinyin, where):
@@ -47,13 +139,14 @@ def check_pinyin(zh, pinyin, where):
 
 def split_word(row):
     """ "红、黄、绿" and "深 / 浅" are several words in one row."""
+    row = [c.replace('lại (đã / sẽ)', 'lại (đã xảy ra) / lại (sẽ xảy ra)') for c in row]
     parts = [[p.strip() for p in re.split(r'[、,/]', c)] for c in row]
     return list(zip(*parts)) if len(parts[0]) > 1 and len({len(p) for p in parts}) == 1 else [tuple(row)]
 
 
 def syllables(hanzi, pinyin, known):
     """One syllable per character, as the app needs to colour tones: "cháng cháng"."""
-    out = known.get(hanzi) or py(hanzi, [])[0].lower()
+    out = READINGS.get(hanzi) or known.get(hanzi) or py(hanzi, [])[0].lower()
     if out.replace(' ', '') != pinyin.replace(' ', '').lower():
         print(f'  pinyin of {hanzi}: sheet {pinyin}, app {out}')
     return out
@@ -66,7 +159,7 @@ def build(meta, word_ids, points, known):
         if not r[1]:
             sections.append((r[0], []))
         else:
-            sections[-1][1].append(r[1:])
+            sections[-1][1].append([r[1], fix_pinyin(r[2]), r[3]])
     *text, (_, grammar), (_, words) = sections
     assert sections[-2][0] == 'Ngữ pháp cần nhớ' and sections[-1][0] == 'Từ khóa trong bài', meta['id']
     out = {k: v for k, v in meta.items() if k != 'grammar'}
@@ -87,6 +180,7 @@ def build(meta, word_ids, points, known):
     out['words'] = []
     for row in words:
         for hanzi, pinyin, vi in split_word(row):
+            hanzi = full_width(hanzi)
             w = {'hanzi': hanzi, 'pinyin': syllables(hanzi, pinyin, known), 'vi': vi}
             if hanzi in word_ids:
                 w['wordId'] = word_ids[hanzi]

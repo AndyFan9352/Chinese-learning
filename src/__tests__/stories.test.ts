@@ -30,7 +30,8 @@ describe('stories', () => {
       for (const g of s.grammar) expect(points.has(g.id), g.id).toBe(true)
       expect(new Set(s.words.map((w) => w.hanzi)).size).toBe(s.words.length)
       for (const w of s.words) {
-        expect(w.pinyin.split(' ').length, w.hanzi).toBe(w.hanzi.length)
+        // 儿 joins the syllable before it.
+        expect(w.pinyin.split(' ').length, w.hanzi).toBe(w.hanzi.replace(/(?<=[会馅])儿/, '').length)
         if (w.wordId) expect(wordIds.has(w.wordId)).toBe(true)
         if (w.line !== undefined) expect(lines[w.line].zh).toContain(w.hanzi)
       }
@@ -44,7 +45,7 @@ describe('stories', () => {
 describe('saved progress', () => {
   beforeEach(async () => { memory.clear(); reloadUnfinished(); await Promise.all(db.tables.map((t) => t.clear())) })
   it('survives the update that brings the new grammar', async () => {
-    const old = grammar.filter((g) => !['hsk2-yi-jiu', 'hsk3-bijiao'].includes(g.id))
+    const old = grammar.slice(0, 20).filter((g) => g.id !== 'hsk1-bu-tai')
     await applySeed(words.slice(0, 50), old)
     const card = { id: 'grammar:hsk1-shi', itemType: 'grammar' as const, itemId: 'hsk1-shi', due: 5, stability: 9, difficulty: 5, elapsed_days: 1, scheduled_days: 9, learning_steps: 0, reps: 4, lapses: 1, state: 2 }
     await db.cards.put(card)
@@ -63,7 +64,7 @@ describe('saved progress', () => {
     expect(JSON.parse(memory.get('unfinishedLessons')!).readings).toEqual({ r: [1] })
   })
   it('counts a finished story once a day and adds key words once', async () => {
-    const s = stories[0]
+    const s = stories.find((x) => x.id === 'hoa-qua')!
     await finishLesson(s.id, 'story', 3, 3)
     await finishLesson(s.id, 'story', 3, 3)
     expect((await db.dailyStats.toArray())[0].drills).toBe(1)

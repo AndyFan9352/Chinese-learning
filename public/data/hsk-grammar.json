@@ -1963,6 +1963,714 @@
   ]
  },
  {
+  "id": "hsk1-jiao-sui",
+  "hsk": 1,
+  "order": 29,
+  "title": "Giới thiệu tên và tuổi: 叫, …岁",
+  "pattern": "Chủ ngữ + 叫 + tên · Chủ ngữ + (今年) + số + 岁",
+  "explanation": "叫 = \"tên là\". Nói tuổi không cần 是: 我今年二十岁. Hỏi tên: 你叫什么名字？ Hỏi tuổi: 你今年多大？",
+  "examples": [
+   {
+    "zh": "我的朋友叫大明。",
+    "pinyin": "Wǒ de péng you jiào dà míng.",
+    "vi": "Bạn tôi tên là Đại Minh.",
+    "source": "app"
+   },
+   {
+    "zh": "他今年二十一岁。",
+    "pinyin": "Tā jīn nián èr shí yī suì.",
+    "vi": "Năm nay anh ấy 21 tuổi.",
+    "source": "app"
+   },
+   {
+    "zh": "你叫什么名字？",
+    "pinyin": "Nǐ jiào shén me míng zi?",
+    "vi": "Bạn tên là gì?",
+    "source": "app"
+   }
+  ],
+  "exercises": [
+   {
+    "id": "hsk1-jiao-sui-f1",
+    "type": "fill",
+    "prompt": "他___什么名字？",
+    "answer": "叫",
+    "options": [
+     "是",
+     "有",
+     "说"
+    ],
+    "vi": "Anh ấy tên là gì?",
+    "pinyin": "Tā jiào shén me míng zi?"
+   },
+   {
+    "id": "hsk1-jiao-sui-f2",
+    "type": "fill",
+    "prompt": "我妹妹今年八___。",
+    "answer": "岁",
+    "options": [
+     "年",
+     "天",
+     "点"
+    ],
+    "vi": "Em gái tôi năm nay tám tuổi.",
+    "pinyin": "Wǒ mèi mei jīn nián bā suì."
+   },
+   {
+    "id": "hsk1-jiao-sui-o1",
+    "type": "order",
+    "prompt": "我妈妈今年五十岁。",
+    "answer": [
+     "我",
+     "妈妈",
+     "今年",
+     "五十",
+     "岁"
+    ],
+    "vi": "Mẹ tôi năm nay năm mươi tuổi.",
+    "pinyin": "Wǒ mā ma jīn nián wǔ shí suì."
+   }
+  ]
+ },
+ {
+  "id": "hsk1-xihuan",
+  "hsk": 1,
+  "order": 30,
+  "title": "喜欢: thích",
+  "pattern": "Chủ ngữ + (很 / 不) 喜欢 + danh từ / động từ",
+  "explanation": "Sau 喜欢 có thể là đồ vật, người hoặc một hành động: 喜欢茶, 喜欢看书. Thêm 很, 最, 不太 vào trước 喜欢.",
+  "examples": [
+   {
+    "zh": "他喜欢笑。",
+    "pinyin": "Tā xǐ huan xiào.",
+    "vi": "Anh ấy thích cười.",
+    "source": "app"
+   },
+   {
+    "zh": "我很喜欢看书。",
+    "pinyin": "Wǒ hěn xǐ huan kàn shū.",
+    "vi": "Tôi rất thích đọc sách.",
+    "source": "app"
+   },
+   {
+    "zh": "你喜欢吃什么？",
+    "pinyin": "Nǐ xǐ huan chī shén me?",
+    "vi": "Bạn thích ăn gì?",
+    "source": "app"
+   }
+  ],
+  "exercises": [
+   {
+    "id": "hsk1-xihuan-f1",
+    "type": "fill",
+    "prompt": "我妈妈___喝茶。",
+    "answer": "喜欢",
+    "options": [
+     "认识",
+     "觉得",
+     "谢谢"
+    ],
+    "vi": "Mẹ tôi thích uống trà.",
+    "pinyin": "Wǒ mā ma xǐ huan hē chá."
+   },
+   {
+    "id": "hsk1-xihuan-f2",
+    "type": "fill",
+    "prompt": "我___喜欢下雨。",
+    "answer": "不",
+    "options": [
+     "没",
+     "别",
+     "吗"
+    ],
+    "vi": "Tôi không thích trời mưa.",
+    "pinyin": "Wǒ bù xǐ huan xià yǔ."
+   },
+   {
+    "id": "hsk1-xihuan-o1",
+    "type": "order",
+    "prompt": "我们都喜欢听音乐。",
+    "answer": [
+     "我们",
+     "都",
+     "喜欢",
+     "听",
+     "音乐"
+    ],
+    "vi": "Chúng tôi đều thích nghe nhạc.",
+    "pinyin": "Wǒ men dōu xǐ huan tīng yīn yuè."
+   }
+  ]
+ },
+ {
+  "id": "hsk1-yiqi",
+  "hsk": 1,
+  "order": 31,
+  "title": "一起: cùng nhau",
+  "pattern": "A 和 B + 一起 + động từ",
+  "explanation": "一起 đứng trước động từ: \"cùng nhau làm gì\". Hay đi với 和 hoặc 跟: 我和朋友一起吃饭.",
+  "examples": [
+   {
+    "zh": "我们一起看电视。",
+    "pinyin": "Wǒ men yì qǐ kàn diàn shì.",
+    "vi": "Chúng tôi cùng nhau xem TV.",
+    "source": "app"
+   },
+   {
+    "zh": "我和朋友一起吃饭。",
+    "pinyin": "Wǒ hé péng you yì qǐ chī fàn.",
+    "vi": "Tôi và bạn cùng nhau ăn cơm.",
+    "source": "app"
+   },
+   {
+    "zh": "你和谁一起去？",
+    "pinyin": "Nǐ hé shéi yì qǐ qù?",
+    "vi": "Bạn đi cùng với ai?",
+    "source": "app"
+   }
+  ],
+  "exercises": [
+   {
+    "id": "hsk1-yiqi-f1",
+    "type": "fill",
+    "prompt": "我们___学习吧。",
+    "answer": "一起",
+    "options": [
+     "一下",
+     "一点",
+     "一共"
+    ],
+    "vi": "Chúng ta cùng học nhé.",
+    "pinyin": "Wǒ men yì qǐ xué xí ba."
+   },
+   {
+    "id": "hsk1-yiqi-f2",
+    "type": "fill",
+    "prompt": "他___同学一起打球。",
+    "answer": "和",
+    "options": [
+     "在",
+     "给",
+     "是"
+    ],
+    "vi": "Cậu ấy chơi bóng cùng bạn học.",
+    "pinyin": "Tā hé tóng xué yì qǐ dǎ qiú."
+   },
+   {
+    "id": "hsk1-yiqi-o1",
+    "type": "order",
+    "prompt": "我和妹妹一起做饭。",
+    "answer": [
+     "我",
+     "和",
+     "妹妹",
+     "一起",
+     "做饭"
+    ],
+    "vi": "Tôi và em gái cùng nấu cơm.",
+    "pinyin": "Wǒ hé mèi mei yì qǐ zuò fàn."
+   }
+  ]
+ },
+ {
+  "id": "hsk1-you-de",
+  "hsk": 1,
+  "order": 32,
+  "title": "有的…，有的…: có cái…, có cái…",
+  "pattern": "有的 (+ danh từ) + …，有的 (+ danh từ) + …",
+  "explanation": "Chia một nhóm thành từng phần: \"có cái thì…, có cái thì…\". 有的 thường đứng ở đầu câu, không đứng sau động từ.",
+  "examples": [
+   {
+    "zh": "有的菜我认识，有的菜我不认识。",
+    "pinyin": "Yǒu de cài wǒ rèn shi, yǒu de cài wǒ bú rèn shi.",
+    "vi": "Có món tôi biết, có món tôi không biết.",
+    "source": "app"
+   },
+   {
+    "zh": "有的故事很长，有的故事很短。",
+    "pinyin": "Yǒu de gù shì hěn cháng, yǒu de gù shì hěn duǎn.",
+    "vi": "Có câu chuyện dài, có câu chuyện ngắn.",
+    "source": "app"
+   },
+   {
+    "zh": "有的人喝茶，有的人喝水。",
+    "pinyin": "Yǒu de rén hē chá, yǒu de rén hē shuǐ.",
+    "vi": "Có người uống trà, có người uống nước.",
+    "source": "app"
+   }
+  ],
+  "exercises": [
+   {
+    "id": "hsk1-you-de-f1",
+    "type": "fill",
+    "prompt": "有的人喜欢猫，___人喜欢狗。",
+    "answer": "有的",
+    "options": [
+     "有点",
+     "有时候",
+     "都"
+    ],
+    "vi": "Có người thích mèo, có người thích chó.",
+    "pinyin": "Yǒu de rén xǐ huan māo, yǒu de rén xǐ huan gǒu."
+   },
+   {
+    "id": "hsk1-you-de-f2",
+    "type": "fill",
+    "prompt": "___同学在看书，有的同学在写字。",
+    "answer": "有的",
+    "options": [
+     "有点",
+     "一点",
+     "没有"
+    ],
+    "vi": "Có bạn đang đọc sách, có bạn đang viết chữ.",
+    "pinyin": "Yǒu de tóng xué zài kàn shū, yǒu de tóng xué zài xiě zì."
+   },
+   {
+    "id": "hsk1-you-de-o1",
+    "type": "order",
+    "prompt": "有的书很好看有的书不好看。",
+    "answer": [
+     "有的",
+     "书",
+     "很",
+     "好看",
+     "有的",
+     "书",
+     "不",
+     "好看"
+    ],
+    "vi": "Có sách hay, có sách không hay.",
+    "pinyin": "Yǒu de shū hěn hǎo kàn yǒu de shū bù hǎo kàn."
+   }
+  ]
+ },
+ {
+  "id": "hsk1-youshihou",
+  "hsk": 1,
+  "order": 33,
+  "title": "有时候: có lúc, đôi khi",
+  "pattern": "(Chủ ngữ +) 有时候 + động từ，有时候 + động từ",
+  "explanation": "Dùng một mình là \"đôi khi\"; lặp lại hai lần là \"lúc thì…, lúc thì…\".",
+  "examples": [
+   {
+    "zh": "我有时候吃面条，有时候吃米饭。",
+    "pinyin": "Wǒ yǒu shí hou chī miàn tiáo, yǒu shí hou chī mǐ fàn.",
+    "vi": "Tôi lúc thì ăn mì, lúc thì ăn cơm.",
+    "source": "app"
+   },
+   {
+    "zh": "他有时候很忙。",
+    "pinyin": "Tā yǒu shí hou hěn máng.",
+    "vi": "Đôi khi anh ấy rất bận.",
+    "source": "app"
+   },
+   {
+    "zh": "有时候我不想起床。",
+    "pinyin": "Yǒu shí hou wǒ bù xiǎng qǐ chuáng.",
+    "vi": "Có lúc tôi không muốn dậy.",
+    "source": "app"
+   }
+  ],
+  "exercises": [
+   {
+    "id": "hsk1-youshihou-f1",
+    "type": "fill",
+    "prompt": "我___坐车去，有时候走路去。",
+    "answer": "有时候",
+    "options": [
+     "什么时候",
+     "小时",
+     "以后"
+    ],
+    "vi": "Tôi lúc đi xe, lúc đi bộ.",
+    "pinyin": "Wǒ yǒu shí hou zuò chē qù, yǒu shí hou zǒu lù qù."
+   },
+   {
+    "id": "hsk1-youshihou-f2",
+    "type": "fill",
+    "prompt": "周末他___在家，有时候去朋友家。",
+    "answer": "有时候",
+    "options": [
+     "有点",
+     "有的",
+     "的时候"
+    ],
+    "vi": "Cuối tuần anh ấy lúc ở nhà, lúc sang nhà bạn.",
+    "pinyin": "Zhōu mò tā yǒu shí hou zài jiā, yǒu shí hou qù péng you jiā."
+   },
+   {
+    "id": "hsk1-youshihou-o1",
+    "type": "order",
+    "prompt": "我有时候晚上看电影。",
+    "answer": [
+     "我",
+     "有时候",
+     "晚上",
+     "看",
+     "电影"
+    ],
+    "vi": "Đôi khi buổi tối tôi xem phim.",
+    "pinyin": "Wǒ yǒu shí hou wǎn shang kàn diàn yǐng."
+   }
+  ]
+ },
+ {
+  "id": "hsk1-duoshaoqian",
+  "hsk": 1,
+  "order": 34,
+  "title": "Hỏi giá: 多少钱, 怎么卖",
+  "pattern": "Món hàng + 多少钱 (+ 一 + lượng từ)？ · Món hàng + 怎么卖？",
+  "explanation": "多少钱 = \"bao nhiêu tiền\"; 怎么卖 = \"bán thế nào\" (hay dùng cho đồ bán theo cân). Trả lời: số + 块(钱). Giá theo đơn vị: 三块钱一斤.",
+  "examples": [
+   {
+    "zh": "这个杯子多少钱？",
+    "pinyin": "Zhè ge bēi zi duō shǎo qián?",
+    "vi": "Cái cốc này bao nhiêu tiền?",
+    "source": "app"
+   },
+   {
+    "zh": "这个水果怎么卖？",
+    "pinyin": "Zhè ge shuǐ guǒ zěn me mài?",
+    "vi": "Trái cây này bán thế nào?",
+    "source": "app"
+   },
+   {
+    "zh": "小份八块，大份十块。",
+    "pinyin": "Xiǎo fèn bā kuài, dà fèn shí kuài.",
+    "vi": "Phần nhỏ tám tệ, phần lớn mười tệ.",
+    "source": "app"
+   }
+  ],
+  "exercises": [
+   {
+    "id": "hsk1-duoshaoqian-f1",
+    "type": "fill",
+    "prompt": "这件衣服___钱？",
+    "answer": "多少",
+    "options": [
+     "几",
+     "什么",
+     "多大"
+    ],
+    "vi": "Bộ quần áo này bao nhiêu tiền?",
+    "pinyin": "Zhè jiàn yī fu duō shǎo qián?"
+   },
+   {
+    "id": "hsk1-duoshaoqian-f2",
+    "type": "fill",
+    "prompt": "苹果怎么___？五块钱一斤。",
+    "answer": "卖",
+    "options": [
+     "买",
+     "吃",
+     "做"
+    ],
+    "vi": "Táo bán thế nào? Năm tệ một cân.",
+    "pinyin": "Píng guǒ zěn me mài? wǔ kuài qián yì jīn."
+   },
+   {
+    "id": "hsk1-duoshaoqian-o1",
+    "type": "order",
+    "prompt": "这个杯子十块钱。",
+    "answer": [
+     "这",
+     "个",
+     "杯子",
+     "十",
+     "块",
+     "钱"
+    ],
+    "vi": "Cái cốc này mười tệ.",
+    "pinyin": "Zhè ge bēi zi shí kuài qián."
+   }
+  ]
+ },
+ {
+  "id": "hsk1-qing",
+  "hsk": 1,
+  "order": 35,
+  "title": "请: xin, mời · 请问: cho hỏi",
+  "pattern": "请 + (你) + động từ · 请问，+ câu hỏi",
+  "explanation": "请 đặt trước động từ để nhờ hoặc mời lịch sự. 请问 đặt trước câu hỏi. Muốn nhờ giúp, có thể nói 请帮我… hoặc 麻烦帮我….",
+  "examples": [
+   {
+    "zh": "请你说一说你喜欢的水果。",
+    "pinyin": "Qǐng nǐ shuō yi shuō nǐ xǐ huan de shuǐ guǒ.",
+    "vi": "Bạn hãy nói về loại trái cây bạn thích.",
+    "source": "app"
+   },
+   {
+    "zh": "请问，这里有人吗？",
+    "pinyin": "Qǐng wèn, zhè lǐ yǒu rén ma?",
+    "vi": "Cho hỏi, chỗ này có người chưa?",
+    "source": "app"
+   },
+   {
+    "zh": "请帮我看一下。",
+    "pinyin": "Qǐng bāng wǒ kàn yí xià.",
+    "vi": "Xin xem giúp tôi một chút.",
+    "source": "app"
+   }
+  ],
+  "exercises": [
+   {
+    "id": "hsk1-qing-f1",
+    "type": "fill",
+    "prompt": "___问，洗手间在哪儿？",
+    "answer": "请",
+    "options": [
+     "想",
+     "要",
+     "会"
+    ],
+    "vi": "Cho hỏi, nhà vệ sinh ở đâu?",
+    "pinyin": "Qǐng wèn, xǐ shǒu jiān zài nǎr?"
+   },
+   {
+    "id": "hsk1-qing-f2",
+    "type": "fill",
+    "prompt": "请___我拿一下，谢谢。",
+    "answer": "帮",
+    "options": [
+     "问",
+     "对",
+     "和"
+    ],
+    "vi": "Xin cầm giúp tôi một lát, cảm ơn.",
+    "pinyin": "Qǐng bāng wǒ ná yí xià, xiè xie."
+   },
+   {
+    "id": "hsk1-qing-o1",
+    "type": "order",
+    "prompt": "请你大点声说。",
+    "answer": [
+     "请",
+     "你",
+     "大",
+     "点",
+     "声",
+     "说"
+    ],
+    "vi": "Xin bạn nói to một chút.",
+    "pinyin": "Qǐng nǐ dà diǎn shēng shuō."
+   }
+  ]
+ },
+ {
+  "id": "hsk1-yong",
+  "hsk": 1,
+  "order": 36,
+  "title": "用: dùng… để…",
+  "pattern": "Chủ ngữ + 用 + công cụ / ngôn ngữ + động từ",
+  "explanation": "用 đứng trước công cụ, sau đó mới đến hành động: 用手机看电影. Có thể thêm 去 / 来 trước động từ chính.",
+  "examples": [
+   {
+    "zh": "请用中文说。",
+    "pinyin": "Qǐng yòng zhōng wén shuō.",
+    "vi": "Hãy nói bằng tiếng Trung.",
+    "source": "app"
+   },
+   {
+    "zh": "他用手机学汉语。",
+    "pinyin": "Tā yòng shǒu jī xué Hàn yǔ.",
+    "vi": "Anh ấy học tiếng Trung bằng điện thoại.",
+    "source": "app"
+   },
+   {
+    "zh": "我用这个杯子喝水。",
+    "pinyin": "Wǒ yòng zhè ge bēi zi hē shuǐ.",
+    "vi": "Tôi dùng cái cốc này uống nước.",
+    "source": "app"
+   }
+  ],
+  "exercises": [
+   {
+    "id": "hsk1-yong-f1",
+    "type": "fill",
+    "prompt": "中国人___筷子吃饭。",
+    "answer": "用",
+    "options": [
+     "在",
+     "把",
+     "给"
+    ],
+    "vi": "Người Trung Quốc ăn cơm bằng đũa.",
+    "pinyin": "Zhōng guó rén yòng kuài zi chī fàn."
+   },
+   {
+    "id": "hsk1-yong-f2",
+    "type": "fill",
+    "prompt": "你会___汉语打电话吗？",
+    "answer": "用",
+    "options": [
+     "在",
+     "是",
+     "有"
+    ],
+    "vi": "Bạn biết gọi điện bằng tiếng Trung không?",
+    "pinyin": "Nǐ huì yòng Hàn yǔ dǎ diàn huà ma?"
+   },
+   {
+    "id": "hsk1-yong-o1",
+    "type": "order",
+    "prompt": "我想用电脑写作业。",
+    "answer": [
+     "我",
+     "想",
+     "用",
+     "电脑",
+     "写",
+     "作业"
+    ],
+    "vi": "Tôi muốn làm bài tập bằng máy tính.",
+    "pinyin": "Wǒ xiǎng yòng diàn nǎo xiě zuò yè."
+   }
+  ]
+ },
+ {
+  "id": "hsk1-buyong",
+  "hsk": 1,
+  "order": 37,
+  "title": "不用: không cần",
+  "pattern": "(Chủ ngữ +) 不用 + động từ",
+  "explanation": "\"Không cần, khỏi phải\". Trả lời lời cảm ơn có thể nói 不用谢. Khác với 不要 / 别 (đừng).",
+  "examples": [
+   {
+    "zh": "瓶子喝完不用还。",
+    "pinyin": "Píng zi hē wán bú yòng hái.",
+    "vi": "Chai uống xong không cần trả lại.",
+    "source": "app"
+   },
+   {
+    "zh": "不用谢！",
+    "pinyin": "Bú yòng xiè!",
+    "vi": "Không cần cảm ơn!",
+    "source": "app"
+   },
+   {
+    "zh": "明天不用上课。",
+    "pinyin": "Míng tiān bú yòng shàng kè.",
+    "vi": "Ngày mai không phải đi học.",
+    "source": "app"
+   }
+  ],
+  "exercises": [
+   {
+    "id": "hsk1-buyong-f1",
+    "type": "fill",
+    "prompt": "我自己去，你___来。",
+    "answer": "不用",
+    "options": [
+     "不是",
+     "没有",
+     "不太"
+    ],
+    "vi": "Tôi tự đi, bạn không cần đến.",
+    "pinyin": "Wǒ zì jǐ qù, nǐ bú yòng lái."
+   },
+   {
+    "id": "hsk1-buyong-f2",
+    "type": "fill",
+    "prompt": "今天是星期天，___上班。",
+    "answer": "不用",
+    "options": [
+     "不是",
+     "没有",
+     "不太"
+    ],
+    "vi": "Hôm nay là chủ nhật, không phải đi làm.",
+    "pinyin": "Jīn tiān shì xīng qī tiān, bú yòng shàng bān."
+   },
+   {
+    "id": "hsk1-buyong-o1",
+    "type": "order",
+    "prompt": "你不用给我打电话。",
+    "answer": [
+     "你",
+     "不用",
+     "给",
+     "我",
+     "打",
+     "电话"
+    ],
+    "vi": "Bạn không cần gọi điện cho tôi.",
+    "pinyin": "Nǐ bú yòng gěi wǒ dǎ diàn huà."
+   }
+  ]
+ },
+ {
+  "id": "hsk1-de-trang",
+  "hsk": 1,
+  "order": 38,
+  "title": "地: tính từ + 地 + động từ",
+  "pattern": "Tính từ (thường lặp lại) + 地 + động từ",
+  "explanation": "Nói cách thức làm một việc, giống \"một cách…\". Đọc là \"de\". Phân biệt: 的 trước danh từ, 地 trước động từ, 得 sau động từ.",
+  "examples": [
+   {
+    "zh": "我们慢慢地走。",
+    "pinyin": "Wǒ men màn màn de zǒu.",
+    "vi": "Chúng tôi đi chậm rãi.",
+    "source": "app"
+   },
+   {
+    "zh": "他高兴地说：“好！”",
+    "pinyin": "Tā gāo xìng de shuō: \"hǎo!\"",
+    "vi": "Anh ấy vui vẻ nói: \"Được!\"",
+    "source": "app"
+   },
+   {
+    "zh": "她认真地写字。",
+    "pinyin": "Tā rèn zhēn de xiě zì.",
+    "vi": "Cô ấy viết chữ một cách chăm chú.",
+    "source": "app"
+   }
+  ],
+  "exercises": [
+   {
+    "id": "hsk1-de-trang-f1",
+    "type": "fill",
+    "prompt": "妹妹高兴___笑了。",
+    "answer": "地",
+    "options": [
+     "的",
+     "得",
+     "了"
+    ],
+    "vi": "Em gái vui vẻ cười.",
+    "pinyin": "Mèi mei gāo xìng de xiào le."
+   },
+   {
+    "id": "hsk1-de-trang-f2",
+    "type": "fill",
+    "prompt": "请你慢慢___说。",
+    "answer": "地",
+    "options": [
+     "的",
+     "得",
+     "过"
+    ],
+    "vi": "Bạn hãy nói chậm rãi.",
+    "pinyin": "Qǐng nǐ màn màn de shuō."
+   },
+   {
+    "id": "hsk1-de-trang-o1",
+    "type": "order",
+    "prompt": "他认真地听老师说话。",
+    "answer": [
+     "他",
+     "认真",
+     "地",
+     "听",
+     "老师",
+     "说话"
+    ],
+    "vi": "Cậu ấy chăm chú nghe thầy giáo nói.",
+    "pinyin": "Tā rèn zhēn de tīng lǎo shī shuō huà."
+   }
+  ]
+ },
+ {
   "id": "hsk2-guo",
   "hsk": 2,
   "order": 1,
@@ -4247,6 +4955,1145 @@
   ]
  },
  {
+  "id": "hsk2-hai-mei",
+  "hsk": 2,
+  "order": 33,
+  "title": "还没…(呢): vẫn chưa…",
+  "pattern": "还没(有) + động từ (+ 呢)",
+  "explanation": "Việc đến giờ vẫn chưa xảy ra. Không dùng 了 trong câu này: nói 我还没吃, không nói 我还没吃了.",
+  "examples": [
+   {
+    "zh": "我还没吃呢。",
+    "pinyin": "Wǒ hái méi chī ne.",
+    "vi": "Tôi vẫn chưa ăn.",
+    "source": "app"
+   },
+   {
+    "zh": "他还没起床。",
+    "pinyin": "Tā hái méi qǐ chuáng.",
+    "vi": "Anh ấy vẫn chưa dậy.",
+    "source": "app"
+   },
+   {
+    "zh": "还没算好。",
+    "pinyin": "Hái méi suàn hǎo.",
+    "vi": "Vẫn chưa tính xong.",
+    "source": "app"
+   }
+  ],
+  "exercises": [
+   {
+    "id": "hsk2-hai-mei-f1",
+    "type": "fill",
+    "prompt": "电影___开始呢。",
+    "answer": "还没",
+    "options": [
+     "已经",
+     "不是",
+     "还是"
+    ],
+    "vi": "Phim vẫn chưa bắt đầu.",
+    "pinyin": "Diàn yǐng hái méi kāi shǐ ne."
+   },
+   {
+    "id": "hsk2-hai-mei-f2",
+    "type": "fill",
+    "prompt": "我还___做完作业。",
+    "answer": "没",
+    "options": [
+     "不",
+     "别",
+     "都"
+    ],
+    "vi": "Tôi vẫn chưa làm xong bài tập.",
+    "pinyin": "Wǒ hái méi zuò wán zuò yè."
+   },
+   {
+    "id": "hsk2-hai-mei-o1",
+    "type": "order",
+    "prompt": "爸爸还没回家呢。",
+    "answer": [
+     "爸爸",
+     "还",
+     "没",
+     "回",
+     "家",
+     "呢"
+    ],
+    "vi": "Bố vẫn chưa về nhà.",
+    "pinyin": "Bà ba hái méi huí jiā ne."
+   }
+  ]
+ },
+ {
+  "id": "hsk2-erqie",
+  "hsk": 2,
+  "order": 34,
+  "title": "而且: hơn nữa, mà còn",
+  "pattern": "Câu 1，而且 + câu 2",
+  "explanation": "Thêm một ý cùng chiều: \"mà còn, hơn nữa\". Ý sau thường mạnh hơn ý trước. Hay đi với 不但: 不但好吃，而且便宜.",
+  "examples": [
+   {
+    "zh": "菜真不错，而且也不贵。",
+    "pinyin": "Cài zhēn bú cuò, ér qiě yě bú guì.",
+    "vi": "Món ăn thật ngon, mà lại không đắt.",
+    "source": "app"
+   },
+   {
+    "zh": "他会说汉语，而且说得很好。",
+    "pinyin": "Tā huì shuō Hàn yǔ, ér qiě shuō de hěn hǎo.",
+    "vi": "Anh ấy biết nói tiếng Trung, mà còn nói rất giỏi.",
+    "source": "app"
+   },
+   {
+    "zh": "这家店不但大，而且东西很多。",
+    "pinyin": "Zhè jiā diàn bú dàn dà, ér qiě dōng xi hěn duō.",
+    "vi": "Cửa hàng này không những lớn mà còn nhiều đồ.",
+    "source": "app"
+   }
+  ],
+  "exercises": [
+   {
+    "id": "hsk2-erqie-f1",
+    "type": "fill",
+    "prompt": "这件衣服很好看，___很便宜。",
+    "answer": "而且",
+    "options": [
+     "但是",
+     "因为",
+     "如果"
+    ],
+    "vi": "Bộ này rất đẹp, hơn nữa còn rẻ.",
+    "pinyin": "Zhè jiàn yī fu hěn hǎo kàn, ér qiě hěn pián yi."
+   },
+   {
+    "id": "hsk2-erqie-f2",
+    "type": "fill",
+    "prompt": "今天很冷，___下雨了。",
+    "answer": "而且",
+    "options": [
+     "可是",
+     "所以",
+     "如果"
+    ],
+    "vi": "Hôm nay rất lạnh, mà lại còn mưa.",
+    "pinyin": "Jīn tiān hěn lěng, ér qiě xià yǔ le."
+   },
+   {
+    "id": "hsk2-erqie-o1",
+    "type": "order",
+    "prompt": "他很高而且很好看。",
+    "answer": [
+     "他",
+     "很",
+     "高",
+     "而且",
+     "很",
+     "好看"
+    ],
+    "vi": "Anh ấy cao, mà còn đẹp trai.",
+    "pinyin": "Tā hěn gāo ér qiě hěn hǎo kàn."
+   }
+  ]
+ },
+ {
+  "id": "hsk2-yinggai",
+  "hsk": 2,
+  "order": 35,
+  "title": "应该: nên, phải",
+  "pattern": "Chủ ngữ + 应该 + động từ",
+  "explanation": "Đưa lời khuyên hoặc nói điều hợp lý: \"nên\". Phủ định là 不应该. Cũng có thể là phỏng đoán: 他应该到了 (chắc anh ấy đến rồi).",
+  "examples": [
+   {
+    "zh": "你应该早点睡。",
+    "pinyin": "Nǐ yīng gāi zǎo diǎn shuì.",
+    "vi": "Bạn nên ngủ sớm.",
+    "source": "app"
+   },
+   {
+    "zh": "这次应该我请你。",
+    "pinyin": "Zhè cì yīng gāi wǒ qǐng nǐ.",
+    "vi": "Lần này phải là tôi mời bạn.",
+    "source": "app"
+   },
+   {
+    "zh": "我应该买哪一件？",
+    "pinyin": "Wǒ yīng gāi mǎi nǎ yí jiàn?",
+    "vi": "Tôi nên mua chiếc nào?",
+    "source": "app"
+   }
+  ],
+  "exercises": [
+   {
+    "id": "hsk2-yinggai-f1",
+    "type": "fill",
+    "prompt": "你生病了，___去看医生。",
+    "answer": "应该",
+    "options": [
+     "已经",
+     "可是",
+     "正在"
+    ],
+    "vi": "Bạn ốm rồi, nên đi khám bác sĩ.",
+    "pinyin": "Nǐ shēng bìng le, yīng gāi qù kàn yī shēng."
+   },
+   {
+    "id": "hsk2-yinggai-f2",
+    "type": "fill",
+    "prompt": "上课的时候___应该睡觉。",
+    "answer": "不",
+    "options": [
+     "没",
+     "别",
+     "很"
+    ],
+    "vi": "Trong giờ học không nên ngủ.",
+    "pinyin": "Shàng kè de shí hou bù yīng gāi shuì jiào."
+   },
+   {
+    "id": "hsk2-yinggai-o1",
+    "type": "order",
+    "prompt": "我们应该多喝水。",
+    "answer": [
+     "我们",
+     "应该",
+     "多",
+     "喝",
+     "水"
+    ],
+    "vi": "Chúng ta nên uống nhiều nước.",
+    "pinyin": "Wǒ men yīng gāi duō hē shuǐ."
+   }
+  ]
+ },
+ {
+  "id": "hsk2-yigong",
+  "hsk": 2,
+  "order": 36,
+  "title": "一共: tổng cộng",
+  "pattern": "一共 + (động từ +) số + lượng từ",
+  "explanation": "Đặt trước con số tổng. Hỏi: 一共多少钱？ (tổng cộng bao nhiêu tiền). Cách nói tương đương: 总共. Cộng các món dùng 加: 两瓶水加一个面包.",
+  "examples": [
+   {
+    "zh": "一共多少钱？",
+    "pinyin": "Yí gòng duō shǎo qián?",
+    "vi": "Tổng cộng bao nhiêu tiền?",
+    "source": "app"
+   },
+   {
+    "zh": "我们一共两个人。",
+    "pinyin": "Wǒ men yí gòng liǎng gè rén.",
+    "vi": "Chúng tôi tổng cộng hai người.",
+    "source": "app"
+   },
+   {
+    "zh": "我一共买了三本书。",
+    "pinyin": "Wǒ yí gòng mǎi le sān běn shū.",
+    "vi": "Tôi mua tổng cộng ba quyển sách.",
+    "source": "app"
+   }
+  ],
+  "exercises": [
+   {
+    "id": "hsk2-yigong-f1",
+    "type": "fill",
+    "prompt": "这些东西___五十块钱。",
+    "answer": "一共",
+    "options": [
+     "一起",
+     "一样",
+     "一定"
+    ],
+    "vi": "Những thứ này tổng cộng năm mươi tệ.",
+    "pinyin": "Zhè xiē dōng xi yí gòng wǔ shí kuài qián."
+   },
+   {
+    "id": "hsk2-yigong-f2",
+    "type": "fill",
+    "prompt": "你们班___有多少人？",
+    "answer": "一共",
+    "options": [
+     "一起",
+     "一下",
+     "一直"
+    ],
+    "vi": "Lớp bạn tổng cộng có bao nhiêu người?",
+    "pinyin": "Nǐ men bān yí gòng yǒu duō shǎo rén?"
+   },
+   {
+    "id": "hsk2-yigong-o1",
+    "type": "order",
+    "prompt": "我家一共有五口人。",
+    "answer": [
+     "我家",
+     "一共",
+     "有",
+     "五",
+     "口",
+     "人"
+    ],
+    "vi": "Nhà tôi có tất cả năm người.",
+    "pinyin": "Wǒ jiā yí gòng yǒu wǔ kǒu rén."
+   }
+  ]
+ },
+ {
+  "id": "hsk2-yiding",
+  "hsk": 2,
+  "order": 37,
+  "title": "一定: chắc chắn, nhất định",
+  "pattern": "Chủ ngữ + 一定 + (会 / 要) + động từ / tính từ",
+  "explanation": "一定会 = \"chắc chắn sẽ\" (phỏng đoán); 一定要 = \"nhất định phải\" (yêu cầu, quyết tâm). 不一定 = \"chưa chắc\".",
+  "examples": [
+   {
+    "zh": "她看到一定会很高兴。",
+    "pinyin": "Tā kàn dào yí dìng huì hěn gāo xìng.",
+    "vi": "Cô ấy nhìn thấy chắc chắn sẽ rất vui.",
+    "source": "app"
+   },
+   {
+    "zh": "你一定要来。",
+    "pinyin": "Nǐ yí dìng yào lái.",
+    "vi": "Bạn nhất định phải đến.",
+    "source": "app"
+   },
+   {
+    "zh": "他明天不一定来。",
+    "pinyin": "Tā míng tiān bù yí dìng lái.",
+    "vi": "Ngày mai chưa chắc anh ấy đến.",
+    "source": "app"
+   }
+  ],
+  "exercises": [
+   {
+    "id": "hsk2-yiding-f1",
+    "type": "fill",
+    "prompt": "妈妈___会喜欢这个礼物。",
+    "answer": "一定",
+    "options": [
+     "一共",
+     "一样",
+     "一起"
+    ],
+    "vi": "Mẹ chắc chắn sẽ thích món quà này.",
+    "pinyin": "Mā ma yí dìng huì xǐ huan zhè ge lǐ wù."
+   },
+   {
+    "id": "hsk2-yiding-f2",
+    "type": "fill",
+    "prompt": "过马路的时候___要小心。",
+    "answer": "一定",
+    "options": [
+     "一共",
+     "一下",
+     "一起"
+    ],
+    "vi": "Khi qua đường nhất định phải cẩn thận.",
+    "pinyin": "Guò mǎ lù de shí hou yí dìng yào xiǎo xīn."
+   },
+   {
+    "id": "hsk2-yiding-o1",
+    "type": "order",
+    "prompt": "我一定会学好汉语。",
+    "answer": [
+     "我",
+     "一定",
+     "会",
+     "学好",
+     "汉语"
+    ],
+    "vi": "Tôi nhất định sẽ học tốt tiếng Trung.",
+    "pinyin": "Wǒ yí dìng huì xué hǎo Hàn yǔ."
+   }
+  ]
+ },
+ {
+  "id": "hsk2-keshi",
+  "hsk": 2,
+  "order": 38,
+  "title": "可是 / 不过 / 但是: nhưng",
+  "pattern": "Câu 1，可是 / 不过 / 但是 + câu 2",
+  "explanation": "Cả ba đều nối hai ý trái nhau. 可是 và 不过 hay dùng khi nói, 不过 nhẹ nhàng nhất, 但是 trung tính.",
+  "examples": [
+   {
+    "zh": "我做的菜不太好吃，可是我很高兴。",
+    "pinyin": "Wǒ zuò de cài bú tài hǎo chī, kě shì wǒ hěn gāo xìng.",
+    "vi": "Món tôi nấu không ngon lắm, nhưng tôi rất vui.",
+    "source": "app"
+   },
+   {
+    "zh": "听起来不错，不过我有点担心。",
+    "pinyin": "Tīng qǐ lái bú cuò, bú guò wǒ yǒu diǎn dān xīn.",
+    "vi": "Nghe hay đấy, nhưng tôi hơi lo.",
+    "source": "app"
+   },
+   {
+    "zh": "我想去，但是没有时间。",
+    "pinyin": "Wǒ xiǎng qù, dàn shì méi yǒu shí jiān.",
+    "vi": "Tôi muốn đi nhưng không có thời gian.",
+    "source": "app"
+   }
+  ],
+  "exercises": [
+   {
+    "id": "hsk2-keshi-f1",
+    "type": "fill",
+    "prompt": "这件衣服很好看，___太贵了。",
+    "answer": "可是",
+    "options": [
+     "所以",
+     "而且",
+     "因为"
+    ],
+    "vi": "Bộ này rất đẹp nhưng đắt quá.",
+    "pinyin": "Zhè jiàn yī fu hěn hǎo kàn, kě shì tài guì le."
+   },
+   {
+    "id": "hsk2-keshi-f2",
+    "type": "fill",
+    "prompt": "我很累，___很高兴。",
+    "answer": "不过",
+    "options": [
+     "所以",
+     "因为",
+     "如果"
+    ],
+    "vi": "Tôi rất mệt nhưng rất vui.",
+    "pinyin": "Wǒ hěn lèi, bú guò hěn gāo xìng."
+   },
+   {
+    "id": "hsk2-keshi-o1",
+    "type": "order",
+    "prompt": "他很忙可是每天都运动。",
+    "answer": [
+     "他",
+     "很",
+     "忙",
+     "可是",
+     "每天",
+     "都",
+     "运动"
+    ],
+    "vi": "Anh ấy rất bận nhưng ngày nào cũng tập thể dục.",
+    "pinyin": "Tā hěn máng kě shì měi tiān dōu yùn dòng."
+   }
+  ]
+ },
+ {
+  "id": "hsk2-zhiyao",
+  "hsk": 2,
+  "order": 39,
+  "title": "只要…就…: chỉ cần… là…",
+  "pattern": "只要 + điều kiện，(chủ ngữ +) 就 + kết quả",
+  "explanation": "Có điều kiện này là đủ để có kết quả. ……就行了 / 就可以了 = \"là được\". Khác với 只有…才… (chỉ khi… mới…).",
+  "examples": [
+   {
+    "zh": "你只要说清楚就行了。",
+    "pinyin": "Nǐ zhǐ yào shuō qīng chǔ jiù xíng le.",
+    "vi": "Bạn chỉ cần nói rõ là được.",
+    "source": "app"
+   },
+   {
+    "zh": "只要你来，我就高兴。",
+    "pinyin": "Zhǐ yào nǐ lái, wǒ jiù gāo xìng.",
+    "vi": "Chỉ cần bạn đến là tôi vui.",
+    "source": "app"
+   },
+   {
+    "zh": "只要不下雨，我们就去。",
+    "pinyin": "Zhǐ yào bú xià yǔ, wǒ men jiù qù.",
+    "vi": "Chỉ cần không mưa là chúng tôi đi.",
+    "source": "app"
+   }
+  ],
+  "exercises": [
+   {
+    "id": "hsk2-zhiyao-f1",
+    "type": "fill",
+    "prompt": "___多练习，就能学好。",
+    "answer": "只要",
+    "options": [
+     "虽然",
+     "因为",
+     "除了"
+    ],
+    "vi": "Chỉ cần luyện tập nhiều là học giỏi được.",
+    "pinyin": "Zhǐ yào duō liàn xí, jiù néng xué hǎo."
+   },
+   {
+    "id": "hsk2-zhiyao-f2",
+    "type": "fill",
+    "prompt": "只要吃了药，病___会好。",
+    "answer": "就",
+    "options": [
+     "才",
+     "还",
+     "又"
+    ],
+    "vi": "Chỉ cần uống thuốc là bệnh sẽ khỏi.",
+    "pinyin": "Zhǐ yào chī le yào, bìng jiù huì hǎo."
+   },
+   {
+    "id": "hsk2-zhiyao-o1",
+    "type": "order",
+    "prompt": "只要有时间我就看书。",
+    "answer": [
+     "只要",
+     "有",
+     "时间",
+     "我",
+     "就",
+     "看书"
+    ],
+    "vi": "Chỉ cần có thời gian là tôi đọc sách.",
+    "pinyin": "Zhǐ yào yǒu shí jiān wǒ jiù kàn shū."
+   }
+  ]
+ },
+ {
+  "id": "hsk2-gang",
+  "hsk": 2,
+  "order": 40,
+  "title": "刚: vừa mới",
+  "pattern": "Chủ ngữ + 刚 + động từ",
+  "explanation": "Việc xảy ra cách đây rất ngắn. 刚 đứng ngay trước động từ, thường không có 了 ở cuối: 我刚到. 刚才 là danh từ, nghĩa là \"lúc nãy\".",
+  "examples": [
+   {
+    "zh": "我刚到家。",
+    "pinyin": "Wǒ gāng dào jiā.",
+    "vi": "Tôi vừa về đến nhà.",
+    "source": "app"
+   },
+   {
+    "zh": "这是刚做好的油条。",
+    "pinyin": "Zhè shì gāng zuò hǎo de yóu tiáo.",
+    "vi": "Đây là quẩy vừa mới làm xong.",
+    "source": "app"
+   },
+   {
+    "zh": "他刚走。",
+    "pinyin": "Tā gāng zǒu.",
+    "vi": "Anh ấy vừa đi.",
+    "source": "app"
+   }
+  ],
+  "exercises": [
+   {
+    "id": "hsk2-gang-f1",
+    "type": "fill",
+    "prompt": "我___起床，还没吃饭。",
+    "answer": "刚",
+    "options": [
+     "再",
+     "正",
+     "就要"
+    ],
+    "vi": "Tôi vừa ngủ dậy, chưa ăn gì.",
+    "pinyin": "Wǒ gāng qǐ chuáng, hái méi chī fàn."
+   },
+   {
+    "id": "hsk2-gang-f2",
+    "type": "fill",
+    "prompt": "电影___开始五分钟。",
+    "answer": "刚",
+    "options": [
+     "再",
+     "在",
+     "还没"
+    ],
+    "vi": "Phim vừa bắt đầu được năm phút.",
+    "pinyin": "Diàn yǐng gāng kāi shǐ wǔ fēn zhōng."
+   },
+   {
+    "id": "hsk2-gang-o1",
+    "type": "order",
+    "prompt": "我刚给他打电话。",
+    "answer": [
+     "我",
+     "刚",
+     "给",
+     "他",
+     "打",
+     "电话"
+    ],
+    "vi": "Tôi vừa gọi điện cho anh ấy.",
+    "pinyin": "Wǒ gāng gěi tā dǎ diàn huà."
+   }
+  ]
+ },
+ {
+  "id": "hsk2-xiang-yiyang",
+  "hsk": 2,
+  "order": 41,
+  "title": "像…一样: giống như…",
+  "pattern": "A + 像 + B + 一样 (+ tính từ)",
+  "explanation": "So sánh hình ảnh: \"giống như…\". Không có 一样 cũng được: 他很像爸爸 (cậu ấy rất giống bố). Phủ định: 不像.",
+  "examples": [
+   {
+    "zh": "这个菜像水一样，没有味道。",
+    "pinyin": "Zhè ge cài xiàng shuǐ yí yàng, méi yǒu wèi dào.",
+    "vi": "Món này như nước lã, không có vị gì.",
+    "source": "app"
+   },
+   {
+    "zh": "他像孩子一样高兴。",
+    "pinyin": "Tā xiàng hái zi yí yàng gāo xìng.",
+    "vi": "Anh ấy vui như trẻ con.",
+    "source": "app"
+   },
+   {
+    "zh": "这里像家一样。",
+    "pinyin": "Zhè lǐ xiàng jiā yí yàng.",
+    "vi": "Ở đây giống như nhà.",
+    "source": "app"
+   }
+  ],
+  "exercises": [
+   {
+    "id": "hsk2-xiang-yiyang-f1",
+    "type": "fill",
+    "prompt": "她___妈妈一样漂亮。",
+    "answer": "像",
+    "options": [
+     "是",
+     "对",
+     "比"
+    ],
+    "vi": "Cô ấy xinh đẹp như mẹ.",
+    "pinyin": "Tā xiàng mā ma yí yàng piào liang."
+   },
+   {
+    "id": "hsk2-xiang-yiyang-f2",
+    "type": "fill",
+    "prompt": "今天很热，像夏天___。",
+    "answer": "一样",
+    "options": [
+     "一起",
+     "一点",
+     "一定"
+    ],
+    "vi": "Hôm nay rất nóng, cứ như mùa hè.",
+    "pinyin": "Jīn tiān hěn rè, xiàng xià tiān yí yàng."
+   },
+   {
+    "id": "hsk2-xiang-yiyang-o1",
+    "type": "order",
+    "prompt": "她的眼睛像妈妈一样大。",
+    "answer": [
+     "她",
+     "的",
+     "眼睛",
+     "像",
+     "妈妈",
+     "一样",
+     "大"
+    ],
+    "vi": "Mắt cô ấy to như mắt mẹ.",
+    "pinyin": "Tā de yǎn jing xiàng mā ma yí yàng dà."
+   }
+  ]
+ },
+ {
+  "id": "hsk2-haoxiang",
+  "hsk": 2,
+  "order": 42,
+  "title": "好像: hình như, dường như",
+  "pattern": "(Chủ ngữ +) 好像 + câu / động từ",
+  "explanation": "Phỏng đoán không chắc chắn: \"hình như\". Cũng dùng để so sánh \"cứ như là…\".",
+  "examples": [
+   {
+    "zh": "这件衣服好像有一点大。",
+    "pinyin": "Zhè jiàn yī fu hǎo xiàng yǒu yì diǎn dà.",
+    "vi": "Bộ này hình như hơi rộng.",
+    "source": "app"
+   },
+   {
+    "zh": "他好像不高兴。",
+    "pinyin": "Tā hǎo xiàng bù gāo xìng.",
+    "vi": "Hình như anh ấy không vui.",
+    "source": "app"
+   },
+   {
+    "zh": "好像要下雨了。",
+    "pinyin": "Hǎo xiàng yào xià yǔ le.",
+    "vi": "Hình như sắp mưa rồi.",
+    "source": "app"
+   }
+  ],
+  "exercises": [
+   {
+    "id": "hsk2-haoxiang-f1",
+    "type": "fill",
+    "prompt": "他___生病了，没来上课。",
+    "answer": "好像",
+    "options": [
+     "好看",
+     "一样",
+     "可以"
+    ],
+    "vi": "Hình như bạn ấy ốm, không đi học.",
+    "pinyin": "Tā hǎo xiàng shēng bìng le, méi lái shàng kè."
+   },
+   {
+    "id": "hsk2-haoxiang-f2",
+    "type": "fill",
+    "prompt": "我___见过你。",
+    "answer": "好像",
+    "options": [
+     "一样",
+     "好吃",
+     "对"
+    ],
+    "vi": "Hình như tôi từng gặp bạn.",
+    "pinyin": "Wǒ hǎo xiàng jiàn guò nǐ."
+   },
+   {
+    "id": "hsk2-haoxiang-o1",
+    "type": "order",
+    "prompt": "那个人好像是老师。",
+    "answer": [
+     "那",
+     "个",
+     "人",
+     "好像",
+     "是",
+     "老师"
+    ],
+    "vi": "Người kia hình như là thầy giáo.",
+    "pinyin": "Nà ge rén hǎo xiàng shì lǎo shī."
+   }
+  ]
+ },
+ {
+  "id": "hsk2-duo-shao-v",
+  "hsk": 2,
+  "order": 43,
+  "title": "多 / 少 + động từ: làm nhiều / ít hơn",
+  "pattern": "多 / 少 + động từ (+ 一点儿 / số lượng)",
+  "explanation": "Khuyên hoặc yêu cầu làm nhiều hơn, ít đi. 多 và 少 đứng TRƯỚC động từ, khác tiếng Việt: 多喝水 = uống nhiều nước.",
+  "examples": [
+   {
+    "zh": "多运动，多喝水。",
+    "pinyin": "Duō yùn dòng, duō hē shuǐ.",
+    "vi": "Vận động nhiều, uống nhiều nước.",
+    "source": "app"
+   },
+   {
+    "zh": "请少放一点儿辣。",
+    "pinyin": "Qǐng shǎo fàng yì diǎnr là.",
+    "vi": "Xin cho ít cay thôi.",
+    "source": "app"
+   },
+   {
+    "zh": "你要多休息。",
+    "pinyin": "Nǐ yào duō xiū xi.",
+    "vi": "Bạn phải nghỉ ngơi nhiều.",
+    "source": "app"
+   }
+  ],
+  "exercises": [
+   {
+    "id": "hsk2-duo-shao-v-f1",
+    "type": "fill",
+    "prompt": "天气冷，___穿一点儿。",
+    "answer": "多",
+    "options": [
+     "少",
+     "很",
+     "太"
+    ],
+    "vi": "Trời lạnh, mặc thêm vào.",
+    "pinyin": "Tiān qì lěng, duō chuān yì diǎnr."
+   },
+   {
+    "id": "hsk2-duo-shao-v-f2",
+    "type": "fill",
+    "prompt": "对身体不好，要___喝酒。",
+    "answer": "少",
+    "options": [
+     "多",
+     "很",
+     "太"
+    ],
+    "vi": "Không tốt cho sức khỏe, nên uống ít rượu.",
+    "pinyin": "Duì shēn tǐ bù hǎo, yào shǎo hē jiǔ."
+   },
+   {
+    "id": "hsk2-duo-shao-v-o1",
+    "type": "order",
+    "prompt": "你应该多吃水果。",
+    "answer": [
+     "你",
+     "应该",
+     "多",
+     "吃",
+     "水果"
+    ],
+    "vi": "Bạn nên ăn nhiều trái cây.",
+    "pinyin": "Nǐ yīng gāi duō chī shuǐ guǒ."
+   }
+  ]
+ },
+ {
+  "id": "hsk2-na-jiu",
+  "hsk": 2,
+  "order": 44,
+  "title": "那(就)…: vậy thì…",
+  "pattern": "那 (+ chủ ngữ) + (就) + động từ (+ 吧)",
+  "explanation": "Dựa vào điều vừa nói để quyết định: \"vậy thì…\". Hay kết thúc bằng 吧.",
+  "examples": [
+   {
+    "zh": "那就加一个鸡蛋吧。",
+    "pinyin": "Nà jiù jiā yí gè jī dàn ba.",
+    "vi": "Vậy thì thêm một quả trứng nhé.",
+    "source": "app"
+   },
+   {
+    "zh": "那我们走吧。",
+    "pinyin": "Nà wǒ men zǒu ba.",
+    "vi": "Vậy chúng ta đi thôi.",
+    "source": "app"
+   },
+   {
+    "zh": "你不想去，那就不去。",
+    "pinyin": "Nǐ bù xiǎng qù, nà jiù bú qù.",
+    "vi": "Bạn không muốn đi thì thôi không đi.",
+    "source": "app"
+   }
+  ],
+  "exercises": [
+   {
+    "id": "hsk2-na-jiu-f1",
+    "type": "fill",
+    "prompt": "你累了？___休息一下吧。",
+    "answer": "那就",
+    "options": [
+     "可是",
+     "因为",
+     "还是"
+    ],
+    "vi": "Bạn mệt à? Vậy nghỉ một lát đi.",
+    "pinyin": "Nǐ lèi le? nà jiù xiū xi yí xià ba."
+   },
+   {
+    "id": "hsk2-na-jiu-f2",
+    "type": "fill",
+    "prompt": "没有茶，那___喝水吧。",
+    "answer": "就",
+    "options": [
+     "才",
+     "也",
+     "还"
+    ],
+    "vi": "Không có trà thì uống nước vậy.",
+    "pinyin": "Méi yǒu chá, nà jiù hē shuǐ ba."
+   },
+   {
+    "id": "hsk2-na-jiu-o1",
+    "type": "order",
+    "prompt": "那我们就明天去吧。",
+    "answer": [
+     "那",
+     "我们",
+     "就",
+     "明天",
+     "去",
+     "吧"
+    ],
+    "vi": "Vậy thì ngày mai chúng ta đi nhé.",
+    "pinyin": "Nà wǒ men jiù míng tiān qù ba."
+   }
+  ]
+ },
+ {
+  "id": "hsk2-biru",
+  "hsk": 2,
+  "order": 45,
+  "title": "比如: ví dụ như",
+  "pattern": "Câu，比如 + ví dụ 1、ví dụ 2……",
+  "explanation": "Đưa ví dụ. Cuối danh sách có thể thêm 等 (v.v.).",
+  "examples": [
+   {
+    "zh": "我喜欢吃很多东西，比如面、鱼、肉。",
+    "pinyin": "Wǒ xǐ huan chī hěn duō dōng xi, bǐ rú miàn, yú, ròu.",
+    "vi": "Tôi thích ăn nhiều thứ, ví dụ mì, cá, thịt.",
+    "source": "app"
+   },
+   {
+    "zh": "他会做很多菜，比如饺子。",
+    "pinyin": "Tā huì zuò hěn duō cài, bǐ rú jiǎo zi.",
+    "vi": "Anh ấy biết nấu nhiều món, ví dụ sủi cảo.",
+    "source": "app"
+   },
+   {
+    "zh": "我喜欢运动，比如跑步。",
+    "pinyin": "Wǒ xǐ huan yùn dòng, bǐ rú pǎo bù.",
+    "vi": "Tôi thích thể thao, ví dụ chạy bộ.",
+    "source": "app"
+   }
+  ],
+  "exercises": [
+   {
+    "id": "hsk2-biru-f1",
+    "type": "fill",
+    "prompt": "我去过很多地方，___北京、上海。",
+    "answer": "比如",
+    "options": [
+     "如果",
+     "比较",
+     "而且"
+    ],
+    "vi": "Tôi từng đi nhiều nơi, ví dụ Bắc Kinh, Thượng Hải.",
+    "pinyin": "Wǒ qù guò hěn duō dì fāng, bǐ rú Běi jīng, Shàng hǎi."
+   },
+   {
+    "id": "hsk2-biru-f2",
+    "type": "fill",
+    "prompt": "这里水果很多，___苹果和西瓜。",
+    "answer": "比如",
+    "options": [
+     "如果",
+     "所以",
+     "但是"
+    ],
+    "vi": "Ở đây nhiều trái cây, ví dụ táo và dưa hấu.",
+    "pinyin": "Zhè lǐ shuǐ guǒ hěn duō, bǐ rú píng guǒ hé xī guā."
+   },
+   {
+    "id": "hsk2-biru-o1",
+    "type": "order",
+    "prompt": "我喜欢喝热的比如茶。",
+    "answer": [
+     "我",
+     "喜欢",
+     "喝",
+     "热",
+     "的",
+     "比如",
+     "茶"
+    ],
+    "vi": "Tôi thích uống đồ nóng, ví dụ trà.",
+    "pinyin": "Wǒ xǐ huan hē rè de bǐ rú chá."
+   }
+  ]
+ },
+ {
+  "id": "hsk2-bushi-dou",
+  "hsk": 2,
+  "order": 46,
+  "title": "不是…都…: không phải … nào cũng…",
+  "pattern": "不是 + 每 + lượng từ + danh từ + 都 + …",
+  "explanation": "Phủ định một phần: \"không phải ai cũng, không phải ngày nào cũng\". Khác với 每个人都不… (mọi người đều không…).",
+  "examples": [
+   {
+    "zh": "不是每个人都喜欢喝茶。",
+    "pinyin": "Bú shì měi gè rén dōu xǐ huan hē chá.",
+    "vi": "Không phải ai cũng thích uống trà.",
+    "source": "app"
+   },
+   {
+    "zh": "我不是每天都运动。",
+    "pinyin": "Wǒ bú shì měi tiān dōu yùn dòng.",
+    "vi": "Không phải ngày nào tôi cũng tập thể dục.",
+    "source": "app"
+   },
+   {
+    "zh": "不是每个问题都很难。",
+    "pinyin": "Bú shì měi gè wèn tí dōu hěn nán.",
+    "vi": "Không phải câu hỏi nào cũng khó.",
+    "source": "app"
+   }
+  ],
+  "exercises": [
+   {
+    "id": "hsk2-bushi-dou-f1",
+    "type": "fill",
+    "prompt": "___每个学生都有电脑。",
+    "answer": "不是",
+    "options": [
+     "没有",
+     "不会",
+     "别"
+    ],
+    "vi": "Không phải học sinh nào cũng có máy tính.",
+    "pinyin": "Bú shì měi gè xué shēng dōu yǒu diàn nǎo."
+   },
+   {
+    "id": "hsk2-bushi-dou-f2",
+    "type": "fill",
+    "prompt": "他不是每天___来。",
+    "answer": "都",
+    "options": [
+     "也",
+     "才",
+     "很"
+    ],
+    "vi": "Không phải ngày nào anh ấy cũng đến.",
+    "pinyin": "Tā bú shì měi tiān dōu lái."
+   },
+   {
+    "id": "hsk2-bushi-dou-o1",
+    "type": "order",
+    "prompt": "不是每个人都会开车。",
+    "answer": [
+     "不是",
+     "每",
+     "个",
+     "人",
+     "都",
+     "会",
+     "开车"
+    ],
+    "vi": "Không phải ai cũng biết lái xe.",
+    "pinyin": "Bú shì měi gè rén dōu huì kāi chē."
+   }
+  ]
+ },
+ {
+  "id": "hsk2-yiwei",
+  "hsk": 2,
+  "order": 47,
+  "title": "以为: tưởng rằng (nhưng sai)",
+  "pattern": "Chủ ngữ + 以为 + câu",
+  "explanation": "Nghĩ như vậy nhưng thực tế không phải. Nếu chỉ nêu ý kiến thì dùng 觉得 / 认为.",
+  "examples": [
+   {
+    "zh": "我以为她是你女朋友。",
+    "pinyin": "Wǒ yǐ wéi tā shì nǐ nǚ péng you.",
+    "vi": "Tôi tưởng cô ấy là bạn gái bạn.",
+    "source": "app"
+   },
+   {
+    "zh": "我以为今天是星期天。",
+    "pinyin": "Wǒ yǐ wéi jīn tiān shì xīng qī tiān.",
+    "vi": "Tôi tưởng hôm nay là chủ nhật.",
+    "source": "app"
+   },
+   {
+    "zh": "他以为我不会说汉语。",
+    "pinyin": "Tā yǐ wéi wǒ bú huì shuō Hàn yǔ.",
+    "vi": "Anh ấy tưởng tôi không biết nói tiếng Trung.",
+    "source": "app"
+   }
+  ],
+  "exercises": [
+   {
+    "id": "hsk2-yiwei-f1",
+    "type": "fill",
+    "prompt": "我___你不来了，你来了真好！",
+    "answer": "以为",
+    "options": [
+     "知道",
+     "介绍",
+     "准备"
+    ],
+    "vi": "Tôi tưởng bạn không đến, bạn đến thật tốt!",
+    "pinyin": "Wǒ yǐ wéi nǐ bù lái le, nǐ lái le zhēn hǎo!"
+   },
+   {
+    "id": "hsk2-yiwei-f2",
+    "type": "fill",
+    "prompt": "我___他是老师，他说他是学生。",
+    "answer": "以为",
+    "options": [
+     "告诉",
+     "认识",
+     "准备"
+    ],
+    "vi": "Tôi tưởng anh ấy là giáo viên, anh ấy nói mình là sinh viên.",
+    "pinyin": "Wǒ yǐ wéi tā shì lǎo shī, tā shuō tā shì xué shēng."
+   },
+   {
+    "id": "hsk2-yiwei-o1",
+    "type": "order",
+    "prompt": "我以为你已经回家了。",
+    "answer": [
+     "我",
+     "以为",
+     "你",
+     "已经",
+     "回",
+     "家",
+     "了"
+    ],
+    "vi": "Tôi tưởng bạn đã về nhà rồi.",
+    "pinyin": "Wǒ yǐ wéi nǐ yǐ jīng huí jiā le."
+   }
+  ]
+ },
+ {
+  "id": "hsk2-tebie-shi",
+  "hsk": 2,
+  "order": 48,
+  "title": "特别是: đặc biệt là",
+  "pattern": "Câu，特别是 + danh từ / câu",
+  "explanation": "Nhấn vào một phần nổi bật trong những thứ vừa nói. Còn 特别 + tính từ nghĩa là \"đặc biệt, rất\": 特别好吃.",
+  "examples": [
+   {
+    "zh": "我喜欢水果，特别是苹果。",
+    "pinyin": "Wǒ xǐ huan shuǐ guǒ, tè bié shì píng guǒ.",
+    "vi": "Tôi thích trái cây, đặc biệt là táo.",
+    "source": "app"
+   },
+   {
+    "zh": "这里很冷，特别是晚上。",
+    "pinyin": "Zhè lǐ hěn lěng, tè bié shì wǎn shang.",
+    "vi": "Ở đây rất lạnh, đặc biệt là buổi tối.",
+    "source": "app"
+   },
+   {
+    "zh": "大家都很高兴，特别是孩子。",
+    "pinyin": "Dà jiā dōu hěn gāo xìng, tè bié shì hái zi.",
+    "vi": "Mọi người đều vui, đặc biệt là trẻ con.",
+    "source": "app"
+   }
+  ],
+  "exercises": [
+   {
+    "id": "hsk2-tebie-shi-f1",
+    "type": "fill",
+    "prompt": "他喜欢运动，___是打球。",
+    "answer": "特别",
+    "options": [
+     "比较",
+     "一定",
+     "非常"
+    ],
+    "vi": "Anh ấy thích thể thao, đặc biệt là chơi bóng.",
+    "pinyin": "Tā xǐ huan yùn dòng, tè bié shì dǎ qiú."
+   },
+   {
+    "id": "hsk2-tebie-shi-f2",
+    "type": "fill",
+    "prompt": "路上车很多，特别___早上。",
+    "answer": "是",
+    "options": [
+     "有",
+     "在",
+     "会"
+    ],
+    "vi": "Trên đường nhiều xe, đặc biệt là buổi sáng.",
+    "pinyin": "Lù shàng chē hěn duō, tè bié shì zǎo shàng."
+   },
+   {
+    "id": "hsk2-tebie-shi-o1",
+    "type": "order",
+    "prompt": "我喜欢中国菜特别是饺子。",
+    "answer": [
+     "我",
+     "喜欢",
+     "中国",
+     "菜",
+     "特别",
+     "是",
+     "饺子"
+    ],
+    "vi": "Tôi thích món Trung Quốc, đặc biệt là sủi cảo.",
+    "pinyin": "Wǒ xǐ huan Zhōng guó cài tè bié shì jiǎo zi."
+   }
+  ]
+ },
+ {
   "id": "hsk3-bijiao",
   "hsk": 3,
   "order": 1,
@@ -4385,6 +6232,2478 @@
     ],
     "vi": "Hôm nay trông bạn rất vui.",
     "pinyin": "Nǐ jīn tiān kàn qǐ lái hěn gāo xìng."
+   }
+  ]
+ },
+ {
+  "id": "hsk3-weile",
+  "hsk": 3,
+  "order": 3,
+  "title": "为了 / 为: để, vì",
+  "pattern": "为了 + mục đích，+ hành động · 为 + người + động từ",
+  "explanation": "为了 nêu mục đích, thường đứng đầu câu. 为 + ai = \"vì ai, cho ai\": 为自己做饭. Lý do thì dùng 因为.",
+  "examples": [
+   {
+    "zh": "为了健康，他每天跑步。",
+    "pinyin": "Wèi le jiàn kāng, tā měi tiān pǎo bù.",
+    "vi": "Để khỏe mạnh, ngày nào anh ấy cũng chạy bộ.",
+    "source": "app"
+   },
+   {
+    "zh": "我学汉语是为了工作。",
+    "pinyin": "Wǒ xué Hàn yǔ shì wèi le gōng zuò.",
+    "vi": "Tôi học tiếng Trung là để đi làm.",
+    "source": "app"
+   },
+   {
+    "zh": "妈妈为我们做饭。",
+    "pinyin": "Mā ma wèi wǒ men zuò fàn.",
+    "vi": "Mẹ nấu cơm cho chúng tôi.",
+    "source": "app"
+   }
+  ],
+  "exercises": [
+   {
+    "id": "hsk3-weile-f1",
+    "type": "fill",
+    "prompt": "___学好汉语，他去了中国。",
+    "answer": "为了",
+    "options": [
+     "因为",
+     "虽然",
+     "除了"
+    ],
+    "vi": "Để học tốt tiếng Trung, anh ấy đã sang Trung Quốc.",
+    "pinyin": "Wèi le xué hǎo Hàn yǔ, tā qù le Zhōng guó."
+   },
+   {
+    "id": "hsk3-weile-f2",
+    "type": "fill",
+    "prompt": "你应该___自己的身体想一想。",
+    "answer": "为",
+    "options": [
+     "把",
+     "被",
+     "比"
+    ],
+    "vi": "Bạn nên nghĩ cho sức khỏe của mình.",
+    "pinyin": "Nǐ yīng gāi wèi zì jǐ de shēn tǐ xiǎng yi xiǎng."
+   },
+   {
+    "id": "hsk3-weile-o1",
+    "type": "order",
+    "prompt": "为了买房子他努力工作。",
+    "answer": [
+     "为了",
+     "买",
+     "房子",
+     "他",
+     "努力",
+     "工作"
+    ],
+    "vi": "Để mua nhà, anh ấy làm việc chăm chỉ.",
+    "pinyin": "Wèi le mǎi fáng zi tā nǔ lì gōng zuò."
+   }
+  ]
+ },
+ {
+  "id": "hsk3-yidian-ye-bu",
+  "hsk": 3,
+  "order": 4,
+  "title": "一点儿也不…: không… chút nào",
+  "pattern": "(Chủ ngữ +) 一点儿 + 也 / 都 + 不 / 没 + …",
+  "explanation": "Nhấn mạnh phủ định hoàn toàn: \"chẳng… chút nào\". Với danh từ: 一点儿力气都没有 (không còn chút sức nào).",
+  "examples": [
+   {
+    "zh": "一点儿也不累。",
+    "pinyin": "Yì diǎnr yě bú lèi.",
+    "vi": "Chẳng mệt chút nào.",
+    "source": "app"
+   },
+   {
+    "zh": "今天一点儿都不冷。",
+    "pinyin": "Jīn tiān yì diǎnr dōu bù lěng.",
+    "vi": "Hôm nay chẳng lạnh chút nào.",
+    "source": "app"
+   },
+   {
+    "zh": "我一点儿力气都没有。",
+    "pinyin": "Wǒ yì diǎnr lì qì dōu méi yǒu.",
+    "vi": "Tôi không còn chút sức nào.",
+    "source": "app"
+   }
+  ],
+  "exercises": [
+   {
+    "id": "hsk3-yidian-ye-bu-f1",
+    "type": "fill",
+    "prompt": "这个菜一点儿___不辣。",
+    "answer": "也",
+    "options": [
+     "很",
+     "就",
+     "才"
+    ],
+    "vi": "Món này chẳng cay chút nào.",
+    "pinyin": "Zhè ge cài yì diǎnr yě bú là."
+   },
+   {
+    "id": "hsk3-yidian-ye-bu-f2",
+    "type": "fill",
+    "prompt": "我___也不想去。",
+    "answer": "一点儿",
+    "options": [
+     "有点儿",
+     "一下",
+     "一起"
+    ],
+    "vi": "Tôi chẳng muốn đi chút nào.",
+    "pinyin": "Wǒ yì diǎnr yě bù xiǎng qù."
+   },
+   {
+    "id": "hsk3-yidian-ye-bu-o1",
+    "type": "order",
+    "prompt": "这件衣服一点儿也不贵。",
+    "answer": [
+     "这",
+     "件",
+     "衣服",
+     "一点儿",
+     "也",
+     "不",
+     "贵"
+    ],
+    "vi": "Bộ này chẳng đắt chút nào.",
+    "pinyin": "Zhè jiàn yī fu yì diǎnr yě bú guì."
+   }
+  ]
+ },
+ {
+  "id": "hsk3-v-zai",
+  "hsk": 3,
+  "order": 5,
+  "title": "Động từ + 在 + nơi chốn: kết quả ở đâu",
+  "pattern": "Động từ + 在 + nơi chốn",
+  "explanation": "Nói đồ vật hoặc người ở đâu sau hành động: 放在桌子上 (đặt lên bàn), 住在河边 (sống ở bờ sông). Khác với 在 + nơi chốn + động từ (làm gì ở đâu).",
+  "examples": [
+   {
+    "zh": "水果放在桌子上。",
+    "pinyin": "Shuǐ guǒ fàng zài zhuō zi shàng.",
+    "vi": "Trái cây đặt trên bàn.",
+    "source": "app"
+   },
+   {
+    "zh": "他住在学校前面。",
+    "pinyin": "Tā zhù zài xué xiào qián miàn.",
+    "vi": "Anh ấy sống ở trước trường.",
+    "source": "app"
+   },
+   {
+    "zh": "我们坐在一起。",
+    "pinyin": "Wǒ men zuò zài yì qǐ.",
+    "vi": "Chúng tôi ngồi cùng nhau.",
+    "source": "app"
+   }
+  ],
+  "exercises": [
+   {
+    "id": "hsk3-v-zai-f1",
+    "type": "fill",
+    "prompt": "请把名字写___这里。",
+    "answer": "在",
+    "options": [
+     "是",
+     "给",
+     "从"
+    ],
+    "vi": "Xin viết tên ở đây.",
+    "pinyin": "Qǐng bǎ míng zi xiě zài zhè lǐ."
+   },
+   {
+    "id": "hsk3-v-zai-f2",
+    "type": "fill",
+    "prompt": "书___在桌子上。",
+    "answer": "放",
+    "options": [
+     "看",
+     "买",
+     "读"
+    ],
+    "vi": "Sách đặt trên bàn.",
+    "pinyin": "Shū fàng zài zhuō zi shàng."
+   },
+   {
+    "id": "hsk3-v-zai-o1",
+    "type": "order",
+    "prompt": "我的手机放在包里。",
+    "answer": [
+     "我",
+     "的",
+     "手机",
+     "放",
+     "在",
+     "包",
+     "里"
+    ],
+    "vi": "Điện thoại của tôi để trong túi.",
+    "pinyin": "Wǒ de shǒu jī fàng zài bāo lǐ."
+   }
+  ]
+ },
+ {
+  "id": "hsk3-keneng-buyu",
+  "hsk": 3,
+  "order": 6,
+  "title": "Bổ ngữ khả năng: 吃得完 / 做不了",
+  "pattern": "Động từ + 得 / 不 + kết quả · Động từ + 得了 / 不了",
+  "explanation": "Có làm được hay không: 吃得完 (ăn hết được), 吃不完 (ăn không hết). 了 ở đây đọc là \"liǎo\": 做不了 = không làm được.",
+  "examples": [
+   {
+    "zh": "这么多，你吃得完吗？",
+    "pinyin": "Zhè me duō, nǐ chī de wán ma?",
+    "vi": "Nhiều thế này, bạn ăn hết được không?",
+    "source": "app"
+   },
+   {
+    "zh": "我什么都做不了。",
+    "pinyin": "Wǒ shén me dōu zuò bù liǎo.",
+    "vi": "Tôi chẳng làm được gì cả.",
+    "source": "app"
+   },
+   {
+    "zh": "他说得太快，我听不懂。",
+    "pinyin": "Tā shuō de tài kuài, wǒ tīng bù dǒng.",
+    "vi": "Anh ấy nói nhanh quá, tôi nghe không hiểu.",
+    "source": "app"
+   }
+  ],
+  "exercises": [
+   {
+    "id": "hsk3-keneng-buyu-f1",
+    "type": "fill",
+    "prompt": "字太小，我看___清楚。",
+    "answer": "不",
+    "options": [
+     "没",
+     "别",
+     "很"
+    ],
+    "vi": "Chữ nhỏ quá, tôi nhìn không rõ.",
+    "pinyin": "Zì tài xiǎo, wǒ kàn bù qīng chǔ."
+   },
+   {
+    "id": "hsk3-keneng-buyu-f2",
+    "type": "fill",
+    "prompt": "这么多作业，今天做___完吗？",
+    "answer": "得",
+    "options": [
+     "的",
+     "地",
+     "了"
+    ],
+    "vi": "Nhiều bài tập thế này, hôm nay làm xong được không?",
+    "pinyin": "Zhè me duō zuò yè, jīn tiān zuò de wán ma?"
+   },
+   {
+    "id": "hsk3-keneng-buyu-o1",
+    "type": "order",
+    "prompt": "我一个人吃不完。",
+    "answer": [
+     "我",
+     "一",
+     "个",
+     "人",
+     "吃",
+     "不",
+     "完"
+    ],
+    "vi": "Một mình tôi ăn không hết.",
+    "pinyin": "Wǒ yí gè rén chī bù wán."
+   }
+  ]
+ },
+ {
+  "id": "hsk3-rang",
+  "hsk": 3,
+  "order": 7,
+  "title": "让: khiến, để, bảo ai làm gì",
+  "pattern": "A + 让 + B + động từ / tính từ",
+  "explanation": "让 + người + động từ: bảo hoặc cho phép ai làm gì. 让 + người + cảm xúc: khiến ai thấy thế nào. Phủ định đặt trước 让: 不让我去.",
+  "examples": [
+   {
+    "zh": "这件事让我很高兴。",
+    "pinyin": "Zhè jiàn shì ràng wǒ hěn gāo xìng.",
+    "vi": "Việc này khiến tôi rất vui.",
+    "source": "app"
+   },
+   {
+    "zh": "妈妈让我早点睡。",
+    "pinyin": "Mā ma ràng wǒ zǎo diǎn shuì.",
+    "vi": "Mẹ bảo tôi ngủ sớm.",
+    "source": "app"
+   },
+   {
+    "zh": "医生不让他喝酒。",
+    "pinyin": "Yī shēng bú ràng tā hē jiǔ.",
+    "vi": "Bác sĩ không cho anh ấy uống rượu.",
+    "source": "app"
+   }
+  ],
+  "exercises": [
+   {
+    "id": "hsk3-rang-f1",
+    "type": "fill",
+    "prompt": "老师___我们写汉字。",
+    "answer": "让",
+    "options": [
+     "把",
+     "比",
+     "从"
+    ],
+    "vi": "Thầy giáo bảo chúng tôi viết chữ Hán.",
+    "pinyin": "Lǎo shī ràng wǒ men xiě Hàn zì."
+   },
+   {
+    "id": "hsk3-rang-f2",
+    "type": "fill",
+    "prompt": "他的话___我很难过。",
+    "answer": "让",
+    "options": [
+     "被",
+     "对",
+     "比"
+    ],
+    "vi": "Lời anh ấy nói khiến tôi rất buồn.",
+    "pinyin": "Tā de huà ràng wǒ hěn nán guò."
+   },
+   {
+    "id": "hsk3-rang-o1",
+    "type": "order",
+    "prompt": "爸爸不让我玩儿手机。",
+    "answer": [
+     "爸爸",
+     "不",
+     "让",
+     "我",
+     "玩儿",
+     "手机"
+    ],
+    "vi": "Bố không cho tôi chơi điện thoại.",
+    "pinyin": "Bà ba bú ràng wǒ wánr shǒu jī."
+   }
+  ]
+ },
+ {
+  "id": "hsk3-ba-zi",
+  "hsk": 3,
+  "order": 8,
+  "title": "Câu chữ 把",
+  "pattern": "Chủ ngữ + 把 + đồ vật + động từ + kết quả / nơi chốn",
+  "explanation": "Nói làm gì với một vật cụ thể và vật đó ra sao. Động từ không đứng một mình, phải có phần sau: 放在…, 吃完了, 打开. 不 / 没 đứng trước 把.",
+  "examples": [
+   {
+    "zh": "我把手机放在房间外面。",
+    "pinyin": "Wǒ bǎ shǒu jī fàng zài fáng jiān wài miàn.",
+    "vi": "Tôi để điện thoại ở ngoài phòng.",
+    "source": "app"
+   },
+   {
+    "zh": "他把水喝完了。",
+    "pinyin": "Tā bǎ shuǐ hē wán le.",
+    "vi": "Anh ấy uống hết nước rồi.",
+    "source": "app"
+   },
+   {
+    "zh": "请把门打开。",
+    "pinyin": "Qǐng bǎ mén dǎ kāi.",
+    "vi": "Xin hãy mở cửa ra.",
+    "source": "app"
+   }
+  ],
+  "exercises": [
+   {
+    "id": "hsk3-ba-zi-f1",
+    "type": "fill",
+    "prompt": "请___书放在桌子上。",
+    "answer": "把",
+    "options": [
+     "被",
+     "让",
+     "对"
+    ],
+    "vi": "Xin đặt sách lên bàn.",
+    "pinyin": "Qǐng bǎ shū fàng zài zhuō zi shàng."
+   },
+   {
+    "id": "hsk3-ba-zi-f2",
+    "type": "fill",
+    "prompt": "我还没把作业写___。",
+    "answer": "完",
+    "options": [
+     "在",
+     "过",
+     "着"
+    ],
+    "vi": "Tôi vẫn chưa làm xong bài tập.",
+    "pinyin": "Wǒ hái méi bǎ zuò yè xiě wán."
+   },
+   {
+    "id": "hsk3-ba-zi-o1",
+    "type": "order",
+    "prompt": "妹妹把苹果吃完了。",
+    "answer": [
+     "妹妹",
+     "把",
+     "苹果",
+     "吃",
+     "完",
+     "了"
+    ],
+    "vi": "Em gái ăn hết táo rồi.",
+    "pinyin": "Mèi mei bǎ píng guǒ chī wán le."
+   }
+  ]
+ },
+ {
+  "id": "hsk3-yue-yue",
+  "hsk": 3,
+  "order": 9,
+  "title": "越…越…: càng… càng…",
+  "pattern": "(Chủ ngữ +) 越 + A + 越 + B",
+  "explanation": "B thay đổi theo A: \"càng A càng B\". 越来越 + tính từ là \"ngày càng…\".",
+  "examples": [
+   {
+    "zh": "我做菜越做越好了。",
+    "pinyin": "Wǒ zuò cài yuè zuò yuè hǎo le.",
+    "vi": "Tôi nấu ăn càng nấu càng ngon.",
+    "source": "app"
+   },
+   {
+    "zh": "雨越下越大。",
+    "pinyin": "Yǔ yuè xià yuè dà.",
+    "vi": "Mưa càng lúc càng to.",
+    "source": "app"
+   },
+   {
+    "zh": "越多越好。",
+    "pinyin": "Yuè duō yuè hǎo.",
+    "vi": "Càng nhiều càng tốt.",
+    "source": "app"
+   }
+  ],
+  "exercises": [
+   {
+    "id": "hsk3-yue-yue-f1",
+    "type": "fill",
+    "prompt": "他越说___高兴。",
+    "answer": "越",
+    "options": [
+     "更",
+     "很",
+     "最"
+    ],
+    "vi": "Anh ấy càng nói càng vui.",
+    "pinyin": "Tā yuè shuō yuè gāo xìng."
+   },
+   {
+    "id": "hsk3-yue-yue-f2",
+    "type": "fill",
+    "prompt": "汉语___学越有意思。",
+    "answer": "越",
+    "options": [
+     "更",
+     "又",
+     "最"
+    ],
+    "vi": "Tiếng Trung càng học càng thú vị.",
+    "pinyin": "Hàn yǔ yuè xué yuè yǒu yì si."
+   },
+   {
+    "id": "hsk3-yue-yue-o1",
+    "type": "order",
+    "prompt": "这本书越看越好看。",
+    "answer": [
+     "这",
+     "本",
+     "书",
+     "越",
+     "看",
+     "越",
+     "好看"
+    ],
+    "vi": "Quyển sách này càng đọc càng hay.",
+    "pinyin": "Zhè běn shū yuè kàn yuè hǎo kàn."
+   }
+  ]
+ },
+ {
+  "id": "hsk3-dui-laishuo",
+  "hsk": 3,
+  "order": 10,
+  "title": "对…来说: đối với… thì",
+  "pattern": "对 + người + 来说，+ nhận xét",
+  "explanation": "Nêu nhận xét theo góc nhìn của ai đó: 对我来说 = \"đối với tôi mà nói\".",
+  "examples": [
+   {
+    "zh": "对我来说，早起最难。",
+    "pinyin": "Duì wǒ lái shuō, zǎo qǐ zuì nán.",
+    "vi": "Đối với tôi, dậy sớm là khó nhất.",
+    "source": "app"
+   },
+   {
+    "zh": "对孩子来说，睡觉很重要。",
+    "pinyin": "Duì hái zi lái shuō, shuì jiào hěn zhòng yào.",
+    "vi": "Đối với trẻ con, giấc ngủ rất quan trọng.",
+    "source": "app"
+   },
+   {
+    "zh": "对他来说，这不是问题。",
+    "pinyin": "Duì tā lái shuō, zhè bú shì wèn tí.",
+    "vi": "Đối với anh ấy, đây không phải vấn đề.",
+    "source": "app"
+   }
+  ],
+  "exercises": [
+   {
+    "id": "hsk3-dui-laishuo-f1",
+    "type": "fill",
+    "prompt": "___越南人来说，汉语的声调不太难。",
+    "answer": "对",
+    "options": [
+     "给",
+     "从",
+     "把"
+    ],
+    "vi": "Đối với người Việt, thanh điệu tiếng Trung không khó lắm.",
+    "pinyin": "Duì Yuè nán rén lái shuō, Hàn yǔ de shēng diào bú tài nán."
+   },
+   {
+    "id": "hsk3-dui-laishuo-f2",
+    "type": "fill",
+    "prompt": "对我来___，家最重要。",
+    "answer": "说",
+    "options": [
+     "看",
+     "到",
+     "想"
+    ],
+    "vi": "Đối với tôi, gia đình là quan trọng nhất.",
+    "pinyin": "Duì wǒ lái shuō, jiā zuì zhòng yào."
+   },
+   {
+    "id": "hsk3-dui-laishuo-o1",
+    "type": "order",
+    "prompt": "对他来说数学很容易。",
+    "answer": [
+     "对",
+     "他",
+     "来说",
+     "数学",
+     "很",
+     "容易"
+    ],
+    "vi": "Đối với anh ấy, toán rất dễ.",
+    "pinyin": "Duì tā lái shuō shù xué hěn róng yì."
+   }
+  ]
+ },
+ {
+  "id": "hsk3-shenme-dou",
+  "hsk": 3,
+  "order": 11,
+  "title": "什么都…: cái gì cũng…, chẳng… gì cả",
+  "pattern": "什么 / 谁 / 哪儿 + 都 / 也 (+ 不 / 没) + động từ",
+  "explanation": "Từ để hỏi + 都 nghĩa là \"tất cả\": 什么都吃 (gì cũng ăn), 谁都知道 (ai cũng biết). Thêm 不 / 没 là phủ định hết: 什么都没买.",
+  "examples": [
+   {
+    "zh": "我什么都不想吃。",
+    "pinyin": "Wǒ shén me dōu bù xiǎng chī.",
+    "vi": "Tôi chẳng muốn ăn gì cả.",
+    "source": "app"
+   },
+   {
+    "zh": "他什么都会做。",
+    "pinyin": "Tā shén me dōu huì zuò.",
+    "vi": "Cái gì anh ấy cũng biết làm.",
+    "source": "app"
+   },
+   {
+    "zh": "今天我哪儿都没去。",
+    "pinyin": "Jīn tiān wǒ nǎr dōu méi qù.",
+    "vi": "Hôm nay tôi chẳng đi đâu cả.",
+    "source": "app"
+   }
+  ],
+  "exercises": [
+   {
+    "id": "hsk3-shenme-dou-f1",
+    "type": "fill",
+    "prompt": "太黑了，我什么___看不见。",
+    "answer": "都",
+    "options": [
+     "很",
+     "就",
+     "才"
+    ],
+    "vi": "Tối quá, tôi chẳng nhìn thấy gì cả.",
+    "pinyin": "Tài hēi le, wǒ shén me dōu kàn bú jiàn."
+   },
+   {
+    "id": "hsk3-shenme-dou-f2",
+    "type": "fill",
+    "prompt": "这件事___都知道。",
+    "answer": "谁",
+    "options": [
+     "吗",
+     "几",
+     "怎么"
+    ],
+    "vi": "Chuyện này ai cũng biết.",
+    "pinyin": "Zhè jiàn shì shéi dōu zhī dao."
+   },
+   {
+    "id": "hsk3-shenme-dou-o1",
+    "type": "order",
+    "prompt": "他今天什么都没买。",
+    "answer": [
+     "他",
+     "今天",
+     "什么",
+     "都",
+     "没",
+     "买"
+    ],
+    "vi": "Hôm nay anh ấy chẳng mua gì cả.",
+    "pinyin": "Tā jīn tiān shén me dōu méi mǎi."
+   }
+  ]
+ },
+ {
+  "id": "hsk3-zhihao",
+  "hsk": 3,
+  "order": 12,
+  "title": "只好: đành phải",
+  "pattern": "Câu nêu lý do，(chủ ngữ +) 只好 + động từ",
+  "explanation": "Không còn cách nào khác nên phải làm: \"đành phải\".",
+  "examples": [
+   {
+    "zh": "他病得很重，只好去医院。",
+    "pinyin": "Tā bìng de hěn zhòng, zhǐ hǎo qù yī yuàn.",
+    "vi": "Anh ấy ốm nặng, đành phải đi bệnh viện.",
+    "source": "app"
+   },
+   {
+    "zh": "没有车了，我只好走路回家。",
+    "pinyin": "Méi yǒu chē le, wǒ zhǐ hǎo zǒu lù huí jiā.",
+    "vi": "Hết xe rồi, tôi đành đi bộ về nhà.",
+    "source": "app"
+   },
+   {
+    "zh": "下雨了，我们只好在家。",
+    "pinyin": "Xià yǔ le, wǒ men zhǐ hǎo zài jiā.",
+    "vi": "Mưa rồi, chúng tôi đành ở nhà.",
+    "source": "app"
+   }
+  ],
+  "exercises": [
+   {
+    "id": "hsk3-zhihao-f1",
+    "type": "fill",
+    "prompt": "商店关门了，我___明天再来。",
+    "answer": "只好",
+    "options": [
+     "只有",
+     "最好",
+     "正好"
+    ],
+    "vi": "Cửa hàng đóng cửa rồi, tôi đành mai lại đến.",
+    "pinyin": "Shāng diàn guān mén le, wǒ zhǐ hǎo míng tiān zài lái."
+   },
+   {
+    "id": "hsk3-zhihao-f2",
+    "type": "fill",
+    "prompt": "他不来，我___一个人去。",
+    "answer": "只好",
+    "options": [
+     "只是",
+     "正好",
+     "好像"
+    ],
+    "vi": "Anh ấy không đến, tôi đành đi một mình.",
+    "pinyin": "Tā bù lái, wǒ zhǐ hǎo yí gè rén qù."
+   },
+   {
+    "id": "hsk3-zhihao-o1",
+    "type": "order",
+    "prompt": "钱不够我只好不买。",
+    "answer": [
+     "钱",
+     "不",
+     "够",
+     "我",
+     "只好",
+     "不",
+     "买"
+    ],
+    "vi": "Không đủ tiền, tôi đành không mua.",
+    "pinyin": "Qián bú gòu wǒ zhǐ hǎo bù mǎi."
+   }
+  ]
+ },
+ {
+  "id": "hsk3-bingbu",
+  "hsk": 3,
+  "order": 13,
+  "title": "并不 / 并没有: hoàn toàn không",
+  "pattern": "Chủ ngữ + 并 + 不 / 没(有) + động từ / tính từ",
+  "explanation": "并 nhấn mạnh phủ định, thường để nói điều trái với suy nghĩ của người khác: \"thật ra không…\". 并 không dùng trong câu khẳng định.",
+  "examples": [
+   {
+    "zh": "这件事并不难。",
+    "pinyin": "Zhè jiàn shì bìng bù nán.",
+    "vi": "Việc này thật ra không khó.",
+    "source": "app"
+   },
+   {
+    "zh": "他并没有生气。",
+    "pinyin": "Tā bìng méi yǒu shēng qì.",
+    "vi": "Anh ấy hoàn toàn không giận.",
+    "source": "app"
+   },
+   {
+    "zh": "贵的东西并不一定好。",
+    "pinyin": "Guì de dōng xi bìng bù yí dìng hǎo.",
+    "vi": "Đồ đắt chưa chắc đã tốt.",
+    "source": "app"
+   }
+  ],
+  "exercises": [
+   {
+    "id": "hsk3-bingbu-f1",
+    "type": "fill",
+    "prompt": "我___不认识他。",
+    "answer": "并",
+    "options": [
+     "很",
+     "都是",
+     "把"
+    ],
+    "vi": "Tôi hoàn toàn không quen anh ấy.",
+    "pinyin": "Wǒ bìng bú rèn shi tā."
+   },
+   {
+    "id": "hsk3-bingbu-f2",
+    "type": "fill",
+    "prompt": "平凡并___有什么不好。",
+    "answer": "没",
+    "options": [
+     "别",
+     "很",
+     "才"
+    ],
+    "vi": "Bình thường chẳng có gì là không tốt.",
+    "pinyin": "Píng fán bìng méi yǒu shén me bù hǎo."
+   },
+   {
+    "id": "hsk3-bingbu-o1",
+    "type": "order",
+    "prompt": "他并不喜欢喝咖啡。",
+    "answer": [
+     "他",
+     "并",
+     "不",
+     "喜欢",
+     "喝",
+     "咖啡"
+    ],
+    "vi": "Anh ấy thật ra không thích uống cà phê.",
+    "pinyin": "Tā bìng bù xǐ huan hē kā fēi."
+   }
+  ]
+ },
+ {
+  "id": "hsk3-zhiyou-cai",
+  "hsk": 3,
+  "order": 14,
+  "title": "只有…才…: chỉ khi… mới…",
+  "pattern": "只有 + điều kiện duy nhất，(chủ ngữ +) 才 + kết quả",
+  "explanation": "Bắt buộc phải có điều kiện này mới được. Khác với 只要…就… (chỉ cần… là được).",
+  "examples": [
+   {
+    "zh": "只有努力，才能学好。",
+    "pinyin": "Zhǐ yǒu nǔ lì, cái néng xué hǎo.",
+    "vi": "Chỉ có chăm chỉ mới học tốt được.",
+    "source": "app"
+   },
+   {
+    "zh": "只有周末我才有时间。",
+    "pinyin": "Zhǐ yǒu zhōu mò wǒ cái yǒu shí jiān.",
+    "vi": "Chỉ cuối tuần tôi mới có thời gian.",
+    "source": "app"
+   },
+   {
+    "zh": "只有妈妈才知道。",
+    "pinyin": "Zhǐ yǒu mā ma cái zhī dao.",
+    "vi": "Chỉ có mẹ mới biết.",
+    "source": "app"
+   }
+  ],
+  "exercises": [
+   {
+    "id": "hsk3-zhiyou-cai-f1",
+    "type": "fill",
+    "prompt": "只有多听，___能听懂。",
+    "answer": "才",
+    "options": [
+     "就",
+     "都",
+     "也"
+    ],
+    "vi": "Chỉ có nghe nhiều mới nghe hiểu được.",
+    "pinyin": "Zhǐ yǒu duō tīng, cái néng tīng dǒng."
+   },
+   {
+    "id": "hsk3-zhiyou-cai-f2",
+    "type": "fill",
+    "prompt": "___你去，他才会去。",
+    "answer": "只有",
+    "options": [
+     "只要",
+     "虽然",
+     "因为"
+    ],
+    "vi": "Chỉ khi bạn đi thì anh ấy mới đi.",
+    "pinyin": "Zhǐ yǒu nǐ qù, tā cái huì qù."
+   },
+   {
+    "id": "hsk3-zhiyou-cai-o1",
+    "type": "order",
+    "prompt": "只有他才能帮我。",
+    "answer": [
+     "只有",
+     "他",
+     "才",
+     "能",
+     "帮",
+     "我"
+    ],
+    "vi": "Chỉ có anh ấy mới giúp được tôi.",
+    "pinyin": "Zhǐ yǒu tā cái néng bāng wǒ."
+   }
+  ]
+ },
+ {
+  "id": "hsk3-conglai-bu",
+  "hsk": 3,
+  "order": 15,
+  "title": "从来不 / 从来没: chưa bao giờ",
+  "pattern": "Chủ ngữ + 从来 + 不 + động từ · 从来 + 没 + động từ + 过",
+  "explanation": "从来不 = không bao giờ (thói quen); 从来没…过 = chưa từng. 从来都不是 = \"chưa bao giờ là\".",
+  "examples": [
+   {
+    "zh": "他从来不喝酒。",
+    "pinyin": "Tā cóng lái bù hē jiǔ.",
+    "vi": "Anh ấy không bao giờ uống rượu.",
+    "source": "app"
+   },
+   {
+    "zh": "我从来没去过上海。",
+    "pinyin": "Wǒ cóng lái méi qù guò Shàng hǎi.",
+    "vi": "Tôi chưa từng đến Thượng Hải.",
+    "source": "app"
+   },
+   {
+    "zh": "这从来都不是问题。",
+    "pinyin": "Zhè cóng lái dōu bú shì wèn tí.",
+    "vi": "Đây chưa bao giờ là vấn đề.",
+    "source": "app"
+   }
+  ],
+  "exercises": [
+   {
+    "id": "hsk3-conglai-bu-f1",
+    "type": "fill",
+    "prompt": "我从来___见过雪。",
+    "answer": "没",
+    "options": [
+     "不",
+     "别",
+     "很"
+    ],
+    "vi": "Tôi chưa từng nhìn thấy tuyết.",
+    "pinyin": "Wǒ cóng lái méi jiàn guò xuě."
+   },
+   {
+    "id": "hsk3-conglai-bu-f2",
+    "type": "fill",
+    "prompt": "她___不迟到。",
+    "answer": "从来",
+    "options": [
+     "以前",
+     "刚才",
+     "后来"
+    ],
+    "vi": "Cô ấy không bao giờ đến muộn.",
+    "pinyin": "Tā cóng lái bù chí dào."
+   },
+   {
+    "id": "hsk3-conglai-bu-o1",
+    "type": "order",
+    "prompt": "我从来没吃过这个菜。",
+    "answer": [
+     "我",
+     "从来",
+     "没",
+     "吃",
+     "过",
+     "这",
+     "个",
+     "菜"
+    ],
+    "vi": "Tôi chưa từng ăn món này.",
+    "pinyin": "Wǒ cóng lái méi chī guò zhè ge cài."
+   }
+  ]
+ },
+ {
+  "id": "hsk3-wangwang",
+  "hsk": 3,
+  "order": 16,
+  "title": "往往: thường, hay",
+  "pattern": "(Điều kiện / tình huống +) 往往 + động từ / tính từ",
+  "explanation": "Nêu quy luật rút ra từ kinh nghiệm: \"thường thì…\". Không dùng cho ý muốn hay tương lai; khi đó dùng 常常: 请常常来.",
+  "examples": [
+   {
+    "zh": "幸福往往很简单。",
+    "pinyin": "Xìng fú wǎng wǎng hěn jiǎn dān.",
+    "vi": "Hạnh phúc thường rất đơn giản.",
+    "source": "app"
+   },
+   {
+    "zh": "周末这里往往人很多。",
+    "pinyin": "Zhōu mò zhè lǐ wǎng wǎng rén hěn duō.",
+    "vi": "Cuối tuần ở đây thường đông người.",
+    "source": "app"
+   },
+   {
+    "zh": "累的时候往往睡得很好。",
+    "pinyin": "Lèi de shí hou wǎng wǎng shuì de hěn hǎo.",
+    "vi": "Lúc mệt thường ngủ rất ngon.",
+    "source": "app"
+   }
+  ],
+  "exercises": [
+   {
+    "id": "hsk3-wangwang-f1",
+    "type": "fill",
+    "prompt": "冬天___容易感冒。",
+    "answer": "往往",
+    "options": [
+     "刚刚",
+     "马上",
+     "终于"
+    ],
+    "vi": "Mùa đông thường dễ bị cảm.",
+    "pinyin": "Dōng tiān wǎng wǎng róng yì gǎn mào."
+   },
+   {
+    "id": "hsk3-wangwang-f2",
+    "type": "fill",
+    "prompt": "便宜的东西___不太好。",
+    "answer": "往往",
+    "options": [
+     "刚刚",
+     "马上",
+     "终于"
+    ],
+    "vi": "Đồ rẻ thường không tốt lắm.",
+    "pinyin": "Pián yi de dōng xi wǎng wǎng bú tài hǎo."
+   },
+   {
+    "id": "hsk3-wangwang-o1",
+    "type": "order",
+    "prompt": "晚上他往往工作到很晚。",
+    "answer": [
+     "晚上",
+     "他",
+     "往往",
+     "工作",
+     "到",
+     "很",
+     "晚"
+    ],
+    "vi": "Buổi tối anh ấy thường làm việc đến khuya.",
+    "pinyin": "Wǎn shang tā wǎng wǎng gōng zuò dào hěn wǎn."
+   }
+  ]
+ },
+ {
+  "id": "hsk3-zongshi",
+  "hsk": 3,
+  "order": 17,
+  "title": "总(是): luôn luôn, lúc nào cũng",
+  "pattern": "Chủ ngữ + 总(是) + động từ / tính từ",
+  "explanation": "Việc lặp đi lặp lại, không thay đổi. Đôi khi có ý phàn nàn: 你总是迟到.",
+  "examples": [
+   {
+    "zh": "他总是很忙。",
+    "pinyin": "Tā zǒng shì hěn máng.",
+    "vi": "Anh ấy lúc nào cũng bận.",
+    "source": "app"
+   },
+   {
+    "zh": "你总是迟到！",
+    "pinyin": "Nǐ zǒng shì chí dào!",
+    "vi": "Bạn lúc nào cũng đến muộn!",
+    "source": "app"
+   },
+   {
+    "zh": "奶奶总想着我们。",
+    "pinyin": "Nǎi nǎi zǒng xiǎng zhe wǒ men.",
+    "vi": "Bà luôn nghĩ đến chúng tôi.",
+    "source": "app"
+   }
+  ],
+  "exercises": [
+   {
+    "id": "hsk3-zongshi-f1",
+    "type": "fill",
+    "prompt": "她___笑着跟我说话。",
+    "answer": "总是",
+    "options": [
+     "刚刚",
+     "马上",
+     "还没"
+    ],
+    "vi": "Cô ấy luôn cười khi nói chuyện với tôi.",
+    "pinyin": "Tā zǒng shì xiào zhe gēn wǒ shuō huà."
+   },
+   {
+    "id": "hsk3-zongshi-f2",
+    "type": "fill",
+    "prompt": "为什么你___不听我说？",
+    "answer": "总是",
+    "options": [
+     "刚才",
+     "马上",
+     "已经"
+    ],
+    "vi": "Sao lúc nào bạn cũng không nghe tôi nói?",
+    "pinyin": "Wèi shén me nǐ zǒng shì bù tīng wǒ shuō?"
+   },
+   {
+    "id": "hsk3-zongshi-o1",
+    "type": "order",
+    "prompt": "妹妹总是忘带书。",
+    "answer": [
+     "妹妹",
+     "总是",
+     "忘",
+     "带",
+     "书"
+    ],
+    "vi": "Em gái lúc nào cũng quên mang sách.",
+    "pinyin": "Mèi mei zǒng shì wàng dài shū."
+   }
+  ]
+ },
+ {
+  "id": "hsk3-you-jueding",
+  "hsk": 3,
+  "order": 18,
+  "title": "由…决定: do… quyết định",
+  "pattern": "Sự việc + 由 + người / điều kiện + 决定 / động từ",
+  "explanation": "由 chỉ ai hoặc cái gì chịu trách nhiệm, quyết định: \"do\". Trang trọng hơn cách nói thường ngày.",
+  "examples": [
+   {
+    "zh": "这件事由你决定。",
+    "pinyin": "Zhè jiàn shì yóu nǐ jué dìng.",
+    "vi": "Việc này do bạn quyết định.",
+    "source": "app"
+   },
+   {
+    "zh": "晚饭由爸爸做。",
+    "pinyin": "Wǎn fàn yóu bà ba zuò.",
+    "vi": "Bữa tối do bố nấu.",
+    "source": "app"
+   },
+   {
+    "zh": "你的生活由你自己决定。",
+    "pinyin": "Nǐ de shēng huó yóu nǐ zì jǐ jué dìng.",
+    "vi": "Cuộc sống của bạn do chính bạn quyết định.",
+    "source": "app"
+   }
+  ],
+  "exercises": [
+   {
+    "id": "hsk3-you-jueding-f1",
+    "type": "fill",
+    "prompt": "今天的会议___他介绍。",
+    "answer": "由",
+    "options": [
+     "把",
+     "比",
+     "离"
+    ],
+    "vi": "Cuộc họp hôm nay do anh ấy giới thiệu.",
+    "pinyin": "Jīn tiān de huì yì yóu tā jiè shào."
+   },
+   {
+    "id": "hsk3-you-jueding-f2",
+    "type": "fill",
+    "prompt": "去哪儿玩儿由你___。",
+    "answer": "决定",
+    "options": [
+     "觉得",
+     "认识",
+     "知道"
+    ],
+    "vi": "Đi đâu chơi là do bạn quyết định.",
+    "pinyin": "Qù nǎr wánr yóu nǐ jué dìng."
+   },
+   {
+    "id": "hsk3-you-jueding-o1",
+    "type": "order",
+    "prompt": "这个问题由老师回答。",
+    "answer": [
+     "这",
+     "个",
+     "问题",
+     "由",
+     "老师",
+     "回答"
+    ],
+    "vi": "Câu hỏi này do thầy giáo trả lời.",
+    "pinyin": "Zhè ge wèn tí yóu lǎo shī huí dá."
+   }
+  ]
+ },
+ {
+  "id": "hsk3-fanwen",
+  "hsk": 3,
+  "order": 19,
+  "title": "不是…吗？: chẳng phải… sao?",
+  "pattern": "Chủ ngữ + 不是 + … + 吗？",
+  "explanation": "Hỏi ngược để nhấn mạnh hoặc nhắc điều cả hai đã biết, không cần trả lời.",
+  "examples": [
+   {
+    "zh": "你不是说可以打折吗？",
+    "pinyin": "Nǐ bú shì shuō kě yǐ dǎ zhé ma?",
+    "vi": "Chẳng phải bạn nói được giảm giá sao?",
+    "source": "app"
+   },
+   {
+    "zh": "他不是你哥哥吗？",
+    "pinyin": "Tā bú shì nǐ gē ge ma?",
+    "vi": "Anh ấy chẳng phải anh trai bạn sao?",
+    "source": "app"
+   },
+   {
+    "zh": "我们不是昨天见过吗？",
+    "pinyin": "Wǒ men bú shì zuó tiān jiàn guò ma?",
+    "vi": "Chẳng phải hôm qua chúng ta đã gặp nhau sao?",
+    "source": "app"
+   }
+  ],
+  "exercises": [
+   {
+    "id": "hsk3-fanwen-f1",
+    "type": "fill",
+    "prompt": "你___去过北京吗？怎么不认识路？",
+    "answer": "不是",
+    "options": [
+     "没有",
+     "不要",
+     "还没"
+    ],
+    "vi": "Chẳng phải bạn từng đến Bắc Kinh sao? Sao không biết đường?",
+    "pinyin": "Nǐ bú shì qù guò Běi jīng ma? zěn me bú rèn shi lù?"
+   },
+   {
+    "id": "hsk3-fanwen-f2",
+    "type": "fill",
+    "prompt": "今天不是星期天___？你怎么上班？",
+    "answer": "吗",
+    "options": [
+     "呢",
+     "吧",
+     "了"
+    ],
+    "vi": "Hôm nay chẳng phải chủ nhật sao? Sao bạn đi làm?",
+    "pinyin": "Jīn tiān bú shì xīng qī tiān ma? nǐ zěn me shàng bān?"
+   }
+  ]
+ },
+ {
+  "id": "hsk3-zhidao",
+  "hsk": 3,
+  "order": 20,
+  "title": "直到: cho đến",
+  "pattern": "直到 + thời điểm / sự việc (+ 才 / 都 + …)",
+  "explanation": "Trạng thái kéo dài đến một mốc. Thường gặp 直到…才…: \"mãi đến… mới…\".",
+  "examples": [
+   {
+    "zh": "直到最后，他也没说话。",
+    "pinyin": "Zhí dào zuì hòu, tā yě méi shuō huà.",
+    "vi": "Cho đến cuối cùng anh ấy cũng không nói gì.",
+    "source": "app"
+   },
+   {
+    "zh": "他直到十二点才睡。",
+    "pinyin": "Tā zhí dào shí èr diǎn cái shuì.",
+    "vi": "Mãi đến mười hai giờ anh ấy mới ngủ.",
+    "source": "app"
+   },
+   {
+    "zh": "直到今天我还记得。",
+    "pinyin": "Zhí dào jīn tiān wǒ hái jì de.",
+    "vi": "Cho đến hôm nay tôi vẫn còn nhớ.",
+    "source": "app"
+   }
+  ],
+  "exercises": [
+   {
+    "id": "hsk3-zhidao-f1",
+    "type": "fill",
+    "prompt": "我___昨天才知道这件事。",
+    "answer": "直到",
+    "options": [
+     "终于",
+     "刚才",
+     "一直"
+    ],
+    "vi": "Mãi đến hôm qua tôi mới biết chuyện này.",
+    "pinyin": "Wǒ zhí dào zuó tiān cái zhī dao zhè jiàn shì."
+   },
+   {
+    "id": "hsk3-zhidao-f2",
+    "type": "fill",
+    "prompt": "直到妈妈回来，他___吃饭。",
+    "answer": "才",
+    "options": [
+     "就",
+     "都",
+     "很"
+    ],
+    "vi": "Mãi đến khi mẹ về, nó mới ăn cơm.",
+    "pinyin": "Zhí dào mā ma huí lái, tā cái chī fàn."
+   },
+   {
+    "id": "hsk3-zhidao-o1",
+    "type": "order",
+    "prompt": "他直到晚上才回家。",
+    "answer": [
+     "他",
+     "直到",
+     "晚上",
+     "才",
+     "回",
+     "家"
+    ],
+    "vi": "Mãi đến tối anh ấy mới về nhà.",
+    "pinyin": "Tā zhí dào wǎn shang cái huí jiā."
+   }
+  ]
+ },
+ {
+  "id": "hsk4-kanlai",
+  "hsk": 4,
+  "order": 1,
+  "title": "看来: xem ra",
+  "pattern": "看来 + câu",
+  "explanation": "Rút ra kết luận từ những gì thấy: \"xem ra…\". Thường đứng đầu câu. 看起来 thì tả vẻ bên ngoài.",
+  "examples": [
+   {
+    "zh": "看来你很喜欢中国菜。",
+    "pinyin": "Kàn lái nǐ hěn xǐ huan Zhōng guó cài.",
+    "vi": "Xem ra bạn rất thích món Trung Quốc.",
+    "source": "app"
+   },
+   {
+    "zh": "看来今天不会下雨了。",
+    "pinyin": "Kàn lái jīn tiān bú huì xià yǔ le.",
+    "vi": "Xem ra hôm nay sẽ không mưa.",
+    "source": "app"
+   },
+   {
+    "zh": "他没来，看来是忘了。",
+    "pinyin": "Tā méi lái, kàn lái shì wàng le.",
+    "vi": "Anh ấy không đến, xem ra là quên rồi.",
+    "source": "app"
+   }
+  ],
+  "exercises": [
+   {
+    "id": "hsk4-kanlai-f1",
+    "type": "fill",
+    "prompt": "都十点了，___他不来了。",
+    "answer": "看来",
+    "options": [
+     "看见",
+     "从来",
+     "本来"
+    ],
+    "vi": "Mười giờ rồi, xem ra anh ấy không đến.",
+    "pinyin": "Dōu shí diǎn le, kàn lái tā bù lái le."
+   },
+   {
+    "id": "hsk4-kanlai-f2",
+    "type": "fill",
+    "prompt": "你都吃完了，___很好吃！",
+    "answer": "看来",
+    "options": [
+     "看见",
+     "后来",
+     "本来"
+    ],
+    "vi": "Bạn ăn hết rồi, xem ra rất ngon!",
+    "pinyin": "Nǐ dōu chī wán le, kàn lái hěn hǎo chī!"
+   },
+   {
+    "id": "hsk4-kanlai-o1",
+    "type": "order",
+    "prompt": "看来你已经知道了。",
+    "answer": [
+     "看来",
+     "你",
+     "已经",
+     "知道",
+     "了"
+    ],
+    "vi": "Xem ra bạn đã biết rồi.",
+    "pinyin": "Kàn lái nǐ yǐ jīng zhī dao le."
+   }
+  ]
+ },
+ {
+  "id": "hsk4-genju",
+  "hsk": 4,
+  "order": 2,
+  "title": "根据: dựa theo, căn cứ vào",
+  "pattern": "根据 + danh từ，+ câu",
+  "explanation": "Nêu cơ sở để làm hoặc kết luận: \"theo, dựa vào\". Đứng trước động từ chính.",
+  "examples": [
+   {
+    "zh": "你可以根据自己的口味点菜。",
+    "pinyin": "Nǐ kě yǐ gēn jù zì jǐ de kǒu wèi diǎn cài.",
+    "vi": "Bạn có thể gọi món theo khẩu vị của mình.",
+    "source": "app"
+   },
+   {
+    "zh": "根据天气决定穿什么。",
+    "pinyin": "Gēn jù tiān qì jué dìng chuān shén me.",
+    "vi": "Dựa vào thời tiết để quyết định mặc gì.",
+    "source": "app"
+   },
+   {
+    "zh": "这个电影是根据一本书做的。",
+    "pinyin": "Zhè ge diàn yǐng shì gēn jù yì běn shū zuò de.",
+    "vi": "Phim này được làm dựa theo một quyển sách.",
+    "source": "app"
+   }
+  ],
+  "exercises": [
+   {
+    "id": "hsk4-genju-f1",
+    "type": "fill",
+    "prompt": "___大家的意见，我们换了时间。",
+    "answer": "根据",
+    "options": [
+     "虽然",
+     "除了",
+     "为了"
+    ],
+    "vi": "Theo ý kiến mọi người, chúng tôi đã đổi giờ.",
+    "pinyin": "Gēn jù dà jiā de yì jiàn, wǒ men huàn le shí jiān."
+   },
+   {
+    "id": "hsk4-genju-f2",
+    "type": "fill",
+    "prompt": "请___课文回答问题。",
+    "answer": "根据",
+    "options": [
+     "关于",
+     "对于",
+     "除了"
+    ],
+    "vi": "Hãy trả lời câu hỏi dựa theo bài khóa.",
+    "pinyin": "Qǐng gēn jù kè wén huí dá wèn tí."
+   },
+   {
+    "id": "hsk4-genju-o1",
+    "type": "order",
+    "prompt": "根据他说的这是真的。",
+    "answer": [
+     "根据",
+     "他",
+     "说",
+     "的",
+     "这",
+     "是",
+     "真",
+     "的"
+    ],
+    "vi": "Theo lời anh ấy, đây là thật.",
+    "pinyin": "Gēn jù tā shuō de zhè shì zhēn de."
+   }
+  ]
+ },
+ {
+  "id": "hsk4-que",
+  "hsk": 4,
+  "order": 3,
+  "title": "却: nhưng lại",
+  "pattern": "Câu 1，chủ ngữ 2 + 却 + động từ",
+  "explanation": "Nêu điều trái với mong đợi. 却 đứng SAU chủ ngữ, trước động từ; có thể dùng cùng 但是.",
+  "examples": [
+   {
+    "zh": "他很有钱，却不快乐。",
+    "pinyin": "Tā hěn yǒu qián, què bú kuài lè.",
+    "vi": "Anh ấy rất giàu nhưng lại không vui.",
+    "source": "app"
+   },
+   {
+    "zh": "外面很冷，屋里却很热。",
+    "pinyin": "Wài miàn hěn lěng, wū lǐ què hěn rè.",
+    "vi": "Bên ngoài rất lạnh, trong nhà lại rất nóng.",
+    "source": "app"
+   },
+   {
+    "zh": "我等了很久，他却没来。",
+    "pinyin": "Wǒ děng le hěn jiǔ, tā què méi lái.",
+    "vi": "Tôi đợi rất lâu, anh ấy lại không đến.",
+    "source": "app"
+   }
+  ],
+  "exercises": [
+   {
+    "id": "hsk4-que-f1",
+    "type": "fill",
+    "prompt": "灯很小，___很亮。",
+    "answer": "却",
+    "options": [
+     "把",
+     "被",
+     "才"
+    ],
+    "vi": "Đèn rất nhỏ nhưng lại rất sáng.",
+    "pinyin": "Dēng hěn xiǎo, què hěn liàng."
+   },
+   {
+    "id": "hsk4-que-f2",
+    "type": "fill",
+    "prompt": "大家都笑了，他___哭了。",
+    "answer": "却",
+    "options": [
+     "把",
+     "被",
+     "再"
+    ],
+    "vi": "Mọi người đều cười, anh ấy lại khóc.",
+    "pinyin": "Dà jiā dōu xiào le, tā què kū le."
+   },
+   {
+    "id": "hsk4-que-o1",
+    "type": "order",
+    "prompt": "妹妹很小却很聪明。",
+    "answer": [
+     "妹妹",
+     "很",
+     "小",
+     "却",
+     "很",
+     "聪明"
+    ],
+    "vi": "Em gái còn nhỏ nhưng lại rất thông minh.",
+    "pinyin": "Mèi mei hěn xiǎo què hěn cōng ming."
+   }
+  ]
+ },
+ {
+  "id": "hsk4-bu-zenme",
+  "hsk": 4,
+  "order": 4,
+  "title": "不怎么: hầu như không, không… lắm",
+  "pattern": "Chủ ngữ + 不怎么 + động từ / tính từ",
+  "explanation": "Mức độ hoặc số lần rất ít: \"không mấy khi, không… lắm\". Khác với 怎么不 (sao không).",
+  "examples": [
+   {
+    "zh": "我最近不怎么休息。",
+    "pinyin": "Wǒ zuì jìn bù zěn me xiū xi.",
+    "vi": "Dạo này tôi hầu như không nghỉ ngơi.",
+    "source": "app"
+   },
+   {
+    "zh": "他不怎么喜欢说话。",
+    "pinyin": "Tā bù zěn me xǐ huan shuō huà.",
+    "vi": "Anh ấy không thích nói chuyện lắm.",
+    "source": "app"
+   },
+   {
+    "zh": "这个菜不怎么好吃。",
+    "pinyin": "Zhè ge cài bù zěn me hǎo chī.",
+    "vi": "Món này không ngon lắm.",
+    "source": "app"
+   }
+  ],
+  "exercises": [
+   {
+    "id": "hsk4-bu-zenme-f1",
+    "type": "fill",
+    "prompt": "我___怎么看电视。",
+    "answer": "不",
+    "options": [
+     "没",
+     "别",
+     "很"
+    ],
+    "vi": "Tôi hầu như không xem TV.",
+    "pinyin": "Wǒ bù zěn me kàn diàn shì."
+   },
+   {
+    "id": "hsk4-bu-zenme-f2",
+    "type": "fill",
+    "prompt": "今天不___冷。",
+    "answer": "怎么",
+    "options": [
+     "什么",
+     "哪儿",
+     "多少"
+    ],
+    "vi": "Hôm nay không lạnh lắm.",
+    "pinyin": "Jīn tiān bù zěn me lěng."
+   },
+   {
+    "id": "hsk4-bu-zenme-o1",
+    "type": "order",
+    "prompt": "他平时不怎么运动。",
+    "answer": [
+     "他",
+     "平时",
+     "不",
+     "怎么",
+     "运动"
+    ],
+    "vi": "Bình thường anh ấy hầu như không tập thể dục.",
+    "pinyin": "Tā píng shí bù zěn me yùn dòng."
+   }
+  ]
+ },
+ {
+  "id": "hsk4-shuodao",
+  "hsk": 4,
+  "order": 5,
+  "title": "说到: nói đến…",
+  "pattern": "说到 + chủ đề，+ câu",
+  "explanation": "Dẫn vào một chủ đề: \"nói đến… thì…\".",
+  "examples": [
+   {
+    "zh": "说到健康，很多人只想到身体。",
+    "pinyin": "Shuō dào jiàn kāng, hěn duō rén zhǐ xiǎng dào shēn tǐ.",
+    "vi": "Nói đến sức khỏe, nhiều người chỉ nghĩ đến cơ thể.",
+    "source": "app"
+   },
+   {
+    "zh": "说到吃，他最高兴。",
+    "pinyin": "Shuō dào chī, tā zuì gāo xìng.",
+    "vi": "Nói đến ăn là anh ấy vui nhất.",
+    "source": "app"
+   },
+   {
+    "zh": "说到中国，你想到什么？",
+    "pinyin": "Shuō dào Zhōng guó, nǐ xiǎng dào shén me?",
+    "vi": "Nói đến Trung Quốc, bạn nghĩ đến gì?",
+    "source": "app"
+   }
+  ],
+  "exercises": [
+   {
+    "id": "hsk4-shuodao-f1",
+    "type": "fill",
+    "prompt": "___周末，大家都很开心。",
+    "answer": "说到",
+    "options": [
+     "为了",
+     "看到了",
+     "直到"
+    ],
+    "vi": "Nói đến cuối tuần, ai cũng vui.",
+    "pinyin": "Shuō dào zhōu mò, dà jiā dōu hěn kāi xīn."
+   },
+   {
+    "id": "hsk4-shuodao-f2",
+    "type": "fill",
+    "prompt": "说___学习，他有很多好办法。",
+    "answer": "到",
+    "options": [
+     "在",
+     "给",
+     "从"
+    ],
+    "vi": "Nói đến học tập, anh ấy có nhiều cách hay.",
+    "pinyin": "Shuō dào xué xí, tā yǒu hěn duō hǎo bàn fǎ."
+   },
+   {
+    "id": "hsk4-shuodao-o1",
+    "type": "order",
+    "prompt": "说到音乐我最喜欢这首。",
+    "answer": [
+     "说到",
+     "音乐",
+     "我",
+     "最",
+     "喜欢",
+     "这",
+     "首"
+    ],
+    "vi": "Nói đến âm nhạc, tôi thích bài này nhất.",
+    "pinyin": "Shuō dào yīn yuè wǒ zuì xǐ huan zhè shǒu."
+   }
+  ]
+ },
+ {
+  "id": "hsk4-shijian-xialai",
+  "hsk": 4,
+  "order": 6,
+  "title": "Thời gian + 下来 / 过去: trôi qua",
+  "pattern": "Khoảng thời gian + 下来，+ kết quả · Khoảng thời gian + 过去了",
+  "explanation": "一天下来 = \"tính cả một ngày thì…\", nêu kết quả sau khoảng thời gian đó. …过去了 chỉ nói thời gian đã trôi qua.",
+  "examples": [
+   {
+    "zh": "一天下来，我能喝八杯水。",
+    "pinyin": "Yì tiān xià lái, wǒ néng hē bā bēi shuǐ.",
+    "vi": "Tính cả ngày, tôi uống được tám cốc nước.",
+    "source": "app"
+   },
+   {
+    "zh": "一个星期过去了。",
+    "pinyin": "Yí gè xīng qī guò qù le.",
+    "vi": "Một tuần trôi qua.",
+    "source": "app"
+   },
+   {
+    "zh": "一年下来，他学了很多汉字。",
+    "pinyin": "Yì nián xià lái, tā xué le hěn duō Hàn zì.",
+    "vi": "Sau một năm, anh ấy học được nhiều chữ Hán.",
+    "source": "app"
+   }
+  ],
+  "exercises": [
+   {
+    "id": "hsk4-shijian-xialai-f1",
+    "type": "fill",
+    "prompt": "一个月___，我瘦了三斤。",
+    "answer": "下来",
+    "options": [
+     "起来",
+     "出来",
+     "上去"
+    ],
+    "vi": "Sau một tháng, tôi gầy đi ba cân.",
+    "pinyin": "Yí gè yuè xià lái, wǒ shòu le sān jīn."
+   },
+   {
+    "id": "hsk4-shijian-xialai-f2",
+    "type": "fill",
+    "prompt": "十年___去了，他还是那么年轻。",
+    "answer": "过",
+    "options": [
+     "出",
+     "回",
+     "进"
+    ],
+    "vi": "Mười năm trôi qua, anh ấy vẫn trẻ như vậy.",
+    "pinyin": "Shí nián guò qù le, tā hái shi nà me nián qīng."
+   },
+   {
+    "id": "hsk4-shijian-xialai-o1",
+    "type": "order",
+    "prompt": "两个月过去了。",
+    "answer": [
+     "两",
+     "个",
+     "月",
+     "过去",
+     "了"
+    ],
+    "vi": "Hai tháng trôi qua rồi.",
+    "pinyin": "Liǎng gè yuè guò qù le."
+   }
+  ]
+ },
+ {
+  "id": "hsk4-zaiyu",
+  "hsk": 4,
+  "order": 7,
+  "title": "不在于…，而在于…: không ở… mà ở…",
+  "pattern": "A + 不在于 + B，而在于 + C",
+  "explanation": "Chỉ ra điều cốt lõi: \"không nằm ở B mà nằm ở C\". Cùng kiểu với 不是…，而是….",
+  "examples": [
+   {
+    "zh": "幸福不在于钱，而在于心。",
+    "pinyin": "Xìng fú bú zài yú qián, ér zài yú xīn.",
+    "vi": "Hạnh phúc không nằm ở tiền mà ở tấm lòng.",
+    "source": "app"
+   },
+   {
+    "zh": "问题不在于时间，而在于方法。",
+    "pinyin": "Wèn tí bú zài yú shí jiān, ér zài yú fāng fǎ.",
+    "vi": "Vấn đề không phải ở thời gian mà ở phương pháp.",
+    "source": "app"
+   },
+   {
+    "zh": "学习不在于快，而在于坚持。",
+    "pinyin": "Xué xí bú zài yú kuài, ér zài yú jiān chí.",
+    "vi": "Học không cốt ở nhanh mà ở kiên trì.",
+    "source": "app"
+   }
+  ],
+  "exercises": [
+   {
+    "id": "hsk4-zaiyu-f1",
+    "type": "fill",
+    "prompt": "健康不在于吃得多，___在于吃得好。",
+    "answer": "而",
+    "options": [
+     "也",
+     "就",
+     "才"
+    ],
+    "vi": "Sức khỏe không ở chỗ ăn nhiều mà ở chỗ ăn ngon lành.",
+    "pinyin": "Jiàn kāng bú zài yú chī de duō, ér zài yú chī de hǎo."
+   },
+   {
+    "id": "hsk4-zaiyu-f2",
+    "type": "fill",
+    "prompt": "礼物的意义不___贵不贵，而在于心意。",
+    "answer": "在于",
+    "options": [
+     "对于",
+     "由于",
+     "关于"
+    ],
+    "vi": "Ý nghĩa món quà không ở đắt hay rẻ mà ở tấm lòng.",
+    "pinyin": "Lǐ wù de yì yì bú zài yú guì bu guì, ér zài yú xīn yì."
+   },
+   {
+    "id": "hsk4-zaiyu-o1",
+    "type": "order",
+    "prompt": "生命在于运动。",
+    "answer": [
+     "生命",
+     "在于",
+     "运动"
+    ],
+    "vi": "Sự sống nằm ở vận động.",
+    "pinyin": "Shēng mìng zài yú yùn dòng."
+   }
+  ]
+ },
+ {
+  "id": "hsk4-buguo-shi",
+  "hsk": 4,
+  "order": 8,
+  "title": "不过是…: chỉ là… mà thôi",
+  "pattern": "Chủ ngữ + (只) 不过是 + danh từ / câu (+ 而已)",
+  "explanation": "Nói nhẹ đi, coi điều đó là nhỏ: \"chẳng qua chỉ là\". Ở đây 不过 không có nghĩa là \"nhưng\".",
+  "examples": [
+   {
+    "zh": "他不过是一个孩子。",
+    "pinyin": "Tā bú guò shì yí gè hái zi.",
+    "vi": "Nó chỉ là một đứa trẻ thôi.",
+    "source": "app"
+   },
+   {
+    "zh": "我不过是想帮你。",
+    "pinyin": "Wǒ bú guò shì xiǎng bāng nǐ.",
+    "vi": "Tôi chỉ muốn giúp bạn thôi.",
+    "source": "app"
+   },
+   {
+    "zh": "这不过是一件小事。",
+    "pinyin": "Zhè bú guò shì yí jiàn xiǎo shì.",
+    "vi": "Đây chẳng qua là chuyện nhỏ.",
+    "source": "app"
+   }
+  ],
+  "exercises": [
+   {
+    "id": "hsk4-buguo-shi-f1",
+    "type": "fill",
+    "prompt": "别生气，他___是开玩笑。",
+    "answer": "不过",
+    "options": [
+     "而且",
+     "如果",
+     "所以"
+    ],
+    "vi": "Đừng giận, anh ấy chỉ đùa thôi.",
+    "pinyin": "Bié shēng qì, tā bú guò shì kāi wán xiào."
+   },
+   {
+    "id": "hsk4-buguo-shi-f2",
+    "type": "fill",
+    "prompt": "我不过___说说。",
+    "answer": "是",
+    "options": [
+     "有",
+     "在",
+     "被"
+    ],
+    "vi": "Tôi chỉ nói vậy thôi.",
+    "pinyin": "Wǒ bú guò shì shuō shuō."
+   },
+   {
+    "id": "hsk4-buguo-shi-o1",
+    "type": "order",
+    "prompt": "这不过是一个开始。",
+    "answer": [
+     "这",
+     "不过",
+     "是",
+     "一",
+     "个",
+     "开始"
+    ],
+    "vi": "Đây chỉ là một khởi đầu.",
+    "pinyin": "Zhè bú guò shì yí gè kāi shǐ."
+   }
+  ]
+ },
+ {
+  "id": "hsk4-dazhe",
+  "hsk": 4,
+  "order": 9,
+  "title": "打折: giảm giá",
+  "pattern": "(给 + người) + 打 + số + 折",
+  "explanation": "Cách tính ngược với tiếng Việt: 打八折 = trả 80% giá, tức giảm 20%. 五折 = còn một nửa giá.",
+  "examples": [
+   {
+    "zh": "可以给你打折。",
+    "pinyin": "Kě yǐ gěi nǐ dǎ zhé.",
+    "vi": "Có thể giảm giá cho bạn.",
+    "source": "app"
+   },
+   {
+    "zh": "今天衣服打八折。",
+    "pinyin": "Jīn tiān yī fu dǎ bā zhé.",
+    "vi": "Hôm nay quần áo giảm 20%.",
+    "source": "app"
+   },
+   {
+    "zh": "这件衣服五折，很便宜。",
+    "pinyin": "Zhè jiàn yī fu wǔ zhé, hěn pián yi.",
+    "vi": "Chiếc áo này giảm một nửa, rất rẻ.",
+    "source": "app"
+   }
+  ],
+  "exercises": [
+   {
+    "id": "hsk4-dazhe-f1",
+    "type": "fill",
+    "prompt": "这个包现在___七折。",
+    "answer": "打",
+    "options": [
+     "做",
+     "卖",
+     "买"
+    ],
+    "vi": "Cái túi này đang giảm 30%.",
+    "pinyin": "Zhè ge bāo xiàn zài dǎ qī zhé."
+   },
+   {
+    "id": "hsk4-dazhe-f2",
+    "type": "fill",
+    "prompt": "一百块的东西打五___，只要五十块。",
+    "answer": "折",
+    "options": [
+     "块",
+     "个",
+     "分"
+    ],
+    "vi": "Đồ một trăm tệ giảm nửa giá, chỉ còn năm mươi tệ.",
+    "pinyin": "Yì bǎi kuài de dōng xi dǎ wǔ zhé, zhǐ yào wǔ shí kuài."
+   },
+   {
+    "id": "hsk4-dazhe-o1",
+    "type": "order",
+    "prompt": "这家店的鞋都打折。",
+    "answer": [
+     "这",
+     "家",
+     "店",
+     "的",
+     "鞋",
+     "都",
+     "打折"
+    ],
+    "vi": "Giày của cửa hàng này đều giảm giá.",
+    "pinyin": "Zhè jiā diàn de xié dōu dǎ zhé."
+   }
+  ]
+ },
+ {
+  "id": "hsk5-chayidian",
+  "hsk": 5,
+  "order": 1,
+  "title": "差一点(儿): suýt nữa",
+  "pattern": "Chủ ngữ + 差一点(儿) (+ 就) + động từ",
+  "explanation": "Việc gần như xảy ra nhưng không xảy ra. Với việc không mong muốn, 差点儿 và 差点儿没 đều nghĩa là \"suýt\": 差点儿(没)迟到.",
+  "examples": [
+   {
+    "zh": "我差一点就不想去了。",
+    "pinyin": "Wǒ chà yì diǎn jiù bù xiǎng qù le.",
+    "vi": "Suýt nữa thì tôi không muốn đi nữa.",
+    "source": "app"
+   },
+   {
+    "zh": "他差一点迟到。",
+    "pinyin": "Tā chà yì diǎn chí dào.",
+    "vi": "Anh ấy suýt đến muộn.",
+    "source": "app"
+   },
+   {
+    "zh": "我差一点忘了你的生日。",
+    "pinyin": "Wǒ chà yì diǎn wàng le nǐ de shēng rì.",
+    "vi": "Tôi suýt quên sinh nhật bạn.",
+    "source": "app"
+   }
+  ],
+  "exercises": [
+   {
+    "id": "hsk5-chayidian-f1",
+    "type": "fill",
+    "prompt": "路上车多，我___就迟到了。",
+    "answer": "差一点",
+    "options": [
+     "有一点",
+     "多一点",
+     "早一点"
+    ],
+    "vi": "Đường đông xe, tôi suýt đến muộn.",
+    "pinyin": "Lù shàng chē duō, wǒ chà yì diǎn jiù chí dào le."
+   },
+   {
+    "id": "hsk5-chayidian-f2",
+    "type": "fill",
+    "prompt": "手机___掉在水里，还好没事。",
+    "answer": "差一点",
+    "options": [
+     "有一点",
+     "快一点",
+     "好一点"
+    ],
+    "vi": "Điện thoại suýt rơi xuống nước, may mà không sao.",
+    "pinyin": "Shǒu jī chà yì diǎn diào zài shuǐ lǐ, hái hǎo méi shì."
+   },
+   {
+    "id": "hsk5-chayidian-o1",
+    "type": "order",
+    "prompt": "我差一点买错了票。",
+    "answer": [
+     "我",
+     "差一点",
+     "买",
+     "错",
+     "了",
+     "票"
+    ],
+    "vi": "Tôi suýt mua nhầm vé.",
+    "pinyin": "Wǒ chà yì diǎn mǎi cuò le piào."
+   }
+  ]
+ },
+ {
+  "id": "hsk5-de-buxing",
+  "hsk": 5,
+  "order": 2,
+  "title": "…得不行: … không chịu nổi",
+  "pattern": "Tính từ / động từ + 得 + 不行 / 没办法 + động từ",
+  "explanation": "Mức độ rất cao, đến mức không chịu nổi. Cũng có thể nêu hậu quả: 咸得没办法吃 (mặn đến mức không ăn được).",
+  "examples": [
+   {
+    "zh": "我饿得不行了。",
+    "pinyin": "Wǒ è de bù xíng le.",
+    "vi": "Tôi đói không chịu nổi.",
+    "source": "app"
+   },
+   {
+    "zh": "今天热得不行。",
+    "pinyin": "Jīn tiān rè de bù xíng.",
+    "vi": "Hôm nay nóng không chịu nổi.",
+    "source": "app"
+   },
+   {
+    "zh": "这个菜咸得没办法吃。",
+    "pinyin": "Zhè ge cài xián de méi bàn fǎ chī.",
+    "vi": "Món này mặn đến mức không ăn được.",
+    "source": "app"
+   }
+  ],
+  "exercises": [
+   {
+    "id": "hsk5-de-buxing-f1",
+    "type": "fill",
+    "prompt": "走了一天，我累___不行。",
+    "answer": "得",
+    "options": [
+     "的",
+     "地",
+     "了"
+    ],
+    "vi": "Đi cả ngày, tôi mệt không chịu nổi.",
+    "pinyin": "Zǒu le yì tiān, wǒ lèi de bù xíng."
+   },
+   {
+    "id": "hsk5-de-buxing-f2",
+    "type": "fill",
+    "prompt": "这里吵得没___睡觉。",
+    "answer": "办法",
+    "options": [
+     "时候",
+     "意思",
+     "关系"
+    ],
+    "vi": "Ở đây ồn đến mức không ngủ được.",
+    "pinyin": "Zhè lǐ chǎo de méi bàn fǎ shuì jiào."
+   },
+   {
+    "id": "hsk5-de-buxing-o1",
+    "type": "order",
+    "prompt": "他高兴得不行。",
+    "answer": [
+     "他",
+     "高兴",
+     "得",
+     "不行"
+    ],
+    "vi": "Anh ấy vui không tả nổi.",
+    "pinyin": "Tā gāo xìng de bù xíng."
+   }
+  ]
+ },
+ {
+  "id": "hsk5-suizhe",
+  "hsk": 5,
+  "order": 3,
+  "title": "随着: cùng với (sự thay đổi)",
+  "pattern": "随着 + sự thay đổi，+ kết quả",
+  "explanation": "Điều sau thay đổi theo điều trước. Thường đứng đầu câu, sau nó là danh từ hoặc cụm như 年龄的增长, 天气变冷.",
+  "examples": [
+   {
+    "zh": "随着年龄增长，我慢慢明白了。",
+    "pinyin": "Suí zhe nián líng zēng zhǎng, wǒ màn màn míng bái le.",
+    "vi": "Tuổi càng lớn, tôi càng dần hiểu ra.",
+    "source": "app"
+   },
+   {
+    "zh": "随着天气变冷，感冒的人多了。",
+    "pinyin": "Suí zhe tiān qì biàn lěng, gǎn mào de rén duō le.",
+    "vi": "Trời lạnh dần, người bị cảm nhiều lên.",
+    "source": "app"
+   },
+   {
+    "zh": "随着时间过去，他忘了那件事。",
+    "pinyin": "Suí zhe shí jiān guò qù, tā wàng le nà jiàn shì.",
+    "vi": "Theo thời gian, anh ấy quên chuyện đó.",
+    "source": "app"
+   }
+  ],
+  "exercises": [
+   {
+    "id": "hsk5-suizhe-f1",
+    "type": "fill",
+    "prompt": "___经济的发展，生活越来越好。",
+    "answer": "随着",
+    "options": [
+     "根据",
+     "除了",
+     "对于"
+    ],
+    "vi": "Cùng với sự phát triển kinh tế, cuộc sống ngày càng tốt.",
+    "pinyin": "Suí zhe jīng jì de fā zhǎn, shēng huó yuè lái yuè hǎo."
+   },
+   {
+    "id": "hsk5-suizhe-f2",
+    "type": "fill",
+    "prompt": "___春天的到来，花都开了。",
+    "answer": "随着",
+    "options": [
+     "为了",
+     "除了",
+     "对于"
+    ],
+    "vi": "Mùa xuân đến, hoa đều nở.",
+    "pinyin": "Suí zhe chūn tiān de dào lái, huā dōu kāi le."
+   },
+   {
+    "id": "hsk5-suizhe-o1",
+    "type": "order",
+    "prompt": "随着年龄增长他变了。",
+    "answer": [
+     "随着",
+     "年龄",
+     "增长",
+     "他",
+     "变",
+     "了"
+    ],
+    "vi": "Theo tuổi tác, anh ấy đã thay đổi.",
+    "pinyin": "Suí zhe nián líng zēng zhǎng tā biàn le."
+   }
+  ]
+ },
+ {
+  "id": "hsk5-lingren",
+  "hsk": 5,
+  "order": 4,
+  "title": "令人…: khiến người ta…",
+  "pattern": "令人 + động từ / tính từ cảm xúc (+ 的 + danh từ)",
+  "explanation": "Giống 让人 nhưng trang trọng, dùng nhiều trong văn viết: 令人羡慕 (đáng ngưỡng mộ), 令人感动 (gây xúc động).",
+  "examples": [
+   {
+    "zh": "他有令人羡慕的工作。",
+    "pinyin": "Tā yǒu lìng rén xiàn mù de gōng zuò.",
+    "vi": "Anh ấy có công việc khiến người ta ngưỡng mộ.",
+    "source": "app"
+   },
+   {
+    "zh": "这个故事令人感动。",
+    "pinyin": "Zhè ge gù shì lìng rén gǎn dòng.",
+    "vi": "Câu chuyện này khiến người ta cảm động.",
+    "source": "app"
+   },
+   {
+    "zh": "这是一个令人高兴的消息。",
+    "pinyin": "Zhè shì yí gè lìng rén gāo xìng de xiāo xī.",
+    "vi": "Đây là một tin đáng mừng.",
+    "source": "app"
+   }
+  ],
+  "exercises": [
+   {
+    "id": "hsk5-lingren-f1",
+    "type": "fill",
+    "prompt": "这个结果___人满意。",
+    "answer": "令",
+    "options": [
+     "把",
+     "被",
+     "由"
+    ],
+    "vi": "Kết quả này khiến người ta hài lòng.",
+    "pinyin": "Zhè ge jié guǒ lìng rén mǎn yì."
+   },
+   {
+    "id": "hsk5-lingren-f2",
+    "type": "fill",
+    "prompt": "那是一次令___难忘的旅行。",
+    "answer": "人",
+    "options": [
+     "他的",
+     "都",
+     "很"
+    ],
+    "vi": "Đó là một chuyến đi khó quên.",
+    "pinyin": "Nà shì yí cì lìng rén nán wàng de lǚ xíng."
+   },
+   {
+    "id": "hsk5-lingren-o1",
+    "type": "order",
+    "prompt": "他的话令人感动。",
+    "answer": [
+     "他",
+     "的",
+     "话",
+     "令",
+     "人",
+     "感动"
+    ],
+    "vi": "Lời anh ấy nói khiến người ta cảm động.",
+    "pinyin": "Tā de huà lìng rén gǎn dòng."
+   }
+  ]
+ },
+ {
+  "id": "hsk6-zuyi",
+  "hsk": 6,
+  "order": 1,
+  "title": "足以: đủ để",
+  "pattern": "Chủ ngữ + 足以 + động từ",
+  "explanation": "Đạt đến mức có thể dẫn đến kết quả: \"đủ để\". Văn viết. Khi nói thường dùng 够 hoặc 能.",
+  "examples": [
+   {
+    "zh": "一句话足以温暖人心。",
+    "pinyin": "Yí jù huà zú yǐ wēn nuǎn rén xīn.",
+    "vi": "Một câu nói đủ để sưởi ấm lòng người.",
+    "source": "app"
+   },
+   {
+    "zh": "这些钱足以买一辆车。",
+    "pinyin": "Zhè xiē qián zú yǐ mǎi yí liàng chē.",
+    "vi": "Số tiền này đủ để mua một chiếc xe.",
+    "source": "app"
+   },
+   {
+    "zh": "他的努力足以让人感动。",
+    "pinyin": "Tā de nǔ lì zú yǐ ràng rén gǎn dòng.",
+    "vi": "Nỗ lực của anh ấy đủ khiến người ta cảm động.",
+    "source": "app"
+   }
+  ],
+  "exercises": [
+   {
+    "id": "hsk6-zuyi-f1",
+    "type": "fill",
+    "prompt": "这点儿光___照亮房间。",
+    "answer": "足以",
+    "options": [
+     "可是",
+     "所以",
+     "难以"
+    ],
+    "vi": "Chút ánh sáng này đủ để soi sáng căn phòng.",
+    "pinyin": "Zhè diǎnr guāng zú yǐ zhào liàng fáng jiān."
+   },
+   {
+    "id": "hsk6-zuyi-f2",
+    "type": "fill",
+    "prompt": "这件事___说明他很认真。",
+    "answer": "足以",
+    "options": [
+     "可是",
+     "所以",
+     "以为"
+    ],
+    "vi": "Việc này đủ cho thấy anh ấy rất nghiêm túc.",
+    "pinyin": "Zhè jiàn shì zú yǐ shuō míng tā hěn rèn zhēn."
+   },
+   {
+    "id": "hsk6-zuyi-o1",
+    "type": "order",
+    "prompt": "一杯水足以救一个人。",
+    "answer": [
+     "一",
+     "杯",
+     "水",
+     "足以",
+     "救",
+     "一",
+     "个",
+     "人"
+    ],
+    "vi": "Một cốc nước đủ để cứu một người.",
+    "pinyin": "Yì bēi shuǐ zú yǐ jiù yí gè rén."
+   }
+  ]
+ },
+ {
+  "id": "hsk6-zhongjiang",
+  "hsk": 6,
+  "order": 2,
+  "title": "终将: rồi sẽ, cuối cùng sẽ",
+  "pattern": "Chủ ngữ + 终将 + động từ",
+  "explanation": "Khẳng định điều chắc chắn sẽ đến trong tương lai. Văn viết; khi nói dùng 总会 hoặc 最后会.",
+  "examples": [
+   {
+    "zh": "我们终将明白。",
+    "pinyin": "Wǒ men zhōng jiāng míng bái.",
+    "vi": "Rồi chúng ta sẽ hiểu.",
+    "source": "app"
+   },
+   {
+    "zh": "冬天终将过去。",
+    "pinyin": "Dōng tiān zhōng jiāng guò qù.",
+    "vi": "Mùa đông rồi sẽ qua.",
+    "source": "app"
+   },
+   {
+    "zh": "努力的人终将成功。",
+    "pinyin": "Nǔ lì de rén zhōng jiāng chéng gōng.",
+    "vi": "Người nỗ lực cuối cùng sẽ thành công.",
+    "source": "app"
+   }
+  ],
+  "exercises": [
+   {
+    "id": "hsk6-zhongjiang-f1",
+    "type": "fill",
+    "prompt": "困难___会过去。",
+    "answer": "终将",
+    "options": [
+     "曾经",
+     "刚刚",
+     "从来"
+    ],
+    "vi": "Khó khăn rồi sẽ qua.",
+    "pinyin": "Kùn nán zhōng jiāng huì guò qù."
+   },
+   {
+    "id": "hsk6-zhongjiang-f2",
+    "type": "fill",
+    "prompt": "孩子___长大。",
+    "answer": "终将",
+    "options": [
+     "曾经",
+     "刚刚",
+     "从来"
+    ],
+    "vi": "Trẻ con rồi sẽ lớn lên.",
+    "pinyin": "Hái zi zhōng jiāng zhǎng dà."
+   },
+   {
+    "id": "hsk6-zhongjiang-o1",
+    "type": "order",
+    "prompt": "我们终将成为大人。",
+    "answer": [
+     "我们",
+     "终将",
+     "成为",
+     "大人"
+    ],
+    "vi": "Rồi chúng ta sẽ trở thành người lớn.",
+    "pinyin": "Wǒ men zhōng jiāng chéng wéi dà rén."
+   }
+  ]
+ },
+ {
+  "id": "hsk6-yaobu",
+  "hsk": 6,
+  "order": 3,
+  "title": "要不: hay là…",
+  "pattern": "要不 + đề nghị (+ 吧 / 怎么样)？",
+  "explanation": "Gợi ý nhẹ nhàng khi nói chuyện: \"hay là…\". Còn 要不(然) giữa hai câu nghĩa là \"nếu không thì\".",
+  "examples": [
+   {
+    "zh": "要不我们去吃点东西？",
+    "pinyin": "Yào bù wǒ men qù chī diǎn dōng xi?",
+    "vi": "Hay là chúng ta đi ăn chút gì?",
+    "source": "app"
+   },
+   {
+    "zh": "要不你先回家吧。",
+    "pinyin": "Yào bù nǐ xiān huí jiā ba.",
+    "vi": "Hay là bạn về nhà trước đi.",
+    "source": "app"
+   },
+   {
+    "zh": "太晚了，要不明天再去？",
+    "pinyin": "Tài wǎn le, yào bù míng tiān zài qù?",
+    "vi": "Muộn quá rồi, hay là mai hãy đi?",
+    "source": "app"
+   }
+  ],
+  "exercises": [
+   {
+    "id": "hsk6-yaobu-f1",
+    "type": "fill",
+    "prompt": "下雨了，___我们坐车去吧？",
+    "answer": "要不",
+    "options": [
+     "可是",
+     "因为",
+     "虽然"
+    ],
+    "vi": "Mưa rồi, hay là chúng ta đi xe?",
+    "pinyin": "Xià yǔ le, yào bù wǒ men zuò chē qù ba?"
+   },
+   {
+    "id": "hsk6-yaobu-f2",
+    "type": "fill",
+    "prompt": "这家人太多，___换一家？",
+    "answer": "要不",
+    "options": [
+     "因为",
+     "虽然",
+     "而且"
+    ],
+    "vi": "Quán này đông quá, hay là đổi quán khác?",
+    "pinyin": "Zhè jiā rén tài duō, yào bú huàn yì jiā?"
+   },
+   {
+    "id": "hsk6-yaobu-o1",
+    "type": "order",
+    "prompt": "要不我们看电影吧。",
+    "answer": [
+     "要不",
+     "我们",
+     "看",
+     "电影",
+     "吧"
+    ],
+    "vi": "Hay là chúng ta xem phim đi.",
+    "pinyin": "Yào bù wǒ men kàn diàn yǐng ba."
+   }
+  ]
+ },
+ {
+  "id": "hsk7-chen",
+  "hsk": 7,
+  "order": 1,
+  "title": "趁: nhân lúc, tranh thủ",
+  "pattern": "趁 + thời cơ / trạng thái，+ động từ",
+  "explanation": "Tận dụng lúc thuận lợi: 趁热吃 (ăn lúc còn nóng), 趁年轻 (tranh thủ lúc còn trẻ).",
+  "examples": [
+   {
+    "zh": "趁热吃才香！",
+    "pinyin": "Chèn rè chī cái xiāng!",
+    "vi": "Ăn lúc còn nóng mới thơm!",
+    "source": "app"
+   },
+   {
+    "zh": "趁天气好，我们去走走。",
+    "pinyin": "Chèn tiān qì hǎo, wǒ men qù zǒu zǒu.",
+    "vi": "Nhân lúc trời đẹp, chúng ta đi dạo.",
+    "source": "app"
+   },
+   {
+    "zh": "趁年轻多学一点儿。",
+    "pinyin": "Chèn nián qīng duō xué yì diǎnr.",
+    "vi": "Tranh thủ lúc còn trẻ học nhiều một chút.",
+    "source": "app"
+   }
+  ],
+  "exercises": [
+   {
+    "id": "hsk7-chen-f1",
+    "type": "fill",
+    "prompt": "___孩子睡了，我看一会儿书。",
+    "answer": "趁",
+    "options": [
+     "把",
+     "由",
+     "离"
+    ],
+    "vi": "Tranh thủ lúc con ngủ, tôi đọc sách một lát.",
+    "pinyin": "Chèn hái zi shuì le, wǒ kàn yí huìr shū."
+   },
+   {
+    "id": "hsk7-chen-f2",
+    "type": "fill",
+    "prompt": "面来了，趁___吃吧。",
+    "answer": "热",
+    "options": [
+     "冷",
+     "贵",
+     "远"
+    ],
+    "vi": "Mì đến rồi, ăn lúc còn nóng đi.",
+    "pinyin": "Miàn lái le, chèn rè chī ba."
+   },
+   {
+    "id": "hsk7-chen-o1",
+    "type": "order",
+    "prompt": "趁有时间多看书。",
+    "answer": [
+     "趁",
+     "有",
+     "时间",
+     "多",
+     "看",
+     "书"
+    ],
+    "vi": "Tranh thủ lúc có thời gian, đọc sách nhiều vào.",
+    "pinyin": "Chèn yǒu shí jiān duō kàn shū."
    }
   ]
  }

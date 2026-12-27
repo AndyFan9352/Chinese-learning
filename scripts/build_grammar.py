@@ -32,7 +32,7 @@ WORDS = {
     '很长': 'hěn cháng', '太长': 'tài cháng', '多长': 'duō cháng', '长时间': 'cháng shí jiān',
     '看中国': 'kàn zhōng guó', '还给': 'hái gěi', '还要': 'hái yào', '妹妹': 'mèi mei', '好好': 'hǎo hǎo',
     '谁': 'shéi', '都': 'dōu', '得到': 'dé dào', '还是': 'hái shi', '告诉': 'gào su', '眼睛': 'yǎn jing',
-    '只喝': 'zhǐ hē', '只会': 'zhǐ huì', '只有': 'zhǐ yǒu', '只买': 'zhǐ mǎi', '只吃': 'zhǐ chī', '多了': 'duō le', '起来': 'qǐ lái',
+    '只喝': 'zhǐ hē', '只会': 'zhǐ huì', '只有': 'zhǐ yǒu', '只买': 'zhǐ mǎi', '只吃': 'zhǐ chī', '多了': 'duō le', '起来': 'qǐ lái', '高兴地': 'gāo xìng de', '认真地': 'rèn zhēn de', '慢慢地': 'màn màn de',
 }
 PROPER = ['中国', '北京', '上海', '越南', '汉语', '英语', '汉字']
 ERHUA_HOSTS = set('哪这那点玩会块空事边下')
