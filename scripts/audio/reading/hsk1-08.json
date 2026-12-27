@@ -1,0 +1,78 @@
+{
+ "id": "hsk1-08",
+ "title": "Bạn biết nói tiếng Anh không",
+ "lines": [
+  {
+   "stt": 1,
+   "text": "大卫，你会说汉语吗？"
+  },
+  {
+   "stt": 2,
+   "text": "会一点儿。我在学汉语。"
+  },
+  {
+   "stt": 3,
+   "text": "你说得很好！"
+  },
+  {
+   "stt": 4,
+   "text": "谢谢！你会说英语吗？"
+  },
+  {
+   "stt": 5,
+   "text": "不会。你能教我吗？"
+  },
+  {
+   "stt": 6,
+   "text": "可以！你教我汉语，我教你英语。"
+  },
+  {
+   "stt": 7,
+   "text": "太好了！"
+  }
+ ],
+ "voices": {
+  "female": {
+   "voice": "zh-CN-XiaoxiaoNeural",
+   "file": "hsk1-08.female.m4a",
+   "duration": 23.088,
+   "lines": [
+    {
+     "stt": 1,
+     "start": 0.0,
+     "end": 2.496
+    },
+    {
+     "stt": 2,
+     "start": 3.096,
+     "end": 6.096
+    },
+    {
+     "stt": 3,
+     "start": 6.696,
+     "end": 8.568
+    },
+    {
+     "stt": 4,
+     "start": 9.168,
+     "end": 12.192
+    },
+    {
+     "stt": 5,
+     "start": 12.792,
+     "end": 15.528
+    },
+    {
+     "stt": 6,
+     "start": 16.128,
+     "end": 20.016
+    },
+    {
+     "stt": 7,
+     "start": 20.616,
+     "end": 22.488
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,78 @@
+{
+ "id": "hsk1-10",
+ "title": "Bạn muốn làm công việc gì",
+ "lines": [
+  {
+   "stt": 1,
+   "text": "同学们，以后你们想做什么工作？"
+  },
+  {
+   "stt": 2,
+   "text": "我想做医生，帮助病人。"
+  },
+  {
+   "stt": 3,
+   "text": "我想做老师，像您一样。"
+  },
+  {
+   "stt": 4,
+   "text": "很好！小东，你呢？"
+  },
+  {
+   "stt": 5,
+   "text": "我想开出租车。"
+  },
+  {
+   "stt": 6,
+   "text": "为什么？"
+  },
+  {
+   "stt": 7,
+   "text": "因为我喜欢开车，也喜欢认识很多人。"
+  }
+ ],
+ "voices": {
+  "female": {
+   "voice": "zh-CN-XiaoxiaoNeural",
+   "file": "hsk1-10.female.m4a",
+   "duration": 23.688,
+   "lines": [
+    {
+     "stt": 1,
+     "start": 0.0,
+     "end": 3.336
+    },
+    {
+     "stt": 2,
+     "start": 3.936,
+     "end": 6.72
+    },
+    {
+     "stt": 3,
+     "start": 7.32,
+     "end": 9.984
+    },
+    {
+     "stt": 4,
+     "start": 10.584,
+     "end": 13.56
+    },
+    {
+     "stt": 5,
+     "start": 14.16,
+     "end": 16.104
+    },
+    {
+     "stt": 6,
+     "start": 16.704,
+     "end": 18.576
+    },
+    {
+     "stt": 7,
+     "start": 19.176,
+     "end": 23.088
+    }
+   ]
+  }
+ }
+}

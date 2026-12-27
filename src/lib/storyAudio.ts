@@ -61,6 +61,8 @@ interface Events {
 export class StoryAudio {
   /** Stop at the end of the sentence instead of reading on. */
   once = false
+  /** Row to stop after when reading on; null reads to the end. */
+  until: number | null = null
   private slow = false
   row: number
   private el = new Audio()
@@ -194,7 +196,7 @@ export class StoryAudio {
   private follow() {
     const { el } = this
     if (this.dead || this.target !== null || el.seeking || el.paused) return
-    if (this.once && el.currentTime >= this.times(this.row)[1]) return this.pause()
+    if ((this.once || this.row === this.until) && el.currentTime >= this.times(this.row)[1]) return this.pause()
     const row = rowAt(this.recording.times, this.stt, el.currentTime)
     if (row !== this.row) { this.row = row; this.on.row(row) }
   }

@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import { useParams } from 'react-router-dom'
 import Button from '../components/Button'
-import { DrillShell } from '../components/Drill'
+import { DrillShell, SlowButton } from '../components/Drill'
 import { SentenceGrammar } from '../components/LessonGrammar'
 import { NoVoiceNote } from '../components/SpeakButton'
 import { itemText } from '../db/drills'
@@ -9,7 +9,7 @@ import type { ClozeItem } from '../db/types'
 import { sameWord } from '../lib/dictation'
 import { visiblePage } from '../lib/pageStack'
 import { useDrill, useDrillRun, type DrillData } from './useDrill'
-import { useDrillVoice } from './useDrillVoice'
+import { useDrillVoice } from './useLessonVoice'
 
 /** Fill in the blank: tap the sentence to hear all of it, type the missing word. */
 export default function ClozeRun() {
@@ -48,7 +48,10 @@ function Run(data: DrillData) {
   return (
     <DrillShell d={d} next={next} run={run} voice={voice}>
       <div className="card space-y-4 p-4">
-        <p className="text-sm font-light text-stone-500 dark:text-slate-400">Chạm vào câu để nghe cả câu, rồi gõ từ còn thiếu.</p>
+        <div className="flex items-center justify-between gap-3">
+          <p className="text-sm font-light text-stone-500 dark:text-slate-400">Chạm vào câu để nghe cả câu, rồi gõ từ còn thiếu.</p>
+          <SlowButton onClick={() => voice.say(run.index, true)} />
+        </div>
         <div
           role="button"
           tabIndex={0}
@@ -96,7 +99,7 @@ function Run(data: DrillData) {
           </div>
         )}
       </div>
-      <div className="mt-3"><NoVoiceNote /></div>
+      {!voice.recorded && <div className="mt-3"><NoVoiceNote /></div>}
     </DrillShell>
   )
 }

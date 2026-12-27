@@ -248,7 +248,7 @@ export interface Drill {
   topic: string
   items: (ListenItem | ClozeItem)[]
   /** Without it the phone's voice reads the lesson. Sentences are numbered from 1. */
-  audio?: { female: StoryVoice }
+  audio?: LessonAudio
 }
 
 export interface SpeakLine {
@@ -273,6 +273,8 @@ export interface SpeakLesson {
   conversations: { title: string; roles: { zh: string; vi: string }[]; lines: (SpeakLine & { role: number })[] }[]
   words: { hanzi: string; pinyin: string; vi: string; example: SpeakLine; /** Set when it is a built-in word. */ wordId?: string }[]
   grammar: { pattern: string; meaning: string; note: string; examples: SpeakLine[] }[]
+  /** Reads speakTexts() in order. */
+  audio?: LessonAudio
 }
 
 /** `stt` is the number of the sentence in Andy's sheet; it ties the recordings to it. */
@@ -283,6 +285,9 @@ export interface StoryVoice {
   file: string
   times: Record<number, [number, number]>
 }
+
+/** A lesson's recording, sentences numbered from 1. */
+export interface LessonAudio { female: StoryVoice }
 
 /** Long listening text with its grammar and key words (loaded from public/data, not stored). */
 export interface Story {

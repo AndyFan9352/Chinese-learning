@@ -7,6 +7,18 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 AUDIO = os.path.join(os.path.dirname(HERE), 'public', 'audio')
 
 
+def speak_texts(les):
+    """What is read aloud in a speaking topic, in order: conversations, each word with its example, grammar
+    examples. The app counts the same way (speakTexts in src/db/speaking.ts)."""
+    return [x['zh'] for c in les['conversations'] for x in c['lines']] + \
+        [z for w in les['words'] for z in (w['hanzi'], w['example']['zh'])] + \
+        [e['zh'] for g in les['grammar'] for e in g['examples']]
+
+
+def numbered(texts):
+    return [{'stt': n, 'zh': zh} for n, zh in enumerate(texts, 1)]
+
+
 def recorded(sid, lines, folder='', clean=str):
     """The voices of a lesson: file and [start, end] of every sentence by STT; None when it has no recording."""
     path = os.path.join(HERE, 'audio', folder, sid + '.json')

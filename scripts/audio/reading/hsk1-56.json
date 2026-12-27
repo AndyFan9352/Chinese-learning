@@ -1,0 +1,69 @@
+{
+ "id": "hsk1-56",
+ "title": "Chức năng của cơ thể",
+ "lines": [
+  {
+   "stt": 1,
+   "text": "我们用眼睛看东西。"
+  },
+  {
+   "stt": 2,
+   "text": "用耳朵听声音。"
+  },
+  {
+   "stt": 3,
+   "text": "用嘴吃饭、说话。"
+  },
+  {
+   "stt": 4,
+   "text": "用手写字、拿东西。"
+  },
+  {
+   "stt": 5,
+   "text": "用脚走路、跑步。"
+  },
+  {
+   "stt": 6,
+   "text": "身体很重要，我们要多运动、多休息。"
+  }
+ ],
+ "voices": {
+  "female": {
+   "voice": "zh-CN-XiaoxiaoNeural",
+   "file": "hsk1-56.female.m4a",
+   "duration": 18.864,
+   "lines": [
+    {
+     "stt": 1,
+     "start": 0.0,
+     "end": 2.208
+    },
+    {
+     "stt": 2,
+     "start": 2.808,
+     "end": 4.704
+    },
+    {
+     "stt": 3,
+     "start": 5.304,
+     "end": 7.632
+    },
+    {
+     "stt": 4,
+     "start": 8.232,
+     "end": 10.776
+    },
+    {
+     "stt": 5,
+     "start": 11.376,
+     "end": 13.68
+    },
+    {
+     "stt": 6,
+     "start": 14.28,
+     "end": 18.264
+    }
+   ]
+  }
+ }
+}

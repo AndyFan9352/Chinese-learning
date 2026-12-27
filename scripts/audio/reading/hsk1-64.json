@@ -1,0 +1,69 @@
+{
+ "id": "hsk1-64",
+ "title": "Buổi sáng của Tiểu Minh",
+ "lines": [
+  {
+   "stt": 1,
+   "text": "小明每天六点起床。"
+  },
+  {
+   "stt": 2,
+   "text": "起床以后，他先洗脸、刷牙。"
+  },
+  {
+   "stt": 3,
+   "text": "然后他和爸爸一起去外面跑步。"
+  },
+  {
+   "stt": 4,
+   "text": "六点四十，他们回家吃早饭。"
+  },
+  {
+   "stt": 5,
+   "text": "小明的早饭是一个鸡蛋、一个包子和一杯牛奶。"
+  },
+  {
+   "stt": 6,
+   "text": "七点十分，妈妈开车送他去学校。"
+  }
+ ],
+ "voices": {
+  "female": {
+   "voice": "zh-CN-XiaoxiaoNeural",
+   "file": "hsk1-64.female.m4a",
+   "duration": 24.072,
+   "lines": [
+    {
+     "stt": 1,
+     "start": 0.0,
+     "end": 2.424
+    },
+    {
+     "stt": 2,
+     "start": 3.024,
+     "end": 6.456
+    },
+    {
+     "stt": 3,
+     "start": 7.056,
+     "end": 10.2
+    },
+    {
+     "stt": 4,
+     "start": 10.8,
+     "end": 13.92
+    },
+    {
+     "stt": 5,
+     "start": 14.52,
+     "end": 19.32
+    },
+    {
+     "stt": 6,
+     "start": 19.92,
+     "end": 23.472
+    }
+   ]
+  }
+ }
+}

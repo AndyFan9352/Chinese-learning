@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Record lessons that have no audio: python3 scripts/make_audio.py <id>...
+"""Record lessons that have no audio: python3 scripts/make_audio.py <story id> | <folder>/<lesson id>...
 
 Speaks every sentence of a story (both voices of Andy's own recordings) or of a
-listening lesson (the female one, numbered from 1) and writes the m4a files under
-public/audio and their JSON under scripts/audio (listening: in listen/) in the same
-form as his files: sentences one after another, 0.6 s apart, with their times by
-STT. Run build_stories.py or build_drills.py afterwards. Needs `pip install edge-tts`, ffmpeg
+lesson (the female one, numbered from 1; folders listen, cloze, reading, speak) and
+writes the m4a files under public/audio and their JSON under scripts/audio in the
+same form as his files: sentences one after another, 0.6 s apart, with their times
+by STT. Run the build script of that kind of lesson afterwards. Needs `pip install edge-tts`, ffmpeg
 and access to speech.platform.bing.com.
 """
 import asyncio
@@ -20,6 +20,8 @@ import certifi
 if os.environ.get('SSL_CERT_FILE'):
     certifi.where = lambda: os.environ['SSL_CERT_FILE']
 import edge_tts  # noqa: E402
+
+from recorded import speak_texts  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VOICES = {'female': 'zh-CN-XiaoxiaoNeural', 'male': 'zh-CN-YunxiNeural'}
@@ -72,8 +74,16 @@ def lessons():
     for s in load('stories.json'):
         title = s['topic'] + (f' {s["part"]}' if s.get('part') else '')
         out[s['id']] = {'id': s['id'], 'title': title, 'lines': [(x['stt'], x['zh']) for q in s['sections'] for x in q['lines']]}, '', ['female', 'male']
+    def add(folder, lid, title, texts):
+        out[f'{folder}/{lid}'] = {'id': lid, 'title': title, 'lines': list(enumerate(texts, 1))}, folder, ['female']
     for d in load('hsk-listening.json'):
-        out[d['id']] = {'id': d['id'], 'title': d['topic'], 'lines': [(n, x['zh']) for n, x in enumerate(d['items'], 1)]}, 'listen', ['female']
+        add('listen', d['id'], d['topic'], [x['zh'] for x in d['items']])
+    for d in load('hsk-cloze.json'):
+        add('cloze', d['id'], d['topic'], [x['before'] + x['answer'] + x['after'] for x in d['items']])
+    for d in load('hsk-readings.json'):
+        add('reading', d['id'], d['topic'], [x['zh'] for x in d['lines']])
+    for d in load('speaking.json'):
+        add('speak', d['id'], d['topic'], speak_texts(d))
     return out
 
 

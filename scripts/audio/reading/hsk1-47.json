@@ -1,0 +1,69 @@
+{
+ "id": "hsk1-47",
+ "title": "Chiếc giường của tôi",
+ "lines": [
+  {
+   "stt": 1,
+   "text": "我的房间里有一张床。"
+  },
+  {
+   "stt": 2,
+   "text": "这张床是去年爸爸给我买的。"
+  },
+  {
+   "stt": 3,
+   "text": "床不大，但是很舒服。"
+  },
+  {
+   "stt": 4,
+   "text": "床上有一个大枕头和一只小熊。"
+  },
+  {
+   "stt": 5,
+   "text": "每天晚上我在床上看一会儿书，然后睡觉。"
+  },
+  {
+   "stt": 6,
+   "text": "我很喜欢我的床。"
+  }
+ ],
+ "voices": {
+  "female": {
+   "voice": "zh-CN-XiaoxiaoNeural",
+   "file": "hsk1-47.female.m4a",
+   "duration": 21.456,
+   "lines": [
+    {
+     "stt": 1,
+     "start": 0.0,
+     "end": 2.592
+    },
+    {
+     "stt": 2,
+     "start": 3.192,
+     "end": 6.48
+    },
+    {
+     "stt": 3,
+     "start": 7.08,
+     "end": 9.696
+    },
+    {
+     "stt": 4,
+     "start": 10.296,
+     "end": 13.584
+    },
+    {
+     "stt": 5,
+     "start": 14.184,
+     "end": 18.288
+    },
+    {
+     "stt": 6,
+     "start": 18.888,
+     "end": 20.856
+    }
+   ]
+  }
+ }
+}

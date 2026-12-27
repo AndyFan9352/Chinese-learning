@@ -1,0 +1,69 @@
+{
+ "id": "hsk1-19",
+ "title": "Giới thiệu về bạn cùng phòng",
+ "lines": [
+  {
+   "stt": 1,
+   "text": "我的同屋叫安娜，她是美国人。"
+  },
+  {
+   "stt": 2,
+   "text": "她今年二十岁，在北京大学学习汉语。"
+  },
+  {
+   "stt": 3,
+   "text": "安娜很喜欢中国菜，她会做饺子。"
+  },
+  {
+   "stt": 4,
+   "text": "她每天早上都去跑步。"
+  },
+  {
+   "stt": 5,
+   "text": "晚上我们一起学习，她教我英语，我教她汉语。"
+  },
+  {
+   "stt": 6,
+   "text": "我们是好朋友。"
+  }
+ ],
+ "voices": {
+  "female": {
+   "voice": "zh-CN-XiaoxiaoNeural",
+   "file": "hsk1-19.female.m4a",
+   "duration": 22.992,
+   "lines": [
+    {
+     "stt": 1,
+     "start": 0.0,
+     "end": 3.168
+    },
+    {
+     "stt": 2,
+     "start": 3.768,
+     "end": 7.752
+    },
+    {
+     "stt": 3,
+     "start": 8.352,
+     "end": 11.832
+    },
+    {
+     "stt": 4,
+     "start": 12.432,
+     "end": 14.856
+    },
+    {
+     "stt": 5,
+     "start": 15.456,
+     "end": 19.92
+    },
+    {
+     "stt": 6,
+     "start": 20.52,
+     "end": 22.392
+    }
+   ]
+  }
+ }
+}

@@ -10,6 +10,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from build_drills import DATA, load_levels, py  # noqa: E402
+from recorded import numbered, recorded, speak_texts  # noqa: E402
 
 # Topics in list order, easier ones first. Each needs a file in scripts/speaking/.
 TOPICS = [
@@ -75,6 +76,10 @@ def main():
         assert all(w.get('wordId', next(iter(ids))) in ids for w in l['words'])
     assert set(done) == set(TOPICS)
     out = [done[i] for i in TOPICS]
+    for l in out:
+        audio = recorded(l['id'], numbered(speak_texts(l)), 'speak')
+        if audio:
+            l['audio'] = audio
     json.dump(out, open(os.path.join(DATA, 'speaking.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     print(f"speaking.json: {len(out)} topics, {sum(len(l['conversations']) for l in out)} conversations, {sum(len(l['words']) for l in out)} words")
 

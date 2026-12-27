@@ -17,7 +17,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from recorded import recorded  # noqa: E402
+from recorded import numbered, recorded  # noqa: E402
 from build_grammar import sentence_pinyin  # noqa: E402
 from build_readings import PLACES, fix_quotes  # noqa: E402
 
@@ -125,7 +125,7 @@ def build_listening(level, problems):
                 if hard:
                     problems.append(f"{where} {les['id']}: {' '.join(hard)}")
             les.update(kind='listen', hsk=hsk, items=items)
-            audio = recorded(les['id'], [{'stt': n, 'zh': it['zh']} for n, it in enumerate(items, 1)], 'listen')
+            audio = recorded(les['id'], numbered([it['zh'] for it in items]), 'listen')
             if audio:
                 les['audio'] = audio
             out.append(les)
@@ -154,6 +154,9 @@ def build_cloze(level, pinyin_of, problems):
                 if level.get(answer, 9) > hsk:
                     problems.append(f"{where} {les['id']}: answer {answer} not an HSK {hsk} word")
             les.update(kind='cloze', hsk=hsk, items=items)
+            audio = recorded(les['id'], numbered([it['before'] + it['answer'] + it['after'] for it in items]), 'cloze')
+            if audio:
+                les['audio'] = audio
             out.append(les)
     return out
 

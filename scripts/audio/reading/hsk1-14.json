@@ -1,0 +1,87 @@
+{
+ "id": "hsk1-14",
+ "title": "Tôi muốn mua một tấm vé",
+ "lines": [
+  {
+   "stt": 1,
+   "text": "你好，我想买一张去上海的火车票。"
+  },
+  {
+   "stt": 2,
+   "text": "哪天的？"
+  },
+  {
+   "stt": 3,
+   "text": "明天上午的。"
+  },
+  {
+   "stt": 4,
+   "text": "明天上午九点有一个，可以吗？"
+  },
+  {
+   "stt": 5,
+   "text": "可以。多少钱？"
+  },
+  {
+   "stt": 6,
+   "text": "五百五十块。"
+  },
+  {
+   "stt": 7,
+   "text": "好，给你钱。谢谢！"
+  },
+  {
+   "stt": 8,
+   "text": "不客气。"
+  }
+ ],
+ "voices": {
+  "female": {
+   "voice": "zh-CN-XiaoxiaoNeural",
+   "file": "hsk1-14.female.m4a",
+   "duration": 24.432,
+   "lines": [
+    {
+     "stt": 1,
+     "start": 0.0,
+     "end": 3.528
+    },
+    {
+     "stt": 2,
+     "start": 4.128,
+     "end": 6.0
+    },
+    {
+     "stt": 3,
+     "start": 6.6,
+     "end": 8.472
+    },
+    {
+     "stt": 4,
+     "start": 9.072,
+     "end": 12.072
+    },
+    {
+     "stt": 5,
+     "start": 12.672,
+     "end": 15.24
+    },
+    {
+     "stt": 6,
+     "start": 15.84,
+     "end": 17.712
+    },
+    {
+     "stt": 7,
+     "start": 18.312,
+     "end": 21.36
+    },
+    {
+     "stt": 8,
+     "start": 21.96,
+     "end": 23.832
+    }
+   ]
+  }
+ }
+}

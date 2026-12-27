@@ -5,7 +5,7 @@ import { setBookmark } from './bookmarks'
 import { db } from './db'
 import { getSettings } from './settings'
 import { recordDeletion, requestSync } from './sync'
-import type { Reading, ReadingLine, ReadingQuestion, ReadingResult } from './types'
+import type { LessonAudio, Reading, ReadingLine, ReadingQuestion, ReadingResult } from './types'
 
 /** Built-in first by level and order, then the user's own, newest first. */
 export function readingOrder(a: Reading, b: Reading): number {
@@ -119,4 +119,25 @@ export async function deleteReading(id: string) {
   await setBookmark('reading', id, false)
   recordDeletion('reading', id)
   requestSync()
+}
+
+let recordings: Promise<Record<string, LessonAudio>> | undefined
+
+/**
+ * The recording of a built-in reading. Kept out of the database, so that backups
+ * and sync stay small. A reading whose text was changed has none.
+ */
+export async function readingAudio(r: Reading): Promise<LessonAudio | undefined> {
+  if (r.source !== 'builtin' || r.edited) return undefined
+  recordings ??= fetch('data/reading-audio.json').then((res) => {
+    if (!res.ok) throw new Error(`HTTP ${res.status}`)
+    return res.json() as Promise<Record<string, LessonAudio>>
+  })
+  try {
+    const a = (await recordings)[r.id]
+    return a && Object.keys(a.female.times).length === r.lines.length ? a : undefined
+  } catch {
+    recordings = undefined
+    return undefined
+  }
 }

@@ -6,16 +6,16 @@ import type { Mark } from '../lib/dictation'
 import { READING_POINTS } from '../lib/stats'
 import { useStoredToggle } from '../lib/useStoredToggle'
 import type { DrillDoneState, DrillRun } from '../pages/useDrill'
-import type { DrillVoice } from '../pages/useDrillVoice'
+import type { LessonVoice } from '../pages/useLessonVoice'
 import { SavedToggle } from './BookmarkButton'
 import Button from './Button'
 import LessonGrammar, { GrammarSummary } from './LessonGrammar'
 import { BackButton } from './PageStack'
-import { NoVoiceNote } from './SpeakButton'
+import { NoVoiceNote, SlowChip } from './SpeakButton'
 
 
 /** Title, "do the exercise / whole text" tabs, progress, and the start and end screens. */
-export function DrillShell({ d, next, run, voice, children }: { d: Drill; next?: Drill; run: DrillRun; voice: DrillVoice; children: ReactNode }) {
+export function DrillShell({ d, next, run, voice, children }: { d: Drill; next?: Drill; run: DrillRun; voice: LessonVoice; children: ReactNode }) {
   const [tab, setTab] = useState<'run' | 'full' | 'grammar'>('run')
   const n = run.queue.length
   const at = run.stage === 'done' ? n : run.pos
@@ -101,7 +101,7 @@ function PickWrong({ d, run }: { d: Drill; run: DrillRun }) {
 }
 
 /** The whole dialogue or text. Sentences not done yet stay hidden until asked for. */
-function FullText({ d, run, voice }: { d: Drill; run: DrillRun; voice: DrillVoice }) {
+function FullText({ d, run, voice }: { d: Drill; run: DrillRun; voice: LessonVoice }) {
   const [showPinyin, togglePinyin] = useStoredToggle('drillPinyin', true)
   const [showVi, toggleVi] = useStoredToggle('drillVi', true)
   const [showAll, setShowAll] = useState(false)
@@ -114,8 +114,8 @@ function FullText({ d, run, voice }: { d: Drill; run: DrillRun; voice: DrillVoic
       <div className="flex flex-wrap items-center gap-2">
         <button type="button" onClick={togglePinyin} className={`chip ${showPinyin ? 'chip-on' : ''}`}>Pinyin</button>
         <button type="button" onClick={toggleVi} className={`chip ${showVi ? 'chip-on' : ''}`}>Tiếng Việt</button>
-        {voice.recorded && <button type="button" aria-pressed={voice.slow} onClick={voice.toggleSlow} className={`chip ${voice.slow ? 'chip-on' : ''}`}>Chậm</button>}
-        <button type="button" onClick={voice.toggleAll} className="btn-soft ml-auto px-4 py-1.5 text-sm">{voice.all ? '■ Dừng' : '🔊 Nghe cả bài'}</button>
+        {voice.recorded && <SlowChip voice={voice} />}
+        <button type="button" onClick={() => voice.toggleAll()} className="btn-soft ml-auto px-4 py-1.5 text-sm">{voice.all ? '■ Dừng' : '🔊 Nghe cả bài'}</button>
       </div>
       {!voice.recorded && <NoVoiceNote />}
       {hidden > 0 && (
@@ -169,11 +169,15 @@ export function Marks({ marks, className = '' }: { marks: Mark[]; className?: st
   )
 }
 
+export function SlowButton({ onClick }: { onClick: () => void }) {
+  return <button type="button" onClick={onClick} className="btn-soft shrink-0 px-4 py-2 text-sm">🐢 Chậm</button>
+}
+
 export function SpeedButtons({ onPlay, onSlow }: { onPlay: () => void; onSlow: () => void }) {
   return (
     <div className="flex items-center gap-2">
       <button type="button" onClick={onPlay} aria-label="Nghe" className="flex h-14 w-14 items-center justify-center rounded-full bg-stone-900 text-xl text-white active:bg-stone-700 dark:bg-slate-100 dark:text-slate-900">🔊</button>
-      <button type="button" onClick={onSlow} className="btn-soft px-4 py-2 text-sm">🐢 Chậm</button>
+      <SlowButton onClick={onSlow} />
     </div>
   )
 }

@@ -8,7 +8,7 @@ import type { ListenItem } from '../db/types'
 import { diffChars } from '../lib/dictation'
 import { visiblePage } from '../lib/pageStack'
 import { useDrill, useDrillRun, type DrillData } from './useDrill'
-import { useDrillVoice } from './useDrillVoice'
+import { useDrillVoice } from './useLessonVoice'
 
 /** Dictation: hear each sentence, type all of it, see the wrong characters marked. */
 export default function ListenRun() {

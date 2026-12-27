@@ -23,13 +23,19 @@ export function NoVoiceNote() {
   )
 }
 
-export default function SpeakButton({ text, size = 'md', label }: { text: string; size?: 'sm' | 'md' | 'lg'; label?: string }) {
+/** Slower reading of a recorded lesson. */
+export function SlowChip({ voice }: { voice: { slow: boolean; toggleSlow: () => void } }) {
+  return <button type="button" aria-pressed={voice.slow} onClick={voice.toggleSlow} className={`chip ${voice.slow ? 'chip-on' : ''}`}>Chậm</button>
+}
+
+/** `onSpeak` plays a recording instead of the phone's voice. */
+export default function SpeakButton({ text, size = 'md', label, onSpeak }: { text: string; size?: 'sm' | 'md' | 'lg'; label?: string; onSpeak?: () => void }) {
   const cls = size === 'lg' ? 'h-12 w-12 text-2xl' : size === 'sm' ? 'h-7 w-7 text-sm' : 'h-9 w-9 text-lg'
   return (
     <button
       type="button"
       aria-label={label ?? `Nghe phát âm ${text}`}
-      onClick={(e) => { e.stopPropagation(); e.preventDefault(); speak(text) }}
+      onClick={(e) => { e.stopPropagation(); e.preventDefault(); if (onSpeak) onSpeak(); else speak(text) }}
       className={`inline-flex shrink-0 items-center justify-center rounded-full bg-red-50 text-red-600 active:bg-red-100 dark:bg-red-950/50 dark:text-red-300 ${cls}`}
     >
       🔊

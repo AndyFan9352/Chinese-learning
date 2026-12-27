@@ -17,6 +17,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from build_grammar import sentence_pinyin  # noqa: E402
+from recorded import numbered, recorded  # noqa: E402
 
 ROOT = os.path.dirname(HERE)
 WORDS = os.path.join(ROOT, 'public', 'data', 'hsk-words.json')
@@ -143,6 +144,10 @@ def main():
     assert len(ids) == len(set(ids)), 'duplicate ids'
     with open(OUT, 'w', encoding='utf-8') as f:
         json.dump(out, f, ensure_ascii=False, separators=(',', ':'))
+    # Apart from the readings, which the app copies into each phone's own database.
+    audio = {les['id']: recorded(les['id'], numbered([x['zh'] for x in les['lines']]), 'reading') for les in out}
+    with open(os.path.join(os.path.dirname(OUT), 'reading-audio.json'), 'w', encoding='utf-8') as f:
+        json.dump({k: v for k, v in audio.items() if v}, f, separators=(',', ':'))
     for p in problems:
         print('note:', p, file=sys.stderr)
     print(f'{len(out)} readings', file=sys.stderr)

@@ -1,0 +1,60 @@
+{
+ "id": "hsk2-38",
+ "title": "Điều gì là quan trọng nhất",
+ "lines": [
+  {
+   "stt": 1,
+   "text": "\"你们觉得什么最重要？\""
+  },
+  {
+   "stt": 2,
+   "text": "\"钱最重要，有钱可以买很多东西。\""
+  },
+  {
+   "stt": 3,
+   "text": "\"我觉得朋友最重要。\""
+  },
+  {
+   "stt": 4,
+   "text": "\"除了家人以外，身体健康最重要。\""
+  },
+  {
+   "stt": 5,
+   "text": "\"大家说得都对。但是没有健康，别的都没有用。\""
+  }
+ ],
+ "voices": {
+  "female": {
+   "voice": "zh-CN-XiaoxiaoNeural",
+   "file": "hsk2-38.female.m4a",
+   "duration": 19.92,
+   "lines": [
+    {
+     "stt": 1,
+     "start": 0.0,
+     "end": 2.424
+    },
+    {
+     "stt": 2,
+     "start": 3.024,
+     "end": 6.6
+    },
+    {
+     "stt": 3,
+     "start": 7.2,
+     "end": 9.648
+    },
+    {
+     "stt": 4,
+     "start": 10.248,
+     "end": 13.752
+    },
+    {
+     "stt": 5,
+     "start": 14.352,
+     "end": 19.32
+    }
+   ]
+  }
+ }
+}

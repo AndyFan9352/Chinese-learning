@@ -1,15 +1,17 @@
-import { useEffect, useRef, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import BookmarkButton, { SavedToggle } from '../components/BookmarkButton'
 import { BackButton } from '../components/PageStack'
 import { ToneHanzi, TonePinyin } from '../components/Pinyin'
-import SpeakButton, { NoVoiceNote } from '../components/SpeakButton'
+import SpeakButton, { NoVoiceNote, SlowChip } from '../components/SpeakButton'
 import { useBookmarks } from '../db/bookmarks'
+import { speakStarts, speakTexts } from '../db/speaking'
 import type { SpeakLesson, SpeakLine } from '../db/types'
-import { speak, speakAll } from '../lib/tts'
+import { useLessonVoice, type LessonVoice } from './useLessonVoice'
 import { useSpeaking } from './useSpeaking'
 
 type Tab = 'talk' | 'words' | 'grammar'
+interface TabProps { l: SpeakLesson; parts: readonly Part[]; voice: LessonVoice }
 type Part = 'zh' | 'pinyin' | 'vi'
 const PARTS: { id: Part; label: string }[] = [{ id: 'zh', label: 'Chữ Hán' }, { id: 'pinyin', label: 'Pinyin' }, { id: 'vi', label: 'Tiếng Việt' }]
 
@@ -38,30 +40,22 @@ function Lines({ line, parts }: { line: SpeakLine; parts: readonly Part[] }) {
   )
 }
 
-function Conversations({ l, parts }: { l: SpeakLesson; parts: readonly Part[] }) {
+function Conversations({ l, parts, voice }: TabProps) {
   const [at, setAt] = useState(0)
-  const [playing, setPlaying] = useState(false)
-  const stop = useRef<(() => void) | null>(null)
-  useEffect(() => () => stop.current?.(), [])
   const c = l.conversations[at]
-
-  async function playAll() {
-    if (playing) { stop.current?.(); return }
-    setPlaying(true)
-    stop.current = await speakAll(c.lines.map((x) => x.zh), () => { setPlaying(false); stop.current = null })
-  }
+  const start = speakStarts(l).conversations[at]
 
   return (
     <>
       <div className="-mx-4 flex gap-2 overflow-x-auto px-4 py-0.5">
         {l.conversations.map((x, i) => (
-          <button key={i} type="button" onClick={() => { stop.current?.(); setAt(i) }} className={`chip shrink-0 ${i === at ? 'chip-on' : ''}`}>{i + 1}. {x.title}</button>
+          <button key={i} type="button" onClick={() => { voice.stop(); setAt(i) }} className={`chip shrink-0 ${i === at ? 'chip-on' : ''}`}>{i + 1}. {x.title}</button>
         ))}
       </div>
       <section className="card p-4">
         <div className="mb-4 flex items-center justify-between gap-3">
           <p className="text-lg font-light">{c.title}</p>
-          <button type="button" onClick={playAll} className="btn-soft shrink-0 px-4 py-1.5 text-sm">{playing ? '■ Dừng' : '🔊 Nghe hết'}</button>
+          <button type="button" onClick={() => voice.toggleAll(start, start + c.lines.length - 1)} className="btn-soft shrink-0 px-4 py-1.5 text-sm">{voice.all ? '■ Dừng' : '🔊 Nghe hết'}</button>
         </div>
         <div className="space-y-3">
           {c.lines.map((x, i) => {
@@ -72,7 +66,7 @@ function Conversations({ l, parts }: { l: SpeakLesson; parts: readonly Part[] })
                 <span className="mb-1 px-2 text-xs text-stone-500 dark:text-slate-400"><span className="hanzi">{role.zh}</span> · {role.vi}</span>
                 <button
                   type="button"
-                  onClick={() => { stop.current?.(); speak(x.zh) }}
+                  onClick={() => voice.say(start + i, voice.slow)}
                   className={`max-w-[88%] rounded-3xl px-4 py-2.5 text-left ring-1 ${mine ? 'rounded-tr-lg bg-sky-100/90 ring-sky-200/70 active:bg-sky-200 dark:bg-sky-950 dark:ring-sky-900' : 'rounded-tl-lg bg-white/80 ring-white active:bg-white dark:bg-white/5 dark:ring-white/10'}`}
                 >
                   <Lines line={x} parts={parts} />
@@ -87,11 +81,12 @@ function Conversations({ l, parts }: { l: SpeakLesson; parts: readonly Part[] })
   )
 }
 
-function Words({ l, parts }: { l: SpeakLesson; parts: readonly Part[] }) {
+function Words({ l, parts, voice }: TabProps) {
   const saved = useBookmarks('word')
+  const start = speakStarts(l).words
   return (
     <ul className="card overflow-hidden">
-      {l.words.map((w) => {
+      {l.words.map((w, i) => {
         const head = (
           <>
             <ToneHanzi hanzi={w.hanzi} pinyin={w.pinyin} className="text-2xl" />
@@ -103,10 +98,10 @@ function Words({ l, parts }: { l: SpeakLesson; parts: readonly Part[] }) {
           <li key={w.hanzi} className="border-b border-stone-100 px-4 py-3 last:border-0 dark:border-slate-800">
             <div className="flex items-center gap-3">
               {w.wordId ? <Link to={`/word/${w.wordId}`} className="min-w-0 flex-1">{head}</Link> : <div className="min-w-0 flex-1">{head}</div>}
-              <SpeakButton text={w.hanzi} size="sm" />
+              <SpeakButton text={w.hanzi} size="sm" onSpeak={() => voice.say(start + 2 * i, voice.slow)} />
               {w.wordId ? <BookmarkButton type="word" itemId={w.wordId} on={saved.has(w.wordId)} /> : <span className="-mr-2 w-9" />}
             </div>
-            <button type="button" onClick={() => speak(w.example.zh)} className="mt-2 block w-full rounded-2xl bg-white/60 px-3 py-2 text-left active:bg-white dark:bg-white/5">
+            <button type="button" onClick={() => voice.say(start + 2 * i + 1, voice.slow)} className="mt-2 block w-full rounded-2xl bg-white/60 px-3 py-2 text-left active:bg-white dark:bg-white/5">
               <Lines line={w.example} parts={parts} />
             </button>
           </li>
@@ -116,15 +111,16 @@ function Words({ l, parts }: { l: SpeakLesson; parts: readonly Part[] }) {
   )
 }
 
-function Grammar({ l, parts }: { l: SpeakLesson; parts: readonly Part[] }) {
-  return l.grammar.map((g) => (
+function Grammar({ l, parts, voice }: TabProps) {
+  const starts = speakStarts(l).grammar
+  return l.grammar.map((g, k) => (
     <section key={g.pattern} className="card p-4">
       <p className="text-lg font-medium">{g.pattern}</p>
       <p className="text-sm text-stone-600 dark:text-slate-300">{g.meaning}</p>
       <p className="mt-2 text-sm font-light leading-relaxed">{g.note}</p>
       <div className="mt-3 space-y-2">
-        {g.examples.map((e) => (
-          <button key={e.zh} type="button" onClick={() => speak(e.zh)} className="block w-full rounded-2xl bg-white/60 px-3 py-2 text-left active:bg-white dark:bg-white/5">
+        {g.examples.map((e, i) => (
+          <button key={e.zh} type="button" onClick={() => voice.say(starts[k] + i, voice.slow)} className="block w-full rounded-2xl bg-white/60 px-3 py-2 text-left active:bg-white dark:bg-white/5">
             <Lines line={e} parts={parts} />
           </button>
         ))}
@@ -140,6 +136,8 @@ export default function SpeakDetail() {
   const [tab, setTab] = useState<Tab>('talk')
   const [parts, toggle] = useParts()
   const l = lessons?.find((x) => x.id === id)
+  const texts = useMemo(() => (l ? speakTexts(l) : []), [l])
+  const voice = useLessonVoice(texts, l?.audio)
   if (error || (lessons && !l)) return <p className="p-4">Không tìm thấy bài này.</p>
   if (!l) return null
   const tabs: { id: Tab; label: string }[] = [
@@ -160,18 +158,18 @@ export default function SpeakDetail() {
       </header>
       <div role="tablist" className="mb-3 flex rounded-full bg-white/50 p-1 ring-1 ring-white/80 dark:bg-white/5 dark:ring-white/10">
         {tabs.map((t) => (
-          <button key={t.id} role="tab" aria-selected={tab === t.id} onClick={() => setTab(t.id)} className={`flex-1 rounded-full py-2.5 text-sm ${tab === t.id ? 'bg-stone-900 font-medium text-white dark:bg-slate-100 dark:text-slate-900' : 'text-stone-600 dark:text-slate-300'}`}>{t.label}</button>
+          <button key={t.id} role="tab" aria-selected={tab === t.id} onClick={() => { voice.stop(); setTab(t.id) }} className={`flex-1 rounded-full py-2.5 text-sm ${tab === t.id ? 'bg-stone-900 font-medium text-white dark:bg-slate-100 dark:text-slate-900' : 'text-stone-600 dark:text-slate-300'}`}>{t.label}</button>
         ))}
       </div>
       <div className="space-y-3">
-        <div className="flex items-center gap-2">
-          <span className="label mr-1">Hiện</span>
+        <div className="flex flex-wrap items-center gap-2">
           {PARTS.map((p) => (
             <button key={p.id} type="button" aria-pressed={parts.includes(p.id)} onClick={() => toggle(p.id)} className={`chip ${parts.includes(p.id) ? 'chip-on' : ''}`}>{p.label}</button>
           ))}
+          {voice.recorded && <SlowChip voice={voice} />}
         </div>
-        <NoVoiceNote />
-        {tab === 'talk' ? <Conversations l={l} parts={parts} /> : tab === 'words' ? <Words l={l} parts={parts} /> : <Grammar l={l} parts={parts} />}
+        {!voice.recorded && <NoVoiceNote />}
+        {tab === 'talk' ? <Conversations l={l} parts={parts} voice={voice} /> : tab === 'words' ? <Words l={l} parts={parts} voice={voice} /> : <Grammar l={l} parts={parts} voice={voice} />}
       </div>
     </>
   )

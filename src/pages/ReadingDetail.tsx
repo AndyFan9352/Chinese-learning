@@ -1,18 +1,18 @@
 import { useLiveQuery } from 'dexie-react-hooks'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { SavedToggle } from '../components/BookmarkButton'
 import Button from '../components/Button'
 import Modal from '../components/Modal'
 import { BackButton, useGoBack } from '../components/PageStack'
-import { NoVoiceNote } from '../components/SpeakButton'
+import { NoVoiceNote, SlowChip } from '../components/SpeakButton'
 import { takeSnapshot } from '../db/backup'
 import { db } from '../db/db'
-import { deleteReading, finishReading, isRight } from '../db/readings'
-import type { Reading, ReadingQuestion, ReadingResult } from '../db/types'
+import { deleteReading, finishReading, isRight, readingAudio } from '../db/readings'
+import type { LessonAudio, Reading, ReadingQuestion, ReadingResult } from '../db/types'
 import { READING_POINTS } from '../lib/stats'
-import { speak, speakAll } from '../lib/tts'
 import { readingAnswers, saveReadingAnswers } from '../lib/unfinished'
+import { useLessonVoice, type LessonVoice } from './useLessonVoice'
 
 function useToggle(key: string, initial: boolean): [boolean, () => void] {
   const [on, setOn] = useState(() => (localStorage.getItem(key) ?? String(initial)) === 'true')
@@ -30,12 +30,12 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 
 const SPEAKER_COLORS = ['text-sky-700 dark:text-sky-300', 'text-rose-700 dark:text-rose-300', 'text-amber-700 dark:text-amber-300', 'text-emerald-700 dark:text-emerald-300']
 
-function Text({ r, showPinyin, showVi }: { r: Reading; showPinyin: boolean; showVi: boolean }) {
+function Text({ r, showPinyin, showVi, voice }: { r: Reading; showPinyin: boolean; showVi: boolean; voice: LessonVoice }) {
   const speakers = [...new Set(r.lines.map((l) => l.speaker).filter(Boolean))] as string[]
   return (
     <div className="space-y-3">
       {r.lines.map((l, i) => (
-        <button key={i} type="button" onClick={() => speak(l.zh)} className="block w-full rounded-2xl px-1 py-0.5 text-left active:bg-white/60 dark:active:bg-white/5">
+        <button key={i} type="button" onClick={() => voice.say(i, voice.slow)} className="block w-full rounded-2xl px-1 py-0.5 text-left active:bg-white/60 dark:active:bg-white/5">
           {l.speaker && (
             <span className={`block text-xs font-medium ${SPEAKER_COLORS[speakers.indexOf(l.speaker) % SPEAKER_COLORS.length]}`}>
               <span className="hanzi">{l.speaker}</span>{showPinyin && l.speakerPinyin && <span className="ml-1 font-light">{l.speakerPinyin}</span>}
@@ -189,18 +189,17 @@ export default function ReadingDetail() {
   const last = useLiveQuery(async () => (await db.readingResults.where('readingId').equals(id).toArray()).sort((a, b) => b.doneAt - a.doneAt)[0], [id])
   const [showPinyin, togglePinyin] = useToggle('readingPinyin', true)
   const [showVi, toggleVi] = useToggle('readingVi', false)
-  const [playing, setPlaying] = useState(false)
-  const stop = useRef<(() => void) | null>(null)
+  const [audio, setAudio] = useState<LessonAudio>()
+  const texts = useMemo(() => r?.lines.map((l) => l.zh) ?? [], [r])
+  const voice = useLessonVoice(texts, audio)
   const [confirm, setConfirm] = useState(false)
-  useEffect(() => () => stop.current?.(), [])
+  useEffect(() => {
+    let live = true
+    if (r) void readingAudio(r).then((a) => { if (live) setAudio(a) })
+    return () => { live = false }
+  }, [r])
   if (r === undefined) return null
   if (!r) return <p className="p-4">Không tìm thấy bài đọc này.</p>
-
-  async function playAll() {
-    if (playing) { stop.current?.(); return }
-    setPlaying(true)
-    stop.current = await speakAll(r!.lines.map((l) => l.zh), () => { setPlaying(false); stop.current = null })
-  }
 
   return (
     <>
@@ -226,11 +225,12 @@ export default function ReadingDetail() {
         <div className="flex flex-wrap items-center gap-2">
           <button type="button" onClick={togglePinyin} className={`chip ${showPinyin ? 'chip-on' : ''}`}>Pinyin</button>
           <button type="button" onClick={toggleVi} className={`chip ${showVi ? 'chip-on' : ''}`}>Tiếng Việt</button>
-          <button type="button" onClick={playAll} className="btn-soft ml-auto px-4 py-1.5 text-sm">{playing ? '■ Dừng' : '🔊 Nghe cả bài'}</button>
+          {voice.recorded && <SlowChip voice={voice} />}
+          <button type="button" onClick={() => voice.toggleAll()} className="btn-soft ml-auto px-4 py-1.5 text-sm">{voice.all ? '■ Dừng' : '🔊 Nghe cả bài'}</button>
         </div>
-        <NoVoiceNote />
+        {!voice.recorded && <NoVoiceNote />}
         <section className="card p-4">
-          <Text r={r} showPinyin={showPinyin} showVi={showVi} />
+          <Text r={r} showPinyin={showPinyin} showVi={showVi} voice={voice} />
           <p className="mt-3 text-[11px] font-light text-stone-400">Chạm vào một câu để nghe câu đó.</p>
         </section>
         <Questions key={r.id + r.updatedAt} r={r} showVi={showVi} last={last} />
