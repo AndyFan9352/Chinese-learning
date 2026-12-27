@@ -8,7 +8,7 @@ const CACHE = 'story-audio'
 /** The male voice speaks faster than the female one; Andy chose this speed by ear. The pitch stays. */
 const SPEED: Record<VoiceId, number> = { female: 1, male: 0.85 }
 /** "Chậm": this share of the voice's usual speed. */
-const SLOW = 0.75
+const SLOW = 0.85
 /** Give up on a file that has not started by then, and use the phone's voice. */
 const START_TIMEOUT = 10_000
 
