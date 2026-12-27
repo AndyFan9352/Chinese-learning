@@ -7,8 +7,8 @@ import { NoVoiceNote } from '../components/SpeakButton'
 import type { ListenItem } from '../db/types'
 import { diffChars } from '../lib/dictation'
 import { visiblePage } from '../lib/pageStack'
-import { speak } from '../lib/tts'
 import { useDrill, useDrillRun, type DrillData } from './useDrill'
+import { useDrillVoice } from './useDrillVoice'
 
 /** Dictation: hear each sentence, type all of it, see the wrong characters marked. */
 export default function ListenRun() {
@@ -21,13 +21,12 @@ export default function ListenRun() {
 function Run(data: DrillData) {
   const { drill: d, next } = data
   const run = useDrillRun(data)
+  const voice = useDrillVoice(d)
   const { typed, phase, tries } = run.draft
   const input = useRef<HTMLTextAreaElement>(null)
 
   const item = d.items[run.index] as ListenItem
   const check = diffChars(item?.zh ?? '', typed)
-
-  function play(rate = 0.85) { speak(item.zh, rate) }
 
   function submit() {
     if (!typed.trim()) return
@@ -37,16 +36,16 @@ function Run(data: DrillData) {
   async function advance() {
     const nextIndex = await run.advance(phase === 'shown' ? 'shown' : tries > 1 ? 'fixed' : 'ok')
     if (nextIndex === null) { visiblePage()?.scrollTo({ top: 0, behavior: 'smooth' }); return }
-    speak((d.items[nextIndex] as ListenItem).zh)
+    voice.say(nextIndex)
     setTimeout(() => input.current?.focus(), 50)
   }
 
   const finished = phase === 'right' || phase === 'shown'
   return (
-    <DrillShell d={d} next={next} run={run}>
+    <DrillShell d={d} next={next} run={run} voice={voice}>
       <div className="card space-y-4 p-4">
         <div className="flex items-center justify-between gap-3">
-          <SpeedButtons onPlay={() => play()} onSlow={() => play(0.55)} />
+          <SpeedButtons onPlay={() => voice.say(run.index)} onSlow={() => voice.say(run.index, true)} />
           {item.speaker && <span className="hanzi rounded-full bg-white/70 px-3 py-1 text-sm text-stone-600 dark:bg-white/10 dark:text-slate-300">{item.speaker}</span>}
         </div>
         <p className="text-sm font-light text-stone-500 dark:text-slate-400">
@@ -88,7 +87,7 @@ function Run(data: DrillData) {
           </div>
         )}
       </div>
-      <div className="mt-3"><NoVoiceNote /></div>
+      {!voice.recorded && <div className="mt-3"><NoVoiceNote /></div>}
     </DrillShell>
   )
 }

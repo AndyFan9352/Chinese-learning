@@ -15,7 +15,6 @@ Recorded audio: put public/audio/<id>.<voice>.m4a and its scripts/audio/<id>.jso
 JSON gets its audio, the others are read by the phone's voice. The script stops
 when the files, numbers, texts or times do not agree.
 """
-import hashlib
 import json
 import os
 import re
@@ -23,11 +22,11 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(os.path.dirname(HERE), 'public', 'data')
-AUDIO = os.path.join(os.path.dirname(HERE), 'public', 'audio')
 HAN = re.compile(r'[\u4e00-\u9fff]')
 
 sys.path.insert(0, HERE)
 from build_drills import load_levels, py  # noqa: E402
+from recorded import recorded  # noqa: E402
 
 # In list order: easier stories first.
 STORIES = [
@@ -169,31 +168,6 @@ def syllables(hanzi, pinyin, known):
     return out
 
 
-def story_audio(sid, lines):
-    """The recorded voices of a story: file and [start, end] of every sentence by STT."""
-    path = os.path.join(HERE, 'audio', sid + '.json')
-    if not os.path.exists(path):
-        return None
-    d = json.load(open(path, encoding='utf-8'))
-    assert d['id'] == sid, f'{path}: id is {d["id"]}'
-    texts = {x['stt']: full_width(x['text']) for x in d['lines']}
-    assert texts == {x['stt']: x['zh'] for x in lines}, f'{sid}: STT or text differs between the audio and the sheet'
-    out = {}
-    for voice, v in d['voices'].items():
-        file = os.path.join(AUDIO, v['file'])
-        assert os.path.exists(file), f'{sid}: {v["file"]} is missing'
-        times = {x['stt']: [x['start'], x['end']] for x in v['lines']}
-        assert len(times) == len(v['lines']) and times.keys() == texts.keys(), f'{sid} {voice}: STT differs'
-        order = sorted(times.values())
-        assert order[0][0] >= 0 and all(a < b for a, b in order), f'{sid} {voice}: a sentence ends before it starts'
-        assert all(a[1] <= b[0] for a, b in zip(order, order[1:])), f'{sid} {voice}: sentences overlap'
-        assert order[-1][1] <= v['duration'] + 0.1, f'{sid} {voice}: times run past the end of the audio'
-        # The hash makes phones fetch a replaced file again.
-        digest = hashlib.sha256(open(file, 'rb').read()).hexdigest()[:8]
-        out[voice] = {'file': f'audio/{v["file"]}?v={digest}', 'times': times}
-    return out
-
-
 def build(meta, word_ids, points, known):
     rows = json.load(open(os.path.join(HERE, 'stories', meta['id'] + '.json'), encoding='utf-8'))
     sections, numbers = [], []
@@ -216,7 +190,7 @@ def build(meta, word_ids, points, known):
     assert not numbers or len(numbers) == len(set(numbers)) == len(lines), f'{meta["id"]}: STT missing or repeated'
     for x, stt in zip(lines, numbers or range(1, len(lines) + 1)):
         x['stt'] = stt
-    audio = story_audio(meta['id'], lines)
+    audio = recorded(meta['id'], lines, clean=full_width)
     if audio:
         out['audio'] = audio
     all_lines = [x['zh'] for s in out['sections'] for x in s['lines']]
@@ -249,7 +223,7 @@ def main():
         word_ids.setdefault(w['hanzi'], w['id'])
     points = {g['id'] for g in load('hsk-grammar.json')}
     for f in os.listdir(os.path.join(HERE, 'audio')):
-        assert f[:-5] in {m['id'] for m in STORIES}, f'audio for unknown story: {f}'
+        assert not f.endswith('.json') or f[:-5] in {m['id'] for m in STORIES}, f'audio for unknown story: {f}'
     out = [build(m, word_ids, points, load_levels()[1]) for m in STORIES]
     json.dump(out, open(os.path.join(DATA, 'stories.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     for s in out:

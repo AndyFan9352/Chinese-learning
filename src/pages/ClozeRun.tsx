@@ -1,14 +1,15 @@
 import { useRef } from 'react'
 import { useParams } from 'react-router-dom'
 import Button from '../components/Button'
-import { clozeText, DrillShell } from '../components/Drill'
+import { DrillShell } from '../components/Drill'
 import { SentenceGrammar } from '../components/LessonGrammar'
 import { NoVoiceNote } from '../components/SpeakButton'
+import { itemText } from '../db/drills'
 import type { ClozeItem } from '../db/types'
 import { sameWord } from '../lib/dictation'
 import { visiblePage } from '../lib/pageStack'
-import { speak } from '../lib/tts'
 import { useDrill, useDrillRun, type DrillData } from './useDrill'
+import { useDrillVoice } from './useDrillVoice'
 
 /** Fill in the blank: tap the sentence to hear all of it, type the missing word. */
 export default function ClozeRun() {
@@ -21,6 +22,7 @@ export default function ClozeRun() {
 function Run(data: DrillData) {
   const { drill: d, next } = data
   const run = useDrillRun(data)
+  const voice = useDrillVoice(d)
   const { typed, phase, tries, hint } = run.draft
   const input = useRef<HTMLInputElement>(null)
 
@@ -44,14 +46,14 @@ function Run(data: DrillData) {
     : phase === 'wrong' ? 'bg-rose-50 ring-rose-300 dark:bg-rose-950/40'
     : 'bg-white ring-stone-300 focus:ring-stone-500 dark:bg-white/10 dark:ring-slate-600'
   return (
-    <DrillShell d={d} next={next} run={run}>
+    <DrillShell d={d} next={next} run={run} voice={voice}>
       <div className="card space-y-4 p-4">
         <p className="text-sm font-light text-stone-500 dark:text-slate-400">Chạm vào câu để nghe cả câu, rồi gõ từ còn thiếu.</p>
         <div
           role="button"
           tabIndex={0}
-          onClick={(e) => { if (e.target !== input.current) speak(clozeText(item)) }}
-          onKeyDown={(e) => { if (e.key === ' ' && e.target !== input.current) { e.preventDefault(); speak(clozeText(item)) } }}
+          onClick={(e) => { if (e.target !== input.current) voice.say(run.index) }}
+          onKeyDown={(e) => { if (e.key === ' ' && e.target !== input.current) { e.preventDefault(); voice.say(run.index) } }}
           className="hanzi cursor-pointer rounded-2xl bg-white/50 p-4 text-2xl leading-[2.4] active:bg-white/80 dark:bg-white/5"
         >
           <span className="mr-1 align-middle text-base">🔊</span>
@@ -82,7 +84,7 @@ function Run(data: DrillData) {
             <p className="text-xs text-stone-500 dark:text-slate-400">{phase === 'right' ? (tries === 1 && !hint ? 'Chính xác ngay lần đầu! 🎉' : 'Đúng rồi!') : 'Đáp án:'}</p>
             <p className="hanzi mt-1 text-xl">{item.before}<span className="font-medium text-green-700 underline decoration-2 underline-offset-4 dark:text-green-400">{item.answer}</span>{item.after}</p>
             <p className="mt-1 text-sm text-stone-600 dark:text-slate-300">{item.pinyin}</p>
-            <SentenceGrammar zh={clozeText(item)} />
+            <SentenceGrammar zh={itemText(item)} />
           </div>
         )}
         {finished ? (
@@ -90,7 +92,7 @@ function Run(data: DrillData) {
         ) : (
           <div className="space-y-2">
             <Button variant="primary" disabled={!typed.trim()} onClick={submit}>Kiểm tra</Button>
-            <button type="button" className="w-full text-center text-sm text-stone-500 underline dark:text-slate-400" onClick={() => { run.edit({ phase: 'shown' }); speak(clozeText(item)) }}>Xem đáp án</button>
+            <button type="button" className="w-full text-center text-sm text-stone-500 underline dark:text-slate-400" onClick={() => { run.edit({ phase: 'shown' }); voice.say(run.index) }}>Xem đáp án</button>
           </div>
         )}
       </div>

@@ -247,6 +247,8 @@ export interface Drill {
   title: string
   topic: string
   items: (ListenItem | ClozeItem)[]
+  /** Without it the phone's voice reads the lesson. Sentences are numbered from 1. */
+  audio?: { female: StoryVoice }
 }
 
 export interface SpeakLine {
@@ -276,7 +278,7 @@ export interface SpeakLesson {
 /** `stt` is the number of the sentence in Andy's sheet; it ties the recordings to it. */
 export interface StoryLine extends SpeakLine { stt: number }
 
-/** One recorded voice of a story, with [start, end] of each sentence in seconds, by `stt`. */
+/** One recorded voice of a story or lesson, with [start, end] of each sentence in seconds, by `stt`. */
 export interface StoryVoice {
   file: string
   times: Record<number, [number, number]>

@@ -1,7 +1,7 @@
 import type { StoryVoice } from '../db/types'
 
 export type VoiceId = 'female' | 'male'
-type Voices = Record<VoiceId, StoryVoice>
+type Voices = Partial<Record<VoiceId, StoryVoice>>
 
 /** Kept apart from the app's own files, so an update of the app does not throw it away. */
 const CACHE = 'story-audio'
@@ -57,7 +57,7 @@ interface Events {
   failed: (wanted: boolean) => void
 }
 
-/** One story's recordings in one <audio>: iPhones only let an element go on playing that a tap has started. */
+/** The recordings of one story or lesson in one <audio>: iPhones only let an element go on playing that a tap has started. */
 export class StoryAudio {
   /** Stop at the end of the sentence instead of reading on. */
   once = false
@@ -97,12 +97,12 @@ export class StoryAudio {
     void this.prepare()
   }
 
-  /** Bring both voices to the phone, the chosen one first. */
+  /** Bring the voices to the phone, the chosen one first. */
   private async prepare() {
     const order: VoiceId[] = this.voice === 'female' ? ['female', 'male'] : ['male', 'female']
-    for (const v of order) {
+    for (const v of order.filter((x) => this.voices[x])) {
       try {
-        const blob = await loadRecording(this.voices[v].file)
+        const blob = await loadRecording(this.voices[v]!.file)
         if (this.dead) return
         this.urls.set(v, URL.createObjectURL(blob))
         if (v === this.voice && !this.used) this.open()
@@ -113,7 +113,7 @@ export class StoryAudio {
   private open() {
     this.used = this.voice
     this.target = this.times(this.row)[0]
-    this.el.src = this.urls.get(this.voice) ?? this.voices[this.voice].file
+    this.el.src = this.urls.get(this.voice) ?? this.recording.file
     this.setSpeed()
   }
 
@@ -130,7 +130,9 @@ export class StoryAudio {
     this.setSpeed()
   }
 
-  private times = (row: number) => this.voices[this.voice].times[this.stt[row]]
+  private get recording(): StoryVoice { return this.voices[this.voice]! }
+
+  private times = (row: number) => this.recording.times[this.stt[row]]
 
   private jump() {
     if (this.target === null || this.el.readyState < 1) return
@@ -193,7 +195,7 @@ export class StoryAudio {
     const { el } = this
     if (this.dead || this.target !== null || el.seeking || el.paused) return
     if (this.once && el.currentTime >= this.times(this.row)[1]) return this.pause()
-    const row = rowAt(this.voices[this.voice].times, this.stt, el.currentTime)
+    const row = rowAt(this.recording.times, this.stt, el.currentTime)
     if (row !== this.row) { this.row = row; this.on.row(row) }
   }
 
@@ -201,7 +203,7 @@ export class StoryAudio {
     if (this.dead) return
     const { wanted } = this
     // The kept copy may be the damaged one.
-    void forgetRecording(this.voices[this.voice].file).catch(() => {})
+    void forgetRecording(this.recording.file).catch(() => {})
     this.close()
     this.on.playing(false)
     this.on.failed(wanted)

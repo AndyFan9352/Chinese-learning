@@ -4,7 +4,9 @@ import { studyDay } from '../lib/studyDay'
 import { db } from './db'
 import { getSettings } from './settings'
 import { requestSync } from './sync'
-import type { Drill, DrillKind, DrillResult, LessonKind } from './types'
+import type { ClozeItem, Drill, DrillKind, DrillResult, LessonKind, ListenItem } from './types'
+
+export const itemText = (it: ListenItem | ClozeItem) => ('zh' in it ? it.zh : it.before + it.answer + it.after)
 
 export const DRILL_PATH = { listen: '/listen', cloze: '/cloze' } as const
 export const DRILL_NAME = { listen: 'Nghe chép', cloze: 'Điền từ' } as const

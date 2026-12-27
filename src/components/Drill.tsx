@@ -1,23 +1,21 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import { DRILL_PATH } from '../db/drills'
-import type { ClozeItem, Drill, ListenItem } from '../db/types'
+import { DRILL_PATH, itemText } from '../db/drills'
+import type { Drill } from '../db/types'
 import type { Mark } from '../lib/dictation'
 import { READING_POINTS } from '../lib/stats'
-import { speak, speakAll } from '../lib/tts'
 import { useStoredToggle } from '../lib/useStoredToggle'
 import type { DrillDoneState, DrillRun } from '../pages/useDrill'
+import type { DrillVoice } from '../pages/useDrillVoice'
 import { SavedToggle } from './BookmarkButton'
 import Button from './Button'
 import LessonGrammar, { GrammarSummary } from './LessonGrammar'
 import { BackButton } from './PageStack'
 import { NoVoiceNote } from './SpeakButton'
 
-export const clozeText = (it: ClozeItem) => it.before + it.answer + it.after
-const itemText = (it: ListenItem | ClozeItem) => ('zh' in it ? it.zh : clozeText(it))
 
 /** Title, "do the exercise / whole text" tabs, progress, and the start and end screens. */
-export function DrillShell({ d, next, run, children }: { d: Drill; next?: Drill; run: DrillRun; children: ReactNode }) {
+export function DrillShell({ d, next, run, voice, children }: { d: Drill; next?: Drill; run: DrillRun; voice: DrillVoice; children: ReactNode }) {
   const [tab, setTab] = useState<'run' | 'full' | 'grammar'>('run')
   const n = run.queue.length
   const at = run.stage === 'done' ? n : run.pos
@@ -38,7 +36,7 @@ export function DrillShell({ d, next, run, children }: { d: Drill; next?: Drill;
         <button role="tab" aria-selected={tab === 'full'} className={tabCls(tab === 'full')} onClick={() => setTab('full')}>Toàn bài</button>
         <button role="tab" aria-selected={tab === 'grammar'} className={tabCls(tab === 'grammar')} onClick={() => setTab('grammar')}>Ngữ pháp</button>
       </div>
-      {tab === 'grammar' ? <LessonGrammar d={d} /> : tab === 'full' ? <FullText d={d} run={run} /> : run.stage === 'choose' ? <DrillChoose d={d} run={run} /> : (
+      {tab === 'grammar' ? <LessonGrammar d={d} /> : tab === 'full' ? <FullText d={d} run={run} voice={voice} /> : run.stage === 'choose' ? <DrillChoose d={d} run={run} /> : (
         <>
           <div className="mb-3 flex items-center gap-3">
             <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-white/60 dark:bg-white/10">
@@ -103,29 +101,23 @@ function PickWrong({ d, run }: { d: Drill; run: DrillRun }) {
 }
 
 /** The whole dialogue or text. Sentences not done yet stay hidden until asked for. */
-function FullText({ d, run }: { d: Drill; run: DrillRun }) {
+function FullText({ d, run, voice }: { d: Drill; run: DrillRun; voice: DrillVoice }) {
   const [showPinyin, togglePinyin] = useStoredToggle('drillPinyin', true)
   const [showVi, toggleVi] = useStoredToggle('drillVi', true)
   const [showAll, setShowAll] = useState(false)
-  const [playing, setPlaying] = useState(false)
-  const stop = useRef<(() => void) | null>(null)
-  useEffect(() => () => stop.current?.(), [])
+  const { stop } = voice
+  useEffect(() => stop, [stop])
   const hidden = d.items.filter((_, i) => !run.revealed(i)).length
-
-  async function playAll() {
-    if (playing) { stop.current?.(); return }
-    setPlaying(true)
-    stop.current = await speakAll(d.items.map(itemText), () => { setPlaying(false); stop.current = null })
-  }
 
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center gap-2">
         <button type="button" onClick={togglePinyin} className={`chip ${showPinyin ? 'chip-on' : ''}`}>Pinyin</button>
         <button type="button" onClick={toggleVi} className={`chip ${showVi ? 'chip-on' : ''}`}>Tiếng Việt</button>
-        <button type="button" onClick={playAll} className="btn-soft ml-auto px-4 py-1.5 text-sm">{playing ? '■ Dừng' : '🔊 Nghe cả bài'}</button>
+        {voice.recorded && <button type="button" aria-pressed={voice.slow} onClick={voice.toggleSlow} className={`chip ${voice.slow ? 'chip-on' : ''}`}>Chậm</button>}
+        <button type="button" onClick={voice.toggleAll} className="btn-soft ml-auto px-4 py-1.5 text-sm">{voice.all ? '■ Dừng' : '🔊 Nghe cả bài'}</button>
       </div>
-      <NoVoiceNote />
+      {!voice.recorded && <NoVoiceNote />}
       {hidden > 0 && (
         <div className="flex items-center gap-3 rounded-3xl bg-white/50 px-4 py-2.5 text-sm ring-1 ring-white/80 dark:bg-white/5 dark:ring-white/10">
           <span className="min-w-0 flex-1 font-light text-stone-600 dark:text-slate-300">{showAll ? 'Đang hiện cả câu chưa làm.' : `${hidden} câu chưa làm đang được che.`}</span>
@@ -138,7 +130,7 @@ function FullText({ d, run }: { d: Drill; run: DrillRun }) {
             const open = showAll || run.revealed(i)
             const mark = run.marks[i]
             return (
-              <button key={i} type="button" onClick={() => { stop.current?.(); speak(itemText(it)) }} className="flex w-full items-start gap-2 rounded-2xl px-1 py-0.5 text-left active:bg-white/60 dark:active:bg-white/5">
+              <button key={i} type="button" onClick={() => voice.say(i, voice.slow)} className="flex w-full items-start gap-2 rounded-2xl px-1 py-0.5 text-left active:bg-white/60 dark:active:bg-white/5">
                 <span className="min-w-0 flex-1">
                   {'zh' in it ? (
                     <>

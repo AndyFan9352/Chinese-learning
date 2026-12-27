@@ -17,6 +17,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+from recorded import recorded  # noqa: E402
 from build_grammar import sentence_pinyin  # noqa: E402
 from build_readings import PLACES, fix_quotes  # noqa: E402
 
@@ -124,6 +125,9 @@ def build_listening(level, problems):
                 if hard:
                     problems.append(f"{where} {les['id']}: {' '.join(hard)}")
             les.update(kind='listen', hsk=hsk, items=items)
+            audio = recorded(les['id'], [{'stt': n, 'zh': it['zh']} for n, it in enumerate(items, 1)], 'listen')
+            if audio:
+                les['audio'] = audio
             out.append(les)
     return out
 

@@ -1,5 +1,5 @@
 import 'fake-indexeddb/auto'
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { beforeEach, describe, expect, it } from 'vitest'
 import { db } from '../db/db'
 import { finishDrill } from '../db/drills'
@@ -35,6 +35,16 @@ describe('built-in lessons', () => {
     for (const d of cloze) for (const it of d.items as ClozeItem[]) {
       expect(it.answer).toMatch(/^[\u4e00-\u9fff]+$/)
       expect(it.answerPinyin).toBeTruthy()
+    }
+  })
+})
+
+describe('recorded lessons', () => {
+  it('have a file and a time for every listening sentence', () => {
+    for (const d of listening) {
+      const { file, times } = d.audio!.female
+      expect(existsSync(`public/${file.split('?')[0]}`), file).toBe(true)
+      expect(Object.keys(times).map(Number)).toEqual(d.items.map((_, i) => i + 1))
     }
   })
 })
