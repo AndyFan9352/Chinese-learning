@@ -1,6 +1,6 @@
 import { findDuplicateWord, saveWord } from './edit'
 import { addToStudy } from './review'
-import type { SpeakLine, Story } from './types'
+import type { Story, StoryLine } from './types'
 
 let cache: Promise<Story[]> | undefined
 
@@ -16,7 +16,7 @@ export function loadStories(): Promise<Story[]> {
   return cache
 }
 
-export const storyLines = (s: Story): SpeakLine[] => s.sections.flatMap((x) => x.lines)
+export const storyLines = (s: Story): StoryLine[] => s.sections.flatMap((x) => x.lines)
 
 export const storyName = (s: Story) => (s.part ? `${s.topic} · Phần ${s.part}` : s.topic)
 
@@ -36,7 +36,7 @@ export async function studyStoryWord(s: Story, w: Story['words'][number]) {
   if (!id) {
     const line = w.line === undefined ? undefined : storyLines(s)[w.line]
     const word = (await findDuplicateWord(w.hanzi, w.pinyin)) ??
-      (await saveWord({ hanzi: w.hanzi, pinyin: w.pinyin, meanings: [w.vi], tags: [s.topic], examples: line ? [{ ...line }] : [] }))
+      (await saveWord({ hanzi: w.hanzi, pinyin: w.pinyin, meanings: [w.vi], tags: [s.topic], examples: line ? [{ zh: line.zh, pinyin: line.pinyin, vi: line.vi }] : [] }))
     id = word.id
   }
   await addToStudy('word', id)

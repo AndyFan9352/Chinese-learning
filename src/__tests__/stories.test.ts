@@ -1,11 +1,12 @@
 import 'fake-indexeddb/auto'
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { beforeEach, describe, expect, it } from 'vitest'
 import { db } from '../db/db'
 import { finishLesson } from '../db/drills'
 import { applySeed } from '../db/seed'
 import { groupStories, storyLines, studyStoryWord } from '../db/stories'
 import type { GrammarPoint, Story, Word } from '../db/types'
+import { rowAt } from '../lib/storyAudio'
 import { reloadUnfinished, saveStoryPlace, storyPlace } from '../lib/unfinished'
 
 const read = <T,>(f: string) => JSON.parse(readFileSync(`public/data/${f}.json`, 'utf8')) as T
@@ -39,6 +40,30 @@ describe('stories', () => {
   })
   it('keeps the parts of a story together, in order', () => {
     for (const g of groupStories(stories)) if (g.parts[0].part) expect(g.parts.map((p) => p.part)).toEqual(g.parts.map((_, i) => i + 1))
+  })
+})
+
+describe('recorded audio', () => {
+  const recorded = stories.filter((s) => s.audio)
+  it('has a file and a time for every sentence, in both voices', () => {
+    expect(recorded.length).toBeGreaterThan(0)
+    for (const s of recorded) for (const v of [s.audio!.female, s.audio!.male]) {
+      expect(existsSync(`public/${v.file.split('?')[0]}`), v.file).toBe(true)
+      expect(Object.keys(v.times).map(Number)).toEqual(storyLines(s).map((x) => x.stt).sort((a, b) => a - b))
+    }
+  })
+  it('finds the sentence by its number and the voice\'s own times', () => {
+    for (const s of recorded) {
+      const stt = storyLines(s).map((x) => x.stt)
+      for (const { times } of [s.audio!.female, s.audio!.male]) stt.forEach((n, i) => {
+        expect(rowAt(times, stt, times[n][0] - 0.02)).toBe(i)
+        expect(rowAt(times, stt, times[n][1] + 0.3)).toBe(i)
+      })
+    }
+  })
+  it('does not depend on the order of the rows', () => {
+    const times: Record<number, [number, number]> = { 7: [0, 2], 8: [2.6, 4], 9: [4.6, 6] }
+    expect([1, 3, 5].map((t) => rowAt(times, [9, 7, 8], t))).toEqual([1, 2, 0])
   })
 })
 

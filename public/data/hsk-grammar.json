@@ -6094,6 +6094,77 @@
   ]
  },
  {
+  "id": "hsk2-huozhe",
+  "hsk": 2,
+  "order": 49,
+  "title": "或者: hoặc (trong câu kể)",
+  "pattern": "A + 或者 + B",
+  "explanation": "\"Hoặc\" trong câu trần thuật. Trong câu hỏi lựa chọn phải dùng 还是: 你喝茶还是喝咖啡？ (bạn uống trà hay cà phê?).",
+  "examples": [
+   {
+    "zh": "周末我看书或者听音乐。",
+    "pinyin": "Zhōu mò wǒ kàn shū huò zhě tīng yīn yuè.",
+    "vi": "Cuối tuần tôi đọc sách hoặc nghe nhạc.",
+    "source": "app"
+   },
+   {
+    "zh": "我们坐地铁或者坐车去。",
+    "pinyin": "Wǒ men zuò dì tiě huò zhě zuò chē qù.",
+    "vi": "Chúng ta đi bằng tàu điện ngầm hoặc ô tô.",
+    "source": "app"
+   },
+   {
+    "zh": "你今天来或者明天来都可以。",
+    "pinyin": "Nǐ jīn tiān lái huò zhě míng tiān lái dōu kě yǐ.",
+    "vi": "Bạn đến hôm nay hoặc ngày mai đều được.",
+    "source": "app"
+   }
+  ],
+  "exercises": [
+   {
+    "id": "hsk2-huozhe-f1",
+    "type": "fill",
+    "prompt": "早上我喝茶___喝咖啡。",
+    "answer": "或者",
+    "options": [
+     "还是",
+     "但是",
+     "所以"
+    ],
+    "vi": "Buổi sáng tôi uống trà hoặc cà phê.",
+    "pinyin": "Zǎo shàng wǒ hē chá huò zhě hē kā fēi."
+   },
+   {
+    "id": "hsk2-huozhe-f2",
+    "type": "fill",
+    "prompt": "你可以打电话___写信告诉我。",
+    "answer": "或者",
+    "options": [
+     "因为",
+     "虽然",
+     "如果"
+    ],
+    "vi": "Bạn có thể gọi điện hoặc viết thư cho tôi biết.",
+    "pinyin": "Nǐ kě yǐ dǎ diàn huà huò zhě xiě xìn gào su wǒ."
+   },
+   {
+    "id": "hsk2-huozhe-o1",
+    "type": "order",
+    "prompt": "晚上我看书或者看电影。",
+    "answer": [
+     "晚上",
+     "我",
+     "看书",
+     "或者",
+     "看",
+     "电影"
+    ],
+    "vi": "Buổi tối tôi đọc sách hoặc xem phim.",
+    "pinyin": "Wǎn shang wǒ kàn shū huò zhě kàn diàn yǐng."
+   }
+  ]
+ },
+ {
   "id": "hsk3-bijiao",
   "hsk": 3,
   "order": 1,
@@ -7506,6 +7577,148 @@
   ]
  },
  {
+  "id": "hsk3-buzhi",
+  "hsk": 3,
+  "order": 21,
+  "title": "不只是…，也是…: không chỉ… mà còn…",
+  "pattern": "不只(是) + A，也(是) / 还 + B",
+  "explanation": "Nêu thêm một điều ngoài điều đã biết: \"không chỉ A mà còn B\". Vế sau thường có 也 hoặc 还.",
+  "examples": [
+   {
+    "zh": "他不只是我的老师，也是我的朋友。",
+    "pinyin": "Tā bù zhǐ shì wǒ de lǎo shī, yě shì wǒ de péng you.",
+    "vi": "Thầy ấy không chỉ là thầy giáo mà còn là bạn của tôi.",
+    "source": "app"
+   },
+   {
+    "zh": "我不只会说汉语，还会说英语。",
+    "pinyin": "Wǒ bù zhǐ huì shuō Hàn yǔ, hái huì shuō Yīng yǔ.",
+    "vi": "Tôi không chỉ biết nói tiếng Trung mà còn biết nói tiếng Anh.",
+    "source": "app"
+   },
+   {
+    "zh": "这家店不只便宜，也很干净。",
+    "pinyin": "Zhè jiā diàn bù zhǐ pián yi, yě hěn gān jìng.",
+    "vi": "Cửa hàng này không chỉ rẻ mà còn sạch sẽ.",
+    "source": "app"
+   }
+  ],
+  "exercises": [
+   {
+    "id": "hsk3-buzhi-f1",
+    "type": "fill",
+    "prompt": "她___是漂亮，也很聪明。",
+    "answer": "不只",
+    "options": [
+     "不用",
+     "不太",
+     "不要"
+    ],
+    "vi": "Cô ấy không chỉ xinh đẹp mà còn thông minh.",
+    "pinyin": "Tā bù zhǐ shì piào liang, yě hěn cōng ming."
+   },
+   {
+    "id": "hsk3-buzhi-f2",
+    "type": "fill",
+    "prompt": "这不只是我的问题，___是大家的问题。",
+    "answer": "也",
+    "options": [
+     "就",
+     "才",
+     "只"
+    ],
+    "vi": "Đây không chỉ là vấn đề của tôi mà còn là vấn đề của mọi người.",
+    "pinyin": "Zhè bù zhǐ shì wǒ de wèn tí, yě shì dà jiā de wèn tí."
+   },
+   {
+    "id": "hsk3-buzhi-o1",
+    "type": "order",
+    "prompt": "他不只会唱歌也会跳舞。",
+    "answer": [
+     "他",
+     "不只",
+     "会",
+     "唱歌",
+     "也",
+     "会",
+     "跳舞"
+    ],
+    "vi": "Anh ấy không chỉ biết hát mà còn biết nhảy.",
+    "pinyin": "Tā bù zhǐ huì chàng gē yě huì tiào wǔ."
+   }
+  ]
+ },
+ {
+  "id": "hsk3-zonghui",
+  "hsk": 3,
+  "order": 22,
+  "title": "总会…的: rồi sẽ…",
+  "pattern": "Chủ ngữ + 总会 + động từ + 的",
+  "explanation": "Tin chắc việc gì sớm muộn cũng xảy ra, thường dùng để an ủi. 的 ở cuối câu làm giọng chắc chắn hơn.",
+  "examples": [
+   {
+    "zh": "雨总会停的。",
+    "pinyin": "Yǔ zǒng huì tíng de.",
+    "vi": "Mưa rồi sẽ tạnh.",
+    "source": "app"
+   },
+   {
+    "zh": "问题总会解决的。",
+    "pinyin": "Wèn tí zǒng huì jiě jué de.",
+    "vi": "Vấn đề rồi sẽ được giải quyết.",
+    "source": "app"
+   },
+   {
+    "zh": "别着急，你总会找到工作的。",
+    "pinyin": "Bié zháo jí, nǐ zǒng huì zhǎo dào gōng zuò de.",
+    "vi": "Đừng sốt ruột, rồi bạn sẽ tìm được việc.",
+    "source": "app"
+   }
+  ],
+  "exercises": [
+   {
+    "id": "hsk3-zonghui-f1",
+    "type": "fill",
+    "prompt": "别难过，一切___好起来的。",
+    "answer": "总会",
+    "options": [
+     "不会",
+     "没有",
+     "已经"
+    ],
+    "vi": "Đừng buồn, mọi chuyện rồi sẽ tốt lên.",
+    "pinyin": "Bié nán guò, yí qiè zǒng huì hǎo qǐ lái de."
+   },
+   {
+    "id": "hsk3-zonghui-f2",
+    "type": "fill",
+    "prompt": "他总会明白___。",
+    "answer": "的",
+    "options": [
+     "得",
+     "地",
+     "着"
+    ],
+    "vi": "Rồi anh ấy sẽ hiểu.",
+    "pinyin": "Tā zǒng huì míng bái de."
+   },
+   {
+    "id": "hsk3-zonghui-o1",
+    "type": "order",
+    "prompt": "你总会学会的。",
+    "answer": [
+     "你",
+     "总",
+     "会",
+     "学会",
+     "的"
+    ],
+    "vi": "Rồi bạn sẽ học được.",
+    "pinyin": "Nǐ zǒng huì xué huì de."
+   }
+  ]
+ },
+ {
   "id": "hsk4-kanlai",
   "hsk": 4,
   "order": 1,
@@ -8139,6 +8352,78 @@
     ],
     "vi": "Giày của cửa hàng này đều giảm giá.",
     "pinyin": "Zhè jiā diàn de xié dōu dǎ zhé."
+   }
+  ]
+ },
+ {
+  "id": "hsk4-buguan",
+  "hsk": 4,
+  "order": 10,
+  "title": "不管…，都…: dù… thì cũng…",
+  "pattern": "不管 + câu có từ hỏi / A 还是 B / V 不 V，+ chủ ngữ + 都…",
+  "explanation": "Kết quả không đổi trong mọi trường hợp. Sau 不管 phải có nhiều khả năng (谁, 什么, 多…, A 还是 B), vế sau có 都 hoặc 也.",
+  "examples": [
+   {
+    "zh": "不管是晴天还是雨天，他都去跑步。",
+    "pinyin": "Bù guǎn shì qíng tiān hái shi yǔ tiān, tā dōu qù pǎo bù.",
+    "vi": "Dù trời nắng hay mưa, anh ấy đều đi chạy bộ.",
+    "source": "app"
+   },
+   {
+    "zh": "不管多忙，我都给妈妈打电话。",
+    "pinyin": "Bù guǎn duō máng, wǒ dōu gěi mā ma dǎ diàn huà.",
+    "vi": "Dù bận thế nào, tôi cũng gọi điện cho mẹ.",
+    "source": "app"
+   },
+   {
+    "zh": "不管你去不去，我都去。",
+    "pinyin": "Bù guǎn nǐ qù bu qù, wǒ dōu qù.",
+    "vi": "Dù bạn có đi hay không, tôi vẫn đi.",
+    "source": "app"
+   }
+  ],
+  "exercises": [
+   {
+    "id": "hsk4-buguan-f1",
+    "type": "fill",
+    "prompt": "___天气怎么样，我们都要去。",
+    "answer": "不管",
+    "options": [
+     "因为",
+     "虽然",
+     "如果"
+    ],
+    "vi": "Dù thời tiết thế nào, chúng tôi cũng phải đi.",
+    "pinyin": "Bù guǎn tiān qì zěn me yàng, wǒ men dōu yào qù."
+   },
+   {
+    "id": "hsk4-buguan-f2",
+    "type": "fill",
+    "prompt": "不管谁来，我___欢迎。",
+    "answer": "都",
+    "options": [
+     "才",
+     "只",
+     "再"
+    ],
+    "vi": "Dù ai đến, tôi cũng hoan nghênh.",
+    "pinyin": "Bù guǎn shéi lái, wǒ dōu huān yíng."
+   },
+   {
+    "id": "hsk4-buguan-o1",
+    "type": "order",
+    "prompt": "不管多累他都学习汉语。",
+    "answer": [
+     "不管",
+     "多",
+     "累",
+     "他",
+     "都",
+     "学习",
+     "汉语"
+    ],
+    "vi": "Dù mệt thế nào, anh ấy cũng học tiếng Trung.",
+    "pinyin": "Bù guǎn duō lèi tā dōu xué xí Hàn yǔ."
    }
   ]
  },

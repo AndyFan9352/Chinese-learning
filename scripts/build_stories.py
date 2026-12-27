@@ -6,7 +6,16 @@ Each file holds the rows of one tab of Andy's lesson sheet as they are:
 title; the last two sections are "Ngữ pháp cần nhớ" and "Từ khóa trong bài".
 STORIES gives each tab its place in the list, its level and the app's grammar
 point for every row of its grammar section, in order.
+
+The first cell of a sentence is its time in the older sheets and its STT in the
+newer ones; sentences without an STT are numbered from 1.
+
+Recorded audio: put public/audio/<id>.<voice>.m4a and its scripts/audio/<id>.json
+(sentence times by STT) in place and run this script. Every story that has such a
+JSON gets its audio, the others are read by the phone's voice. The script stops
+when the files, numbers, texts or times do not agree.
 """
+import hashlib
 import json
 import os
 import re
@@ -14,6 +23,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(os.path.dirname(HERE), 'public', 'data')
+AUDIO = os.path.join(os.path.dirname(HERE), 'public', 'audio')
 HAN = re.compile(r'[\u4e00-\u9fff]')
 
 sys.path.insert(0, HERE)
@@ -50,6 +60,12 @@ STORIES = [
     dict(id='sieu-thi', title='去商店买东西', topic='Đi siêu thị mua đồ', hsk=2, grammar=[
         'hsk1-bu-mei', 'hsk1-yixia', 'hsk2-jiu-cai', 'hsk1-xiang-yao', 'hsk1-you', 'hsk1-you', 'hsk1-duoshaoqian', 'hsk2-youdianr',
         'hsk2-youdianr', 'hsk2-zhe', 'hsk2-bi', 'hsk2-keshi', 'hsk2-zai-you', 'hsk2-yigong', 'hsk2-yiding', 'hsk2-de-complement']),
+    dict(id='troi-mua-1', title='我喜欢下雨天', topic='Tôi thích trời mưa', part=1, hsk=3, grammar=[
+        'hsk2-de-shihou', 'hsk2-zui-geng', 'hsk2-yinwei', 'hsk2-yibian', 'hsk2-yihou', 'hsk3-rang', 'hsk2-ruguo', 'hsk2-huozhe']),
+    dict(id='troi-mua-2', title='我喜欢下雨天', topic='Tôi thích trời mưa', part=2, hsk=3, grammar=[
+        'hsk2-bi', 'hsk2-yijing', 'hsk1-le-done', 'hsk2-duration', 'hsk2-zhe', 'hsk3-zongshi', 'hsk2-ruguo', 'hsk1-buyong']),
+    dict(id='troi-mua-3', title='我喜欢下雨天', topic='Tôi thích trời mưa', part=3, hsk=3, grammar=[
+        'hsk3-buzhi', 'hsk3-rang', 'hsk3-zonghui', 'hsk1-ye-dou', 'hsk2-de-shihou', 'hsk1-buyong', 'hsk4-buguan', 'hsk1-yixia']),
     dict(id='mua-quan-ao-1', title='买衣服', topic='Đi mua quần áo', part=1, hsk=3, grammar=[
         'hsk1-xiang-yao', 'hsk2-you-you', 'hsk3-bijiao', 'hsk1-haishi', 'hsk1-ye-dou', 'hsk1-juede', 'hsk1-yixia', 'hsk1-v-bu-v']),
     dict(id='mua-quan-ao-2', title='买衣服', topic='Đi mua quần áo', part=2, hsk=3, grammar=[
@@ -104,6 +120,7 @@ ZH_TYPOS = [('喉哙', '喉咙'), ('都试看看', '都试试看'), ('好嘻', '
 PINYIN_TYPOS = [
     ('chúfwáng', 'chúfáng'), ('yīchuàn', 'yīyuàn'), ('yīgyuàn', 'yīyuàn'), ('dǎzé', 'dǎzhé'), ('Dǎbiāo', 'Dǎbāo'), ('dǎbiāo', 'dǎbāo'),
     ('gǎbiàn', 'gǎibiàn'), ('shuìzáo', 'shuìzháo'), ('xiàzhe', 'xiàozhe'), ('chàbudē', 'chàbuduō'),
+    ('Měntiān', 'Měitiān'), ('yīnyè', 'yīnyuè'), ('dōu bú zuò', 'dōu bù zuò'),
 ]
 # Readings of key words that pypinyin or the word list gets wrong.
 READINGS = {
@@ -152,14 +169,41 @@ def syllables(hanzi, pinyin, known):
     return out
 
 
+def story_audio(sid, lines):
+    """The recorded voices of a story: file and [start, end] of every sentence by STT."""
+    path = os.path.join(HERE, 'audio', sid + '.json')
+    if not os.path.exists(path):
+        return None
+    d = json.load(open(path, encoding='utf-8'))
+    assert d['id'] == sid, f'{path}: id is {d["id"]}'
+    texts = {x['stt']: full_width(x['text']) for x in d['lines']}
+    assert texts == {x['stt']: x['zh'] for x in lines}, f'{sid}: STT or text differs between the audio and the sheet'
+    out = {}
+    for voice, v in d['voices'].items():
+        file = os.path.join(AUDIO, v['file'])
+        assert os.path.exists(file), f'{sid}: {v["file"]} is missing'
+        times = {x['stt']: [x['start'], x['end']] for x in v['lines']}
+        assert len(times) == len(v['lines']) and times.keys() == texts.keys(), f'{sid} {voice}: STT differs'
+        order = sorted(times.values())
+        assert order[0][0] >= 0 and all(a < b for a, b in order), f'{sid} {voice}: a sentence ends before it starts'
+        assert all(a[1] <= b[0] for a, b in zip(order, order[1:])), f'{sid} {voice}: sentences overlap'
+        assert order[-1][1] <= v['duration'] + 0.1, f'{sid} {voice}: times run past the end of the audio'
+        # The hash makes phones fetch a replaced file again.
+        digest = hashlib.sha256(open(file, 'rb').read()).hexdigest()[:8]
+        out[voice] = {'file': f'audio/{v["file"]}?v={digest}', 'times': times}
+    return out
+
+
 def build(meta, word_ids, points, known):
     rows = json.load(open(os.path.join(HERE, 'stories', meta['id'] + '.json'), encoding='utf-8'))
-    sections = []
+    sections, numbers = [], []
     for r in rows:
         if not r[1]:
             sections.append((r[0], []))
         else:
             sections[-1][1].append([r[1], fix_pinyin(r[2]), r[3]])
+            if r[0].isdigit():
+                numbers.append(int(r[0]))
     *text, (_, grammar), (_, words) = sections
     assert sections[-2][0] == 'Ngữ pháp cần nhớ' and sections[-1][0] == 'Từ khóa trong bài', meta['id']
     out = {k: v for k, v in meta.items() if k != 'grammar'}
@@ -168,6 +212,13 @@ def build(meta, word_ids, points, known):
         out['sections'].append({'title': title, 'lines': [{'zh': full_width(z), 'pinyin': p, 'vi': v} for z, p, v in lines]})
         for z, p, _ in lines:
             check_pinyin(z, p, meta['id'])
+    lines = [x for s in out['sections'] for x in s['lines']]
+    assert not numbers or len(numbers) == len(set(numbers)) == len(lines), f'{meta["id"]}: STT missing or repeated'
+    for x, stt in zip(lines, numbers or range(1, len(lines) + 1)):
+        x['stt'] = stt
+    audio = story_audio(meta['id'], lines)
+    if audio:
+        out['audio'] = audio
     all_lines = [x['zh'] for s in out['sections'] for x in s['lines']]
     assert len(grammar) == len(meta['grammar']), (meta['id'], len(grammar))
     out['grammar'] = []
@@ -197,6 +248,8 @@ def main():
     for w in load('hsk-words.json'):
         word_ids.setdefault(w['hanzi'], w['id'])
     points = {g['id'] for g in load('hsk-grammar.json')}
+    for f in os.listdir(os.path.join(HERE, 'audio')):
+        assert f[:-5] in {m['id'] for m in STORIES}, f'audio for unknown story: {f}'
     out = [build(m, word_ids, points, load_levels()[1]) for m in STORIES]
     json.dump(out, open(os.path.join(DATA, 'stories.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     for s in out:

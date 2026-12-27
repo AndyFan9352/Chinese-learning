@@ -273,6 +273,15 @@ export interface SpeakLesson {
   grammar: { pattern: string; meaning: string; note: string; examples: SpeakLine[] }[]
 }
 
+/** `stt` is the number of the sentence in Andy's sheet; it ties the recordings to it. */
+export interface StoryLine extends SpeakLine { stt: number }
+
+/** One recorded voice of a story, with [start, end] of each sentence in seconds, by `stt`. */
+export interface StoryVoice {
+  file: string
+  times: Record<number, [number, number]>
+}
+
 /** Long listening text with its grammar and key words (loaded from public/data, not stored). */
 export interface Story {
   id: string
@@ -282,7 +291,9 @@ export interface Story {
   topic: string
   part?: number
   hsk: number
-  sections: { title: string; lines: SpeakLine[] }[]
+  sections: { title: string; lines: StoryLine[] }[]
+  /** Without it the phone's voice reads the story. */
+  audio?: { female: StoryVoice; male: StoryVoice }
   /** `id` is the app's grammar point; the rest is how this story uses it. */
   grammar: { id: string; pattern: string; meaning: string; example: SpeakLine }[]
   /** `wordId` when it is a built-in word, `line` where the story first uses it. */

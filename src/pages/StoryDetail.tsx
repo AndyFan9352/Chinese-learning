@@ -56,7 +56,13 @@ function Listen({ s, player, reveal }: { s: Story; player: Player; reveal: Retur
           <button key={p.id} type="button" aria-pressed={reveal.all[p.id]} onClick={() => reveal.toggleAll(p.id)} className={`chip ${reveal.all[p.id] ? 'chip-on' : ''}`}>{p.label}</button>
         ))}
       </div>
-      <NoVoiceNote />
+      {!player.recorded && <NoVoiceNote />}
+      {player.failed && (
+        <div className="card flex items-center gap-3 p-3 pl-4 text-sm font-light">
+          <span className="min-w-0 flex-1">Chưa tải được audio, đang dùng giọng đọc của iPhone.</span>
+          <button type="button" onClick={player.retry} className="btn-soft shrink-0 px-4 py-2.5 text-xs">Thử lại</button>
+        </div>
+      )}
       {s.sections.map((sec, k) => (
         <section key={k} className="card px-2 py-4">
           <p className="mb-2 flex items-baseline gap-2 px-3"><span className="text-xs text-stone-400">{k + 1}</span><span className="text-lg font-light">{sec.title}</span></p>
@@ -84,8 +90,10 @@ function Listen({ s, player, reveal }: { s: Story; player: Player; reveal: Retur
   )
 }
 
+const VOICES = [{ id: 'female', label: 'Nữ' }, { id: 'male', label: 'Nam' }] as const
+
 function PlayerBar({ player, total }: { player: Player; total: number }) {
-  const { at, playing, slow } = player
+  const { at, playing, slow, recorded, voice, once } = player
   const step = 'flex h-11 w-11 items-center justify-center rounded-full text-lg disabled:opacity-30'
   return (
     <div className="player-bar sticky z-10 mt-3 rounded-[2rem] bg-white/95 p-1.5 shadow-[0_12px_30px_-12px_rgba(30,60,110,0.45)] ring-1 ring-white backdrop-blur-xl dark:bg-slate-900/95 dark:ring-white/10">
@@ -99,8 +107,18 @@ function PlayerBar({ player, total }: { player: Player; total: number }) {
           <svg viewBox="0 0 24 24" aria-hidden="true" className="h-5 w-5" fill="currentColor">{playing ? <path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" /> : <path d="M8 5.2v13.6L19 12z" />}</svg>
         </button>
         <button type="button" aria-label="Câu sau" disabled={at === total - 1} onClick={() => player.pick(at + 1)} className={step}>›</button>
-        <button type="button" aria-pressed={slow} onClick={player.toggleSlow} className={`w-16 rounded-full py-2 text-xs ${slow ? 'bg-stone-900 text-white dark:bg-slate-100 dark:text-slate-900' : 'bg-white/80 ring-1 ring-stone-200 dark:bg-white/10 dark:ring-white/10'}`}>Chậm</button>
+        {recorded ? <span className="w-16" /> : <button type="button" aria-pressed={slow} onClick={player.toggleSlow} className={`w-16 rounded-full py-2 text-xs ${slow ? 'bg-stone-900 text-white dark:bg-slate-100 dark:text-slate-900' : 'bg-white/80 ring-1 ring-stone-200 dark:bg-white/10 dark:ring-white/10'}`}>Chậm</button>}
       </div>
+      {recorded && (
+        <div className="mt-1 flex items-center justify-between gap-2 px-1 pb-1">
+          <div role="group" aria-label="Giọng đọc" className="flex rounded-full bg-stone-200/70 p-0.5 dark:bg-white/10">
+            {VOICES.map((v) => (
+              <button key={v.id} type="button" aria-pressed={voice === v.id} onClick={() => player.chooseVoice(v.id)} className={`h-11 w-16 rounded-full text-sm ${voice === v.id ? 'bg-stone-900 text-white dark:bg-slate-100 dark:text-slate-900' : 'text-stone-600 dark:text-slate-300'}`}>{v.label}</button>
+            ))}
+          </div>
+          <button type="button" aria-pressed={once} onClick={player.toggleOnce} className={`h-11 rounded-full px-4 text-sm ${once ? 'bg-stone-900 text-white dark:bg-slate-100 dark:text-slate-900' : 'bg-white/80 text-stone-600 ring-1 ring-stone-200 dark:bg-white/10 dark:text-slate-300 dark:ring-white/10'}`}>Chỉ đọc một câu</button>
+        </div>
+      )}
     </div>
   )
 }
@@ -225,9 +243,14 @@ function Words({ s }: { s: Story }) {
 
 function StoryView({ s, next }: { s: Story; next?: Story }) {
   const [tab, setTab] = useState<Tab>('listen')
-  const texts = useMemo(() => storyLines(s).map((x) => x.zh), [s])
-  const player = useStoryPlayer(s.id, texts)
+  const total = storyLines(s).length
+  const player = useStoryPlayer(s)
   const reveal = useReveal()
+  /** The other tabs read their examples aloud, so a recording stops first. */
+  function open(t: Tab) {
+    if (t !== 'listen' && player.recorded) player.halt()
+    setTab(t)
+  }
   const tabs: { id: Tab; label: string }[] = [{ id: 'listen', label: 'Nghe' }, { id: 'grammar', label: 'Ngữ pháp' }, { id: 'words', label: 'Từ khóa' }]
   return (
     <>
@@ -236,20 +259,20 @@ function StoryView({ s, next }: { s: Story; next?: Story }) {
         <SavedToggle type="story" itemId={s.id} />
       </div>
       <header className="pb-4 pt-3">
-        <p className="flex items-center gap-2"><LevelBadge hsk={s.hsk} /><span className="label">{s.part ? `Phần ${s.part} · ` : ''}{texts.length} câu · {s.words.length} từ khóa</span></p>
+        <p className="flex items-center gap-2"><LevelBadge hsk={s.hsk} /><span className="label">{s.part ? `Phần ${s.part} · ` : ''}{total} câu · {s.words.length} từ khóa</span></p>
         <h1 className="mt-2 text-[32px] font-light leading-tight tracking-tight">{s.topic}</h1>
         <p className="hanzi mt-1 text-xl text-stone-600 dark:text-slate-300">{s.title}</p>
       </header>
       <div role="tablist" className="mb-3 flex rounded-full bg-white/50 p-1 ring-1 ring-white/80 dark:bg-white/5 dark:ring-white/10">
         {tabs.map((t) => (
-          <button key={t.id} role="tab" aria-selected={tab === t.id} onClick={() => setTab(t.id)} className={`flex-1 rounded-full py-2.5 text-sm ${tab === t.id ? 'bg-stone-900 font-medium text-white dark:bg-slate-100 dark:text-slate-900' : 'text-stone-600 dark:text-slate-300'}`}>{t.label}</button>
+          <button key={t.id} role="tab" aria-selected={tab === t.id} onClick={() => open(t.id)} className={`flex-1 rounded-full py-2.5 text-sm ${tab === t.id ? 'bg-stone-900 font-medium text-white dark:bg-slate-100 dark:text-slate-900' : 'text-stone-600 dark:text-slate-300'}`}>{t.label}</button>
         ))}
       </div>
       {tab === 'grammar' ? <Grammar s={s} /> : tab === 'words' ? <Words s={s} /> : (
         <>
           <Listen s={s} player={player} reveal={reveal} />
           <Finish s={s} next={next} onDone={player.reset} />
-          <PlayerBar player={player} total={texts.length} />
+          <PlayerBar player={player} total={total} />
         </>
       )}
     </>
