@@ -5,6 +5,8 @@ type Voices = Record<VoiceId, StoryVoice>
 
 /** Kept apart from the app's own files, so an update of the app does not throw it away. */
 const CACHE = 'story-audio'
+/** The male voice speaks faster than the female one; Andy chose this speed by ear. The pitch stays. */
+const SPEED: Record<VoiceId, number> = { female: 1, male: 0.85 }
 /** Give up on a file that has not started by then, and use the phone's voice. */
 const START_TIMEOUT = 10_000
 
@@ -103,7 +105,10 @@ export class StoryAudio {
   private open() {
     this.used = this.voice
     this.target = this.times(this.row)[0]
+    // A new file starts at the default speed.
+    this.el.defaultPlaybackRate = SPEED[this.voice]
     this.el.src = this.urls.get(this.voice) ?? this.voices[this.voice].file
+    this.el.playbackRate = SPEED[this.voice]
   }
 
   private times = (row: number) => this.voices[this.voice].times[this.stt[row]]
