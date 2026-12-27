@@ -13,14 +13,17 @@ import { db } from '../db/db'
 export default function Grammar() {
   const [level, setLevel] = useState(1)
   const saved = useBookmarks('grammar')
-  const points = useLiveQuery(() => (level === 0 ? db.grammar.where('source').equals('user').toArray() : db.grammar.where('hsk').equals(level).toArray()), [level])
+  const all = useLiveQuery(() => db.grammar.toArray(), [])
+  const points = all?.filter((g) => (level === 0 ? g.source === 'user' : g.hsk === level))
+  // Levels above 2 appear once a story has brought in a point of that level.
+  const levels = [...new Set([1, 2, ...(all ?? []).flatMap((g) => (g.source === 'builtin' && g.hsk ? [g.hsk] : []))])].sort()
   const cards = useLiveQuery(async () => new Map((await db.cards.where('itemType').equals('grammar').toArray()).map((c) => [c.itemId, c])), [])
   const sorted = points?.slice().sort((a, b) => (a.order ?? 999) - (b.order ?? 999) || a.title.localeCompare(b.title))
   return (
     <>
       <StudySwitch />
       <PageHeader title="Ngữ pháp" sub="Điểm ngữ pháp cốt lõi và ghi chú của bạn" action={<span className="flex gap-2"><SavedLink type="grammar" /><Link to="/grammar/new" className="icon-btn text-2xl font-light" aria-label="Thêm ngữ pháp">+</Link></span>} />
-      <LevelTabs levels={[1, 2, 0]} value={level} onChange={setLevel} />
+      <LevelTabs levels={[...levels, 0]} value={level} onChange={setLevel} />
       {!sorted ? null : sorted.length === 0 ? (
         level === 0 ? (
           <div className="card card-blush p-5 text-center">

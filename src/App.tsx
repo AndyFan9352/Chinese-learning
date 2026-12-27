@@ -24,6 +24,8 @@ const Saved = lazy(() => import('./pages/Saved'))
 const DrillList = lazy(() => import('./pages/DrillList'))
 const SpeakList = lazy(() => import('./pages/SpeakList'))
 const SpeakDetail = lazy(() => import('./pages/SpeakDetail'))
+const StoryList = lazy(() => import('./pages/StoryList'))
+const StoryDetail = lazy(() => import('./pages/StoryDetail'))
 const ListenRun = lazy(() => import('./pages/ListenRun'))
 const ClozeRun = lazy(() => import('./pages/ClozeRun'))
 
@@ -56,6 +58,8 @@ const routes = createRoutesFromElements(
     <Route path="/speak/:id" element={<KeyedById C={SpeakDetail} />} />
     <Route path="/cloze" element={<DrillList key="cloze" kind="cloze" />} />
     <Route path="/cloze/:id" element={<KeyedById C={ClozeRun} />} />
+    <Route path="/story" element={<StoryList />} />
+    <Route path="/story/:id" element={<KeyedById C={StoryDetail} />} />
     <Route path="/saved" element={<Saved />} />
     <Route path="/progress" element={<Progress />} />
     <Route path="/review" element={<Review />} />

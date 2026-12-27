@@ -1820,6 +1820,149 @@
   ]
  },
  {
+  "id": "hsk1-bu-tai",
+  "hsk": 1,
+  "order": 27,
+  "title": "不太: không… lắm",
+  "pattern": "不太 + tính từ / động từ tâm lý",
+  "explanation": "Phủ định nhẹ, lịch sự hơn 不: \"không… lắm\". Khác với 太…了 (quá…), câu có 不太 không dùng 了 ở cuối.",
+  "examples": [
+   {
+    "zh": "我哥哥不太喜欢水果。",
+    "pinyin": "Wǒ gē ge bú tài xǐ huan shuǐ guǒ.",
+    "vi": "Anh trai tôi không thích trái cây lắm.",
+    "source": "app"
+   },
+   {
+    "zh": "今天不太冷。",
+    "pinyin": "Jīn tiān bú tài lěng.",
+    "vi": "Hôm nay không lạnh lắm.",
+    "source": "app"
+   },
+   {
+    "zh": "这个菜不太好吃。",
+    "pinyin": "Zhè ge cài bú tài hǎo chī.",
+    "vi": "Món này không ngon lắm.",
+    "source": "app"
+   }
+  ],
+  "exercises": [
+   {
+    "id": "hsk1-bu-tai-f1",
+    "type": "fill",
+    "prompt": "我今天不___舒服。",
+    "answer": "太",
+    "options": [
+     "很好",
+     "都",
+     "也"
+    ],
+    "vi": "Hôm nay tôi không được khỏe lắm.",
+    "pinyin": "Wǒ jīn tiān bú tài shū fu."
+   },
+   {
+    "id": "hsk1-bu-tai-f2",
+    "type": "fill",
+    "prompt": "这家店的衣服___太贵。",
+    "answer": "不",
+    "options": [
+     "没",
+     "别",
+     "很"
+    ],
+    "vi": "Quần áo của cửa hàng này không đắt lắm.",
+    "pinyin": "Zhè jiā diàn de yī fu bú tài guì."
+   },
+   {
+    "id": "hsk1-bu-tai-o1",
+    "type": "order",
+    "prompt": "我不太喜欢喝牛奶。",
+    "answer": [
+     "我",
+     "不",
+     "太",
+     "喜欢",
+     "喝",
+     "牛奶"
+    ],
+    "vi": "Tôi không thích uống sữa lắm.",
+    "pinyin": "Wǒ bú tài xǐ huan hē niú nǎi."
+   }
+  ]
+ },
+ {
+  "id": "hsk1-juede",
+  "hsk": 1,
+  "order": 28,
+  "title": "觉得: thấy, cảm thấy",
+  "pattern": "Chủ ngữ + 觉得 + câu / tính từ",
+  "explanation": "Nói ý kiến hoặc cảm nhận: \"tôi thấy…\". Khi không đồng ý, thường phủ định ở 觉得: 我不觉得贵 (tôi không thấy đắt).",
+  "examples": [
+   {
+    "zh": "我觉得好看。",
+    "pinyin": "Wǒ jué de hǎo kàn.",
+    "vi": "Tôi thấy đẹp.",
+    "source": "app"
+   },
+   {
+    "zh": "你觉得这个菜怎么样？",
+    "pinyin": "Nǐ jué de zhè ge cài zěn me yàng?",
+    "vi": "Bạn thấy món này thế nào?",
+    "source": "app"
+   },
+   {
+    "zh": "我不觉得贵。",
+    "pinyin": "Wǒ bù jué de guì.",
+    "vi": "Tôi không thấy đắt.",
+    "source": "app"
+   }
+  ],
+  "exercises": [
+   {
+    "id": "hsk1-juede-f1",
+    "type": "fill",
+    "prompt": "我___汉语很有意思。",
+    "answer": "觉得",
+    "options": [
+     "认识",
+     "介绍",
+     "准备"
+    ],
+    "vi": "Tôi thấy tiếng Trung rất thú vị.",
+    "pinyin": "Wǒ jué de Hàn yǔ hěn yǒu yì si."
+   },
+   {
+    "id": "hsk1-juede-f2",
+    "type": "fill",
+    "prompt": "你___哪个好看？",
+    "answer": "觉得",
+    "options": [
+     "认识",
+     "告诉",
+     "帮忙"
+    ],
+    "vi": "Bạn thấy cái nào đẹp?",
+    "pinyin": "Nǐ jué de nǎ ge hǎo kàn?"
+   },
+   {
+    "id": "hsk1-juede-o1",
+    "type": "order",
+    "prompt": "我觉得这件衣服很好看。",
+    "answer": [
+     "我",
+     "觉得",
+     "这",
+     "件",
+     "衣服",
+     "很",
+     "好看"
+    ],
+    "vi": "Tôi thấy bộ quần áo này rất đẹp.",
+    "pinyin": "Wǒ jué de zhè jiàn yī fu hěn hǎo kàn."
+   }
+  ]
+ },
+ {
   "id": "hsk2-guo",
   "hsk": 2,
   "order": 1,
@@ -3744,6 +3887,504 @@
     ],
     "vi": "Ngoài tôi ra, mọi người đều biết.",
     "pinyin": "Chú le wǒ yǐ wài dà jiā dōu zhī dao."
+   }
+  ]
+ },
+ {
+  "id": "hsk2-yi-jiu",
+  "hsk": 2,
+  "order": 28,
+  "title": "一…就…: vừa… là…",
+  "pattern": "一 + động từ 1，(chủ ngữ +) 就 + động từ 2",
+  "explanation": "Hai việc nối tiếp nhau rất nhanh: việc sau xảy ra ngay khi việc trước vừa xong. Cũng dùng cho điều luôn xảy ra: 我一喝酒就脸红 (hễ uống rượu là tôi đỏ mặt).",
+  "examples": [
+   {
+    "zh": "我一进去他就说话。",
+    "pinyin": "Wǒ yí jìn qù tā jiù shuō huà.",
+    "vi": "Tôi vừa bước vào là anh ấy nói ngay.",
+    "source": "app"
+   },
+   {
+    "zh": "他一起床就喝水。",
+    "pinyin": "Tā yì qǐ chuáng jiù hē shuǐ.",
+    "vi": "Anh ấy vừa ngủ dậy là uống nước.",
+    "source": "app"
+   },
+   {
+    "zh": "我一到家就给你打电话。",
+    "pinyin": "Wǒ yí dào jiā jiù gěi nǐ dǎ diàn huà.",
+    "vi": "Tôi vừa về đến nhà là gọi điện cho bạn.",
+    "source": "app"
+   }
+  ],
+  "exercises": [
+   {
+    "id": "hsk2-yi-jiu-f1",
+    "type": "fill",
+    "prompt": "我___下课就回家。",
+    "answer": "一",
+    "options": [
+     "先",
+     "也",
+     "都"
+    ],
+    "vi": "Tôi vừa tan học là về nhà.",
+    "pinyin": "Wǒ yí xià kè jiù huí jiā."
+   },
+   {
+    "id": "hsk2-yi-jiu-f2",
+    "type": "fill",
+    "prompt": "他一看见我___笑了。",
+    "answer": "就",
+    "options": [
+     "才",
+     "还",
+     "都"
+    ],
+    "vi": "Anh ấy vừa nhìn thấy tôi là cười.",
+    "pinyin": "Tā yí kàn jiàn wǒ jiù xiào le."
+   },
+   {
+    "id": "hsk2-yi-jiu-o1",
+    "type": "order",
+    "prompt": "妈妈一回家就做饭。",
+    "answer": [
+     "妈妈",
+     "一",
+     "回家",
+     "就",
+     "做饭"
+    ],
+    "vi": "Mẹ vừa về nhà là nấu cơm.",
+    "pinyin": "Mā ma yì huí jiā jiù zuò fàn."
+   }
+  ]
+ },
+ {
+  "id": "hsk2-yihou",
+  "hsk": 2,
+  "order": 29,
+  "title": "…以后: sau khi…",
+  "pattern": "Động từ (+ 了) + 以后，+ việc xảy ra sau",
+  "explanation": "以后 đứng SAU động từ hoặc thời gian, ngược với tiếng Việt: 下课以后 = sau khi tan học. Trái nghĩa là …以前 (trước khi…).",
+  "examples": [
+   {
+    "zh": "喝了以后很舒服。",
+    "pinyin": "Hē le yǐ hòu hěn shū fu.",
+    "vi": "Uống xong thấy rất dễ chịu.",
+    "source": "app"
+   },
+   {
+    "zh": "我起床以后先喝一杯热水。",
+    "pinyin": "Wǒ qǐ chuáng yǐ hòu xiān hē yì bēi rè shuǐ.",
+    "vi": "Sau khi ngủ dậy, tôi uống một cốc nước nóng trước.",
+    "source": "app"
+   },
+   {
+    "zh": "晚饭以后我们一起吃水果。",
+    "pinyin": "Wǎn fàn yǐ hòu wǒ men yì qǐ chī shuǐ guǒ.",
+    "vi": "Sau bữa tối, chúng tôi cùng ăn trái cây.",
+    "source": "app"
+   }
+  ],
+  "exercises": [
+   {
+    "id": "hsk2-yihou-f1",
+    "type": "fill",
+    "prompt": "下课___，我们去吃饭吧。",
+    "answer": "以后",
+    "options": [
+     "以前",
+     "后面",
+     "时候"
+    ],
+    "vi": "Sau khi tan học, chúng ta đi ăn nhé.",
+    "pinyin": "Xià kè yǐ hòu, wǒ men qù chī fàn ba."
+   },
+   {
+    "id": "hsk2-yihou-f2",
+    "type": "fill",
+    "prompt": "吃了药以___，他好多了。",
+    "answer": "后",
+    "options": [
+     "前",
+     "外",
+     "上"
+    ],
+    "vi": "Sau khi uống thuốc, anh ấy đỡ nhiều rồi.",
+    "pinyin": "Chī le yào yǐ hòu, tā hǎo duō le."
+   },
+   {
+    "id": "hsk2-yihou-o1",
+    "type": "order",
+    "prompt": "我下班以后去超市。",
+    "answer": [
+     "我",
+     "下班",
+     "以后",
+     "去",
+     "超市"
+    ],
+    "vi": "Sau khi tan làm, tôi đi siêu thị.",
+    "pinyin": "Wǒ xià bān yǐ hòu qù chāo shì."
+   }
+  ]
+ },
+ {
+  "id": "hsk2-de-shihou",
+  "hsk": 2,
+  "order": 30,
+  "title": "…的时候: khi, lúc…",
+  "pattern": "Động từ / tính từ / câu + 的时候，+ câu chính",
+  "explanation": "\"Khi…, lúc…\". Trong tiếng Trung, 的时候 đứng CUỐI phần chỉ thời gian: 天气热的时候 = khi trời nóng.",
+  "examples": [
+   {
+    "zh": "天气热的时候，我喝很多水。",
+    "pinyin": "Tiān qì rè de shí hou, wǒ hē hěn duō shuǐ.",
+    "vi": "Khi trời nóng, tôi uống nhiều nước.",
+    "source": "app"
+   },
+   {
+    "zh": "吃饭的时候别看手机。",
+    "pinyin": "Chī fàn de shí hou bié kàn shǒu jī.",
+    "vi": "Lúc ăn cơm đừng xem điện thoại.",
+    "source": "app"
+   },
+   {
+    "zh": "我小的时候住在北京。",
+    "pinyin": "Wǒ xiǎo de shí hou zhù zài Běi jīng.",
+    "vi": "Hồi nhỏ tôi sống ở Bắc Kinh.",
+    "source": "app"
+   }
+  ],
+  "exercises": [
+   {
+    "id": "hsk2-de-shihou-f1",
+    "type": "fill",
+    "prompt": "上课的___不能睡觉。",
+    "answer": "时候",
+    "options": [
+     "时间",
+     "以后",
+     "小时"
+    ],
+    "vi": "Trong giờ học không được ngủ.",
+    "pinyin": "Shàng kè de shí hou bù néng shuì jiào."
+   },
+   {
+    "id": "hsk2-de-shihou-f2",
+    "type": "fill",
+    "prompt": "我到家___时候，他在看电视。",
+    "answer": "的",
+    "options": [
+     "得",
+     "了",
+     "着"
+    ],
+    "vi": "Lúc tôi về đến nhà, anh ấy đang xem TV.",
+    "pinyin": "Wǒ dào jiā de shí hou, tā zài kàn diàn shì."
+   },
+   {
+    "id": "hsk2-de-shihou-o1",
+    "type": "order",
+    "prompt": "我累的时候喜欢听音乐。",
+    "answer": [
+     "我",
+     "累",
+     "的",
+     "时候",
+     "喜欢",
+     "听",
+     "音乐"
+    ],
+    "vi": "Khi mệt tôi thích nghe nhạc.",
+    "pinyin": "Wǒ lèi de shí hou xǐ huan tīng yīn yuè."
+   }
+  ]
+ },
+ {
+  "id": "hsk2-zhi",
+  "hsk": 2,
+  "order": 31,
+  "title": "只: chỉ",
+  "pattern": "Chủ ngữ + 只 + động từ (+ số lượng)",
+  "explanation": "只 (zhǐ) = \"chỉ\", đứng ngay trước động từ, không đứng trước danh từ. Đừng nhầm với lượng từ 只 (zhī) trong 一只猫 (một con mèo).",
+  "examples": [
+   {
+    "zh": "我只喝一点。",
+    "pinyin": "Wǒ zhǐ hē yì diǎn.",
+    "vi": "Tôi chỉ uống một chút.",
+    "source": "app"
+   },
+   {
+    "zh": "他只会说汉语。",
+    "pinyin": "Tā zhǐ huì shuō Hàn yǔ.",
+    "vi": "Anh ấy chỉ biết nói tiếng Trung.",
+    "source": "app"
+   },
+   {
+    "zh": "我只有十块钱。",
+    "pinyin": "Wǒ zhǐ yǒu shí kuài qián.",
+    "vi": "Tôi chỉ có mười tệ.",
+    "source": "app"
+   }
+  ],
+  "exercises": [
+   {
+    "id": "hsk2-zhi-f1",
+    "type": "fill",
+    "prompt": "我___买了一本书。",
+    "answer": "只",
+    "options": [
+     "都",
+     "太",
+     "很"
+    ],
+    "vi": "Tôi chỉ mua một quyển sách.",
+    "pinyin": "Wǒ zhǐ mǎi le yì běn shū."
+   },
+   {
+    "id": "hsk2-zhi-f2",
+    "type": "fill",
+    "prompt": "教室里___有一个学生。",
+    "answer": "只",
+    "options": [
+     "和",
+     "太",
+     "很"
+    ],
+    "vi": "Trong lớp chỉ có một học sinh.",
+    "pinyin": "Jiào shì lǐ zhǐ yǒu yí gè xué shēng."
+   },
+   {
+    "id": "hsk2-zhi-o1",
+    "type": "order",
+    "prompt": "我今天只吃了一个苹果。",
+    "answer": [
+     "我",
+     "今天",
+     "只",
+     "吃",
+     "了",
+     "一",
+     "个",
+     "苹果"
+    ],
+    "vi": "Hôm nay tôi chỉ ăn một quả táo.",
+    "pinyin": "Wǒ jīn tiān zhǐ chī le yí gè píng guǒ."
+   }
+  ]
+ },
+ {
+  "id": "hsk2-v-duo-le",
+  "hsk": 2,
+  "order": 32,
+  "title": "Động từ + 多了: … quá nhiều",
+  "pattern": "(Tân ngữ +) động từ + 多了，+ kết quả",
+  "explanation": "多 đứng sau động từ để nói đã làm quá mức, thường kèm kết quả không tốt. Với 少 thì ngược lại: 买少了 = mua ít quá.",
+  "examples": [
+   {
+    "zh": "冷的东西喝多了，身体会不舒服。",
+    "pinyin": "Lěng de dōng xi hē duō le, shēn tǐ huì bù shū fu.",
+    "vi": "Uống nhiều đồ lạnh quá thì cơ thể sẽ khó chịu.",
+    "source": "app"
+   },
+   {
+    "zh": "我今天吃多了。",
+    "pinyin": "Wǒ jīn tiān chī duō le.",
+    "vi": "Hôm nay tôi ăn nhiều quá.",
+    "source": "app"
+   },
+   {
+    "zh": "手机看多了，对眼睛不好。",
+    "pinyin": "Shǒu jī kàn duō le, duì yǎn jing bù hǎo.",
+    "vi": "Xem điện thoại nhiều quá không tốt cho mắt.",
+    "source": "app"
+   }
+  ],
+  "exercises": [
+   {
+    "id": "hsk2-v-duo-le-f1",
+    "type": "fill",
+    "prompt": "昨天晚上他酒喝___了。",
+    "answer": "多",
+    "options": [
+     "很",
+     "太",
+     "小"
+    ],
+    "vi": "Tối qua anh ấy uống nhiều rượu quá.",
+    "pinyin": "Zuó tiān wǎn shang tā jiǔ hē duō le."
+   },
+   {
+    "id": "hsk2-v-duo-le-f2",
+    "type": "fill",
+    "prompt": "菜点多___，我们吃不完。",
+    "answer": "了",
+    "options": [
+     "的",
+     "过",
+     "着"
+    ],
+    "vi": "Gọi nhiều món quá, chúng ta ăn không hết.",
+    "pinyin": "Cài diǎn duō le, wǒ men chī bù wán."
+   },
+   {
+    "id": "hsk2-v-duo-le-o1",
+    "type": "order",
+    "prompt": "我今天咖啡喝多了。",
+    "answer": [
+     "我",
+     "今天",
+     "咖啡",
+     "喝",
+     "多",
+     "了"
+    ],
+    "vi": "Hôm nay tôi uống nhiều cà phê quá.",
+    "pinyin": "Wǒ jīn tiān kā fēi hē duō le."
+   }
+  ]
+ },
+ {
+  "id": "hsk3-bijiao",
+  "hsk": 3,
+  "order": 1,
+  "title": "比较: khá, tương đối",
+  "pattern": "Chủ ngữ + 比较 + tính từ / động từ tâm lý",
+  "explanation": "\"Khá, tương đối\". Khi đang chọn giữa vài thứ, 比较 hiểu là \"hơn\": 你比较喜欢哪一件？ (bạn thích cái nào hơn?). Không dùng chung với 比: nói 他比我高, không nói 他比我比较高.",
+  "examples": [
+   {
+    "zh": "你比较喜欢哪一件？",
+    "pinyin": "Nǐ bǐ jiào xǐ huan nǎ yí jiàn?",
+    "vi": "Bạn thích chiếc nào hơn?",
+    "source": "app"
+   },
+   {
+    "zh": "我觉得绿色的比较适合你。",
+    "pinyin": "Wǒ jué de lǜ sè de bǐ jiào shì hé nǐ.",
+    "vi": "Tôi thấy màu xanh lá hợp với bạn hơn.",
+    "source": "app"
+   },
+   {
+    "zh": "这个问题比较难。",
+    "pinyin": "Zhè ge wèn tí bǐ jiào nán.",
+    "vi": "Câu hỏi này khá khó.",
+    "source": "app"
+   }
+  ],
+  "exercises": [
+   {
+    "id": "hsk3-bijiao-f1",
+    "type": "fill",
+    "prompt": "今天___冷，多穿点儿衣服。",
+    "answer": "比较",
+    "options": [
+     "比",
+     "一样",
+     "没有"
+    ],
+    "vi": "Hôm nay khá lạnh, mặc thêm áo vào.",
+    "pinyin": "Jīn tiān bǐ jiào lěng, duō chuān diǎnr yī fu."
+   },
+   {
+    "id": "hsk3-bijiao-f2",
+    "type": "fill",
+    "prompt": "茶和咖啡，我___喜欢茶。",
+    "answer": "比较",
+    "options": [
+     "比",
+     "跟",
+     "一样"
+    ],
+    "vi": "Trà và cà phê, tôi thích trà hơn.",
+    "pinyin": "Chá hé kā fēi, wǒ bǐ jiào xǐ huan chá."
+   },
+   {
+    "id": "hsk3-bijiao-o1",
+    "type": "order",
+    "prompt": "这家店的衣服比较便宜。",
+    "answer": [
+     "这",
+     "家",
+     "店",
+     "的",
+     "衣服",
+     "比较",
+     "便宜"
+    ],
+    "vi": "Quần áo của cửa hàng này khá rẻ.",
+    "pinyin": "Zhè jiā diàn de yī fu bǐ jiào pián yi."
+   }
+  ]
+ },
+ {
+  "id": "hsk3-v-qilai",
+  "hsk": 3,
+  "order": 2,
+  "title": "Động từ + 起来: … lên thì thấy",
+  "pattern": "看 / 穿 / 吃 / 听… + 起来 + nhận xét",
+  "explanation": "Nêu nhận xét khi nhìn, mặc, ăn, nghe… một thứ gì đó. 看起来 = trông có vẻ, 听起来 = nghe có vẻ. Khác với 站起来 (đứng dậy) là hướng lên thật.",
+  "examples": [
+   {
+    "zh": "你穿起来很美。",
+    "pinyin": "Nǐ chuān qǐ lái hěn měi.",
+    "vi": "Bạn mặc lên rất đẹp.",
+    "source": "app"
+   },
+   {
+    "zh": "这些苹果看起来很好吃。",
+    "pinyin": "Zhè xiē píng guǒ kàn qǐ lái hěn hǎo chī.",
+    "vi": "Những quả táo này trông rất ngon.",
+    "source": "app"
+   },
+   {
+    "zh": "这首歌听起来不错。",
+    "pinyin": "Zhè shǒu gē tīng qǐ lái bú cuò.",
+    "vi": "Bài hát này nghe hay đấy.",
+    "source": "app"
+   }
+  ],
+  "exercises": [
+   {
+    "id": "hsk3-v-qilai-f1",
+    "type": "fill",
+    "prompt": "他看___很累。",
+    "answer": "起来",
+    "options": [
+     "出去",
+     "下去",
+     "过来"
+    ],
+    "vi": "Anh ấy trông rất mệt.",
+    "pinyin": "Tā kàn qǐ lái hěn lèi."
+   },
+   {
+    "id": "hsk3-v-qilai-f2",
+    "type": "fill",
+    "prompt": "这个菜___起来有点儿甜。",
+    "answer": "吃",
+    "options": [
+     "站",
+     "坐",
+     "拿"
+    ],
+    "vi": "Món này ăn thấy hơi ngọt.",
+    "pinyin": "Zhè ge cài chī qǐ lái yǒu diǎnr tián."
+   },
+   {
+    "id": "hsk3-v-qilai-o1",
+    "type": "order",
+    "prompt": "你今天看起来很高兴。",
+    "answer": [
+     "你",
+     "今天",
+     "看起来",
+     "很",
+     "高兴"
+    ],
+    "vi": "Hôm nay trông bạn rất vui.",
+    "pinyin": "Nǐ jīn tiān kàn qǐ lái hěn gāo xìng."
    }
   ]
  }

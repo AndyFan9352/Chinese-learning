@@ -10,7 +10,7 @@ const tabs = [
 ]
 
 // Detail pages belong to a tab too.
-const ALSO_ACTIVE: Record<string, string[]> = { '/': ['/saved'], '/vocab': ['/word/', '/search'], '/grammar': ['/reading', '/listen', '/speak', '/cloze'] }
+const ALSO_ACTIVE: Record<string, string[]> = { '/': ['/saved'], '/vocab': ['/word/', '/search'], '/grammar': ['/reading', '/listen', '/speak', '/cloze', '/story'] }
 
 /** The 语 tab names the part you are in. */
 function subLabel(path: string) {
@@ -18,6 +18,7 @@ function subLabel(path: string) {
   if (path.startsWith('/listen')) return 'Nghe'
   if (path.startsWith('/speak')) return 'Nói'
   if (path.startsWith('/cloze')) return 'Điền từ'
+  if (path.startsWith('/story')) return 'Truyện'
   return 'Ngữ pháp'
 }
 

@@ -5,6 +5,7 @@ import type { ClozeItem, Drill, ListenItem } from '../db/types'
 import type { Mark } from '../lib/dictation'
 import { READING_POINTS } from '../lib/stats'
 import { speak, speakAll } from '../lib/tts'
+import { useStoredToggle } from '../lib/useStoredToggle'
 import type { DrillDoneState, DrillRun } from '../pages/useDrill'
 import { SavedToggle } from './BookmarkButton'
 import Button from './Button'
@@ -99,11 +100,6 @@ function PickWrong({ d, run }: { d: Drill; run: DrillRun }) {
       </ul>
     </div>
   )
-}
-
-function useStoredToggle(key: string, initial: boolean): [boolean, () => void] {
-  const [on, setOn] = useState(() => (localStorage.getItem(key) ?? String(initial)) === 'true')
-  return [on, () => { localStorage.setItem(key, String(!on)); setOn(!on) }]
 }
 
 /** The whole dialogue or text. Sentences not done yet stay hidden until asked for. */

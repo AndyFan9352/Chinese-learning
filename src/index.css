@@ -96,6 +96,8 @@ h1 { font-weight: 300; }
 /* Room for the floating tab bar (76px) plus the iPhone home indicator. */
 .main-pad { padding-bottom: calc(6.5rem + env(safe-area-inset-bottom)); }
 .above-tabbar { bottom: calc(5.25rem + env(safe-area-inset-bottom)); }
+/* A bar that ends a screen: it sticks just above the tab bar (the page's bottom padding already counts). */
+.player-bar { bottom: -1rem; }
 /* During a review session the tab bar steps aside so the answer buttons sit at the bottom. */
 .focus-mode .tabbar { display: none; }
 .focus-mode .main-pad { padding-bottom: calc(1rem + env(safe-area-inset-bottom)); }

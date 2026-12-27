@@ -15,6 +15,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import grammar_hsk1  # noqa: E402
 import grammar_hsk2  # noqa: E402
+import grammar_stories  # noqa: E402
 from grammar_options import OPTIONS  # noqa: E402
 
 OUT = os.path.join(os.path.dirname(HERE), 'public', 'data', 'hsk-grammar.json')
@@ -31,6 +32,7 @@ WORDS = {
     '很长': 'hěn cháng', '太长': 'tài cháng', '多长': 'duō cháng', '长时间': 'cháng shí jiān',
     '看中国': 'kàn zhōng guó', '还给': 'hái gěi', '还要': 'hái yào', '妹妹': 'mèi mei', '好好': 'hǎo hǎo',
     '谁': 'shéi', '都': 'dōu', '得到': 'dé dào', '还是': 'hái shi', '告诉': 'gào su', '眼睛': 'yǎn jing',
+    '只喝': 'zhǐ hē', '只会': 'zhǐ huì', '只有': 'zhǐ yǒu', '只买': 'zhǐ mǎi', '只吃': 'zhǐ chī', '多了': 'duō le', '起来': 'qǐ lái',
 }
 PROPER = ['中国', '北京', '上海', '越南', '汉语', '英语', '汉字']
 ERHUA_HOSTS = set('哪这那点玩会块空事边下')
@@ -121,17 +123,25 @@ def sentence_pinyin(zh: str, names=None) -> str:
     return text[:1].upper() + text[1:]
 
 
+def fills(p, gid):
+    """(prompt, answer, wrong choices, Vietnamese) of each fill exercise."""
+    for k, f in enumerate(p['fill'], 1):
+        yield f if len(f) == 4 else (f[0], f[1], OPTIONS[f'{gid}-f{k}'], f[2])
+
+
 def build():
     points = []
-    for level, mod in ((1, grammar_hsk1), (2, grammar_hsk2)):
-        for n, p in enumerate(mod.POINTS, 1):
+    levels = {1: list(grammar_hsk1.POINTS), 2: list(grammar_hsk2.POINTS)}
+    for p in grammar_stories.POINTS:
+        levels.setdefault(p['hsk'], []).append(p)
+    for level, pts in sorted(levels.items()):
+        for n, p in enumerate(pts, 1):
             gid = f'hsk{level}-{p["key"]}'
             exercises = []
-            for k, (prompt, answer, vi) in enumerate(p['fill'], 1):
+            for k, (prompt, answer, wrong, vi) in enumerate(fills(p, gid), 1):
                 assert '___' in prompt and answer, (gid, prompt)
                 full = prompt.replace('___', answer)
                 eid = f'{gid}-f{k}'
-                wrong = OPTIONS[eid]
                 assert len(set(wrong)) == 3 and answer not in wrong, (eid, wrong)
                 exercises.append({'id': eid, 'type': 'fill', 'prompt': prompt, 'answer': answer,
                                   'options': wrong, 'vi': vi, 'pinyin': sentence_pinyin(full)})

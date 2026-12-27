@@ -7,6 +7,7 @@ import WordRow from '../components/WordRow'
 import { db } from '../db/db'
 import { DRILL_PATH, loadDrills } from '../db/drills'
 import { loadSpeaking } from '../db/speaking'
+import { loadStories, storyName } from '../db/stories'
 import type { BookmarkType, SrsCard, Word } from '../db/types'
 
 const GROUPS: { type: BookmarkType; label: string }[] = [
@@ -16,6 +17,7 @@ const GROUPS: { type: BookmarkType; label: string }[] = [
   { type: 'listen', label: 'Nghe chép' },
   { type: 'speak', label: 'Nói' },
   { type: 'cloze', label: 'Điền từ' },
+  { type: 'story', label: 'Câu chuyện' },
 ]
 
 interface Lesson { id: string; to: string; title: string; sub: string; hsk?: number }
@@ -39,6 +41,7 @@ async function loadSaved(): Promise<Saved> {
       listen: [],
       speak: [],
       cloze: [],
+      story: [],
     },
   }
 }
@@ -62,15 +65,24 @@ async function loadSavedSpeaking(ids: string[]): Promise<Lesson[]> {
   })
 }
 
+async function loadSavedStories(ids: string[]): Promise<Lesson[]> {
+  if (!ids.length) return []
+  const all = await loadStories().catch(() => [])
+  return ids.flatMap((id) => {
+    const s = all.find((x) => x.id === id)
+    return s ? [{ id, to: `/story/${id}`, title: storyName(s), sub: s.title, hsk: s.hsk }] : []
+  })
+}
+
 export default function Saved() {
   const [params, setParams] = useSearchParams()
   const type = params.get('type') as BookmarkType | null
   const base = useLiveQuery(loadSaved, [])
-  const drillIds = useLiveQuery(async () => (await db.bookmarks.where('type').anyOf('listen', 'speak', 'cloze').toArray()).filter((b) => b.on).sort((a, b) => b.updatedAt - a.updatedAt), [])
+  const drillIds = useLiveQuery(async () => (await db.bookmarks.where('type').anyOf('listen', 'speak', 'cloze', 'story').toArray()).filter((b) => b.on).sort((a, b) => b.updatedAt - a.updatedAt), [])
   const drills = useLiveQuery(async () => {
     if (!drillIds) return undefined
     const ids = (k: BookmarkType) => drillIds.filter((b) => b.type === k).map((b) => b.itemId)
-    return { listen: await loadSavedDrills('listen', ids('listen')), speak: await loadSavedSpeaking(ids('speak')), cloze: await loadSavedDrills('cloze', ids('cloze')) }
+    return { listen: await loadSavedDrills('listen', ids('listen')), speak: await loadSavedSpeaking(ids('speak')), cloze: await loadSavedDrills('cloze', ids('cloze')), story: await loadSavedStories(ids('story')) }
   }, [drillIds])
   if (!base || !drills) return null
   const lessons = { ...base.lessons, ...drills }

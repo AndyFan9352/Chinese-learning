@@ -1,0 +1,55 @@
+"""Grammar points added because a story (scripts/stories) uses them.
+
+Same shape as grammar_hsk1.py plus `hsk` and the wrong choices of each fill
+exercise. Levels follow the grammar list of the HSK 3.0 standard (2021);
+points it only shows in examples take the level of those examples.
+Append only: the order within a level is the order here.
+"""
+
+POINTS = [
+dict(hsk=1, key='bu-tai', title='不太: không… lắm', pattern='不太 + tính từ / động từ tâm lý',
+ explanation='Phủ định nhẹ, lịch sự hơn 不: "không… lắm". Khác với 太…了 (quá…), câu có 不太 không dùng 了 ở cuối.',
+ ex=[('我哥哥不太喜欢水果。', 'Anh trai tôi không thích trái cây lắm.'), ('今天不太冷。', 'Hôm nay không lạnh lắm.'), ('这个菜不太好吃。', 'Món này không ngon lắm.')],
+ fill=[('我今天不___舒服。', '太', ['很好', '都', '也'], 'Hôm nay tôi không được khỏe lắm.'), ('这家店的衣服___太贵。', '不', ['没', '别', '很'], 'Quần áo của cửa hàng này không đắt lắm.')],
+ order=[('我|不|太|喜欢|喝|牛奶', 'Tôi không thích uống sữa lắm.')]),
+dict(hsk=1, key='juede', title='觉得: thấy, cảm thấy', pattern='Chủ ngữ + 觉得 + câu / tính từ',
+ explanation='Nói ý kiến hoặc cảm nhận: "tôi thấy…". Khi không đồng ý, thường phủ định ở 觉得: 我不觉得贵 (tôi không thấy đắt).',
+ ex=[('我觉得好看。', 'Tôi thấy đẹp.'), ('你觉得这个菜怎么样？', 'Bạn thấy món này thế nào?'), ('我不觉得贵。', 'Tôi không thấy đắt.')],
+ fill=[('我___汉语很有意思。', '觉得', ['认识', '介绍', '准备'], 'Tôi thấy tiếng Trung rất thú vị.'), ('你___哪个好看？', '觉得', ['认识', '告诉', '帮忙'], 'Bạn thấy cái nào đẹp?')],
+ order=[('我|觉得|这|件|衣服|很|好看', 'Tôi thấy bộ quần áo này rất đẹp.')]),
+dict(hsk=2, key='yi-jiu', title='一…就…: vừa… là…', pattern='一 + động từ 1，(chủ ngữ +) 就 + động từ 2',
+ explanation='Hai việc nối tiếp nhau rất nhanh: việc sau xảy ra ngay khi việc trước vừa xong. Cũng dùng cho điều luôn xảy ra: 我一喝酒就脸红 (hễ uống rượu là tôi đỏ mặt).',
+ ex=[('我一进去他就说话。', 'Tôi vừa bước vào là anh ấy nói ngay.'), ('他一起床就喝水。', 'Anh ấy vừa ngủ dậy là uống nước.'), ('我一到家就给你打电话。', 'Tôi vừa về đến nhà là gọi điện cho bạn.')],
+ fill=[('我___下课就回家。', '一', ['先', '也', '都'], 'Tôi vừa tan học là về nhà.'), ('他一看见我___笑了。', '就', ['才', '还', '都'], 'Anh ấy vừa nhìn thấy tôi là cười.')],
+ order=[('妈妈|一|回家|就|做饭', 'Mẹ vừa về nhà là nấu cơm.')]),
+dict(hsk=2, key='yihou', title='…以后: sau khi…', pattern='Động từ (+ 了) + 以后，+ việc xảy ra sau',
+ explanation='以后 đứng SAU động từ hoặc thời gian, ngược với tiếng Việt: 下课以后 = sau khi tan học. Trái nghĩa là …以前 (trước khi…).',
+ ex=[('喝了以后很舒服。', 'Uống xong thấy rất dễ chịu.'), ('我起床以后先喝一杯热水。', 'Sau khi ngủ dậy, tôi uống một cốc nước nóng trước.'), ('晚饭以后我们一起吃水果。', 'Sau bữa tối, chúng tôi cùng ăn trái cây.')],
+ fill=[('下课___，我们去吃饭吧。', '以后', ['以前', '后面', '时候'], 'Sau khi tan học, chúng ta đi ăn nhé.'), ('吃了药以___，他好多了。', '后', ['前', '外', '上'], 'Sau khi uống thuốc, anh ấy đỡ nhiều rồi.')],
+ order=[('我|下班|以后|去|超市', 'Sau khi tan làm, tôi đi siêu thị.')]),
+dict(hsk=2, key='de-shihou', title='…的时候: khi, lúc…', pattern='Động từ / tính từ / câu + 的时候，+ câu chính',
+ explanation='"Khi…, lúc…". Trong tiếng Trung, 的时候 đứng CUỐI phần chỉ thời gian: 天气热的时候 = khi trời nóng.',
+ ex=[('天气热的时候，我喝很多水。', 'Khi trời nóng, tôi uống nhiều nước.'), ('吃饭的时候别看手机。', 'Lúc ăn cơm đừng xem điện thoại.'), ('我小的时候住在北京。', 'Hồi nhỏ tôi sống ở Bắc Kinh.')],
+ fill=[('上课的___不能睡觉。', '时候', ['时间', '以后', '小时'], 'Trong giờ học không được ngủ.'), ('我到家___时候，他在看电视。', '的', ['得', '了', '着'], 'Lúc tôi về đến nhà, anh ấy đang xem TV.')],
+ order=[('我|累|的|时候|喜欢|听|音乐', 'Khi mệt tôi thích nghe nhạc.')]),
+dict(hsk=2, key='zhi', title='只: chỉ', pattern='Chủ ngữ + 只 + động từ (+ số lượng)',
+ explanation='只 (zhǐ) = "chỉ", đứng ngay trước động từ, không đứng trước danh từ. Đừng nhầm với lượng từ 只 (zhī) trong 一只猫 (một con mèo).',
+ ex=[('我只喝一点。', 'Tôi chỉ uống một chút.'), ('他只会说汉语。', 'Anh ấy chỉ biết nói tiếng Trung.'), ('我只有十块钱。', 'Tôi chỉ có mười tệ.')],
+ fill=[('我___买了一本书。', '只', ['都', '太', '很'], 'Tôi chỉ mua một quyển sách.'), ('教室里___有一个学生。', '只', ['和', '太', '很'], 'Trong lớp chỉ có một học sinh.')],
+ order=[('我|今天|只|吃|了|一|个|苹果', 'Hôm nay tôi chỉ ăn một quả táo.')]),
+dict(hsk=2, key='v-duo-le', title='Động từ + 多了: … quá nhiều', pattern='(Tân ngữ +) động từ + 多了，+ kết quả',
+ explanation='多 đứng sau động từ để nói đã làm quá mức, thường kèm kết quả không tốt. Với 少 thì ngược lại: 买少了 = mua ít quá.',
+ ex=[('冷的东西喝多了，身体会不舒服。', 'Uống nhiều đồ lạnh quá thì cơ thể sẽ khó chịu.'), ('我今天吃多了。', 'Hôm nay tôi ăn nhiều quá.'), ('手机看多了，对眼睛不好。', 'Xem điện thoại nhiều quá không tốt cho mắt.')],
+ fill=[('昨天晚上他酒喝___了。', '多', ['很', '太', '小'], 'Tối qua anh ấy uống nhiều rượu quá.'), ('菜点多___，我们吃不完。', '了', ['的', '过', '着'], 'Gọi nhiều món quá, chúng ta ăn không hết.')],
+ order=[('我|今天|咖啡|喝|多|了', 'Hôm nay tôi uống nhiều cà phê quá.')]),
+dict(hsk=3, key='bijiao', title='比较: khá, tương đối', pattern='Chủ ngữ + 比较 + tính từ / động từ tâm lý',
+ explanation='"Khá, tương đối". Khi đang chọn giữa vài thứ, 比较 hiểu là "hơn": 你比较喜欢哪一件？ (bạn thích cái nào hơn?). Không dùng chung với 比: nói 他比我高, không nói 他比我比较高.',
+ ex=[('你比较喜欢哪一件？', 'Bạn thích chiếc nào hơn?'), ('我觉得绿色的比较适合你。', 'Tôi thấy màu xanh lá hợp với bạn hơn.'), ('这个问题比较难。', 'Câu hỏi này khá khó.')],
+ fill=[('今天___冷，多穿点儿衣服。', '比较', ['比', '一样', '没有'], 'Hôm nay khá lạnh, mặc thêm áo vào.'), ('茶和咖啡，我___喜欢茶。', '比较', ['比', '跟', '一样'], 'Trà và cà phê, tôi thích trà hơn.')],
+ order=[('这|家|店|的|衣服|比较|便宜', 'Quần áo của cửa hàng này khá rẻ.')]),
+dict(hsk=3, key='v-qilai', title='Động từ + 起来: … lên thì thấy', pattern='看 / 穿 / 吃 / 听… + 起来 + nhận xét',
+ explanation='Nêu nhận xét khi nhìn, mặc, ăn, nghe… một thứ gì đó. 看起来 = trông có vẻ, 听起来 = nghe có vẻ. Khác với 站起来 (đứng dậy) là hướng lên thật.',
+ ex=[('你穿起来很美。', 'Bạn mặc lên rất đẹp.'), ('这些苹果看起来很好吃。', 'Những quả táo này trông rất ngon.'), ('这首歌听起来不错。', 'Bài hát này nghe hay đấy.')],
+ fill=[('他看___很累。', '起来', ['出去', '下去', '过来'], 'Anh ấy trông rất mệt.'), ('这个菜___起来有点儿甜。', '吃', ['站', '坐', '拿'], 'Món này ăn thấy hơi ngọt.')],
+ order=[('你|今天|看起来|很|高兴', 'Hôm nay trông bạn rất vui.')]),
+]

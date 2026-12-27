@@ -12,7 +12,7 @@ export const EMPTY_DRAFT: DrillDraft = { typed: '', phase: 'typing', tries: 0, h
 export interface DrillPlace { queue: number[]; pos: number; marks: Marks; draft: DrillDraft; items: number; at: number }
 
 type Answers = (number | boolean | null)[]
-interface Store { drills: Record<string, DrillPlace>; readings: Record<string, Answers> }
+interface Store { drills: Record<string, DrillPlace>; readings: Record<string, Answers>; /** Sentence reached in each story. */ stories: Record<string, number> }
 
 const KEY = 'unfinishedLessons'
 const listeners = new Set<() => void>()
@@ -22,8 +22,8 @@ function read(): Store {
   if (cached) return cached
   try {
     const s = JSON.parse(localStorage.getItem(KEY) ?? '{}') as Partial<Store>
-    cached = { drills: s.drills ?? {}, readings: s.readings ?? {} }
-  } catch { cached = { drills: {}, readings: {} } }
+    cached = { drills: s.drills ?? {}, readings: s.readings ?? {}, stories: s.stories ?? {} }
+  } catch { cached = { drills: {}, readings: {}, stories: {} } }
   return cached
 }
 
@@ -68,6 +68,20 @@ export function saveReadingAnswers(id: string, answers: (number | boolean | unde
   const readings = without(s.readings, [id])
   if (answers.some((a) => a !== undefined)) readings[id] = Array.from(answers, (a) => a ?? null)
   write({ ...s, readings })
+}
+
+/** The sentence to continue a story from (0 = the beginning). */
+export const storyPlace = (id: string, lines: number, store = read()): number => {
+  const at = store.stories[id] ?? 0
+  return at < lines ? at : 0
+}
+
+export function saveStoryPlace(id: string, at: number) {
+  const s = read()
+  if ((s.stories[id] ?? 0) === at) return
+  const stories = without(s.stories, [id])
+  if (at > 0) stories[id] = at
+  write({ ...s, stories })
 }
 
 /** Live view of the unfinished lessons, for the lists. */

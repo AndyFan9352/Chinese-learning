@@ -217,6 +217,8 @@ export interface Snapshot {
 }
 
 export type DrillKind = 'listen' | 'cloze'
+/** Lessons whose results share the drillResults table. */
+export type LessonKind = DrillKind | 'story'
 
 /** One dictation sentence: hear it, type it. */
 export interface ListenItem {
@@ -271,10 +273,26 @@ export interface SpeakLesson {
   grammar: { pattern: string; meaning: string; note: string; examples: SpeakLine[] }[]
 }
 
+/** Long listening text with its grammar and key words (loaded from public/data, not stored). */
+export interface Story {
+  id: string
+  /** Chinese title. */
+  title: string
+  /** Vietnamese title; the parts of one story share it. */
+  topic: string
+  part?: number
+  hsk: number
+  sections: { title: string; lines: SpeakLine[] }[]
+  /** `id` is the app's grammar point; the rest is how this story uses it. */
+  grammar: { id: string; pattern: string; meaning: string; example: SpeakLine }[]
+  /** `wordId` when it is a built-in word, `line` where the story first uses it. */
+  words: { hanzi: string; pinyin: string; vi: string; wordId?: string; line?: number }[]
+}
+
 export interface DrillResult {
   id: string
   drillId: string
-  kind: DrillKind
+  kind: LessonKind
   day: string
   doneAt: number
   correct: number
@@ -283,7 +301,7 @@ export interface DrillResult {
   missed?: number[]
 }
 
-export type BookmarkType = 'word' | 'grammar' | 'reading' | 'speak' | DrillKind
+export type BookmarkType = 'word' | 'grammar' | 'reading' | 'speak' | LessonKind
 
 /** A saved word or lesson. Removed ones stay with on = false so other devices learn about it. */
 export interface Bookmark {

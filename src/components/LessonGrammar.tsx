@@ -6,7 +6,7 @@ import type { Drill, GrammarPoint } from '../db/types'
 import { grammarStatus, lessonGrammar, type GrammarStatus } from '../lib/grammarStatus'
 import { grammarIn } from '../lib/sentenceGrammar'
 
-const STATUS: Record<GrammarStatus, { label: string; color: string; dot: string; note: string }> = {
+export const STATUS: Record<GrammarStatus, { label: string; color: string; dot: string; note: string }> = {
   known: { label: 'Đã nhớ', color: 'bg-green-100 text-green-700 dark:bg-green-950 dark:text-green-300', dot: 'bg-green-400', note: 'Nhớ tốt hoặc thuộc lòng' },
   learning: { label: 'Đang ghi nhớ', color: 'bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300', dot: 'bg-amber-400', note: 'Đã học, vẫn đang ôn' },
   new: { label: 'Chưa học', color: 'bg-stone-200 text-stone-600 dark:bg-slate-800 dark:text-slate-300', dot: 'bg-stone-400', note: 'Chạm để xem và học điểm này' },
@@ -16,7 +16,7 @@ const ORDER: GrammarStatus[] = ['new', 'learning', 'known']
 type Noted = { g: GrammarPoint; status: GrammarStatus }
 
 /** The points with their status, which follows the review schedule live. */
-function useNoted(ids: string[]): Noted[] | undefined {
+export function useNoted(ids: string[]): Noted[] | undefined {
   const key = ids.join()
   return useLiveQuery(async () => {
     const list = key ? key.split(',') : []

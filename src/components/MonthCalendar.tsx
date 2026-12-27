@@ -2,7 +2,8 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { db } from '../db/db'
-import { loadDrills } from '../db/drills'
+import { DRILL_PATH, loadDrills } from '../db/drills'
+import { loadStories } from '../db/stories'
 import type { DailyStat } from '../db/types'
 import { addMonths, dayPoints, monthGrid, type DayCell } from '../lib/stats'
 
@@ -118,7 +119,7 @@ async function loadDay(day: string): Promise<DayData> {
     if (!b || r.correct / Math.max(1, r.total) > b.correct / Math.max(1, b.total)) bestDrill.set(r.drillId, r)
   }
   const kinds = new Set([...bestDrill.values()].map((r) => r.kind))
-  const lessons = new Map((await Promise.all([...kinds].map((k) => loadDrills(k).catch(() => [])))).flat().map((x) => [x.id, x]))
+  const lessons = new Map((await Promise.all([...kinds].map((k): Promise<{ id: string; topic: string }[]> => (k === 'story' ? loadStories() : loadDrills(k)).catch(() => [])))).flat().map((x) => [x.id, x]))
   return {
     newWords: pick(newIds),
     reviewedWords: pick(revIds),
@@ -126,8 +127,8 @@ async function loadDay(day: string): Promise<DayData> {
     readings: rd.filter((r) => !!r).map((r) => ({ id: r!.id, title: r!.title, ...best.get(r!.id)! })),
     drills: [...bestDrill.values()].map((r) => ({
       id: r.drillId,
-      path: r.kind === 'listen' ? '/listen' : '/cloze',
-      label: r.kind === 'listen' ? 'Nghe' : 'Điền từ',
+      path: r.kind === 'story' ? '/story' : DRILL_PATH[r.kind],
+      label: r.kind === 'listen' ? 'Nghe' : r.kind === 'story' ? 'Truyện' : 'Điền từ',
       title: lessons.get(r.drillId)?.topic ?? r.drillId,
       correct: r.correct,
       total: r.total,
@@ -168,7 +169,7 @@ function DayDetail({ day, stat, frozen }: { day: string; stat?: DailyStat; froze
       ) : (
         <div className="mt-2 space-y-3 text-sm">
           <p className="font-light text-stone-600 dark:text-slate-300">
-            {data.cards} thẻ đã ôn{data.readings.length ? ` · ${data.readings.length} bài đọc` : ''}{data.drills.length ? ` · ${data.drills.length} bài nghe/điền từ` : ''}
+            {data.cards} thẻ đã ôn{data.readings.length ? ` · ${data.readings.length} bài đọc` : ''}{data.drills.length ? ` · ${data.drills.length} bài nghe/điền từ/truyện` : ''}
           </p>
           {data.newWords.length > 0 && (
             <div>
@@ -204,7 +205,7 @@ function DayDetail({ day, stat, frozen }: { day: string; stat?: DailyStat; froze
           )}
           {data.drills.length > 0 && (
             <div>
-              <div className="label">Nghe & điền từ · {data.drills.length}</div>
+              <div className="label">Nghe, điền từ & truyện · {data.drills.length}</div>
               <ul className="mt-1 space-y-1">
                 {data.drills.map((r) => (
                   <li key={r.id}><Link to={`${r.path}/${r.id}`} className="flex justify-between gap-2"><span className="truncate"><span className="text-stone-500">{r.label}:</span> {r.title}</span><span className="shrink-0 text-stone-500">{r.correct}/{r.total}</span></Link></li>

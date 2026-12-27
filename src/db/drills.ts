@@ -4,7 +4,7 @@ import { studyDay } from '../lib/studyDay'
 import { db } from './db'
 import { getSettings } from './settings'
 import { requestSync } from './sync'
-import type { Drill, DrillKind, DrillResult } from './types'
+import type { Drill, DrillKind, DrillResult, LessonKind } from './types'
 
 export const DRILL_PATH = { listen: '/listen', cloze: '/cloze' } as const
 export const DRILL_NAME = { listen: 'Nghe chép', cloze: 'Điền từ' } as const
@@ -73,12 +73,17 @@ export async function updateMissed(resultId: string, missed: number[]) {
  * Save a finished lesson. The first time a lesson is finished on a study day it
  * counts toward the daily goal like a reading (READING_POINTS).
  */
-export async function finishDrill(d: Drill, correct: number, missed: number[] = [], now = Date.now()): Promise<DrillResult> {
+export function finishDrill(d: Drill, correct: number, missed: number[] = [], now = Date.now()): Promise<DrillResult> {
+  return finishLesson(d.id, d.kind, d.items.length, correct, missed, now)
+}
+
+/** The same for any lesson kept in drillResults. */
+export async function finishLesson(id: string, kind: LessonKind, total: number, correct: number, missed: number[] = [], now = Date.now()): Promise<DrillResult> {
   const s = await getSettings()
   const day = studyDay(now, s.dayStartHour)
-  const result: DrillResult = { id: newId(), drillId: d.id, kind: d.kind, day, doneAt: now, correct, total: d.items.length, missed }
+  const result: DrillResult = { id: newId(), drillId: id, kind, day, doneAt: now, correct, total, missed }
   await db.transaction('rw', db.drillResults, db.dailyStats, async () => {
-    const firstToday = (await db.drillResults.where('day').equals(day).filter((x) => x.drillId === d.id).count()) === 0
+    const firstToday = (await db.drillResults.where('day').equals(day).filter((x) => x.drillId === id).count()) === 0
     await db.drillResults.add(result)
     if (!firstToday) return
     const stat = await db.dailyStats.get(day)
