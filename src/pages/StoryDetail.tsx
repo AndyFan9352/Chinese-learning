@@ -107,7 +107,7 @@ function PlayerBar({ player, total }: { player: Player; total: number }) {
           <svg viewBox="0 0 24 24" aria-hidden="true" className="h-5 w-5" fill="currentColor">{playing ? <path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" /> : <path d="M8 5.2v13.6L19 12z" />}</svg>
         </button>
         <button type="button" aria-label="Câu sau" disabled={at === total - 1} onClick={() => player.pick(at + 1)} className={step}>›</button>
-        {recorded ? <span className="w-16" /> : <button type="button" aria-pressed={slow} onClick={player.toggleSlow} className={`w-16 rounded-full py-2 text-xs ${slow ? 'bg-stone-900 text-white dark:bg-slate-100 dark:text-slate-900' : 'bg-white/80 ring-1 ring-stone-200 dark:bg-white/10 dark:ring-white/10'}`}>Chậm</button>}
+        <button type="button" aria-pressed={slow} onClick={player.toggleSlow} className={`h-11 w-16 rounded-full text-sm ${slow ? 'bg-stone-900 text-white dark:bg-slate-100 dark:text-slate-900' : 'bg-white/80 ring-1 ring-stone-200 dark:bg-white/10 dark:ring-white/10'}`}>Chậm</button>
       </div>
       {recorded && (
         <div className="mt-1 flex items-center justify-between gap-2 px-1 pb-1">

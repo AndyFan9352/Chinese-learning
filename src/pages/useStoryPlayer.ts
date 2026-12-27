@@ -64,8 +64,8 @@ export function useStoryPlayer(s: Story) {
   }
 
   // What the recording needs from this render, without starting it again.
-  const now = useRef({ at, voice, once, read })
-  useEffect(() => { now.current = { at, voice, once, read } })
+  const now = useRef({ at, voice, once, slow, read })
+  useEffect(() => { now.current = { at, voice, once, slow, read } })
 
   useEffect(() => {
     if (!audio || failed) return
@@ -76,6 +76,7 @@ export function useStoryPlayer(s: Story) {
       failed: (go) => { setFailed(true); if (go) void now.current.read(a.row) },
     })
     a.once = now.current.once
+    a.setSlow(now.current.slow)
     engine.current = a
     return () => { a.close(); engine.current = null }
   }, [audio, lines, failed])
@@ -125,7 +126,8 @@ export function useStoryPlayer(s: Story) {
     },
     toggleSlow() {
       setSlow(!slow)
-      if (playing) void read(at, !slow)
+      if (engine.current) engine.current.setSlow(!slow)
+      else if (playing) void read(at, !slow)
     },
     reset() { halt(); engine.current?.go(0); setAt(0); setEnded(false) },
   }

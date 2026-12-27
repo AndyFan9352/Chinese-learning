@@ -7,6 +7,8 @@ type Voices = Record<VoiceId, StoryVoice>
 const CACHE = 'story-audio'
 /** The male voice speaks faster than the female one; Andy chose this speed by ear. The pitch stays. */
 const SPEED: Record<VoiceId, number> = { female: 1, male: 0.85 }
+/** "Chậm": this share of the voice's usual speed. */
+const SLOW = 0.75
 /** Give up on a file that has not started by then, and use the phone's voice. */
 const START_TIMEOUT = 10_000
 
@@ -54,6 +56,7 @@ interface Events {
 export class StoryAudio {
   /** Stop at the end of the sentence instead of reading on. */
   once = false
+  private slow = false
   row: number
   private el = new Audio()
   private urls = new Map<VoiceId, string>()
@@ -105,10 +108,21 @@ export class StoryAudio {
   private open() {
     this.used = this.voice
     this.target = this.times(this.row)[0]
-    // A new file starts at the default speed.
-    this.el.defaultPlaybackRate = SPEED[this.voice]
     this.el.src = this.urls.get(this.voice) ?? this.voices[this.voice].file
-    this.el.playbackRate = SPEED[this.voice]
+    this.setSpeed()
+  }
+
+  private setSpeed() {
+    const speed = SPEED[this.voice] * (this.slow ? SLOW : 1)
+    // Loading a file goes back to the default speed.
+    this.el.defaultPlaybackRate = speed
+    this.el.playbackRate = speed
+  }
+
+  /** Takes effect at once, also in the middle of a sentence. */
+  setSlow(slow: boolean) {
+    this.slow = slow
+    this.setSpeed()
   }
 
   private times = (row: number) => this.voices[this.voice].times[this.stt[row]]
