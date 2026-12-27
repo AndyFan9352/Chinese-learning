@@ -70,15 +70,15 @@ function Listen({ s, player, reveal }: { s: Story; player: Player; reveal: Retur
             const i = starts[k] + j
             const on = i === at
             return (
-              <div key={i} ref={on ? current : undefined} aria-current={on || undefined} className={`rounded-2xl px-3 py-2 transition-colors ${on ? 'bg-sky-100 ring-1 ring-sky-200 dark:bg-sky-950 dark:ring-sky-900' : ''}`}>
+              <div key={i} ref={on ? current : undefined} aria-current={on || undefined} className={`rounded-2xl px-3 py-2 transition-colors ${on ? 'bg-[#2f6fb5] text-white shadow-[0_14px_28px_-14px_rgba(30,80,150,0.8)]' : ''}`}>
                 <button type="button" onClick={() => player.pick(i)} className="block w-full text-left active:opacity-60">
                   <span className="hanzi block text-xl leading-relaxed">{x.zh}</span>
-                  {PARTS.map((p) => reveal.shown(p.id, i) && <span key={p.id} className={`block text-sm ${p.cls}`}>{x[p.id]}</span>)}
+                  {PARTS.map((p) => reveal.shown(p.id, i) && <span key={p.id} className={`block text-sm ${on ? 'text-white/90' : p.cls}`}>{x[p.id]}</span>)}
                 </button>
                 <div className="-ml-1 mt-1 flex gap-1.5">
                   {PARTS.map((p) => {
                     const shown = reveal.shown(p.id, i)
-                    return <button key={p.id} type="button" aria-pressed={shown} onClick={() => reveal.toggle(p.id, i)} className={`rounded-full px-3 py-1.5 text-xs ${shown ? 'bg-stone-200/80 text-stone-700 dark:bg-white/15 dark:text-slate-200' : 'bg-white/70 text-stone-500 ring-1 ring-stone-200 dark:bg-white/5 dark:text-slate-400 dark:ring-white/10'}`}>{p.label}</button>
+                    return <button key={p.id} type="button" aria-pressed={shown} onClick={() => reveal.toggle(p.id, i)} className={`rounded-full px-3 py-1.5 text-xs ${on ? (shown ? 'bg-white text-[#2f6fb5]' : 'bg-white/20 text-white') : shown ? 'bg-stone-200/80 text-stone-700 dark:bg-white/15 dark:text-slate-200' : 'bg-white/70 text-stone-500 ring-1 ring-stone-200 dark:bg-white/5 dark:text-slate-400 dark:ring-white/10'}`}>{p.label}</button>
                   })}
                 </div>
               </div>
